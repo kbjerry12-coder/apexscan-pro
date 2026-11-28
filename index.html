@@ -205,7 +205,7 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
       <div class="ck" id="en_wick">Wick &amp; S/R Rejection Scan</div>
       <div class="ck" id="en_radar">Momentum Radar</div>
       <div class="ck" id="en_supertrend">Supertrend · ATR 1 × 1.01</div>
-      <div class="ck" id="en_aroon">Aroon · Period 3</div>
+      <div class="ck" id="en_aroon">Aroon · Period 8</div>
       <div class="ck" id="en_sr">Support / Resistance</div>
       <div class="ck" id="en_osc">DeMarker (14) &amp; Williams %R (14)</div>
       <div class="ck" id="en_mom">Momentum &amp; Structure</div>
@@ -231,7 +231,7 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
         <span class="pill" id="next"><span class="dot"></span>Confirmed Scan: New Completed Bar</span>
       </div>
       <div class="cw"><div id="chart"></div><canvas id="ov"></canvas><div id="fc">FORMING<br>CANDLE<br>(NEW)<br>↓</div></div>
-      <div class="legend"><span><i style="background:rgba(34,211,238,.5)"></i>Scanned 4 candles</span><span><i style="background:var(--dn)"></i>Bearish trap (false breakout / sweep)</span><span><i style="background:var(--up)"></i>Bullish trap (wick trap / reclaim)</span><span><i style="background:#22e66b;height:3px"></i>Magnet path</span><span><i style="background:rgba(255,80,140,.5)"></i>Reaction zone</span><span><i style="background:#c084fc"></i>Candle pattern</span><span>Overlay: Supertrend · Lower panes: DeMarker (14), Williams %R (14), Aroon Up (green) / Down (red), Period 3</span></div>
+      <div class="legend"><span><i style="background:rgba(34,211,238,.5)"></i>Scanned 4 candles</span><span><i style="background:var(--dn)"></i>Bearish trap (false breakout / sweep)</span><span><i style="background:var(--up)"></i>Bullish trap (wick trap / reclaim)</span><span><i style="background:#22e66b;height:3px"></i>Magnet path</span><span><i style="background:rgba(255,80,140,.5)"></i>Reaction zone</span><span><i style="background:#c084fc"></i>Candle pattern</span><span>Overlay: Supertrend · Lower panes: DeMarker (14), Williams %R (14), Aroon Up (green) / Down (red), Period 8</span></div>
       <div class="btnrow">
         <button class="scanbtn" id="scan4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><path d="M8 8l8 8M16 8l-8 8" opacity=".55"/></svg>SCAN CONFIRMED CANDLES</button>
         <button class="deep" id="deep">◎ OPTIONAL CLAUDE DEEP SCAN</button>
@@ -443,7 +443,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const colorOf=c=>c.close>c.open?1:c.close<c.open?-1:0;
 function ema(a,n){if(!a.length)return[];const k=2/(n+1);let prev=a[0];return a.map((v,i)=>(prev=i?v*k+prev*(1-k):v));}
 // Active signal indicators: Supertrend (ATR 1, multiplier 1.01), S/R, DeMarker (14), Williams %R (14).
-const DEM_N=14,WR_N=14,AROON_PERIOD=3,SUPER_ATR_PERIOD=1,SUPER_MULTIPLIER=1.01;
+const DEM_N=14,WR_N=14,AROON_PERIOD=8,SUPER_ATR_PERIOD=1,SUPER_MULTIPLIER=1.01;
 function calcSupertrend(rows,period=SUPER_ATR_PERIOD,mult=SUPER_MULTIPLIER){
  // Supertrend convention in APEXSCAN: +1 = bullish/green, -1 = bearish/red.
  // ATR period 1 means each bar's true range is used directly, matching the selected indicator inputs.
@@ -881,8 +881,8 @@ superUpS.applyOptions({lastValueVisible:true,title:"Supertrend UP · ATR 1 / 1.0
 superDnS.applyOptions({lastValueVisible:true,title:"Supertrend DOWN · ATR 1 / 1.01"});
 demS.applyOptions({lastValueVisible:true,title:"DeMarker 14",priceFormat:{type:"price",precision:2,minMove:.01}});
 wrS.applyOptions({lastValueVisible:true,title:"Williams %R 14",priceFormat:{type:"price",precision:0,minMove:1}});
-aroonUpS.applyOptions({lastValueVisible:true,title:"Aroon Up · Period 3",priceFormat:{type:"price",precision:0,minMove:1}});
-aroonDownS.applyOptions({lastValueVisible:true,title:"Aroon Down · Period 3",priceFormat:{type:"price",precision:0,minMove:1}});
+aroonUpS.applyOptions({lastValueVisible:true,title:"Aroon Up · Period 8",priceFormat:{type:"price",precision:0,minMove:1}});
+aroonDownS.applyOptions({lastValueVisible:true,title:"Aroon Down · Period 8",priceFormat:{type:"price",precision:0,minMove:1}});
 const guide=(s,p)=>s.createPriceLine({price:p,color:"#3a4a75",lineWidth:1,lineStyle:2,axisLabelVisible:true,title:""});
 [.7,.3].forEach(p=>guide(demS,p));[-20,-80].forEach(p=>guide(wrS,p));
 [0,100].forEach(p=>{aroonUpS.createPriceLine({price:p,color:"#3a4a75",lineWidth:1,lineStyle:2,axisLabelVisible:true,title:""});});
@@ -1120,7 +1120,7 @@ function evaluateEarlySignal(){
   $("earlyDir").textContent="WAIT · INDICATORS DISAGREE";
   $("earlyDir").className="edir wait";
   $("earlyMeta").textContent=`Live Supertrend ${liveDir>0?"BUY":liveDir<0?"SELL":"—"} · Aroon ${aroonDir>0?"BUY":aroonDir<0?"SELL":"—"} (Up ${Number(ar.up.at(-1)||0).toFixed(0)} / Down ${Number(ar.down.at(-1)||0).toFixed(0)}). Waiting for both to agree.`;
-  $("earlyConf").textContent="SUPERTREND + AROON · PERIOD 3";
+  $("earlyConf").textContent="SUPERTREND + AROON · PERIOD 8";
   return;
  }
  const dir=liveDir>0?"BUY":"SELL";
@@ -1133,7 +1133,7 @@ function evaluateEarlySignal(){
  earlyHistory.unshift(earlyCandidate);earlyHistory=earlyHistory.slice(0,10);
  $("earlyDir").textContent=`${dir} · SUPERTREND + AROON`;
  $("earlyDir").className="edir "+(dir==="BUY"?"buy":"sell");
- $("earlyMeta").textContent=`${A[pair].n} · ${TF[tf]} candle ${hm(stamp)} UTC · Supertrend ${dir} · Aroon agrees (Up ${ar.up.at(-1).toFixed(0)} / Down ${ar.down.at(-1).toFixed(0)}) · Period 3`;
+ $("earlyMeta").textContent=`${A[pair].n} · ${TF[tf]} candle ${hm(stamp)} UTC · Supertrend ${dir} · Aroon agrees (Up ${ar.up.at(-1).toFixed(0)} / Down ${ar.down.at(-1).toFixed(0)}) · Period 8`;
  $("earlyConf").textContent="BOTH INDICATORS AGREE · "+(prior!==liveDir?"FLIP DETECTED":"DIRECTION ACTIVE");
 }
 
@@ -1251,7 +1251,7 @@ function engineNotes(f){const n=(id,t)=>{const el=$(id);if(!el.querySelector("sp
  n("en_dna",`${f.dnas[3].type.split(" (")[0]} · ${f.dnas[3].press}`);n("en_wick",`U ${Math.round(f.dnas[3].upper*100)}% · L ${Math.round(f.dnas[3].lower*100)}%${f.dnas[3].rej?` · ${f.dnas[3].rej.kind} rejection`:""}`);
  n("en_pat",f.patNow.length?f.patNow.map(p=>p.name).join(", "):f.patPrev.length?`${f.patPrev[0].name} (candle 3)`:"none completing");
  n("en_radar",f.radar&&f.radar.ready?f.radar.head.replace("⚠ ","").replace("⚡ ",""):"waiting");
- n("en_supertrend",`${f.supertrend.direction>0?"UP":"DOWN"} · ${fx(f.supertrend.value)} · ATR 1 × 1.01`);n("en_aroon",`${f.aroon.direction>0?"BUY":f.aroon.direction<0?"SELL":"NEUTRAL"} · Up ${f.aroon.up.toFixed(0)} / Down ${f.aroon.down.toFixed(0)} · Period 3`);n("en_sr",f.votes.sr?"support-side bias":"resistance-side bias");n("en_osc",`DeM ${f.osc.dem.toFixed(2)} · %R ${f.osc.wr.toFixed(0)}`);n("en_fake",f.traps.length?`${f.traps.length} trap${f.traps.length>1?"s":""}`:"none");
+ n("en_supertrend",`${f.supertrend.direction>0?"UP":"DOWN"} · ${fx(f.supertrend.value)} · ATR 1 × 1.01`);n("en_aroon",`${f.aroon.direction>0?"BUY":f.aroon.direction<0?"SELL":"NEUTRAL"} · Up ${f.aroon.up.toFixed(0)} / Down ${f.aroon.down.toFixed(0)} · Period 8`);n("en_sr",f.votes.sr?"support-side bias":"resistance-side bias");n("en_osc",`DeM ${f.osc.dem.toFixed(2)} · %R ${f.osc.wr.toFixed(0)}`);n("en_fake",f.traps.length?`${f.traps.length} trap${f.traps.length>1?"s":""}`:"none");
  n("en_sl",f.straightMode?`${f.tq.state.toLowerCase()} · ${f.tq.quality}/100`:"mode off");n("en_rp",f.sk?`candle ${f.sk.q}: ${f.sk.verdict}`:"no sketchy candles");
  n("en_mem",`${f.pm.n} matches`);n("en_mom",`${f.net>=0?"+":""}${f.net.toFixed(2)} ATR`);n("en_mag",f.magnet?fx(f.magnet.target):"two-sided");}
 async function doScan(kind){
