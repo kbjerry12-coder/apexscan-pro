@@ -922,15 +922,23 @@ async function fetchLiveCandles(tfReq, pairKey=pair, signal){
  if(!selected)throw new Error(`Unknown OTC pair: ${pairKey}`);
  const {symbol}=selected;
  if(!Object.prototype.hasOwnProperty.call(TF,tfReq))throw new Error("Unsupported OTC candle timeframe.");
- const url=`${ENDPOINTS.candles}?symbol=${encodeURIComponent(symbol)}&tf=${tfReq}&limit=80`;
+ // Request the largest supported history window. Some OTC pairs return fewer bars
+ // than others; a short but valid response should still be drawn on the chart.
+ const url=`${ENDPOINTS.candles}?symbol=${encodeURIComponent(symbol)}&tf=${tfReq}&limit=500`;
  const res=await fetch(url,{cache:"no-store",signal,headers:{"Accept":"application/json"}});
  const json=await res.json().catch(()=>({}));
  if(!res.ok||json.success===false)throw new Error(json.error||json.message||`OTCharts candle endpoint HTTP ${res.status}`);
  const parsed=normalizeCandleRows(json);
- if(parsed.length<LOOK+12)throw new Error(`OTCharts returned only ${parsed.length} usable candles for ${symbol} at ${TF[tfReq]} (${parsed.length} received; ${LOOK+12} required)`);
  // Guard against malformed/out-of-order provider data before passing it to Lightweight Charts.
- const valid=parsed.filter(c=>c.high>=Math.max(c.open,c.close,c.low)&&c.low<=Math.min(c.open,c.close,c.high));
- if(valid.length<LOOK+12)throw new Error(`OTCharts returned invalid OHLC data for ${symbol} (${valid.length} valid candles)`);
+ const valid=parsed.filter(c=>
+  Number.isFinite(c.time)&&
+  [c.open,c.high,c.low,c.close].every(Number.isFinite)&&
+  c.high>=Math.max(c.open,c.close,c.low)&&
+  c.low<=Math.min(c.open,c.close,c.high)
+ );
+ if(!valid.length)throw new Error(`OTCharts returned no usable candles for ${symbol} at ${TF[tfReq]}. The pair may not be available on the current OTCharts feed.`);
+ // Do not reject a pair merely because it has fewer than 20 bars. processFeedRows()
+ // renders the available candles and separately blocks scanning until enough history exists.
  return{rows:valid,spacing:spacingOf(valid)||tfReq,symbol};
 }
 function processFeedRows(base){
