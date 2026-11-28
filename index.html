@@ -862,7 +862,7 @@ function runEngine(rows,tf,nowSec,ext={}){
 }
 // ==/ENGINE==
 
-let pair="EURUSD_otc",tf=60,needFit=true,hold=60,auto=true,candles=[],memRows=[],ind=null,trade=null,scanBusy=false,sig=null,FC=null,chartTraps=[],plines=[],timeline=[],W=0,L=0,pnl=0,log=[],lastFeedAt=0,deepBusy=false,feedBusy=false,liveSource=null,streamPair=null,streamRetryTimer=null,streamRetryAttempt=0,streamWantedPair=null,streamGeneration=0,lastFormingTime=0,formingMarkerUntil=0,lastAutoStamp=0,lastPaperEntryStamp=0,lastFormationKey=0,lastTickAt=0,historyLoaded=false,memBase={},lastMemSave=0,dnaSel=3,feedOk=false,earlyLockedStamp=0,earlyCandidate=null,earlyHistory=[],tickBuf=[],radarTrail=[],RADAR=null,straightMode=(()=>{try{return localStorage.getItem("apex_straight")!=="0";}catch(e){return true;}})(),
+let pair="EURUSD_otc",tf=60,needFit=true,hold=60,auto=true,candles=[],memRows=[],ind=null,trade=null,scanBusy=false,sig=null,FC=null,chartTraps=[],plines=[],timeline=[],W=0,L=0,pnl=0,log=[],lastFeedAt=0,deepBusy=false,feedBusy=false,feedRequestId=0,feedAbortController=null,liveSource=null,streamPair=null,streamRetryTimer=null,streamRetryAttempt=0,streamWantedPair=null,streamGeneration=0,lastFormingTime=0,formingMarkerUntil=0,lastAutoStamp=0,lastPaperEntryStamp=0,lastFormationKey=0,lastTickAt=0,historyLoaded=false,memBase={},lastMemSave=0,dnaSel=3,feedOk=false,earlyLockedStamp=0,earlyCandidate=null,earlyHistory=[],tickBuf=[],radarTrail=[],RADAR=null,straightMode=(()=>{try{return localStorage.getItem("apex_straight")!=="0";}catch(e){return true;}})(),
  baseRes=60,clockOffset=0,clockSamples=[],chartType="candles",feedNote="";
 // OTC candle timestamps are UTC-normalized by the data endpoint.
 const nowMs=()=>Date.now()+clockOffset,nowS=()=>nowMs()/1000;
@@ -917,16 +917,21 @@ function renderCandles(){if(!candles.length)return;const dg=digits();cs.applyOpt
 // Heikin Ashi is a VIEW only. The engine always reads real OHLC candles.
 function heikinAshi(rows){const out=[];let po=null,pc=null;for(const c of rows){const hc=(c.open+c.high+c.low+c.close)/4,ho=po==null?(c.open+c.close)/2:(po+pc)/2;out.push({time:c.time,open:ho,high:Math.max(c.high,ho,hc),low:Math.min(c.low,ho,hc),close:hc});po=ho;pc=hc;}return out;}
 function spacingOf(rows){if(rows.length<3)return 0;const d=[];for(let i=1;i<rows.length;i++)d.push(rows[i].time-rows[i-1].time);d.sort((a,b)=>a-b);return d[Math.floor(d.length/2)];}
-async function fetchLiveCandles(tfReq){
- const {symbol}=A[pair];
+async function fetchLiveCandles(tfReq, pairKey=pair, signal){
+ const selected=A[pairKey];
+ if(!selected)throw new Error(`Unknown OTC pair: ${pairKey}`);
+ const {symbol}=selected;
  if(!Object.prototype.hasOwnProperty.call(TF,tfReq))throw new Error("Unsupported OTC candle timeframe.");
  const url=`${ENDPOINTS.candles}?symbol=${encodeURIComponent(symbol)}&tf=${tfReq}&limit=80`;
- const res=await fetch(url,{cache:"no-store"});
+ const res=await fetch(url,{cache:"no-store",signal,headers:{"Accept":"application/json"}});
  const json=await res.json().catch(()=>({}));
- if(!res.ok||json.success===false)throw new Error(json.error||`OTCharts candle endpoint HTTP ${res.status}`);
+ if(!res.ok||json.success===false)throw new Error(json.error||json.message||`OTCharts candle endpoint HTTP ${res.status}`);
  const parsed=normalizeCandleRows(json);
- if(parsed.length<LOOK+12)throw new Error(`OTCharts returned only ${parsed.length} usable candles for ${symbol} at ${TF[tfReq]}`);
- return{rows:parsed,spacing:spacingOf(parsed)||tfReq};
+ if(parsed.length<LOOK+12)throw new Error(`OTCharts returned only ${parsed.length} usable candles for ${symbol} at ${TF[tfReq]} (${parsed.length} received; ${LOOK+12} required)`);
+ // Guard against malformed/out-of-order provider data before passing it to Lightweight Charts.
+ const valid=parsed.filter(c=>c.high>=Math.max(c.open,c.close,c.low)&&c.low<=Math.min(c.open,c.close,c.high));
+ if(valid.length<LOOK+12)throw new Error(`OTCharts returned invalid OHLC data for ${symbol} (${valid.length} valid candles)`);
+ return{rows:valid,spacing:spacingOf(valid)||tfReq,symbol};
 }
 function processFeedRows(base){
  if(!base?.length)return;
@@ -1210,24 +1215,32 @@ function renderRadar(){
 }
 
 async function refreshFeed(){
- if(feedBusy)return;
+ if(!navigator.onLine){setFeedState(false,"OTC FEED · OFFLINE");return;}
+ // A pair/timeframe change must not be blocked by an older in-flight request.
+ // Abort the previous request and let only the newest selection update the chart.
+ const requestId=++feedRequestId;
+ if(feedAbortController){try{feedAbortController.abort();}catch(e){}}
+ const controller=new AbortController();
+ feedAbortController=controller;
  feedBusy=true;
- if(!navigator.onLine){setFeedState(false,"OTC FEED · OFFLINE");feedBusy=false;return;}
- const reqPair=pair,reqTf=tf;baseRes=reqTf;
+ const reqPair=pair,reqTf=tf;
+ baseRes=reqTf;
  try{
-  const got=await fetchLiveCandles(reqTf);
-  if(reqPair!==pair||reqTf!==tf)return;
+  const got=await fetchLiveCandles(reqTf,reqPair,controller.signal);
+  if(requestId!==feedRequestId||reqPair!==pair||reqTf!==tf)return;
   baseRes=reqTf;
-  feedNote=`${DATA_PROVIDER} · native ${TF[reqTf]} candles · polled`;
+  feedNote=`${DATA_PROVIDER} · ${got.symbol} · native ${TF[reqTf]} candles`;
   processFeedRows(memMerge(storeKey(),got.rows));
   updateSyncNote();
  }catch(e){
-  if(reqPair===pair&&reqTf===tf){
+  if(requestId===feedRequestId&&reqPair===pair&&reqTf===tf&&e?.name!=="AbortError"){
    setFeedState(false,"OTC DATA · ERROR");
    setStatus("OTC candle load failed — "+e.message,"bad");
    if(trade){const pending=log.find(x=>x.res==="Pending");if(pending)pending.res="Void";trade=null;drawStats();}
   }
- }finally{feedBusy=false;}
+ }finally{
+  if(requestId===feedRequestId){feedBusy=false;feedAbortController=null;}
+ }
 }
 
 // ---------- Scan orchestration ----------
@@ -1468,7 +1481,10 @@ function updateSyncNote(){const el=$("syncNote");if(!el)return;
  el.innerHTML=`<b>OTC candle sync:</b> OTCharts <b>${TF[tf]}</b>${chartType==="ha"?" · Heikin Ashi view":" · Candles"}. Early callouts monitor the forming bar; confirmed CALL/PUT/WAIT signals use completed bars only. `+
   `Device UTC clock: ${new Date().toISOString().slice(11,19)}. OTCharts timestamps are normalized to UTC; live ticks synchronize the local candle clock.`+(feedNote?` Data: ${feedNote}.`:"")+` Paper hold: ${durTxt(holdSec())}${hold==="auto"?" (1 candle)":""}.`;}
 function fill(sel){const opt=([k,v])=>`<option value="${k}">${v.n}</option>`;sel.innerHTML=`<optgroup label="POCKET OPTION OTC PAIRS">${Object.entries(A).map(opt).join("")}</optgroup>`;}fill($("pairL"));fill($("pairT"));
-function resetScan({reloadHistory=true,keepStream=false}={}){FC=null;sig=null;feedOk=false;lastFeedAt=0;historyLoaded=false;if(!keepStream){tickBuf=[];clockSamples=[];clockOffset=0;}radarTrail=[];RADAR=null;$("rTrail").setAttribute("points","");$("rAlert").style.display="none";$("dnaT").innerHTML='<tbody><tr><td class="note">No scan yet</td></tr></tbody>';$("dnaSvg").innerHTML="";$("dnaSub").textContent="";$("dnaMom").textContent="Momentum read appears after the first scan.";$("dnaPats").innerHTML='<span class="note">No scan yet</span>';$("plBody").innerHTML='<tr><td colspan="4" class="note">No scan yet</td></tr>';$("slState").textContent="WAITING FOR SCAN";$("slState").className="slstate wt";$("slGrade").textContent="—";$("slGrade").className="slgrade C";$("slSvg").innerHTML="";$("slChecks").innerHTML="";$("slQ").style.width=$("slC").style.width="0%";$("slQv").textContent=$("slCv").textContent="—";$("slRP").innerHTML='<span class="tag">REVERSE PSYCHOLOGY</span>No sketchy candles yet.';lastFormationKey=0;earlyReset();chartTraps=[];applyPriceLines();candles=[];memRows=[];trade=null;log=[];lastAutoStamp=0;lastFormingTime=0;formingMarkerUntil=0;needFit=true;engines("");
+function clearChartForSelection(){
+ try{cs.setData([]);[superUpS,superDnS,demS,wrS,aroonUpS,aroonDownS].forEach(series=>series.setData([]));chart.timeScale().fitContent();}catch(e){}
+}
+function resetScan({reloadHistory=true,keepStream=false}={}){FC=null;sig=null;feedOk=false;lastFeedAt=0;historyLoaded=false;if(!keepStream){tickBuf=[];clockSamples=[];clockOffset=0;}if(feedAbortController){try{feedAbortController.abort();}catch(e){}}radarTrail=[];RADAR=null;$("rTrail").setAttribute("points","");$("rAlert").style.display="none";$("dnaT").innerHTML='<tbody><tr><td class="note">No scan yet</td></tr></tbody>';$("dnaSvg").innerHTML="";$("dnaSub").textContent="";$("dnaMom").textContent="Momentum read appears after the first scan.";$("dnaPats").innerHTML='<span class="note">No scan yet</span>';$("plBody").innerHTML='<tr><td colspan="4" class="note">No scan yet</td></tr>';$("slState").textContent="WAITING FOR SCAN";$("slState").className="slstate wt";$("slGrade").textContent="—";$("slGrade").className="slgrade C";$("slSvg").innerHTML="";$("slChecks").innerHTML="";$("slQ").style.width=$("slC").style.width="0%";$("slQv").textContent=$("slCv").textContent="—";$("slRP").innerHTML='<span class="tag">REVERSE PSYCHOLOGY</span>No sketchy candles yet.';lastFormationKey=0;earlyReset();chartTraps=[];candles=[];memRows=[];clearChartForSelection();applyPriceLines();trade=null;log=[];lastAutoStamp=0;lastFormingTime=0;formingMarkerUntil=0;needFit=true;engines("");
  if(reloadHistory&&!keepStream)closeLiveStream();
  ENG.concat("en_ai").forEach(id=>{const sp=$(id).querySelector("span");if(sp){sp.querySelector("small")?.remove();$(id).innerHTML=sp.innerHTML;}});
  $("dir").className="fdir";$("dir").textContent="— No scan yet";$("sig").className="card sigc";["k_conf","k_score","k_mem","k_risk","k_mag","k_zone","k_ai"].forEach(id=>$(id).textContent="—");
