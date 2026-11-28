@@ -9,6 +9,7 @@ function toCandle(x) {
   if (!x || typeof x !== "object") return null;
 
   let t = x.time ?? x.timestamp ?? x.ts ?? x.t ?? x.date;
+
   if (typeof t === "string" && Number.isNaN(Number(t))) {
     t = Date.parse(t);
   }
