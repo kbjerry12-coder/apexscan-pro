@@ -836,14 +836,37 @@ function runEngine(rows,tf,nowSec,ext={}){
   const bar=mode==="smooth"?SL.minConfSmooth:SL.minConf;
   if(dir&&conf<bar){waitWhy.push(`signal confidence ${conf}% is below the ${bar}% bar`);dir=0;mode="standard";}
  }
- // Confirmed direction requires Supertrend and Aroon to agree on the same completed candle.
- // Aroon Up > Down = buyers; Aroon Down > Up = sellers. Disagreement means WAIT.
- dir=stDir&&aroonDir===stDir?stDir:0;
- mode="supertrend_aroon";
- if(!stDir)waitWhy.push("Supertrend has not established a direction yet");
- else if(!aroonDir)waitWhy.push("Aroon is tied or has not established a direction yet");
- else if(aroonDir!==stDir)waitWhy.push(`Supertrend is ${stDir>0?"BUY":"SELL"} but Aroon is ${aroonDir>0?"BUY":"SELL"} — waiting for agreement`);
- else waitWhy.length=0;
+ // Final confirmation gate: never replace an earlier WAIT with a trend-only signal.
+ // Supertrend + Aroon must agree, at least 2 of 3 supporting indicators must align,
+ // and the existing evidence/risk/confidence gates must already have approved direction.
+ const supportAligned=dir>0
+   ? [votes.sr,votes.dem,votes.wr].filter(Boolean).length
+   : dir<0
+     ? [votes.sr,votes.dem,votes.wr].filter(v=>!v).length
+     : 0;
+ if(!stDir) {
+  if(dir)waitWhy.push("Supertrend has not established a direction yet");
+  dir=0;
+ } else if(!aroonDir) {
+  if(dir)waitWhy.push("Aroon is tied or has not established a direction yet");
+  dir=0;
+ } else if(stDir!==aroonDir) {
+  if(dir)waitWhy.push(`Supertrend is ${stDir>0?"BUY":"SELL"} but Aroon is ${aroonDir>0?"BUY":"SELL"} — waiting for agreement`);
+  dir=0;
+ } else if(dir&&dir!==stDir) {
+  waitWhy.push(`The evidence score points ${dir>0?"BUY":"SELL"}, but Supertrend and Aroon agree on ${stDir>0?"BUY":"SELL"} — counter-direction blocked`);
+  dir=0;
+ } else if(dir&&supportAligned<2) {
+  waitWhy.push(`Only ${supportAligned}/3 supporting indicators agree with ${dir>0?"BUY":"SELL"}; at least 2/3 are required`);
+  dir=0;
+ } else if(dir&&conf<65) {
+  waitWhy.push(`Confirmation confidence is ${conf}% — at least 65% is required`);
+  dir=0;
+ } else if(dir) {
+  mode="supertrend_aroon_confluence";
+  waitWhy.length=0;
+ }
+ if(!dir)mode="wait";
  const grade=conf>=85?"A":conf>=SL.minConf?"B":"C";
  // Magnet + reaction zone
  let magnet=null,zone=null,zones=null;
@@ -862,13 +885,13 @@ function runEngine(rows,tf,nowSec,ext={}){
 }
 // ==/ENGINE==
 
-let pair="EURUSD_otc",tf=60,needFit=true,hold=60,auto=true,candles=[],memRows=[],ind=null,trade=null,scanBusy=false,sig=null,FC=null,chartTraps=[],plines=[],timeline=[],W=0,L=0,pnl=0,log=[],lastFeedAt=0,deepBusy=false,feedBusy=false,feedRequestId=0,feedAbortController=null,liveSource=null,streamPair=null,streamRetryTimer=null,streamRetryAttempt=0,streamWantedPair=null,streamGeneration=0,lastFormingTime=0,formingMarkerUntil=0,lastAutoStamp=0,lastPaperEntryStamp=0,lastFormationKey=0,lastTickAt=0,historyLoaded=false,memBase={},lastMemSave=0,dnaSel=3,feedOk=false,earlyLockedStamp=0,earlyCandidate=null,earlyHistory=[],tickBuf=[],radarTrail=[],RADAR=null,straightMode=(()=>{try{return localStorage.getItem("apex_straight")!=="0";}catch(e){return true;}})(),
- baseRes=60,clockOffset=0,clockSamples=[],chartType="candles",feedNote="";
+let pair="EURUSD_otc",tf=30,needFit=true,hold=60,auto=true,candles=[],memRows=[],ind=null,trade=null,scanBusy=false,sig=null,FC=null,chartTraps=[],plines=[],timeline=[],W=0,L=0,pnl=0,log=[],lastFeedAt=0,deepBusy=false,feedBusy=false,feedRequestId=0,feedAbortController=null,liveSource=null,streamPair=null,streamRetryTimer=null,streamRetryAttempt=0,streamWantedPair=null,streamGeneration=0,lastFormingTime=0,formingMarkerUntil=0,lastAutoStamp=0,lastPaperEntryStamp=0,lastFormationKey=0,lastTickAt=0,historyLoaded=false,memBase={},lastMemSave=0,dnaSel=3,feedOk=false,earlyLockedStamp=0,earlyCandidate=null,earlyHistory=[],tickBuf=[],radarTrail=[],RADAR=null,straightMode=(()=>{try{return localStorage.getItem("apex_straight")!=="0";}catch(e){return true;}})(),
+ baseRes=30,clockOffset=0,clockSamples=[],chartType="candles",feedNote="";
 // OTC candle timestamps are UTC-normalized by the data endpoint.
 const nowMs=()=>Date.now()+clockOffset,nowS=()=>nowMs()/1000;
 function noteClock(tickMs){const off=tickMs-Date.now();if(!Number.isFinite(off)||Math.abs(off)>120000)return;clockSamples.push(off);if(clockSamples.length>60)clockSamples.shift();const so=[...clockSamples].sort((a,b)=>a-b);clockOffset=so[Math.floor(so.length/2)];}
 const holdSec=()=>hold==="auto"?tf:hold;
-try{const st=JSON.parse(localStorage.getItem("apex_prefs")||"{}");if(TF[st.tf])tf=+st.tf;if(st.chartType)chartType=st.chartType;if(st.hold)hold=st.hold==="auto"?"auto":+st.hold;else hold="auto";}catch(e){hold="auto";}
+try{const st=JSON.parse(localStorage.getItem("apex_prefs")||"{}");if(st.chartType)chartType=st.chartType;if(st.hold)hold=st.hold==="auto"?"auto":+st.hold;else hold="auto";}catch(e){hold="auto";}
 function savePrefs(){try{localStorage.setItem("apex_prefs",JSON.stringify({tf,chartType,hold}));}catch(e){}}
 const $=id=>document.getElementById(id);
 const LW=LightweightCharts;
@@ -1128,7 +1151,7 @@ function evaluateEarlySignal(){
   $("earlyDir").textContent="WAIT · INDICATORS DISAGREE";
   $("earlyDir").className="edir wait";
   $("earlyMeta").textContent=`Live Supertrend ${liveDir>0?"BUY":liveDir<0?"SELL":"—"} · Aroon ${aroonDir>0?"BUY":aroonDir<0?"SELL":"—"} (Up ${Number(ar.up.at(-1)||0).toFixed(0)} / Down ${Number(ar.down.at(-1)||0).toFixed(0)}). Waiting for both to agree.`;
-  $("earlyConf").textContent="SUPERTREND + AROON · PERIOD 8";
+  $("earlyConf").textContent="SUPERTREND + AROON · PERIOD 5";
   return;
  }
  const dir=liveDir>0?"BUY":"SELL";
@@ -1290,6 +1313,8 @@ function buildReasons(f,s){
  const lean=f.dir||Math.sign(f.score),dirTxt=f.dir>0?"UP":f.dir<0?"DOWN":"WAIT";
  out.push(`Scanned 4 closed candles ${hm(f.scanTimes[0])}–${hm(f.scanTimes[3])} UTC (${cols}).`);
  out.push(`Signal indicators: Supertrend ${f.supertrend.direction>0?"UP":"DOWN"} (ATR ${f.supertrend.period}, multiplier ${f.supertrend.multiplier}) · Aroon ${f.aroon.direction>0?"BUY":f.aroon.direction<0?"SELL":"NEUTRAL"} (Up ${f.aroon.up.toFixed(0)} / Down ${f.aroon.down.toFixed(0)}, period ${f.aroon.period}) · S/R ${f.votes.sr?"support-side":"resistance-side"} · DeMarker ${f.osc.dem.toFixed(2)} · Williams %R ${f.osc.wr.toFixed(0)}.`);
+ const aligned=f.dir>0?[f.votes.sr,f.votes.dem,f.votes.wr].filter(Boolean).length:f.dir<0?[f.votes.sr,f.votes.dem,f.votes.wr].filter(v=>!v).length:0;
+ out.push(`Confirmation gate: Supertrend + Aroon must agree; at least 2/3 of S/R, DeMarker and Williams %R must align; minimum confidence 65%. Supporting votes aligned: ${f.dir?aligned+"/3":"not applicable (WAIT)"}.`);
  const t=f.tq,fail=t.checks.filter(c=>!c.pass);
  out.push(`Straight-line check (last ${t.N} candles): <b class="${t.ok?(t.dir>0?"up2":"dn2"):"wt"}">${t.state}</b> — quality ${t.quality}/100, ${t.checks.length-fail.length}/${t.checks.length} checks passed${fail.length?` (failed: ${fail.map(c=>`${c.n.toLowerCase()} ${c.v}`).join(", ")})`:""}.${t.jumpy?` Jumpy because ${escapeHtml(t.jumpyWhy.join("; "))}.`:""}`);
  if(f.sk)out.push(`<b>Reverse psychology</b> · candle ${f.sk.q} is sketchy (${escapeHtml(f.sk.why.join(", "))}). ${escapeHtml(f.sk.text)}`);
@@ -1317,8 +1342,8 @@ function buildReasons(f,s){
 // ---------- Rendering ----------
 function showForecast(){const f=FC;if(!f)return;const s=sig||{dir:f.dir},d=s.dir,card=$("sig"),el=$("dir");
  card.className="card sigc "+(d>0?"up":d<0?"dn":"wait");el.className="fdir "+(d>0?"up":d<0?"dn":"wait");
- el.textContent=d>0?"↗ UP / BULLISH BIAS":d<0?"↘ DOWN / BEARISH BIAS":"⏸ WAIT / NO CLEAR EDGE";
- const MODE_TXT={supertrend:["SUPERTREND PRIMARY · ATR 1 × 1.01","#9cffc4"],reverse:["REVERSE-PSYCHOLOGY FADE","#d8b4fe"],straight:["STRAIGHT-LINE CONTINUATION","#9cffc4"],smooth:["SMOOTH-CANDLE SIGNAL","#a5f3fc"]};
+ el.textContent=d>0?"↗ CALL / BULLISH BIAS":d<0?"↘ PUT / BEARISH BIAS":"⏸ WAIT / NO CLEAR EDGE";
+ const MODE_TXT={supertrend_aroon_confluence:["SUPERTREND + AROON + 2/3 CONFLUENCE","#9cffc4"],supertrend:["SUPERTREND PRIMARY · ATR 1 × 1.01","#9cffc4"],reverse:["REVERSE-PSYCHOLOGY FADE","#d8b4fe"],straight:["STRAIGHT-LINE CONTINUATION","#9cffc4"],smooth:["SMOOTH-CANDLE SIGNAL","#a5f3fc"]};
  if(d&&MODE_TXT[f.mode])el.innerHTML+=`<small style="display:block;font-size:12px;letter-spacing:.06em;color:${MODE_TXT[f.mode][1]}">${MODE_TXT[f.mode][0]} · GRADE ${f.grade} · ${TF[tf]}</small>`;
  $("k_conf").innerHTML=`<span class="${f.conf>=SL.minConf?"up2":f.conf>=SL.minConfSmooth?"wt":"dn2"}">${f.conf}%</span> · grade ${f.grade}${f.straightMode?"":" (mode off)"}`;
  $("fsub").textContent=`Forecast for the candle closing ${hm(f.forecastTime+tf)} UTC · ${f.kind==="AUTO"?"auto":"manual"} scan`;
@@ -1329,7 +1354,7 @@ function showForecast(){const f=FC;if(!f)return;const s=sig||{dir:f.dir},d=s.dir
  $("k_ai").innerHTML=`<span class="up2">LOCAL ENGINE ACTIVE</span>`;
  $("en").textContent="Ref: "+fx(f.price);$("hold").textContent="Hold: "+durTxt(holdSec())+(trade?` · ${trade.left}s`:"");
  $("why").innerHTML=buildReasons(f,s).map(x=>`<li>${x}</li>`).join("");
- $("rec").innerHTML=d?`Recommendation: <b class="${d>0?"up2":"dn2"}">${d>0?"BUY":"SELL"} – ${durTxt(holdSec())}</b>`:`Recommendation: <b class="wt">WAIT</b> — no entry`;
+ $("rec").innerHTML=d?`Recommendation: <b class="${d>0?"up2":"dn2"}">${d>0?"CALL":"PUT"} – ${durTxt(holdSec())}</b>`:`Recommendation: <b class="wt">WAIT</b> — no entry`;
  const set=(id,v,pre="")=>{const e=$(id);if(!e)return;e.textContent=pre+(v?"▲":"▼");e.className=v?"ok":"no";};set("i_super",f.votes.supertrend,`${f.supertrend.direction>0?"UP":"DOWN"} · `);set("i_aroon",f.votes.aroon,`${f.aroon.direction>0?"UP":f.aroon.direction<0?"DOWN":"NEUTRAL"} · `);set("i_dem",f.votes.dem,f.osc.dem.toFixed(2)+" ");set("i_wr",f.votes.wr,f.osc.wr.toFixed(0)+" ");set("i_sr",f.votes.sr);
  renderTrack();
 }
