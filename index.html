@@ -295,11 +295,11 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
 
   <div class="col right">
     <section class="card sigc" id="sig">
-      <h3>CONFIRMED NEXT-CANDLE SIGNAL</h3>
+      <h3>30-SECOND CONFIRMED SIGNAL</h3>
       <div class="fdir" id="dir">— No scan yet</div>
       <div class="fsub" id="fsub">Press SCAN 4 CANDLES or wait for the next candle.</div>
       <div class="kv">
-        <span>Signal confidence</span><b id="k_conf">—</b>
+        <span>Indicator confluence</span><b id="k_conf">—</b>
         <span>Evidence score</span><b id="k_score">—</b>
         <span>Pattern memory</span><b id="k_mem">—</b>
         <span>Fakeout risk</span><b id="k_risk">—</b>
@@ -836,38 +836,37 @@ function runEngine(rows,tf,nowSec,ext={}){
   const bar=mode==="smooth"?SL.minConfSmooth:SL.minConf;
   if(dir&&conf<bar){waitWhy.push(`signal confidence ${conf}% is below the ${bar}% bar`);dir=0;mode="standard";}
  }
- // Final confirmation gate: never replace an earlier WAIT with a trend-only signal.
- // Supertrend + Aroon must agree, at least 2 of 3 supporting indicators must align,
- // and the existing evidence/risk/confidence gates must already have approved direction.
- const supportAligned=dir>0
-   ? [votes.sr,votes.dem,votes.wr].filter(Boolean).length
-   : dir<0
-     ? [votes.sr,votes.dem,votes.wr].filter(v=>!v).length
+ // 30-second directional decision: use the live indicator votes directly.
+ // Do not let the separate pattern/trend-quality score veto an otherwise valid
+ // indicator setup. Supertrend + Aroon are the two primary direction filters;
+ // S/R, DeMarker and Williams %R provide three supporting votes.
+ const supportVotes=[votes.sr,votes.dem,votes.wr];
+ const supportAligned=stDir>0
+   ? supportVotes.filter(Boolean).length
+   : stDir<0
+     ? supportVotes.filter(v=>!v).length
      : 0;
+ const primaryAgree=stDir!==0 && aroonDir!==0 && stDir===aroonDir;
+ // This is an indicator-confluence score, not a statistical win probability.
+ conf=primaryAgree ? 70 + supportAligned*10 : 30 + supportAligned*10;
+ dir=0;
+ waitWhy.length=0;
  if(!stDir) {
-  if(dir)waitWhy.push("Supertrend has not established a direction yet");
-  dir=0;
+  waitWhy.push("Supertrend is neutral or has insufficient candle data");
  } else if(!aroonDir) {
-  if(dir)waitWhy.push("Aroon is tied or has not established a direction yet");
-  dir=0;
+  waitWhy.push("Aroon is neutral or has insufficient candle data");
  } else if(stDir!==aroonDir) {
-  if(dir)waitWhy.push(`Supertrend is ${stDir>0?"BUY":"SELL"} but Aroon is ${aroonDir>0?"BUY":"SELL"} — waiting for agreement`);
-  dir=0;
- } else if(dir&&dir!==stDir) {
-  waitWhy.push(`The evidence score points ${dir>0?"BUY":"SELL"}, but Supertrend and Aroon agree on ${stDir>0?"BUY":"SELL"} — counter-direction blocked`);
-  dir=0;
- } else if(dir&&supportAligned<2) {
-  waitWhy.push(`Only ${supportAligned}/3 supporting indicators agree with ${dir>0?"BUY":"SELL"}; at least 2/3 are required`);
-  dir=0;
- } else if(dir&&conf<65) {
-  waitWhy.push(`Confirmation confidence is ${conf}% — at least 65% is required`);
-  dir=0;
- } else if(dir) {
+  waitWhy.push(`Primary indicators disagree: Supertrend ${stDir>0?"BULLISH":"BEARISH"}, Aroon ${aroonDir>0?"BULLISH":"BEARISH"}`);
+ } else if(supportAligned<2) {
+  const names=supportVotes.map((v,i)=>`${["S/R","DeMarker","Williams %R"][i]} ${v===(stDir>0)?"supports":"opposes"}`).join(" · ");
+  waitWhy.push(`Only ${supportAligned}/3 supporting indicators confirm ${stDir>0?"bullish":"bearish"} direction; need at least 2/3. ${names}`);
+ } else {
+  dir=stDir;
   mode="supertrend_aroon_confluence";
   waitWhy.length=0;
  }
  if(!dir)mode="wait";
- const grade=conf>=85?"A":conf>=SL.minConf?"B":"C";
+ const grade=dir?(conf>=95?"A":"B"):"C";
  // Magnet + reaction zone
  let magnet=null,zone=null,zones=null;
  if(dir){
@@ -1165,7 +1164,7 @@ function evaluateEarlySignal(){
  $("earlyDir").textContent=`${dir} · SUPERTREND + AROON`;
  $("earlyDir").className="edir "+(dir==="BUY"?"buy":"sell");
  $("earlyMeta").textContent=`${A[pair].n} · ${TF[tf]} candle ${hm(stamp)} UTC · Supertrend ${dir} · Aroon agrees (Up ${ar.up.at(-1).toFixed(0)} / Down ${ar.down.at(-1).toFixed(0)}) · Period 5`;
- $("earlyConf").textContent="BOTH INDICATORS AGREE · "+(prior!==liveDir?"FLIP DETECTED":"DIRECTION ACTIVE");
+ $("earlyConf").textContent="BOTH INDICATORS AGREE · PERIOD 5 · "+(prior!==liveDir?"FLIP DETECTED":"DIRECTION ACTIVE");
 }
 
 // ---------- MOMENTUM RADAR (live: candles + ticks) ----------
@@ -1318,7 +1317,7 @@ function buildReasons(f,s){
  const t=f.tq,fail=t.checks.filter(c=>!c.pass);
  out.push(`Straight-line check (last ${t.N} candles): <b class="${t.ok?(t.dir>0?"up2":"dn2"):"wt"}">${t.state}</b> — quality ${t.quality}/100, ${t.checks.length-fail.length}/${t.checks.length} checks passed${fail.length?` (failed: ${fail.map(c=>`${c.n.toLowerCase()} ${c.v}`).join(", ")})`:""}.${t.jumpy?` Jumpy because ${escapeHtml(t.jumpyWhy.join("; "))}.`:""}`);
  if(f.sk)out.push(`<b>Reverse psychology</b> · candle ${f.sk.q} is sketchy (${escapeHtml(f.sk.why.join(", "))}). ${escapeHtml(f.sk.text)}`);
- out.push(`Signal confidence <b>${f.conf}%</b> (grade ${f.grade}) = 50% trend quality + 30% evidence strength + 20% fakeout risk (smooth, non-straight setups weigh evidence more)${f.straightMode?` · straight-line signals need ${SL.minConf}%+, smooth-candle signals ${SL.minConfSmooth}%+ · jumpy candles never signal`:" · filter is off"}.`);
+ out.push(`Indicator confluence <b>${f.conf}%</b> (not a win probability): 70 points when Supertrend and Aroon agree, plus 10 points for each aligned supporting indicator (S/R, DeMarker, Williams %R). A signal requires at least 2/3 supporting votes.`);
  out.push(`Candle DNA · candle 4 is a <b>${escapeHtml(d4.type.toLowerCase())}</b>: body strength ${pct(d4.body)}, closed in the ${d4.closeAt.toLowerCase()} (${pct(d4.closeLoc)} up its range), upper wick ${pct(d4.upper)}, lower wick ${pct(d4.lower)} → <b>${d4.press.toLowerCase()}</b> in control.`);
  f.dnas.forEach((d,q)=>{if(d.rej)out.push(`Candle ${q+1} <b>rejected ${d.rej.kind.toLowerCase()}</b> at ${fx(d.rej.level)} — wick pierced the level and the close was pushed back ${d.rej.dir>0?"up (buyers defended it)":"down (sellers defended it)"}.`);});
  if(f.ml.side)out.push(`<b>${f.ml.side[0].toUpperCase()+f.ml.side.slice(1)} are losing momentum</b>: ${escapeHtml(f.ml.reasons.join("; "))}.`);
@@ -1345,7 +1344,7 @@ function showForecast(){const f=FC;if(!f)return;const s=sig||{dir:f.dir},d=s.dir
  el.textContent=d>0?"↗ CALL / BULLISH BIAS":d<0?"↘ PUT / BEARISH BIAS":"⏸ WAIT / NO CLEAR EDGE";
  const MODE_TXT={supertrend_aroon_confluence:["SUPERTREND + AROON + 2/3 CONFLUENCE","#9cffc4"],supertrend:["SUPERTREND PRIMARY · ATR 1 × 1.01","#9cffc4"],reverse:["REVERSE-PSYCHOLOGY FADE","#d8b4fe"],straight:["STRAIGHT-LINE CONTINUATION","#9cffc4"],smooth:["SMOOTH-CANDLE SIGNAL","#a5f3fc"]};
  if(d&&MODE_TXT[f.mode])el.innerHTML+=`<small style="display:block;font-size:12px;letter-spacing:.06em;color:${MODE_TXT[f.mode][1]}">${MODE_TXT[f.mode][0]} · GRADE ${f.grade} · ${TF[tf]}</small>`;
- $("k_conf").innerHTML=`<span class="${f.conf>=SL.minConf?"up2":f.conf>=SL.minConfSmooth?"wt":"dn2"}">${f.conf}%</span> · grade ${f.grade}${f.straightMode?"":" (mode off)"}`;
+ $("k_conf").innerHTML=`<span class="${f.dir?"up2":"wt"}">${f.conf}%</span> · ${f.dir?"confirmed":"not confirmed"}`;
  $("fsub").textContent=`Forecast for the candle closing ${hm(f.forecastTime+tf)} UTC · ${f.kind==="AUTO"?"auto":"manual"} scan`;
  const sc=Math.abs(f.score);$("k_score").innerHTML=`<span class="${f.score>0?"up2":f.score<0?"dn2":""}">${f.score>=0?"+":""}${f.score.toFixed(2)}</span> · ${sc<NEUTRAL?"weak":sc<2.5?"moderate":"strong"}`;
  $("k_mem").innerHTML=f.pm.n?`${f.pm.n} setups · <span class="up2">${f.pm.upPct.toFixed(0)}%↑</span> <span class="dn2">${f.pm.downPct.toFixed(0)}%↓</span>`:"no matches yet";
