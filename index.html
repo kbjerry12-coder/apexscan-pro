@@ -488,12 +488,9 @@ function calcAroon(rows,period=AROON_PERIOD){
  return{up,down,direction,cross,period:n};
 }
 function calc(c){
- const closes=c.map(x=>x.close),o={dem:[],wr:[],supertrend:calcSupertrend(c),aroon:calcAroon(c)};
- const dmx=c.map((x,i)=>i&&x.high>c[i-1].high?x.high-c[i-1].high:0),dmn=c.map((x,i)=>i&&c[i-1].low>x.low?c[i-1].low-x.low:0);
- let sx=0,sn=0;
- closes.forEach((_,i)=>{
-  sx+=dmx[i];sn+=dmn[i];if(i>=DEM_N){sx-=dmx[i-DEM_N];sn-=dmn[i-DEM_N];o.dem[i]=sx+sn>1e-12?sx/(sx+sn):.5;}
-  if(i>=WR_N-1){const a=c.slice(i-WR_N+1,i+1),hh=Math.max(...a.map(x=>x.high)),ll=Math.min(...a.map(x=>x.low));o.wr[i]=hh===ll?-50:-100*(hh-closes[i])/(hh-ll);}
+ const closes=c.map(x=>x.close),o={wr:[],supertrend:calcSupertrend(c),aroon:calcAroon(c)};
+ closes.forEach((close,i)=>{
+  if(i>=WR_N-1){const a=c.slice(i-WR_N+1,i+1),hh=Math.max(...a.map(x=>x.high)),ll=Math.min(...a.map(x=>x.low));o.wr[i]=hh===ll?-50:-100*(hh-close)/(hh-ll);}
  });
  return o;
 }
