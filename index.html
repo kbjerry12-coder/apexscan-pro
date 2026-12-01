@@ -1009,8 +1009,19 @@ function setFeedState(ok,msg){feedOk=ok;const b=$("feedBadge");b.innerHTML=`<spa
 function setStatus(text,state=""){const s=$("status");s.className="status "+state;s.textContent=(state==="ok"?"✓ ":"")+text;}
 
 // ---------- Feed + on-device memory ----------
-function normalizeCandleRows(payload){let rows=Array.isArray(payload)?payload:(payload?.candles||payload?.data||payload?.result||payload?.items||payload?.history||[]);if(!Array.isArray(rows)&&rows?.candles)rows=rows.candles;if(!Array.isArray(rows))return[];
- return rows.map(x=>{const t=Number(x.time??x.timestamp??x.ts??x.date),scale=t>1e12?1000:1;return{time:Math.floor(t/scale),open:Number(x.open??x.o),high:Number(x.high??x.h),low:Number(x.low??x.l),close:Number(x.close??x.c)}}).filter(x=>Number.isFinite(x.time)&&[x.open,x.high,x.low,x.close].every(Number.isFinite)).sort((a,b)=>a.time-b.time).filter((x,i,a)=>i===0||x.time!==a[i-1].time);
+function normalizeCandleRows(payload){
+ let rows=Array.isArray(payload)?payload:
+  (payload?.candles??payload?.data?.candles??payload?.data??payload?.results??payload?.result?.candles??payload?.result??payload?.items??payload?.history??[]);
+ if(!Array.isArray(rows)&&rows&&typeof rows==="object")rows=rows.candles??rows.items??rows.history??[];
+ if(!Array.isArray(rows))return[];
+ return rows.map(x=>{
+  if(!x||typeof x!=="object")return null;
+  let rawT=x.time??x.timestamp??x.ts??x.t??x.date??x.startTime??x.from;
+  let t=typeof rawT==="string"&&!Number.isFinite(Number(rawT))?Date.parse(rawT):Number(rawT);
+  if(t>1e12)t/=1000;
+  const c={time:Math.floor(t),open:Number(x.open??x.o),high:Number(x.high??x.h),low:Number(x.low??x.l),close:Number(x.close??x.c)};
+  return Number.isFinite(c.time)&&[c.open,c.high,c.low,c.close].every(Number.isFinite)&&c.high>=Math.max(c.open,c.close,c.low)&&c.low<=Math.min(c.open,c.close,c.high)?c:null;
+ }).filter(Boolean).sort((a,b)=>a.time-b.time).filter((x,i,a)=>i===0||x.time!==a[i-1].time);
 }
 const MEM_CAP=4000,memKey=p=>p.endsWith("@30")?"apex_mem_"+p.slice(0,-3):"apex_mem_"+p,tlKey=()=>`apex_tl_${pair}_${SIGNAL_TF}`,storeKey=()=>`${pair}@${baseRes}`;
 function loadMem(p){try{const a=JSON.parse(localStorage.getItem(memKey(p))||"[]");return a.map(r=>({time:r[0],open:r[1],high:r[2],low:r[3],close:r[4]})).filter(x=>[x.time,x.open,x.high,x.low,x.close].every(Number.isFinite));}catch(e){return[];}}
@@ -1032,8 +1043,15 @@ async function fetchLiveCandles(tfReq, pairKey=pair, signal){
  // than others; a short but valid response should still be drawn on the chart.
  const url=`${ENDPOINTS.candles}?symbol=${encodeURIComponent(symbol)}&tf=${tfReq}&limit=500`;
  const res=await fetch(url,{cache:"no-store",signal,headers:{"Accept":"application/json"}});
- const json=await res.json().catch(()=>({}));
- if(!res.ok||json.success===false)throw new Error(json.error||json.message||`OTCharts candle endpoint HTTP ${res.status}`);
+ const raw=await res.text();
+ let json={};
+ try{json=raw?JSON.parse(raw):{};}catch{throw new Error(`Candle endpoint returned non-JSON data (HTTP ${res.status}): ${raw.slice(0,180)}`);}
+ if(!res.ok||json.success===false){
+  const detail=[json.error||json.message||`OTCharts candle endpoint HTTP ${res.status}`,
+   json.upstreamStatus?`upstream HTTP ${json.upstreamStatus}`:"",
+   json.details||json.responsePreview||""].filter(Boolean).join(" · ");
+  throw new Error(detail);
+ }
  const parsed=normalizeCandleRows(json);
  // Guard against malformed/out-of-order provider data before passing it to Lightweight Charts.
  const valid=parsed.filter(c=>
