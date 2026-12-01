@@ -208,7 +208,7 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
       <div class="ck" id="en_radar">Momentum Radar</div>
       <div class="ck" id="en_supertrend">Supertrend · ATR 10 × 3.0</div>
       <div class="ck" id="en_sttime">Supertrend Flip Timing</div>
-      <div class="ck" id="en_fractal">Fractal · Period 2</div>
+      <div class="ck" id="en_fractal">Fractal · Period 5</div>
       <div class="ck" id="en_hold">Smart Hold · Momentum + Tick Volume</div>
       <div class="ck" id="en_aroon">Aroon · Period 5</div>
       <div class="ck" id="en_sr">Support / Resistance</div>
@@ -472,12 +472,12 @@ function calcSupertrend(rows,period=SUPER_ATR_PERIOD,mult=SUPER_MULTIPLIER){
  }
  return{line,direction,upper,lower,atr,trueRange:tr};
 }
-// ---- Williams Fractal (period 2) ----
-// Bearish fractal (red ▼ above): a candle whose high is higher than the 2 candles before AND the 2 after.
-// Bullish fractal (green ▲ below): a candle whose low is lower than the 2 before AND the 2 after.
-// Honest timing: a period-2 fractal can only be CONFIRMED after 2 more candles close. "Pending" ones
-// (1 of 2 right-side candles closed) are shown faded as an early warning and can still disappear.
-const FRACTAL_N=2;
+// ---- Williams Fractal (period 5) ----
+// Bearish fractal (red ▼ above): a candle whose high is higher than the 5 candles before AND the 5 after.
+// Bullish fractal (green ▲ below): a candle whose low is lower than the 5 before AND the 5 after.
+// Honest timing: a period-5 fractal is CONFIRMED only after 5 additional candles close. Pending
+// fractals are shown faded with their progress (for example 2/5) and can still disappear.
+const FRACTAL_N=5;
 function calcFractals(rows,n=FRACTAL_N,ce=rows.length-1){
  const bear=[],bull=[],pend=[];
  for(let i=n;i<=ce;i++){
@@ -909,24 +909,42 @@ function runEngine(rows,tf,nowSec,ext={}){
  // ---- Supertrend TIMING signal (v5) ----
  // 1) FRESH FLIP: the just-closed candle flipped the Supertrend → signal in the new direction.
  // 2) CONTINUATION: follow the current Supertrend while its own flip is not imminent.
- // Fractals (period 2) are reversal context only; they never block or choose a signal.
+ // ---- Supertrend reversal + confirmed Fractal-5 entry gate ----
+ // Sequence: Supertrend flips on a completed opposite-colour candle that closes
+ // across the prior Supertrend line; AFTER that flip, a matching fractal pivot
+ // must form and receive all five right-side candle closes. Emit once, exactly
+ // when that fractal becomes confirmed (pivot index === k - FRACTAL_N).
+ const REVERSAL_MAX_WAIT_BARS=20;
  const fr=calcFractals(hist,FRACTAL_N,k),timing=supertrendTiming(rows.slice(0,formingIdx+1),I.supertrend,k,nowSec,tf);
  const fresh=!!stDir&&I.supertrend.direction[k-1]!==stDir;
- const recent=arr=>arr.filter(x=>x.i>=k-6).at(-1)||null;
+ const recent=arr=>arr.filter(x=>x.i>=k-(FRACTAL_N+4)).at(-1)||null;
  const oppFrac=stDir>0?recent(fr.bear):stDir<0?recent(fr.bull):null;
  const withFrac=stDir>0?recent(fr.bull):stDir<0?recent(fr.bear):null;
  const pendingOppFrac=recent(fr.pend.filter(x=>x.dir===-stDir));
  const fractalWarning=!!oppFrac&&(!withFrac||oppFrac.i>withFrac.i);
- // Fractals are secondary reversal context only. They never choose direction,
- // block a Supertrend signal, or affect smart hold duration.
+ const confirmedBull=fr.bull.find(x=>x.i===k-FRACTAL_N)||null;
+ const confirmedBear=fr.bear.find(x=>x.i===k-FRACTAL_N)||null;
+ const findFlipBefore=(direction,pivotIndex)=>{
+  if(pivotIndex<1)return -1;
+  for(let i=pivotIndex;i>=Math.max(1,pivotIndex-REVERSAL_MAX_WAIT_BARS);i--){
+   const prevDir=I.supertrend.direction[i-1]||0,curDir=I.supertrend.direction[i]||0,c=hist[i],priorLine=I.supertrend.line[i-1];
+   if(direction>0&&prevDir<0&&curDir>0&&c.close>c.open&&Number.isFinite(priorLine)&&c.close>priorLine)return i;
+   if(direction<0&&prevDir>0&&curDir<0&&c.close<c.open&&Number.isFinite(priorLine)&&c.close<priorLine)return i;
+  }
+  return -1;
+ };
+ const bullFlip=confirmedBull?findFlipBefore(1,confirmedBull.i):-1;
+ const bearFlip=confirmedBear?findFlipBefore(-1,confirmedBear.i):-1;
+ const callReady=stDir>0&&confirmedBull&&bullFlip>=0&&confirmedBull.i>=bullFlip;
+ const putReady=stDir<0&&confirmedBear&&bearFlip>=0&&confirmedBear.i>=bearFlip;
  dir=0;waitWhy.length=0;mode="wait";
  if(!stDir)waitWhy.push("Supertrend is neutral or has insufficient completed-candle data");
- else if(fresh){dir=stDir;mode="flip";}
- else if(timing&&timing.level>=2)waitWhy.push(`the Supertrend is about to flip ${stDir>0?"DOWN":"UP"} (${timing.state.toLowerCase()}, price ${timing.gap.toFixed(2)} ATR from the trigger) — wait for the completed Supertrend flip`);
- else{dir=stDir;mode="continuation";}
- const fracAdj=fractalWarning?-8:pendingOppFrac?-4:withFrac?5:0;
- conf=dir?Math.round(clamp(55+(fresh?25:0)+(timing?clamp(timing.gap,0,1)*12:0)+fracAdj,0,100)):0;
- const grade=dir?(fresh&&(!fractalWarning&&!pendingOppFrac)?"A":fresh||withFrac?"B":"C"):"C";
+ else if(callReady){dir=1;mode="reversal-call";}
+ else if(putReady){dir=-1;mode="reversal-put";}
+ else if(stDir>0)waitWhy.push(`CALL waiting: a completed bullish candle must flip Supertrend above the prior red line, then a bullish Fractal-5 low must form after that flip and complete ${FRACTAL_N} right-side candle closes (setup expires after ${REVERSAL_MAX_WAIT_BARS} candles)`);
+ else waitWhy.push(`PUT waiting: a completed bearish candle must flip Supertrend below the prior green line, then a bearish Fractal-5 high must form after that flip and complete ${FRACTAL_N} right-side candle closes (setup expires after ${REVERSAL_MAX_WAIT_BARS} candles)`);
+ conf=dir?Math.round(clamp(82+(fresh?8:0)+(withFrac?5:0),0,100)):0;
+ const grade=dir?"A":"C";
  const hold=smartHold(hist,k,dir||stDir||1,a,R,ext.vol||null,tf,timing);
  // Magnet + reaction zone
  let magnet=null,zone=null,zones=null;
@@ -990,14 +1008,14 @@ function paint(full){if(!candles.length)return ind;const I=calc(candles),T=candl
  sets.forEach(([series,data])=>{if(full)series.setData(data);else if(data.length)series.update(data[data.length-1]);});
  paintFractals();return I;
 }
-// Fractal arrows: red ▼ above a fractal high, green ▲ below a fractal low. Faded = pending (1 of 2 candles).
+// Fractal arrows: red ▼ above a fractal high, green ▲ below a fractal low. Faded = pending period-5 confirmation.
 const fracMarkers=typeof LW.createSeriesMarkers==="function"?LW.createSeriesMarkers(cs,[]):null;
 function paintFractals(){
  if(!fracMarkers||!candles.length)return;
  const ce=candles.at(-1).time+tf>nowS()?candles.length-2:candles.length-1,F=calcFractals(candles,FRACTAL_N,ce),m=[];
  F.bear.forEach(x=>m.push({time:x.time,position:"aboveBar",color:"#ff3b4e",shape:"arrowDown"}));
  F.bull.forEach(x=>m.push({time:x.time,position:"belowBar",color:"#22e66b",shape:"arrowUp"}));
- F.pend.forEach(x=>m.push({time:x.time,position:x.dir<0?"aboveBar":"belowBar",color:x.dir<0?"rgba(255,59,78,.45)":"rgba(34,230,107,.45)",shape:x.dir<0?"arrowDown":"arrowUp",text:"1/2"}));
+ F.pend.forEach(x=>m.push({time:x.time,position:x.dir<0?"aboveBar":"belowBar",color:x.dir<0?"rgba(255,59,78,.45)":"rgba(34,230,107,.45)",shape:x.dir<0?"arrowDown":"arrowUp",text:`${x.right}/${FRACTAL_N}`}));
  m.sort((a,b)=>a.time-b.time);try{fracMarkers.setMarkers(m);}catch(e){}
 }
 function digits(){const d=A[pair].d;if(Number.isFinite(d))return d;const p=Math.abs(candles.at(-1)?.close||memRows.at(-1)?.close||0);if(!p)return 5;return p>=1000?2:p>=10?4:p>=1?5:Math.min(10,Math.max(5,Math.ceil(-Math.log10(p))+4));}
@@ -1261,7 +1279,7 @@ function evaluateEarlySignal(){
  $("earlyDir").textContent=head;$("earlyDir").className="edir "+cls;
  const eta=Number.isFinite(T.eta)?`≈${T.eta<1?"<1":T.eta.toFixed(1)} candle${T.eta>=1.5?"s":""} to trigger at this speed`:"price moving away from trigger";
  const lastF=[...F.bear,...F.bull].sort((x,y)=>x.i-y.i).at(-1),pend=F.pend.at(-1);
- const fTxt=pend?`pending ${pend.dir<0?"red ▼ high":"green ▲ low"} ${fx(pend.price)} (1/2)`:lastF?`last ${lastF.dir<0?"red ▼ high":"green ▲ low"} ${fx(lastF.price)} · ${ce-lastF.i} candles ago`:"none yet";
+ const fTxt=pend?`pending ${pend.dir<0?"red ▼ high":"green ▲ low"} ${fx(pend.price)} (${pend.right}/${FRACTAL_N})`:lastF?`last ${lastF.dir<0?"red ▼ high":"green ▲ low"} ${fx(lastF.price)} · ${ce-lastF.i} candles ago`:"none yet";
  $("earlyMeta").textContent=T.level===3
   ?`Price ${fx(T.price)} is beyond the Supertrend trigger ${fx(T.trig)}. If this ${TF[SIGNAL_TF]} candle CLOSES there (at ${tzClock(rows.at(-1).time+SIGNAL_TF)} ${tzTxt(tzMin)}), the Supertrend flips to ${nxt}. Fractal reversal context only: ${fTxt}. It does not set the signal direction.`
   :`Trigger ${fx(T.trig)} · gap ${T.gap.toFixed(2)} ATR · ${eta} · trend age ${T.bars} candles · candle closes in ${T.left}s. Fractal reversal context only: ${fTxt}. Aroon ${aroonDir>0?"UP":aroonDir<0?"DOWN":"flat"}.`;
@@ -1421,8 +1439,8 @@ function buildReasons(f,s){
  out.push(`Signal source: Supertrend timing — currently ${f.supertrend.direction>0?"BULLISH":"BEARISH"} (ATR ${f.supertrend.period}, multiplier ${f.supertrend.multiplier}), ${f.timing?f.timing.bars:0} candle${f.timing&&f.timing.bars===1?"":"s"} old${f.fresh?" — <b>it flipped on the candle that just closed</b>":""}.`);
  if(f.timing)out.push(`Flip timing: <b>${f.timing.state}</b>. The next candle flips the Supertrend if it closes ${f.timing.dir>0?"below":"above"} ${fx(f.timing.trig)}; price is ${f.timing.gap.toFixed(2)} ATR ${f.timing.gap>=0?"away":"beyond it"}${Number.isFinite(f.timing.eta)?`, ≈${f.timing.eta.toFixed(1)} candles away at the current speed`:", and moving away from it"}.`);
  const fdesc=x=>`${x.dir<0?"red ▼ fractal high":"green ▲ fractal low"} at ${fx(x.price)} (${f.k-x.i} candles ago)`;
- out.push(`Fractal (period 2) is secondary reversal intelligence only: ${f.withFrac?`supporting ${fdesc(f.withFrac)}`:"no recent supporting fractal"}${f.oppFrac?`; opposing ${fdesc(f.oppFrac)}`:""}${f.pendingOppFrac?`; faded 1/2 early warning ${fdesc(f.pendingOppFrac)}`:""}. Confirmed arrows appear 2 candles after the turn; faded 1/2 arrows appear after 1 candle and can disappear. This context adjusts confidence slightly but never chooses or blocks CALL/PUT.`);
- out.push(`Signal rule: Supertrend is the sole signal-direction brain. A fresh completed Supertrend flip gives a signal; otherwise continuation follows the current Supertrend unless its own flip-timing check says wait. RSI, Aroon, S/R, Williams %R and fractals are context only.`);
+ out.push(`Fractal (period 5) is a required reversal confirmation: ${f.withFrac?`supporting ${fdesc(f.withFrac)}`:"no recent supporting fractal"}${f.oppFrac?`; opposing ${fdesc(f.oppFrac)}`:""}${f.pendingOppFrac?`; faded ${f.pendingOppFrac.right}/${FRACTAL_N} early warning ${fdesc(f.pendingOppFrac)}`:""}. Confirmed arrows appear 5 candles after the pivot; faded arrows show right-side confirmation progress and can disappear. A CALL/PUT requires a completed Supertrend line-cross first, followed by a matching Fractal-5 pivot that confirms five candles later.`);
+ out.push(`Signal rule: Supertrend is the primary trigger. After a bearish trend, a bullish candle must close above the prior red Supertrend line; only then can a later bullish Fractal-5 low qualify, and CALL is released when its fifth right-side candle closes. After a bullish trend, a bearish candle must close below the prior green Supertrend line; only then can a later bearish Fractal-5 high qualify, and PUT is released when its fifth right-side candle closes. Setups expire after 20 candles. Otherwise WAIT.`);
  {const h=f.hold;out.push(`Smart hold: <b>${h.candles} candle${h.candles>1?"s":""} (${durTxt(h.sec)})</b> — momentum ${h.mom}% (${h.m>=0?"+":""}${h.m.toFixed(2)} ATR/candle in the signal direction), ${h.volSrc} ${h.vr.toFixed(2)}× normal${h.volSide<0?" but on the opposite side":""}, exhaustion ${h.exh}%. Score ${h.score}/100 (≥72 → 3 candles, ≥50 → 2, else 1). Hold duration uses momentum, volume/range and exhaustion only — no fractal input.`);}
  const t=f.tq,fail=t.checks.filter(c=>!c.pass);
  out.push(`Straight-line check (last ${t.N} candles): <b class="${t.ok?(t.dir>0?"up2":"dn2"):"wt"}">${t.state}</b> — quality ${t.quality}/100, ${t.checks.length-fail.length}/${t.checks.length} checks passed${fail.length?` (failed: ${fail.map(c=>`${c.n.toLowerCase()} ${c.v}`).join(", ")})`:""}.${t.jumpy?` Jumpy because ${escapeHtml(t.jumpyWhy.join("; "))}.`:""}`);
@@ -1452,11 +1470,11 @@ function buildReasons(f,s){
 function showForecast(){const f=FC;if(!f)return;const s=sig||{dir:f.dir},d=s.dir,card=$("sig"),el=$("dir");
  card.className="card sigc "+(d>0?"up":d<0?"dn":"wait");el.className="fdir "+(d>0?"up":d<0?"dn":"wait");
  el.textContent=d>0?"↗ CALL / BULLISH BIAS":d<0?"↘ PUT / BEARISH BIAS":"⏸ WAIT / NO CLEAR EDGE";
- const MODE_TXT={flip:["FRESH SUPERTREND FLIP","#9cffc4"],continuation:["SUPERTREND CONTINUATION","#a5f3fc"],supertrend:["SUPERTREND ONLY · 1M ATR 10 × 3.0","#9cffc4"],reverse:["REVERSE-PSYCHOLOGY FADE","#d8b4fe"],straight:["STRAIGHT-LINE CONTINUATION","#9cffc4"],smooth:["SMOOTH-CANDLE SIGNAL","#a5f3fc"]};
+ const MODE_TXT={"reversal-call":["CALL · SUPERTREND + FRACTAL-5 REVERSAL","#9cffc4"],"reversal-put":["PUT · SUPERTREND + FRACTAL-5 REVERSAL","#ffb0b9"],flip:["FRESH SUPERTREND FLIP","#9cffc4"],continuation:["SUPERTREND CONTINUATION","#a5f3fc"],supertrend:["SUPERTREND ONLY · 1M ATR 10 × 3.0","#9cffc4"],reverse:["REVERSE-PSYCHOLOGY FADE","#d8b4fe"],straight:["STRAIGHT-LINE CONTINUATION","#9cffc4"],smooth:["SMOOTH-CANDLE SIGNAL","#a5f3fc"]};
  if(d&&MODE_TXT[f.mode])el.innerHTML+=`<small style="display:block;font-size:12px;letter-spacing:.06em;color:${MODE_TXT[f.mode][1]}">${MODE_TXT[f.mode][0]} · GRADE ${f.grade} · ${TF[f.tf]}</small>`;
  $("k_conf").innerHTML=`<span class="${f.dir?"up2":"wt"}">${f.conf}%</span> · grade ${f.dir?f.grade:"—"}`;
  $("k_st").innerHTML=f.timing?`<span class="${f.timing.level>=2?"wt":f.timing.dir>0?"up2":"dn2"}">${f.fresh?"FRESH FLIP":f.timing.state}</span> · ${f.timing.gap.toFixed(2)} ATR`:"—";
- $("k_fr").innerHTML=f.fractalWarning?`<span class="wt">${f.oppFrac.dir<0?"▼ high":"▲ low"} · reversal caution</span>`:f.pendingOppFrac?`<span class="wt">faded ${f.pendingOppFrac.dir<0?"▼":"▲"} · 1/2 early warning</span>`:f.withFrac?`<span class="${f.withFrac.dir>0?"up2":"dn2"}">${f.withFrac.dir<0?"▼ high":"▲ low"} supports</span>`:"none recent";
+ $("k_fr").innerHTML=f.fractalWarning?`<span class="wt">${f.oppFrac.dir<0?"▼ high":"▲ low"} · reversal caution</span>`:f.pendingOppFrac?`<span class="wt">faded ${f.pendingOppFrac.dir<0?"▼":"▲"} · ${f.pendingOppFrac.right}/${FRACTAL_N} early warning</span>`:f.withFrac?`<span class="${f.withFrac.dir>0?"up2":"dn2"}">${f.withFrac.dir<0?"▼ high":"▲ low"} supports</span>`:"none recent";
  $("k_hold").textContent=`${f.hold.candles} × ${TF[f.tf]} = ${durTxt(f.hold.sec)} · score ${f.hold.score}`;
  $("fsub").textContent=`Forecast for the candle closing ${hm(f.forecastTime+f.tf)} UTC · ${f.kind==="AUTO"?"auto":"manual"} scan`;
  const sc=Math.abs(f.score);$("k_score").innerHTML=`<span class="${f.score>0?"up2":f.score<0?"dn2":""}">${f.score>=0?"+":""}${f.score.toFixed(2)}</span> · ${sc<NEUTRAL?"weak":sc<2.5?"moderate":"strong"}`;
@@ -1467,7 +1485,7 @@ function showForecast(){const f=FC;if(!f)return;const s=sig||{dir:f.dir},d=s.dir
  $("en").textContent="Ref: "+fx(f.price);$("hold").textContent=holdLabel();
  $("why").innerHTML=buildReasons(f,s).map(x=>`<li>${x}</li>`).join("");
  $("rec").innerHTML=d?`Recommendation: <b class="${d>0?"up2":"dn2"}">${d>0?"CALL":"PUT"} – ${durTxt(holdSec())}</b>`:`Recommendation: <b class="wt">WAIT</b> — no entry`;
- const set=(id,v,pre="")=>{const e=$(id);if(!e)return;e.textContent=pre+(v?"▲":"▼");e.className=v?"ok":"no";};set("i_super",f.votes.supertrend,`${f.supertrend.direction>0?"UP":"DOWN"} · `);set("i_aroon",f.votes.aroon,`${f.aroon.direction>0?"UP":f.aroon.direction<0?"DOWN":"NEUTRAL"} · `);set("i_rsi",f.votes.rsi,`${f.osc.rsi.toFixed(1)} · ${f.osc.rsi>50?"ABOVE 50":f.osc.rsi<50?"BELOW 50":"AT 50"} · `);set("i_wr",f.votes.wr,f.osc.wr.toFixed(0)+" ");set("i_sr",f.votes.sr);{const e=$("i_frac");if(e){const x=f.fractalWarning?f.oppFrac:(f.pendingOppFrac||f.withFrac);e.textContent=x?(x.dir>0?"▲ LOW":"▼ HIGH")+(f.pendingOppFrac===x?" · 1/2":""):"NONE";e.className=x?(x.dir>0?"ok":"no"):"";}}
+ const set=(id,v,pre="")=>{const e=$(id);if(!e)return;e.textContent=pre+(v?"▲":"▼");e.className=v?"ok":"no";};set("i_super",f.votes.supertrend,`${f.supertrend.direction>0?"UP":"DOWN"} · `);set("i_aroon",f.votes.aroon,`${f.aroon.direction>0?"UP":f.aroon.direction<0?"DOWN":"NEUTRAL"} · `);set("i_rsi",f.votes.rsi,`${f.osc.rsi.toFixed(1)} · ${f.osc.rsi>50?"ABOVE 50":f.osc.rsi<50?"BELOW 50":"AT 50"} · `);set("i_wr",f.votes.wr,f.osc.wr.toFixed(0)+" ");set("i_sr",f.votes.sr);{const e=$("i_frac");if(e){const x=f.fractalWarning?f.oppFrac:(f.pendingOppFrac||f.withFrac);e.textContent=x?(x.dir>0?"▲ LOW":"▼ HIGH")+(f.pendingOppFrac===x?` · ${x.right}/${FRACTAL_N}`:""):"NONE";e.className=x?(x.dir>0?"ok":"no"):"";}}
  renderTrack();
 }
 function cq(cols){return`<span class="cq">${cols.map(v=>`<i class="${v>0?"g":v<0?"r":""}"></i>`).join("")}</span>`;}
