@@ -8,13 +8,21 @@ const SUPPORTED_TF = [30, 60];
 function toCandle(x) {
   if (!x || typeof x !== "object") return null;
 
-  let t = x.time ?? x.timestamp ?? x.ts ?? x.t ?? x.date;
+  let t =
+    x.time ??
+    x.timestamp ??
+    x.ts ??
+    x.t ??
+    x.date ??
+    x.startTime ??
+    x.from;
 
   if (typeof t === "string" && Number.isNaN(Number(t))) {
     t = Date.parse(t);
   }
 
   t = Number(t);
+
   if (t > 1e12) t /= 1000;
 
   const candle = {
@@ -25,16 +33,32 @@ function toCandle(x) {
     close: Number(x.close ?? x.c)
   };
 
-  return Object.values(candle).every(Number.isFinite)
-    ? candle
-    : null;
+  if (
+    !Object.values(candle).every(Number.isFinite) ||
+    candle.high < Math.max(
+      candle.open,
+      candle.close,
+      candle.low
+    ) ||
+    candle.low > Math.min(
+      candle.open,
+      candle.close,
+      candle.high
+    )
+  ) {
+    return null;
+  }
+
+  return candle;
 }
 
 function aggregate(src, seconds) {
   const out = [];
 
   for (const c of src) {
-    const bucket = Math.floor(c.time / seconds) * seconds;
+    const bucket =
+      Math.floor(c.time / seconds) * seconds;
+
     const last = out[out.length - 1];
 
     if (!last || last.time !== bucket) {
@@ -85,7 +109,7 @@ export default async (request) => {
 
   if (!/^[A-Z0-9#]+_otc$/.test(symbol)) {
     return Response.json(
-      { error: "Invalid OTC symbol." },
+      { error: "Invalid OTC symbol.", symbol },
       { status: 400 }
     );
   }
@@ -100,7 +124,7 @@ export default async (request) => {
     );
   }
 
-  if (!Number.isFinite(limit)) {
+  if (!Number.isFinite(requestedLimit)) {
     return Response.json(
       { error: "Invalid candle limit." },
       { status: 400 }
@@ -129,6 +153,7 @@ export default async (request) => {
     });
 
     const raw = await response.text();
+
     let body;
 
     try {
@@ -137,7 +162,7 @@ export default async (request) => {
       return Response.json(
         {
           error: "Invalid JSON returned by OTCharts.",
-          details: raw.slice(0, 300)
+          details: raw.slice(0, 500)
         },
         { status: 502 }
       );
@@ -150,20 +175,29 @@ export default async (request) => {
             body?.error ||
             body?.message ||
             `OTCharts HTTP ${response.status}`,
-          upstreamStatus: response.status
+          upstreamStatus: response.status,
+          symbol
         },
         { status: 502 }
       );
     }
 
-    const found = [
+    // Support multiple known candle response structures.
+    const candidates = [
       body,
       body?.candles,
-      body?.data?.candles,
       body?.data,
+      body?.data?.candles,
+      body?.data?.data,
       body?.results,
-      body?.result?.candles
-    ].find(Array.isArray);
+      body?.result,
+      body?.result?.candles,
+      body?.result?.data,
+      body?.history,
+      body?.items
+    ];
+
+    const found = candidates.find(Array.isArray);
 
     const normalized = (found || [])
       .map(toCandle)
@@ -177,7 +211,11 @@ export default async (request) => {
     if (!normalized.length) {
       return Response.json(
         {
-          error: "No usable candles returned.",
+          error:
+            `OTCharts returned no usable candles for ${symbol}. ` +
+            "The symbol may be unsupported on this feed, " +
+            "or the provider response format may have changed.",
+          symbol,
           responseKeys: Object.keys(body || {}),
           responsePreview: JSON.stringify(body).slice(0, 500)
         },
@@ -190,6 +228,13 @@ export default async (request) => {
         ? normalized.slice(-limit)
         : aggregate(normalized, tf).slice(-limit);
 
+    if (!candles.length) {
+      return Response.json(
+        { error: `No complete ${tf}s candles for ${symbol}.`, symbol },
+        { status: 502 }
+      );
+    }
+
     return Response.json(
       {
         success: true,
@@ -199,9 +244,9 @@ export default async (request) => {
         scannerTimeframe: 30,
         scannerInterval: "30s",
         candleSource:
-          tf === UPSTREAM_TF
+          tf === 30
             ? "otcharts_historical_30s"
-            : `otcharts_30s_aggregated_${tf}s`,
+            : "otcharts_30s_aggregated_60s",
         historicalContextTimeframe: 30,
         count: candles.length,
         candles,
@@ -209,13 +254,13 @@ export default async (request) => {
       },
       {
         headers: {
-          "Cache-Control":
-            "no-store, no-cache, must-revalidate",
+          "Cache-Control": "no-store, no-cache, must-revalidate",
           Pragma: "no-cache",
           Expires: "0"
         }
       }
     );
+
   } catch (error) {
     return Response.json(
       {
