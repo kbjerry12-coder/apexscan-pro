@@ -1337,27 +1337,102 @@ function updateFormationForecast(){
 window.addEventListener("online",updateDataAudit);window.addEventListener("offline",updateDataAudit);
 
 // ---------- Live developing-candle EARLY signal engine ----------
-function earlyReset(){earlyLockedStamp=0;earlyCandidate=null;earlyHistory=[];$('earlyDir').textContent='WAIT · ZIGZAG MONITORING';$('earlyDir').className='edir wait';$('earlyMeta').textContent='Watching for a developing swing high or low.';$('earlyConf').textContent='ZIGZAG · CONFIRMATION PENDING';}
+function earlyReset(){earlyLockedStamp=0;earlyCandidate=null;earlyHistory=[];$('earlyDir').textContent='WAIT · ZIGZAG MONITORING';$('earlyDir').className='edir wait';$('earlyMeta').textContent='Watching developing and recently formed ZigZag swing highs/lows.';$('earlyConf').textContent='ZIGZAG · CONFIRMATION PENDING';}
 const tickVol=t=>{let s=0;for(let x=t;x<t+tf;x++)s+=tickSec.get(x)||0;return s;};
 // Early heads-up uses a forming candidate only; confirmed signals are generated from closed candles.
 function evaluateEarlySignal(){
- const rows=getSignalRows();if(!feedOk||rows.length<ZZ_DEPTH+ZZ_CONFIRM_BARS+4||Date.now()-lastFeedAt>45000)return;
- const now=nowS(),forming=rows.at(-1).time+tf>now,ce=forming?rows.length-2:rows.length-1;if(ce<ZZ_DEPTH)return;
+ const rows=getSignalRows();
+ if(!feedOk||rows.length<ZZ_DEPTH+ZZ_CONFIRM_BARS+4||Date.now()-lastFeedAt>45000)return;
+ const now=nowS(),forming=rows.at(-1).time+tf>now,ce=forming?rows.length-2:rows.length-1;
+ if(ce<ZZ_DEPTH)return;
  const closed=rows.slice(0,ce+1),zz=calcZigZag(closed,closed.length-1),last=zz.last;
- const live=forming?rows.at(-1):null;let pending=null;
- if(live){
-  const box=rows.slice(Math.max(0,ce-ZZ_DEPTH+1),ce+1),priorHigh=Math.max(...box.map(c=>c.high)),priorLow=Math.min(...box.map(c=>c.low));
-  const span=Math.max(priorHigh-priorLow,1e-12),upperWick=(live.high-Math.max(live.open,live.close))/span,
-        lowerWick=(Math.min(live.open,live.close)-live.low)/span;
-  const nearHigh=live.high>=priorHigh,nearLow=live.low<=priorLow;
-  const highReject=nearHigh&&live.close<live.high-span*.12&&(upperWick>=.08||live.close<live.open);
-  const lowReject=nearLow&&live.close>live.low+span*.12&&(lowerWick>=.08||live.close>live.open);
-  if(highReject||lowReject)pending={dir:highReject?-1:1,price:highReject?live.high:live.low,type:highReject?"HIGH":"LOW",
-    boxCount:box.length,trend:box.slice(1).filter((c,i)=>c.close>box[i].close).length>=Math.ceil((box.length-1)*.6)?"UP":
-      box.slice(1).filter((c,i)=>c.close<box[i].close).length>=Math.ceil((box.length-1)*.6)?"DOWN":"MIXED"};
+ const live=forming?rows.at(-1):null;
+ const sample=closed.at(-1).close,decimals=(String(sample).split(".")[1]||"").length;
+ const pointSize=Math.pow(10,-decimals),minSwing=ZZ_DEVIATION*pointSize;
+ const atr=atrAt(closed,closed.length-1),retraceNeed=Math.max(minSwing*.35,atr*.12);
+ let candidate=null;
+
+ // Look back across the last two potential pivot bars. The previous engine only
+ // inspected the currently-forming candle, so it missed a high/low after price
+ // had already printed one or more reversal candles.
+ const first=Math.max(ZZ_DEPTH,closed.length-ZZ_CONFIRM_BARS-2);
+ for(let i=closed.length-1;i>=first;i--){
+  const left=closed.slice(i-ZZ_DEPTH,i);
+  if(left.length<ZZ_DEPTH)continue;
+  const priorHigh=Math.max(...left.map(c=>c.high)),priorLow=Math.min(...left.map(c=>c.low));
+  const isHigh=closed[i].high>priorHigh,isLow=closed[i].low<priorLow;
+  if(isHigh===isLow)continue;
+  const dir=isHigh?-1:1,type=isHigh?"HIGH":"LOW",price=isHigh?closed[i].high:closed[i].low;
+  // The next provisional pivot must alternate from the last confirmed ZigZag side.
+  if(last&&(dir===last.dir||i<=last.i))continue;
+  const right=closed.slice(i+1),rightBars=right.length;
+  if(rightBars>=ZZ_CONFIRM_BARS)continue;
+  const rightExtreme=rightBars?(dir<0?Math.min(...right.map(c=>c.low)):Math.max(...right.map(c=>c.high))):price;
+  const retrace=dir<0?price-rightExtreme:rightExtreme-price;
+  const latest=closed.at(-1),latestDna=dna(latest);
+  const closedReject=rightBars>0&&retrace>=retraceNeed&&
+    (dir<0?(latest.close<latest.open||latestDna.upper>=.25):(latest.close>latest.open||latestDna.lower>=.25));
+  candidate={dir,type,price,index:i,rightBars,retrace,closedReject,priorHigh,priorLow};
+  break;
  }
- if(pending){const side=pending.dir<0?"PUT":"CALL";$('earlyDir').textContent=`⚡ EARLY ${side} WATCH`;$('earlyDir').className='edir wait';$('earlyMeta').textContent=`Developing ${pending.type.toLowerCase()} rejection at ${fx(pending.price)} · ${pending.boxCount} candles scanned · box trend ${pending.trend}. Provisional only; wait for ${ZZ_CONFIRM_BARS} completed ${TF[tf]} candles before a confirmed ${side}.`;$('earlyConf').textContent=`EARLY WARNING · NOT CONFIRMED`;earlyCandidate={dir:pending.dir,stamp:rows.at(-1).time,pair,price:pending.price};return;}
- $('earlyDir').textContent=last?`WAIT · LAST SWING ${last.type}`:'WAIT · SEARCHING FOR SWING';$('earlyDir').className='edir wait';$('earlyMeta').textContent=last?`Last confirmed ${last.type.toLowerCase()} ${fx(last.price)}. Waiting for the next opposite ZigZag pivot.`:'Waiting for enough completed candles to identify a swing.';$('earlyConf').textContent='ZIGZAG · '+ZZ_DEPTH+' DEPTH / '+ZZ_CONFIRM_BARS+' CONFIRM';earlyCandidate=null;
+
+ // The live candle can create a fresh extreme or provide the first rejection
+ // after a just-formed pivot. A mere touch is WATCH, not a directional entry.
+ if(live){
+  // Also test whether the live candle has already pulled away from a pivot
+  // printed on the previous closed candle(s), even if it did not make a new extreme.
+  if(candidate){
+   const away=candidate.dir<0?candidate.price-live.close:live.close-candidate.price;
+   const liveDna=dna(live),reject=candidate.dir<0
+    ?(away>=retraceNeed&&(live.close<live.open||liveDna.upper>=.18))
+    :(away>=retraceNeed&&(live.close>live.open||liveDna.lower>=.18));
+   if(reject){candidate.liveReject=true;candidate.retrace=Math.max(candidate.retrace,away);}
+  }
+  const box=closed.slice(Math.max(0,closed.length-ZZ_DEPTH));
+  const priorHigh=Math.max(...box.map(c=>c.high)),priorLow=Math.min(...box.map(c=>c.low));
+  const span=Math.max(priorHigh-priorLow,atr,1e-12);
+  const upperWick=(live.high-Math.max(live.open,live.close))/span;
+  const lowerWick=(Math.min(live.open,live.close)-live.low)/span;
+  const hitHigh=live.high>=priorHigh,hitLow=live.low<=priorLow;
+  const highReject=hitHigh&&live.high-live.close>=Math.max(span*.10,retraceNeed*.5)&&
+    (upperWick>=.06||live.close<live.open);
+  const lowReject=hitLow&&live.close-live.low>=Math.max(span*.10,retraceNeed*.5)&&
+    (lowerWick>=.06||live.close>live.open);
+  if(highReject||lowReject){
+   const liveCandidate={dir:highReject?-1:1,type:highReject?"HIGH":"LOW",
+    price:highReject?live.high:live.low,index:closed.length,rightBars:0,retrace:highReject?live.high-live.close:live.close-live.low,
+    closedReject:false,liveReject:true,boxCount:box.length,
+    trend:box.slice(1).filter((c,i)=>c.close>box[i].close).length>=Math.ceil((box.length-1)*.6)?"UP":
+      box.slice(1).filter((c,i)=>c.close<box[i].close).length>=Math.ceil((box.length-1)*.6)?"DOWN":"MIXED"};
+   if(!candidate||liveCandidate.price>0)candidate=liveCandidate;
+  }else if(!candidate&&(hitHigh||hitLow)){
+   const dir=hitHigh&&!hitLow?-1:hitLow&&!hitHigh?1:0;
+   if(dir)candidate={dir,type:dir<0?"HIGH":"LOW",price:dir<0?live.high:live.low,index:closed.length,rightBars:0,
+    retrace:0,closedReject:false,liveReject:false,boxCount:box.length,
+    trend:box.slice(1).filter((c,i)=>c.close>box[i].close).length>=Math.ceil((box.length-1)*.6)?"UP":
+      box.slice(1).filter((c,i)=>c.close<box[i].close).length>=Math.ceil((box.length-1)*.6)?"DOWN":"MIXED"};
+  }
+ }
+
+ // If a fresh provisional pivot is not available, keep the last confirmed swing
+ // as context rather than displaying a misleading opposite-side watch.
+ if(candidate){
+  const side=candidate.dir<0?"PUT":"CALL";
+  const stage=(candidate.closedReject||candidate.liveReject)?"EARLY REVERSAL":"EARLY "+side+" WATCH";
+  $('earlyDir').textContent=`⚡ ${stage}`;
+  $('earlyDir').className='edir '+((candidate.closedReject||candidate.liveReject)?(candidate.dir<0?"sell":"buy"):"wait");
+  const evidence=candidate.liveReject?"live wick rejection":candidate.closedReject?"first closed-candle rejection":"extreme is being monitored";
+  const progress=`${candidate.rightBars}/${ZZ_CONFIRM_BARS} closed confirmation candles`;
+  $('earlyMeta').textContent=`Potential swing ${candidate.type.toLowerCase()} at ${fx(candidate.price)} · ${evidence} · ${progress}${candidate.trend?` · box trend ${candidate.trend}`:""}. ${side} is provisional until the ZigZag confirmation rule is met.`;
+  $('earlyConf').textContent=`${candidate.closedReject||candidate.liveReject?"REVERSAL EVIDENCE":"WATCH ONLY"} · ${progress}`;
+  earlyCandidate={dir:candidate.dir,stamp:rows.at(-1).time,pair,price:candidate.price,stage};
+  return;
+ }
+ $('earlyDir').textContent=last?`WAIT · LAST SWING ${last.type}`:'WAIT · SEARCHING FOR SWING';
+ $('earlyDir').className='edir wait';
+ $('earlyMeta').textContent=last?`Last confirmed ${last.type.toLowerCase()} ${fx(last.price)}. Monitoring new highs/lows for the next ${last.dir<0?"CALL":"PUT"} reversal.`:'Waiting for enough completed candles to identify a swing.';
+ $('earlyConf').textContent='ZIGZAG · '+ZZ_DEPTH+' DEPTH / '+ZZ_CONFIRM_BARS+' CONFIRM';
+ earlyCandidate=null;
 }
 
 // ---------- MOMENTUM RADAR (live: candles + ticks) ----------
