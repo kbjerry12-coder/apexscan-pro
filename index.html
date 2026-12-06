@@ -289,7 +289,7 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
         <span class="pill" id="next"><span class="dot"></span>Confirmed Scan: New Completed Bar</span>
       </div>
       <div class="cw"><div id="chart"></div><canvas id="ov"></canvas><div id="fc">FORMING<br>CANDLE<br>(NEW)<br>↓</div></div>
-      <div class="legend"><span><i style="background:rgba(34,211,238,.5)"></i>Scanned 4 candles</span><span><i style="background:var(--dn)"></i>Bearish trap (false breakout / sweep)</span><span><i style="background:var(--up)"></i>Bullish trap (wick trap / reclaim)</span><span><i style="background:#22e66b;height:3px"></i>Magnet path</span><span><i style="background:rgba(255,80,140,.5)"></i>Reaction zone</span><span><i style="background:#c084fc"></i>Candle pattern</span><span><i style="background:#ee3a26;height:3px"></i>Supertrend sell line (red, above price)</span><span><i style="background:#9be04a;height:3px"></i>Supertrend buy line (green, below price)</span><span style="color:#ee3a26">▲ red arrow above candle = SELL fractal (period 5)</span><span style="color:#9be04a">▼ green arrow below candle = BUY fractal (period 5)</span><span>● BUY / SELL = candle crossed the line after a fractal · faded arrow = still forming (x/5)</span><span>Chart overlay: selected chart timeframe. ⚡ INSTANT signals fire the moment the ZigZag turns off a new low/high (mid-candle, like Pocket Option); ⚡ markers show their result ✓/✕. Confirmed signals: ZigZag 9-12-5 swing confirmed by the next closed candle. CALL/PUT arrows sit on the confirming candle with their score; faded “skip” = confirmed but below the confidence bar. ⚡ LEVEL BOUNCE signals fire when price reacts at support/resistance and the move into it is weakening — no waiting for a 12-candle swing. Lower panes: RSI (9), Williams %R (14), Aroon (5), Stochastic (14,3,3 SMA · %K blue, %D orange · 80 overbought / 20 oversold).</span></div>
+      <div class="legend"><span><i style="background:rgba(34,211,238,.5)"></i>Scanned 4 candles</span><span><i style="background:var(--dn)"></i>Bearish trap (false breakout / sweep)</span><span><i style="background:var(--up)"></i>Bullish trap (wick trap / reclaim)</span><span><i style="background:#22e66b;height:3px"></i>Magnet path</span><span><i style="background:rgba(255,80,140,.5)"></i>Reaction zone</span><span><i style="background:#c084fc"></i>Candle pattern</span><span><i style="background:#ee3a26;height:3px"></i>Supertrend sell line (red, above price)</span><span><i style="background:#9be04a;height:3px"></i>Supertrend buy line (green, below price)</span><span style="color:#ee3a26">▲ red arrow above candle = SELL fractal (period 5)</span><span style="color:#9be04a">▼ green arrow below candle = BUY fractal (period 5)</span><span>● BUY / SELL = candle crossed the line after a fractal · faded arrow = still forming (x/5)</span><span>Chart overlay: selected chart timeframe. ⚡ INSTANT signals fire the moment the ZigZag turns off a new low/high (mid-candle, like Pocket Option); ⚡ markers show their result ✓/✕. Confirmed signals: ZigZag 9-12-5 swing (≥2 ATR leg, ≥0.6 ATR pullback) held for 3 closed candles, in the direction of a clean trend. Early ⚡ entries are off. CALL/PUT arrows sit on the confirming candle with their score; faded “skip” = confirmed but below the confidence bar. ⚡ LEVEL BOUNCE signals fire when price reacts at support/resistance and the move into it is weakening — no waiting for a 12-candle swing. Lower panes: RSI (9), Williams %R (14), Aroon (5), Stochastic (14,3,3 SMA · %K blue, %D orange · 80 overbought / 20 oversold).</span></div>
       <div class="btnrow">
         <button class="scanbtn" id="scan4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><path d="M8 8l8 8M16 8l-8 8" opacity=".55"/></svg>SCAN CONFIRMED CANDLES</button>
         <button class="deep" id="deep">◎ OPTIONAL CLAUDE DEEP SCAN</button>
@@ -546,8 +546,14 @@ function ema(a,n){if(!a.length)return[];const k=2/(n+1);let prev=a[0];return a.m
 const RSI_PERIOD=9,WR_N=14,AROON_PERIOD=5,SUPER_ATR_PERIOD=10,SUPER_MULTIPLIER=3.0;
 // ZigZag 9-12-5 (same inputs as the broker chart). CONFIRM_BARS = closed candles after the extreme that
 // must fail to break it before a signal fires. This is what stops the signal from repainting.
-const ZZ_DEVIATION=9,ZZ_DEPTH=12,ZZ_BACKSTEP=5,ZZ_CONFIRM_BARS=1; // was 2: closed confirmation now needs only the next candle; the instant engine fires even earlier
-const ZZ_MIN_SCORE=60,ZZ_EXPIRY_CANDLES=2,ZZ_HISTORY=600,ZZ_RSI_OB=70,ZZ_RSI_OS=30;
+const ZZ_DEVIATION=9,ZZ_DEPTH=12,ZZ_BACKSTEP=5,ZZ_CONFIRM_BARS=3; // 3 closed candles must fail to break the swing before it counts (was 1 = too early)
+// ===== QUALITY SETTINGS (no early swings, only clean trends) =====
+const EARLY_SIGNALS=false;     // false = the ⚡ instant / level-bounce engine only shows "get ready", it never opens a trade
+const ZZ_MIN_REVERSAL_ATR=0.6; // price must pull back at least 0.6 × ATR from the extreme (9 points alone is tiny on 5-decimal pairs)
+const ZZ_MIN_LEG_ATR=2.0;      // the swing into the pivot must be at least 2 × ATR, so micro wiggles are ignored
+const ZZ_REQUIRE_TREND=true;   // true = only trade in a trending market, in the trend's direction (higher low → CALL in uptrend, lower high → PUT in downtrend)
+                               // false = allow ranging markets too; chop, dead markets, spikes and counter-trend swings stay blocked
+const ZZ_MIN_SCORE=70,ZZ_EXPIRY_CANDLES=2,ZZ_HISTORY=600,ZZ_RSI_OB=70,ZZ_RSI_OS=30;
 const STOCH_K=14,STOCH_D=3,STOCH_SMOOTH=3;
 function calcSupertrend(rows,period=SUPER_ATR_PERIOD,mult=SUPER_MULTIPLIER){
  // Standard Supertrend using Wilder-smoothed ATR and carried final bands.
@@ -729,7 +735,9 @@ function calcZigZag(rows,through=rows.length-1){
   const w0=Math.max(0,ext-ZZ_DEPTH+1),isHigh=look==="H",price=isHigh?rows[ext].high:rows[ext].low;
   let extreme=true;for(let j=w0;j<ext;j++){if(isHigh?rows[j].high>price:rows[j].low<price){extreme=false;break;}}
   if(!extreme)continue;
-  if((isHigh?price-c.close:c.close-price)<dev)continue;
+  const aI=atrAt(rows,i);
+  if((isHigh?price-c.close:c.close-price)<Math.max(dev,ZZ_MIN_REVERSAL_ATR*aI))continue;
+  if(last&&Math.abs(price-last.price)<ZZ_MIN_LEG_ATR*aI)continue; // swing too small to matter
   const type=isHigh?"HIGH":"LOW",prevSame=pivots.filter(x=>x.type===type).at(-1);
   const structure=prevSame?(isHigh?(price>prevSame.price?"HH":price<prevSame.price?"LH":"EQH"):(price>prevSame.price?"HL":price<prevSame.price?"LL":"EQL")):(isHigh?"H":"L");
   const pv={i:ext,time:rows[ext].time,price,dir:isHigh?-1:1,type,structure,confirmedAt:i,confirmed:true};
@@ -740,7 +748,7 @@ function calcZigZag(rows,through=rows.length-1){
  const last=pivots.at(-1)||null;
  const pending=ext>=0&&look?{i:ext,time:rows[ext].time,price:look==="H"?rows[ext].high:rows[ext].low,dir:look==="H"?-1:1,
    type:look==="H"?"HIGH":"LOW",confirmed:false,rightBars:end-ext}:null;
- return{...base,pivots,signals,last,pending,pointSize,devAbs:dev};
+ return{...base,pivots,signals,last,pending,pointSize,devAbs:Math.max(dev,ZZ_MIN_REVERSAL_ATR*atrAt(rows,end))};
 }
 // ---- ZigZag confluence score (0-100) ----
 // Every confirmed swing starts at 30 and gains/loses points for the evidence around it.
@@ -1143,7 +1151,16 @@ function runEngine(rows,tf,nowSec,ext={}){
  const adaptiveMin=ZZ_MIN_SCORE+(zzTrack.pass.n>=20&&passRate<breakeven?10:0);
  const zzScore=sigNow?scoreZigZag(hist,sigNow,zz.signals.slice(0,-1),zzI):null;
  dir=0;waitWhy.length=0;mode="zigzag-wait";
- if(sigNow&&zzScore.score>=adaptiveMin){dir=sigNow.dir;mode=dir>0?"zigzag-call":"zigzag-put";
+ // Trend filter: only take swings that line up with a clean trend.
+ const regime=marketRegime(hist,k);let trendBlock=null;
+ if(sigNow&&regime.ready){
+  const side=sigNow.dir>0?"CALL":"PUT";
+  if(/CHOPPY|DEAD|VOLATILITY/.test(regime.name))trendBlock=`the market is ${regime.name.toLowerCase()} — no clean trend to follow`;
+  else if(regime.dir&&sigNow.dir===-regime.dir)trendBlock=`a ${side} would fight the ${regime.name.toLowerCase()} market`;
+  else if(ZZ_REQUIRE_TREND&&!regime.dir)trendBlock=`the market is ${regime.name.toLowerCase()}, not trending — trend-only mode is on`;
+ }else if(sigNow&&ZZ_REQUIRE_TREND)trendBlock="not enough candles yet to judge the trend";
+ if(sigNow&&trendBlock){waitWhy.push(`ZigZag ${sigNow.type.toLowerCase()} confirmed at ${fx(sigNow.price)} but skipped: ${trendBlock}`);}
+ else if(sigNow&&zzScore.score>=adaptiveMin){dir=sigNow.dir;mode=dir>0?"zigzag-call":"zigzag-put";
   waitWhy.push(`swing ${sigNow.type.toLowerCase()} (${sigNow.structure}) at ${fx(sigNow.price)} confirmed after ${k-sigNow.i} candles failed to break it; confidence ${zzScore.score}/100`);}
  else if(sigNow){const weak=zzScore.parts.filter(x=>x.pts<0).map(x=>x.txt);
   waitWhy.push(`a ZigZag ${sigNow.type.toLowerCase()} confirmed at ${fx(sigNow.price)} but its confidence is ${zzScore.score}/100, below the ${adaptiveMin} bar${weak.length?` (${weak.join("; ")})`:" (too little supporting evidence)"}`);}
@@ -1731,6 +1748,7 @@ function runInstant(){
   const scoreOk=r.score>=minBar,legOk=r.legA>=legNeed,aiOk=!r.aiGate||r.ai>=S.ai,aiBoost=r.aiGate&&r.ai>=S.ai+.08&&r.score>=minBar-10&&legOk;
   const cool=bar-INST.lastBar[r.dir]<INST_COOLDOWN;
   if(done){r.state="fired";r.entry=done;}
+  else if(!EARLY_SIGNALS){r.state="skip";r.skipWhy="early signals are off — only confirmed ZigZag swings in a clean trend are traded";}
   else if(cool){r.state="skip";r.skipWhy=`cooldown — a ${r.side} fired ${bar-INST.lastBar[r.dir]} candle(s) ago`;}
   else if(((scoreOk&&legOk&&aiOk)||aiBoost)){
    const e=openSignal({src:"instant",mode:r.mode,dir:r.dir,price:r.price,score:r.score,aiP:r.ai,feats:r.feats,key,why:r.parts.filter(p=>p.pts>0).slice(1,4).map(p=>p.txt).join("; ")});
@@ -2098,7 +2116,7 @@ async function doScan(kind,useLive=false){
   if(f.dir&&f.sigNow&&f.forecastTime!==lastPaperEntryStamp&&candles.length){
    lastPaperEntryStamp=f.forecastTime;if(f.hold)smartHoldS=f.hold.sec;
    // Same pivot already traded by the instant engine → no duplicate entry.
-   openSignal({src:"confirmed",dir:f.dir,price:candles.at(-1).close,score:f.conf,aiP:null,feats:null,key:`${pair}|${tf}|${f.sigNow.time}|${f.dir}`,why:`ZigZag ${f.dir>0?"low":"high"} ${fx(f.sigNow.price)} confirmed by the next closed candle · confidence ${f.conf}`});
+   openSignal({src:"confirmed",dir:f.dir,price:candles.at(-1).close,score:f.conf,aiP:null,feats:null,key:`${pair}|${tf}|${f.sigNow.time}|${f.dir}`,why:`ZigZag ${f.dir>0?"low":"high"} ${fx(f.sigNow.price)} confirmed by 3 closed candles · confidence ${f.conf}`});
   }
   setStatus(`Confirmed ${TF[tf]} ZigZag scan complete · 4 completed candles`,"ok");drawStats();
  }
