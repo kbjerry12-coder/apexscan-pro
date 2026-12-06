@@ -1,32 +1,42 @@
-// APEXSCAN PRO — OTC historical candle endpoint
-// File: netlify/functions/otc-candles.mjs
+// APEXSCAN PRO — resilient OTC historical candle endpoint
+// One 30-second upstream history request supports both 30s and 1m charts.
 
-const UPSTREAM_TF = 30;
-const UPSTREAM_MAX = 500;
-const SUPPORTED_TF = [30, 60];
+const BASE_TF = 30;
+const MAX_CANDLES = 500;
+const SUPPORTED_TF = new Set([30, 60]);
 
-function toCandle(x) {
-  if (!x || typeof x !== "object") return null;
+function normalizeCandle(x) {
+  if (!x || typeof x !== "object" || Array.isArray(x)) {
+    return null;
+  }
 
-  let t =
+  let rawTime =
     x.time ??
     x.timestamp ??
     x.ts ??
     x.t ??
     x.date ??
     x.startTime ??
+    x.start_time ??
     x.from;
 
-  if (typeof t === "string" && Number.isNaN(Number(t))) {
-    t = Date.parse(t);
+  if (
+    typeof rawTime === "string" &&
+    Number.isNaN(Number(rawTime))
+  ) {
+    rawTime = Date.parse(rawTime);
   }
 
-  t = Number(t);
+  let time = Number(rawTime);
 
-  if (t > 1e12) t /= 1000;
+  if (time > 1e12) {
+    time = Math.floor(time / 1000);
+  } else {
+    time = Math.floor(time);
+  }
 
   const candle = {
-    time: Math.floor(t),
+    time,
     open: Number(x.open ?? x.o),
     high: Number(x.high ?? x.h),
     low: Number(x.low ?? x.l),
@@ -34,7 +44,14 @@ function toCandle(x) {
   };
 
   if (
-    !Object.values(candle).every(Number.isFinite) ||
+    !Number.isFinite(candle.time) ||
+    candle.time <= 0 ||
+    ![
+      candle.open,
+      candle.high,
+      candle.low,
+      candle.close
+    ].every(Number.isFinite) ||
     candle.high < Math.max(
       candle.open,
       candle.close,
@@ -52,87 +69,194 @@ function toCandle(x) {
   return candle;
 }
 
-function aggregate(src, seconds) {
-  const out = [];
+function findCandleArray(payload) {
+  const queue = [payload];
+  const seen = new Set();
 
-  for (const c of src) {
-    const bucket =
-      Math.floor(c.time / seconds) * seconds;
+  const keys = [
+    "candles",
+    "data",
+    "history",
+    "results",
+    "result",
+    "items",
+    "records"
+  ];
 
-    const last = out[out.length - 1];
+  while (queue.length) {
+    const node = queue.shift();
 
-    if (!last || last.time !== bucket) {
-      out.push({
-        time: bucket,
-        open: c.open,
-        high: c.high,
-        low: c.low,
-        close: c.close
-      });
-    } else {
-      last.high = Math.max(last.high, c.high);
-      last.low = Math.min(last.low, c.low);
-      last.close = c.close;
+    if (
+      !node ||
+      typeof node !== "object" ||
+      seen.has(node)
+    ) {
+      continue;
+    }
+
+    seen.add(node);
+
+    if (Array.isArray(node)) {
+      const validCount = node
+        .slice(0, 10)
+        .filter(normalizeCandle).length;
+
+      if (validCount > 0) return node;
+
+      continue;
+    }
+
+    for (const key of keys) {
+      if (
+        node[key] &&
+        typeof node[key] === "object"
+      ) {
+        queue.push(node[key]);
+      }
     }
   }
 
-  if (out.length > 1 && src[0].time % seconds !== 0) {
+  return [];
+}
+
+function dedupeAndSort(rows) {
+  const byTime = new Map();
+
+  for (const row of rows) {
+    const candle = normalizeCandle(row);
+
+    if (candle) {
+      byTime.set(candle.time, candle);
+    }
+  }
+
+  return [...byTime.values()].sort(
+    (a, b) => a.time - b.time
+  );
+}
+
+function aggregateCandles(source, seconds) {
+  const grouped = new Map();
+
+  for (const candle of source) {
+    const bucket =
+      Math.floor(candle.time / seconds) * seconds;
+
+    const existing = grouped.get(bucket);
+
+    if (!existing) {
+      grouped.set(bucket, {
+        time: bucket,
+        open: candle.open,
+        high: candle.high,
+        low: candle.low,
+        close: candle.close
+      });
+    } else {
+      existing.high = Math.max(
+        existing.high,
+        candle.high
+      );
+
+      existing.low = Math.min(
+        existing.low,
+        candle.low
+      );
+
+      existing.close = candle.close;
+    }
+  }
+
+  const out = [...grouped.values()].sort(
+    (a, b) => a.time - b.time
+  );
+
+  // Discard a leading partial bucket.
+  if (
+    out.length > 1 &&
+    source.length &&
+    source[0].time % seconds !== 0
+  ) {
     out.shift();
   }
 
   return out;
 }
 
-export default async (request) => {
+function json(data, status = 200) {
+  return Response.json(data, {
+    status,
+    headers: {
+      "Cache-Control": "no-store, no-cache, must-revalidate",
+      Pragma: "no-cache",
+      Expires: "0"
+    }
+  });
+}
+
+export default async function handler(request) {
+  if (request.method !== "GET") {
+    return new Response("Method not allowed", {
+      status: 405,
+      headers: {
+        Allow: "GET",
+        "Content-Type": "text/plain; charset=utf-8"
+      }
+    });
+  }
+
   const key = process.env.OTCHARTS_API_KEY;
 
   if (!key) {
-    return Response.json(
-      { error: "OTCHARTS_API_KEY is missing from Netlify." },
-      { status: 500 }
-    );
+    return json({
+      success: false,
+      error: "OTCHARTS_API_KEY is missing from Netlify."
+    }, 500);
   }
 
   const params = new URL(request.url).searchParams;
 
-  const symbol = params.get("symbol") || "EURUSD_otc";
-  const tf = Number(params.get("tf") || "30");
+  const symbol =
+    (params.get("symbol") || "EURUSD_otc").trim();
+
+  const tf = Number(
+    params.get("tf") || BASE_TF
+  );
 
   const requestedLimit = Number(
-    params.get("limit") || UPSTREAM_MAX
+    params.get("limit") || MAX_CANDLES
   );
+
+  if (!/^[A-Z0-9#]+_otc$/i.test(symbol)) {
+    return json({
+      success: false,
+      error: "Invalid OTC symbol.",
+      symbol
+    }, 400);
+  }
+
+  if (!SUPPORTED_TF.has(tf)) {
+    return json({
+      success: false,
+      error: "Unsupported timeframe. Use tf=30 or tf=60.",
+      supportedTimeframes: [...SUPPORTED_TF]
+    }, 400);
+  }
+
+  if (
+    !Number.isFinite(requestedLimit) ||
+    requestedLimit <= 0
+  ) {
+    return json({
+      success: false,
+      error: "Invalid candle limit."
+    }, 400);
+  }
 
   const limit = Math.min(
-    UPSTREAM_MAX,
-    Math.max(30, requestedLimit)
+    MAX_CANDLES,
+    Math.max(30, Math.floor(requestedLimit))
   );
-
-  if (!/^[A-Z0-9#]+_otc$/.test(symbol)) {
-    return Response.json(
-      { error: "Invalid OTC symbol.", symbol },
-      { status: 400 }
-    );
-  }
-
-  if (!SUPPORTED_TF.includes(tf)) {
-    return Response.json(
-      {
-        error: "Unsupported timeframe. Use tf=30 or 60.",
-        supportedTimeframes: SUPPORTED_TF
-      },
-      { status: 400 }
-    );
-  }
-
-  if (!Number.isFinite(requestedLimit)) {
-    return Response.json(
-      { error: "Invalid candle limit." },
-      { status: 400 }
-    );
-  }
-
-  const upstreamLimit =
-    tf === UPSTREAM_TF ? limit : UPSTREAM_MAX;
 
   const upstream = new URL(
     "https://otcharts.com/v1/candles"
@@ -140,136 +264,120 @@ export default async (request) => {
 
   upstream.searchParams.set("venue", "otc");
   upstream.searchParams.set("symbol", symbol);
-  upstream.searchParams.set("tf", String(UPSTREAM_TF));
-  upstream.searchParams.set("limit", String(upstreamLimit));
+  upstream.searchParams.set("tf", String(BASE_TF));
+
+  // Request enough 30-second candles to build 1-minute history.
+  upstream.searchParams.set(
+    "limit",
+    String(
+      tf === 60
+        ? Math.min(MAX_CANDLES, limit * 2 + 2)
+        : limit
+    )
+  );
 
   try {
     const response = await fetch(upstream, {
+      method: "GET",
       headers: {
         Authorization: `Bearer ${key}`,
-        Accept: "application/json"
+        Accept: "application/json",
+        "Cache-Control": "no-cache"
       },
-      signal: AbortSignal.timeout(15000)
+      signal: AbortSignal.timeout(20000)
     });
 
     const raw = await response.text();
 
-    let body;
+    let payload;
 
     try {
-      body = JSON.parse(raw);
+      payload = JSON.parse(raw);
     } catch {
-      return Response.json(
-        {
-          error: "Invalid JSON returned by OTCharts.",
-          details: raw.slice(0, 500)
-        },
-        { status: 502 }
-      );
+      return json({
+        success: false,
+        error: "OTCharts returned invalid JSON.",
+        upstreamStatus: response.status,
+        responsePreview: raw.slice(0, 800)
+      }, 502);
     }
 
     if (!response.ok) {
-      return Response.json(
-        {
-          error:
-            body?.error ||
-            body?.message ||
-            `OTCharts HTTP ${response.status}`,
-          upstreamStatus: response.status,
-          symbol
-        },
-        { status: 502 }
-      );
+      return json({
+        success: false,
+        error:
+          payload?.error ||
+          payload?.message ||
+          `OTCharts HTTP ${response.status}`,
+        upstreamStatus: response.status,
+        symbol,
+        providerDetails: payload
+      }, 502);
     }
 
-    // Support multiple known candle response structures.
-    const candidates = [
-      body,
-      body?.candles,
-      body?.data,
-      body?.data?.candles,
-      body?.data?.data,
-      body?.results,
-      body?.result,
-      body?.result?.candles,
-      body?.result?.data,
-      body?.history,
-      body?.items
-    ];
-
-    const found = candidates.find(Array.isArray);
-
-    const normalized = (found || [])
-      .map(toCandle)
-      .filter(Boolean)
-      .sort((a, b) => a.time - b.time)
-      .filter(
-        (c, i, a) =>
-          i === 0 || c.time !== a[i - 1].time
-      );
+    const rawCandles = findCandleArray(payload);
+    const normalized = dedupeAndSort(rawCandles);
 
     if (!normalized.length) {
-      return Response.json(
-        {
-          error:
-            `OTCharts returned no usable candles for ${symbol}. ` +
-            "The symbol may be unsupported on this feed, " +
-            "or the provider response format may have changed.",
-          symbol,
-          responseKeys: Object.keys(body || {}),
-          responsePreview: JSON.stringify(body).slice(0, 500)
-        },
-        { status: 502 }
-      );
+      return json({
+        success: false,
+        error:
+          `OTCharts returned no usable OHLC candles for ${symbol}.`,
+        symbol,
+        responseKeys:
+          payload && typeof payload === "object"
+            ? Object.keys(payload)
+            : [],
+        responsePreview:
+          JSON.stringify(payload).slice(0, 1000)
+      }, 502);
     }
 
-    const candles =
-      tf === UPSTREAM_TF
-        ? normalized.slice(-limit)
-        : aggregate(normalized, tf).slice(-limit);
+    const built =
+      tf === BASE_TF
+        ? normalized
+        : aggregateCandles(normalized, tf);
+
+    const candles = built.slice(-limit);
 
     if (!candles.length) {
-      return Response.json(
-        { error: `No complete ${tf}s candles for ${symbol}.`, symbol },
-        { status: 502 }
-      );
+      return json({
+        success: false,
+        error:
+          `No ${tf}-second candles could be built for ${symbol}.`,
+        symbol,
+        upstreamCount: normalized.length
+      }, 502);
     }
 
-    return Response.json(
-      {
-        success: true,
-        symbol,
-        timeframe: tf,
-        interval: `${tf}s`,
-        scannerTimeframe: 30,
-        scannerInterval: "30s",
-        candleSource:
-          tf === 30
-            ? "otcharts_historical_30s"
-            : "otcharts_30s_aggregated_60s",
-        historicalContextTimeframe: 30,
-        count: candles.length,
-        candles,
-        serverTime: Date.now()
-      },
-      {
-        headers: {
-          "Cache-Control": "no-store, no-cache, must-revalidate",
-          Pragma: "no-cache",
-          Expires: "0"
-        }
-      }
-    );
-
-  } catch (error) {
-    return Response.json(
-      {
-        error:
-          error?.message ||
-          "OTCharts connection failed.",
-        type: error?.name || "NetworkError"
-      },
-      { status: 502 }
-    );
+    return json({
+      success: true,
+      symbol,
+      timeframe: tf,
+      interval: `${tf}s`,
+      scannerTimeframe: BASE_TF,
+      scannerInterval: `${BASE_TF}s`,
+      candleSource:
+        tf === BASE_TF
+          ? "otcharts_historical_30s"
+          : "otcharts_30s_aggregated_60s",
+      historicalContextTimeframe: BASE_TF,
+      requestedLimit: limit,
+      upstreamCount: normalized.length,
+      count: candles.length,
+      candles,
+      firstCandleTime: candles[0].time,
+      lastCandleTime: candles[candles.length - 1].time,
+      serverTime: Date.now()
+    });
+  } catch (err) {
+    return json({
+      success: false,
+      error:
+        err?.message ||
+        "OTCharts connection failed.",
+      type: err?.name || "NetworkError",
+      symbol
+    }, 502);
   }
-};
+}
