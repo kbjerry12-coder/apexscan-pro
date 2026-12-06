@@ -1354,7 +1354,8 @@ function updateFormationForecast(){
 window.addEventListener("online",updateDataAudit);window.addEventListener("offline",updateDataAudit);
 
 // ---------- Live developing-candle EARLY signal engine ----------
-function earlyReset(){earlyLockedStamp=0;earlyCandidate=null;earlyHistory=[];signalLatch=null;$('earlyDir').textContent='WAIT · ZIGZAG MONITORING';$('earlyDir').className='edir wait';$('earlyMeta').textContent='Watching developing and recently formed ZigZag swing highs/lows.';$('earlyConf').textContent='ZIGZAG · CONFIRMATION PENDING';}
+let earlyOscCache=null;
+function earlyReset(){earlyLockedStamp=0;earlyCandidate=null;earlyHistory=[];signalLatch=null;earlyOscCache=null;$('earlyDir').textContent='WAIT · ZIGZAG MONITORING';$('earlyDir').className='edir wait';$('earlyMeta').textContent='Watching developing and recently formed ZigZag swing highs/lows.';$('earlyConf').textContent='ZIGZAG · CONFIRMATION PENDING';}
 const tickVol=t=>{let s=0;for(let x=t;x<t+tf;x++)s+=tickSec.get(x)||0;return s;};
 // Early heads-up monitors the forming candle; a rejection can trigger an intrabar scan.
 function evaluateEarlySignal(){
@@ -1364,9 +1365,17 @@ function evaluateEarlySignal(){
  if(ce<ZZ_DEPTH)return;
  const closed=rows.slice(0,ce+1),zz=calcZigZag(closed,closed.length-1),last=zz.last;
  const live=forming?rows.at(-1):null;
- // RSI + Stochastic alignment: extremes create a WATCH state; a turn in both
- // momentum and price upgrades it to EARLY REVERSAL. Never trade an extreme touch alone.
- const oscRows=rows,OI=calc(oscRows),ok=oscRows.length-1;
+ // RSI + Stochastic alignment. Calculate these two indicators from COMPLETED
+ // candles only, and cache them until a new candle closes. Do not call calc()
+ // here: calc() also rebuilds Supertrend/Aroon and is used by the chart engine.
+ // Rebuilding every second caused unnecessary main-thread work and could stall
+ // chart/panel rendering on mobile devices.
+ const oscKey=`${pair}|${tf}|${closed.length}|${closed.at(-1).time}`;
+ if(!earlyOscCache||earlyOscCache.key!==oscKey){
+  const rsiValues=calcRSI(closed),stochValues=calcStochastic(closed);
+  earlyOscCache={key:oscKey,rsi:rsiValues,stoch:stochValues};
+ }
+ const ok=closed.length-1,OI=earlyOscCache;
  const rsi=OI.rsi[ok]??50,rsiPrev=OI.rsi[ok-1]??rsi;
  const kNow=OI.stoch.k[ok]??50,dNow=OI.stoch.d[ok]??50;
  const kPrev=OI.stoch.k[ok-1]??kNow,dPrev=OI.stoch.d[ok-1]??dNow;
@@ -1645,7 +1654,7 @@ function buildReasons(f,s){
  if(f.entry&&f.entry.frac)out.push(`<b>Reversal pivot</b>: ${f.entry.d>0?"swing low → CALL":"swing high → PUT"} at ${fx(f.entry.frac.price)}; rejection detected on the pivot candle.`);
  else if(f.armed)out.push(`<b>Developing ZigZag pivot</b>: ${f.armed.dir>0?"possible swing low / CALL":"possible swing high / PUT"} at ${fx(f.armed.price)}; it is provisional until confirmation.`);
  out.push(`Fractal (period ${FRACTAL_N}) context: ${f.withFrac?`supporting ${fdesc(f.withFrac)}`:"no recent supporting fractal"}${f.oppFrac?`; opposing ${fdesc(f.oppFrac)}`:""}${f.pendingOppFrac?`; faded ${f.pendingOppFrac.right}/${FRACTAL_N} early warning ${fdesc(f.pendingOppFrac)}`:""}. Confirmed arrows appear 5 candles after the pivot; faded arrows show right-side confirmation progress and can disappear. `);
- out.push(`Signal rule: adaptive ZigZag reversal. A confirmed swing low generates CALL; a confirmed swing high generates PUT. Pivots confirm when price reverses by at least 0.42 ATR (or ${ZZ_DEVIATION} quote points), then classify HH/LH/HL/LL. No fixed right-side candle wait. RSI 9 + Stochastic 14,3,3 create dual-extreme WATCH zones (RSI ≤35 and Stoch K/D ≤25/30 for CALL; RSI ≥65 and Stoch K/D ≥75/70 for PUT). A momentum turn upgrades WATCH to EARLY REVERSAL; price and ZigZag evidence are still required for a confirmed signal.`);
+ out.push(`Signal rule: adaptive ZigZag reversal. A confirmed swing low generates CALL; a confirmed swing high generates PUT. Pivots confirm when price reverses by at least 0.42 ATR (or ${ZZ_DEVIATION} quote points), then classify HH/LH/HL/LL. No fixed right-side candle wait. Completed-candle RSI 9 + Stochastic 14,3,3 create dual-extreme WATCH zones (RSI ≤35 and Stoch K/D ≤25/30 for CALL; RSI ≥65 and Stoch K/D ≥75/70 for PUT). A momentum turn upgrades WATCH to EARLY REVERSAL; price and ZigZag evidence are still required for a confirmed signal.`);
  {const h=f.hold;out.push(`Smart hold: <b>${h.candles} candle${h.candles>1?"s":""} (${durTxt(h.sec)})</b> — momentum ${h.mom}% (${h.m>=0?"+":""}${h.m.toFixed(2)} ATR/candle in the signal direction), ${h.volSrc} ${h.vr.toFixed(2)}× normal${h.volSide<0?" but on the opposite side":""}, exhaustion ${h.exh}%. Score ${h.score}/100 (≥72 → 3 candles, ≥50 → 2, else 1). Hold duration uses momentum, volume/range and exhaustion only — no fractal input.`);}
  const t=f.tq,fail=t.checks.filter(c=>!c.pass);
  out.push(`Straight-line check (last ${t.N} candles): <b class="${t.ok?(t.dir>0?"up2":"dn2"):"wt"}">${t.state}</b> — quality ${t.quality}/100, ${t.checks.length-fail.length}/${t.checks.length} checks passed${fail.length?` (failed: ${fail.map(c=>`${c.n.toLowerCase()} ${c.v}`).join(", ")})`:""}.${t.jumpy?` Jumpy because ${escapeHtml(t.jumpyWhy.join("; "))}.`:""}`);
