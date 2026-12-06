@@ -1,25 +1,26 @@
-// APEXSCAN PRO — FIXED RESILIENT OTC LIVE STREAM RELAY
-// File: netlify/functions/otc-stream.mjs
+// APEXSCAN PRO — resilient single-connection OTC SSE relay
+// Preserves original OTCharts SSE bytes.
+// Does not inject heartbeats into upstream market events.
 
 const SSE_HEADERS = {
   "Content-Type": "text/event-stream; charset=utf-8",
   "Cache-Control": "no-cache, no-store, no-transform",
   "X-Accel-Buffering": "no",
   "X-Content-Type-Options": "nosniff",
-  "Access-Control-Allow-Origin": "*",
-  "Connection": "keep-alive"
+  "Access-Control-Allow-Origin": "*"
 };
 
-const encodeEvent = (name, payload) =>
-  `event: ${name}\ndata: ${JSON.stringify(payload)}\n\n`;
+const event = (name, data) =>
+  `event: ${name}\ndata: ${JSON.stringify(data)}\n\n`;
 
-const sseError = (payload, status = 200) =>
-  new Response(encodeEvent("stream_error", payload), {
+function errorResponse(data, status = 200) {
+  return new Response(event("stream_error", data), {
     status,
     headers: SSE_HEADERS
   });
+}
 
-export default async (request) => {
+export default async function handler(request) {
   if (request.method !== "GET") {
     return new Response("Method not allowed", {
       status: 405,
@@ -33,30 +34,33 @@ export default async (request) => {
   const key = process.env.OTCHARTS_API_KEY;
 
   if (!key) {
-    return sseError({
+    return errorResponse({
       error: "OTCHARTS_API_KEY is missing from Netlify environment variables.",
+      code: "MISSING_API_KEY",
       retryable: false
-    });
+    }, 500);
   }
 
   const incoming = new URL(request.url);
+  const symbol = (
+    incoming.searchParams.get("symbol") || "EURUSD_otc"
+  ).trim();
 
-  const symbol =
-    incoming.searchParams.get("symbol") || "EURUSD_otc";
-
-  const venue =
-    incoming.searchParams.get("venue") || "otc";
+  const venue = (
+    incoming.searchParams.get("venue") || "otc"
+  ).toLowerCase();
 
   if (
     venue !== "otc" ||
     !/^[A-Z0-9#]+_otc$/i.test(symbol)
   ) {
-    return sseError({
+    return errorResponse({
       error: "Invalid OTC stream request.",
+      code: "INVALID_REQUEST",
       symbol,
       venue,
       retryable: false
-    });
+    }, 400);
   }
 
   const upstreamUrl = new URL(
@@ -79,13 +83,14 @@ export default async (request) => {
       },
       signal: request.signal
     });
-  } catch (error) {
-    return sseError({
+  } catch (err) {
+    return errorResponse({
       error: "Could not reach OTCharts stream service.",
-      details: error?.message || "Network request failed",
+      code: "UPSTREAM_FETCH_FAILED",
+      details: err?.message || "Network request failed",
       symbol,
       retryable: true
-    });
+    }, 502);
   }
 
   if (!upstream.ok) {
@@ -96,16 +101,17 @@ export default async (request) => {
     try {
       details = JSON.parse(raw);
     } catch {
-      details = raw.slice(0, 1500);
+      details = raw.slice(0, 1200);
     }
 
     const status = upstream.status;
 
-    return sseError({
+    return errorResponse({
       error:
         details?.error ||
         details?.message ||
         `OTCharts rejected the stream (HTTP ${status}).`,
+      code: "UPSTREAM_HTTP_ERROR",
       status,
       statusText: upstream.statusText,
       details,
@@ -116,125 +122,101 @@ export default async (request) => {
         status === 425 ||
         status === 429 ||
         status >= 500
-    });
+    }, status === 429 ? 429 : 502);
   }
 
   const contentType =
     upstream.headers.get("content-type") || "";
 
-  if (
-    !contentType.toLowerCase().includes("text/event-stream")
-  ) {
+  if (!contentType.toLowerCase().includes("text/event-stream")) {
     const body = await upstream.text().catch(() => "");
 
-    return sseError({
+    return errorResponse({
       error: "OTCharts response was not an event stream.",
+      code: "INVALID_UPSTREAM_CONTENT_TYPE",
       contentType,
-      details: body.slice(0, 1500),
+      details: body.slice(0, 1200),
       symbol,
       retryable: false
-    });
+    }, 502);
   }
 
   if (!upstream.body) {
-    return sseError({
+    return errorResponse({
       error: "OTCharts returned an empty stream body.",
+      code: "EMPTY_UPSTREAM_BODY",
       symbol,
       retryable: true
-    });
+    }, 502);
   }
 
   const reader = upstream.body.getReader();
   const encoder = new TextEncoder();
 
-  let cancelled = false;
-  let heartbeatTimer = null;
+  let stopped = false;
 
-  const stream = new ReadableStream({
+  const body = new ReadableStream({
     async start(controller) {
-
-      // IMPORTANT:
-      // Strings are encoded as UTF-8.
-      // Existing Uint8Array data is forwarded unchanged.
-      // This prevents market events becoming comma-separated numbers.
-
-      const send = (chunk) => {
-        if (cancelled) return false;
+      const write = (chunk) => {
+        if (stopped) return false;
 
         try {
-          const output =
+          controller.enqueue(
             typeof chunk === "string"
               ? encoder.encode(chunk)
-              : chunk;
-
-          controller.enqueue(output);
+              : chunk
+          );
 
           return true;
         } catch {
-          cancelled = true;
+          stopped = true;
           return false;
         }
       };
 
-      send(
-        encodeEvent("connected", {
-          status: "connected",
-          symbol,
-          venue: "otc",
-          time: Date.now()
-        })
-      );
+      write("retry: 3000\n\n");
 
-      // Keep downstream SSE alive during quiet periods.
-      // Heartbeats do not create fake market ticks.
-
-      heartbeatTimer = setInterval(() => {
-        if (!cancelled) {
-          send(": keep-alive\n\n");
-        }
-      }, 15000);
+      write(event("connected", {
+        status: "connected",
+        symbol,
+        venue: "otc",
+        time: Date.now()
+      }));
 
       try {
-        while (!cancelled) {
+        while (!stopped) {
           const { done, value } = await reader.read();
 
           if (done) {
-            send(
-              encodeEvent("upstream_end", {
+            if (!stopped) {
+              write(event("upstream_end", {
                 error: "OTCharts ended the live stream.",
+                code: "UPSTREAM_EOF",
                 symbol,
                 time: Date.now(),
                 retryable: true
-              })
-            );
+              }));
+            }
 
             break;
           }
 
-          // Forward ORIGINAL upstream bytes without re-encoding.
-          if (!send(value)) break;
+          // Forward original upstream bytes unchanged.
+          if (!write(value)) break;
         }
-
-      } catch (error) {
-        send(
-          encodeEvent("stream_error", {
+      } catch (err) {
+        if (!stopped) {
+          write(event("stream_error", {
             error: "OTCharts stream was interrupted.",
-            details:
-              error?.message || "Upstream read failed",
+            code: "UPSTREAM_READ_FAILED",
+            details: err?.message || "Upstream read failed",
             symbol,
             time: Date.now(),
             retryable: true
-          })
-        );
-
-      } finally {
-        cancelled = true;
-
-        if (heartbeatTimer) {
-          clearInterval(heartbeatTimer);
+          }));
         }
-
-        heartbeatTimer = null;
+      } finally {
+        stopped = true;
 
         try {
           await reader.cancel();
@@ -251,13 +233,7 @@ export default async (request) => {
     },
 
     async cancel() {
-      cancelled = true;
-
-      if (heartbeatTimer) {
-        clearInterval(heartbeatTimer);
-      }
-
-      heartbeatTimer = null;
+      stopped = true;
 
       try {
         await reader.cancel();
@@ -265,8 +241,8 @@ export default async (request) => {
     }
   });
 
-  return new Response(stream, {
+  return new Response(body, {
     status: 200,
     headers: SSE_HEADERS
   });
-};
+}
