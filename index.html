@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ApexScan Pro</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ApexScan"><meta name="theme-color" content="#03060f">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Orbitron:wght@800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.0.0/dist/lightweight-charts.standalone.production.js"></script>
 <style>
@@ -204,6 +205,23 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
 .tag2{display:inline-block;font-size:10px;font-weight:900;border-radius:6px;padding:1px 5px;background:#3a2d06;color:#fde68a;margin-left:4px}
 .tag2.c{background:#14243f;color:#a5f3fc}
 @media(prefers-reduced-motion:reduce){.inst.fire{animation:none}}
+/* v5: countdown, strength read, alert banner, Intel Core */
+.icd{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding:8px 12px;border:1px solid rgba(250,204,21,.5);border-radius:12px;background:rgba(250,204,21,.06)}
+.icd span{font-size:12px;font-weight:800;color:#fde68a;letter-spacing:.04em}.icd b{font:800 22px Orbitron,sans-serif;font-variant-numeric:tabular-nums}
+.istr{font-size:12px;color:#c4d0f0;margin-top:6px;font-weight:700}.istr i{font-style:normal;letter-spacing:1px}
+#alertOv{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:60;border-radius:16px;padding:12px 14px;background:#0a1328;border:2px solid var(--warn);box-shadow:0 0 40px rgba(0,0,0,.7);display:flex;align-items:center;gap:12px}
+#alertOv[hidden]{display:none}
+#alertOv.buy{border-color:var(--up);box-shadow:0 0 36px rgba(34,230,107,.55)}#alertOv.sell{border-color:var(--dn);box-shadow:0 0 36px rgba(255,59,78,.55)}
+#alertOv .aol{min-width:0;flex:1}#aoDir{font-size:20px;font-weight:900}#alertOv.buy #aoDir{color:var(--up)}#alertOv.sell #aoDir{color:var(--dn)}
+#aoMeta{font-size:12px;color:var(--mu);margin-top:2px}#aoCd{font:800 24px Orbitron,sans-serif;font-variant-numeric:tabular-nums}
+#aoX{background:none;border:1px solid var(--ln);border-radius:10px;color:#c4d0f0;padding:6px 9px;cursor:pointer}
+.intel{border-color:rgba(34,211,238,.6);box-shadow:0 0 24px rgba(34,211,238,.12)}
+.intelgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ib{border:1px solid rgba(90,120,255,.22);border-radius:10px;padding:9px;background:rgba(4,10,24,.55);min-width:0}
+.ib small{display:block;color:var(--mu);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.ib b{display:block;font-size:14px;font-weight:900;margin-top:3px}.ib span{display:block;font-size:10.5px;color:var(--mu);margin-top:3px;line-height:1.35}
+.cyt{color:var(--cy)}
+#intelCard{order:2}
 </style>
 </head>
 <body>
@@ -213,7 +231,7 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
     <div><b>APEXSCAN <i>PRO</i></b><small>OTC INTELLIGENCE TERMINAL</small></div>
   </div>
   <div class="hr"><span class="pill" id="feedBadge"><span class="dot"></span>OTC FEED: CONNECTING</span><span class="pill" id="clk">UTC --:--:--</span></div>
-  <nav id="nav"><button class="on" data-go="top">⌂ Dashboard</button><button data-go="instCard">⚡ Instant</button><button data-go="jrCard">Journal</button><button data-go="aiCard">AI Engine</button><button data-go="tlCard">Scan History</button><button data-go="pmCard">Pattern Memory</button><button data-go="slCard">Straight-Line</button><button data-go="radarCard">Momentum Radar</button><button data-go="dnaCard">Candle DNA</button><button data-go="plCard">Pattern Library</button><button data-go="fkCard">Fakeout Library</button><button data-go="perfCard">Paper Trade</button></nav>
+  <nav id="nav"><button class="on" data-go="top">⌂ Dashboard</button><button data-go="instCard">⚡ Instant</button><button data-go="intelCard">🧠 Intel</button><button data-go="jrCard">Journal</button><button data-go="aiCard">AI Engine</button><button data-go="tlCard">Scan History</button><button data-go="pmCard">Pattern Memory</button><button data-go="slCard">Straight-Line</button><button data-go="radarCard">Momentum Radar</button><button data-go="dnaCard">Candle DNA</button><button data-go="plCard">Pattern Library</button><button data-go="fkCard">Fakeout Library</button><button data-go="perfCard">Paper Trade</button></nav>
 </header>
 
 <main class="app" id="top">
@@ -267,10 +285,11 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
         <select id="tfT"></select>
         <select id="ctype" aria-label="Chart type"><option value="candles">Candles</option><option value="ha">Heikin Ashi (view)</option></select>
         <span class="timer" id="timer">Candle: 00:00</span>
+        <button class="mini" id="fitBtn" aria-label="Re-center chart on the latest candles">⤢ Fit</button>
         <span class="pill" id="next"><span class="dot"></span>Confirmed Scan: New Completed Bar</span>
       </div>
       <div class="cw"><div id="chart"></div><canvas id="ov"></canvas><div id="fc">FORMING<br>CANDLE<br>(NEW)<br>↓</div></div>
-      <div class="legend"><span><i style="background:rgba(34,211,238,.5)"></i>Scanned 4 candles</span><span><i style="background:var(--dn)"></i>Bearish trap (false breakout / sweep)</span><span><i style="background:var(--up)"></i>Bullish trap (wick trap / reclaim)</span><span><i style="background:#22e66b;height:3px"></i>Magnet path</span><span><i style="background:rgba(255,80,140,.5)"></i>Reaction zone</span><span><i style="background:#c084fc"></i>Candle pattern</span><span><i style="background:#ee3a26;height:3px"></i>Supertrend sell line (red, above price)</span><span><i style="background:#9be04a;height:3px"></i>Supertrend buy line (green, below price)</span><span style="color:#ee3a26">▲ red arrow above candle = SELL fractal (period 5)</span><span style="color:#9be04a">▼ green arrow below candle = BUY fractal (period 5)</span><span>● BUY / SELL = candle crossed the line after a fractal · faded arrow = still forming (x/5)</span><span>Chart overlay: selected chart timeframe. ⚡ INSTANT signals fire the moment the ZigZag turns off a new low/high (mid-candle, like Pocket Option); ⚡ markers show their result ✓/✕. Confirmed signals: ZigZag 9-12-5 swing confirmed by the next closed candle. CALL/PUT arrows sit on the confirming candle with their score; faded “skip” = confirmed but below the confidence bar. Lower panes: RSI (9), Williams %R (14), Aroon (5), Stochastic (14,3,3).</span></div>
+      <div class="legend"><span><i style="background:rgba(34,211,238,.5)"></i>Scanned 4 candles</span><span><i style="background:var(--dn)"></i>Bearish trap (false breakout / sweep)</span><span><i style="background:var(--up)"></i>Bullish trap (wick trap / reclaim)</span><span><i style="background:#22e66b;height:3px"></i>Magnet path</span><span><i style="background:rgba(255,80,140,.5)"></i>Reaction zone</span><span><i style="background:#c084fc"></i>Candle pattern</span><span><i style="background:#ee3a26;height:3px"></i>Supertrend sell line (red, above price)</span><span><i style="background:#9be04a;height:3px"></i>Supertrend buy line (green, below price)</span><span style="color:#ee3a26">▲ red arrow above candle = SELL fractal (period 5)</span><span style="color:#9be04a">▼ green arrow below candle = BUY fractal (period 5)</span><span>● BUY / SELL = candle crossed the line after a fractal · faded arrow = still forming (x/5)</span><span>Chart overlay: selected chart timeframe. ⚡ INSTANT signals fire the moment the ZigZag turns off a new low/high (mid-candle, like Pocket Option); ⚡ markers show their result ✓/✕. Confirmed signals: ZigZag 9-12-5 swing confirmed by the next closed candle. CALL/PUT arrows sit on the confirming candle with their score; faded “skip” = confirmed but below the confidence bar. ⚡ LEVEL BOUNCE signals fire when price reacts at support/resistance and the move into it is weakening — no waiting for a 12-candle swing. Lower panes: RSI (9), Williams %R (14), Aroon (5), Stochastic (14,3,3 SMA · %K blue, %D orange · 80 overbought / 20 oversold).</span></div>
       <div class="btnrow">
         <button class="scanbtn" id="scan4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><path d="M8 8l8 8M16 8l-8 8" opacity=".55"/></svg>SCAN CONFIRMED CANDLES</button>
         <button class="deep" id="deep">◎ OPTIONAL CLAUDE DEEP SCAN</button>
@@ -336,12 +355,28 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
     <section class="card inst" id="instCard" aria-live="polite">
       <h3>⚡ INSTANT TURN SIGNAL <small id="instSub">no confirmation wait</small><button class="sw" id="instSound" aria-pressed="true" aria-label="Sound and vibration on signal"></button></h3>
       <div class="instmain"><div class="idir mu" id="instDir">STARTING…</div><div class="iscore" id="instScore">—</div></div>
-      <div class="fsub" id="instMeta">Fires the moment the ZigZag turns off a new low or high — mid-candle, like the Pocket Option line — when price is at support/resistance or the move is exhausted.</div>
+      <div class="icd"><span id="instCdL">CANDLE CLOSES IN</span><b id="instCd">00:00</b></div>
+      <div class="fsub" id="instMeta">Fires the moment the ZigZag turns, or the moment price bounces off support/resistance while the move into it is weakening — no 12-candle wait.</div>
+      <div class="istr" id="instStr"></div>
       <div class="rm"><span>Turn score</span><div class="rbar c"><i id="instBar"></i></div><b id="instScoreV">—</b></div>
       <div class="rm"><span>AI win probability</span><div class="rbar g"><i id="instAiBar"></i></div><b id="instAiV">—</b></div>
       <ul class="ireasons" id="instWhy"></ul>
       <div class="iactive" id="instActive" hidden></div>
-      <div class="irow">Sensitivity <select id="instSens" aria-label="Instant signal sensitivity"><option value="aggressive">Aggressive · more signals</option><option value="balanced">Balanced</option><option value="strict">Strict · fewer, cleaner</option></select><button class="mini" id="instNotify">🔔 Phone alerts</button></div>
+      <div class="irow">Sensitivity <select id="instSens" aria-label="Instant signal sensitivity"><option value="aggressive">Aggressive · more signals</option><option value="balanced">Balanced</option><option value="strict">Strict · fewer, cleaner</option></select><button class="mini" id="instNotify">🔔 Turn on alerts</button></div>
+      <div class="note" id="alertHint" hidden></div>
+    </section>
+    <section class="card intel" id="intelCard">
+      <h3>🧠 INTEL CORE <small>regime · edge guard · AI honesty</small></h3>
+      <div class="intelgrid">
+        <div class="ib"><small>Market regime</small><b id="igReg">—</b><span id="igRegS">needs 60 candles</span></div>
+        <div class="ib"><small>Stochastic 14,3,3</small><b id="igSto">—</b><span id="igStoS">—</span></div>
+        <div class="ib"><small>Edge guard</small><b id="igEdge">—</b><span id="igEdgeS">—</span></div>
+        <div class="ib"><small>AI honesty check</small><b id="igCal">—</b><span id="igCalS">—</span></div>
+        <div class="ib"><small>Best pair on your record</small><b id="igBest">—</b><span id="igBestS">—</span></div>
+        <div class="ib"><small>Market lean</small><b id="igBias">—</b><span id="igBiasS">—</span></div>
+      </div>
+      <div class="irow"><button class="mini on" id="guardBtn">🛡 Edge guard ON</button></div>
+      <div class="note">Regime changes how strict the instant engine is: in a trend, counter-trend turns need more proof; in a range, level bounces get a boost; in chop or a volatility spike, every bar goes up. Edge guard watches your last 20 results on this pair — if they are under break-even, it raises the bar by 12 points until results recover.</div>
     </section>
     <section class="card sigc" id="sig">
       <h3>SELECTED-TIMEFRAME CONFIRMED SIGNAL</h3>
@@ -457,6 +492,7 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
     </section>
   </div>
 </main>
+<div id="alertOv" hidden role="alert"><div class="aol"><div id="aoDir"></div><div id="aoMeta"></div></div><b id="aoCd"></b><button id="aoX" aria-label="Dismiss alert">✕</button></div>
 
 <script>
 // APEXSCAN PRO OTC Edition — OTCharts candles + live ticks + deterministic confirmed 4-candle engine.
@@ -1155,7 +1191,7 @@ const INST_SENS={
  balanced:{min:56,ai:.53,leg:1.1,label:"Balanced"},
  strict:{min:66,ai:.57,leg:1.5,label:"Strict"}};
 const INST_COOLDOWN=3,INST_LATE_ATR=1.1,INST_MIN_BOUNCE_ATR=.12;
-const FEAT_NAMES=["Bias","At support / resistance","Level touches","Round-number level","RSI 9 extreme","Stochastic extreme","RSI divergence","Rejection wick","Bodies shrinking into extreme","Leg size","Opposite side exhausted","Ticks turning","Turn candle colour","Trend against signal","Higher low / lower high","Bounce already made"];
+const FEAT_NAMES=["Bias","At support / resistance","Level touches","Round-number level","RSI 9 extreme","Stochastic extreme","RSI divergence","Rejection wick","Bodies shrinking into extreme","Leg size","Opposite side exhausted","Ticks turning","Turn candle colour","Trend against signal","Higher low / lower high","Bounce already made","Stochastic cross out of zone","Level bounce (no swing wait)"];
 function emaArr(rows,n=50){return ema(rows.map(r=>r.close),n);}
 function instInd(rows){return{rsi:calcRSI(rows),stoch:calcStochastic(rows),ema:emaArr(rows,50)};}
 function srLevelsFor(rows,e,dir,zz){
@@ -1189,11 +1225,11 @@ function instantCore(rows,n,live,livePrice,I,ctx={}){
  if(touches>=2)add(5,`${touches} levels stacked at this price`);
  if(round)add(4,`round-number level ${fx(Math.round(P/step)*step)}`);
  // Weakness of the move into the extreme
- const rr=[e-1,e].map(j=>I.rsi[j]).filter(Number.isFinite),kk=[e-1,e].map(j=>I.stoch.k[j]).filter(Number.isFinite);
- const rsiX=rr.length?(dir>0?Math.min(...rr):Math.max(...rr)):50,kX=kk.length?(dir>0?Math.min(...kk):Math.max(...kk)):50;
- const rsiExt=clamp(dir>0?(40-rsiX)/20:(rsiX-60)/20,-1,1),stochExt=clamp(dir>0?(30-kX)/20:(kX-70)/20,-1,1);
+ const rr=[e-1,e].map(j=>I.rsi[j]).filter(Number.isFinite);
+ const rsiX=rr.length?(dir>0?Math.min(...rr):Math.max(...rr)):50,st=stochRead(I,n,e,dir),kX=st.kX;
+ const rsiExt=clamp(dir>0?(40-rsiX)/20:(rsiX-60)/20,-1,1),stochExt=st.ext;
  if(rsiExt>0)add(12*rsiExt,`RSI 9 ${rsiX.toFixed(0)} — ${dir>0?"sellers":"buyers"} stretched`);
- if(stochExt>0)add(8*stochExt,`Stochastic ${kX.toFixed(0)} ${dir>0?"oversold":"overbought"}`);
+ stochParts(add,st,dir);
  const prevSame=zz.pivots.filter(p=>p.type===(dir>0?"LOW":"HIGH")).at(-1);
  let div=0,hl=0;
  if(prevSame&&Number.isFinite(I.rsi[e])&&Number.isFinite(I.rsi[prevSame.i])){
@@ -1216,10 +1252,105 @@ function instantCore(rows,n,live,livePrice,I,ctx={}){
  if(late)add(-10,`price already bounced ${bounceA.toFixed(1)}× ATR — late entry`);
  if(ctx.failDirs&&ctx.failDirs.has(dir))add(-10,`the last ${side} on this pair lost — demanding more evidence`);
  const score=clamp(parts.reduce((s,x)=>s+x.pts,0),0,100);
- const feats=[1,srProx,Math.min(touches,3)/3,round,rsiExt,stochExt,div,clamp(wick/.6,0,1),shrink,clamp(legA/5,0,1.5),radarExh,tickTurn,liveCol,trendAgainst,hl,clamp(bounceA,0,1.5)];
- const base={dir,side,e,time:rows[e].time,P,price:livePrice,a,score,parts,feats,legA,bounceA,dev,sr:best?{level:best.v,src:best.src,touches,prox:srProx}:null,rsiX,kX,zz,need:P+dir*dev};
+ const feats=[1,srProx,Math.min(touches,3)/3,round,rsiExt,stochExt,div,clamp(wick/.6,0,1),shrink,clamp(legA/5,0,1.5),radarExh,tickTurn,liveCol,trendAgainst,hl,clamp(bounceA,0,1.5),st.cross,0];
+ const base={mode:"zigzag",st,dir,side,e,time:rows[e].time,P,price:livePrice,a,score,parts,feats,legA,bounceA,dev,sr:best?{level:best.v,src:best.src,touches,prox:srProx}:null,rsiX,kX,zz,need:P+dir*dev};
  if(!turned){const near=legA>=1&&(srProx>=.5||div||(rsiExt>.25&&stochExt>.25));return{...base,state:near?"watch":"track"};}
  return{...base,state:late?"late":"turn"};
+}
+// ---- Stochastic 14,3,3 (SMA) read: over high (≥80) / over low (≤20), and %K crossing %D out of the zone ----
+function stochRead(I,n,e,dir){
+ const K=I.stoch.k,D=I.stoch.d,kk=[e-1,e,n].map(j=>K[j]).filter(Number.isFinite);
+ const kX=kk.length?(dir>0?Math.min(...kk):Math.max(...kk)):50,kN=Number.isFinite(K[n])?K[n]:kX;
+ const ext=clamp(dir>0?(28-kX)/18:(kX-72)/18,-1,1),kP=K[n-1],dN=D[n],dP=D[n-1];
+ const cross=[kN,kP,dN,dP].every(Number.isFinite)&&(dir>0?(kN>dN&&kP<=dP&&Math.min(kP,kX)<=30):(kN<dN&&kP>=dP&&Math.max(kP,kX)>=70))?1:0;
+ return{kX,kN,ext,cross,wrong:dir>0?kN>=80:kN<=20};
+}
+function stochParts(add,st,dir){
+ if(st.ext>0)add(14*st.ext,`Stochastic 14,3,3 at ${st.kX.toFixed(0)} — ${dir>0?(st.kX<=20?"over low (below 20)":"near over low"):(st.kX>=80?"over high (above 80)":"near over high")}`);
+ if(st.cross)add(10,`Stochastic %K crossed ${dir>0?"up":"down"} through %D out of the ${dir>0?"oversold":"overbought"} zone`);
+ if(st.wrong)add(-15,`Stochastic ${st.kN.toFixed(0)} is ${dir>0?"over high":"over low"} — a ${dir>0?"CALL":"PUT"} here is chasing`);
+}
+// ================= LEVEL BOUNCE ENGINE (no 12-candle wait) =================
+// Watches support/resistance live. When price makes a short-term low/high (5 candles, not 12) AT a mapped level,
+// it reads whether the move INTO the level is weakening (shrinking bodies, growing wicks, contracting ranges,
+// closes pulling off the extreme, RSI divergence) and whether the bounce side is BUILDING (candle colour, live
+// ticks, acceleration, radar exhaustion), plus the Stochastic zone. It fires the moment price turns off the level.
+const LV_LOOK=5,LV_NEAR=.45;
+function levelCore(rows,n,live,livePrice,I,ctx={}){
+ const ce=live?n-1:n;if(ce<45)return{state:"none",mode:"level",why:"collecting candles to map support/resistance"};
+ const zz=ctx.zz||calcZigZag(rows,ce),a=atrAt(rows,Math.max(1,ce)),dev=Math.max(zz.devAbs||0,a*INST_MIN_BOUNCE_ATR),cands=[];
+ for(const dir of [1,-1]){
+  let e=-1,P=dir>0?Infinity:-Infinity;
+  for(let j=Math.max(0,n-LV_LOOK+1);j<=n;j++){const v=dir>0?rows[j].low:rows[j].high;if(dir>0?v<=P:v>=P){P=v;e=j;}}
+  if(e<LV_LOOK+2)continue;
+  let local=true;for(let j=e-LV_LOOK;j<e;j++){if(dir>0?rows[j].low<P:rows[j].high>P){local=false;break;}}
+  if(!local)continue;
+  let L=null;srLevelsFor(rows,e,dir,zz).forEach(x=>{const d=Math.abs(x.v-P)/a,sc=(1-d/LV_NEAR)*x.w;if(d<=LV_NEAR&&(!L||sc>L.sc))L={...x,d,sc};});
+  if(L)cands.push({dir,e,P,L});
+ }
+ if(!cands.length){
+  const near=d=>srLevelsFor(rows,n,d,zz).map(x=>x.v).filter(v=>d>0?v<livePrice:v>livePrice).sort((x,y)=>d>0?y-x:x-y)[0];
+  const s=near(1),r=near(-1),txt=[];
+  if(Number.isFinite(s))txt.push(`support ${fx(s)} (${((livePrice-s)/a).toFixed(1)} ATR below)`);
+  if(Number.isFinite(r))txt.push(`resistance ${fx(r)} (${((r-livePrice)/a).toFixed(1)} ATR above)`);
+  return{state:"none",mode:"level",zz,levels:{s,r},why:txt.length?`price is between levels — ${txt.join(" · ")}`:"no support/resistance mapped yet"};
+ }
+ cands.sort((x,y)=>y.e-x.e||y.L.sc-x.L.sc);
+ const{dir,e,P,L}=cands[0],side=dir>0?"CALL":"PUT",lvName=dir>0?"support":"resistance",mover=dir>0?"sellers":"buyers",turner=dir>0?"buyers":"sellers";
+ const parts=[],add=(pts,txt)=>{if(pts)parts.push({pts:Math.round(pts),txt});};
+ add(20,`price reacting at ${lvName} ${fx(L.v)} (${L.src})`);
+ add(16*clamp(L.sc,0,1),`${dir>0?"low":"high"} ${fx(P)} is ${L.d.toFixed(2)} ATR from the level`);
+ const touches=srLevelsFor(rows,e,dir,zz).filter(x=>Math.abs(x.v-P)<=.35*a).length;
+ if(touches>=2)add(6,`${touches} levels stacked at this price`);
+ const step=Math.pow(10,Math.ceil(Math.log10(Math.max(a*3,1e-12)))),round=Math.abs(P-Math.round(P/step)*step)/a<=.2?1:0;
+ if(round)add(4,`round-number level ${fx(Math.round(P/step)*step)}`);
+ const rr=[e-1,e].map(j=>I.rsi[j]).filter(Number.isFinite),rsiX=rr.length?(dir>0?Math.min(...rr):Math.max(...rr)):50,rsiExt=clamp(dir>0?(40-rsiX)/20:(rsiX-60)/20,-1,1);
+ if(rsiExt>0)add(8*rsiExt,`RSI 9 ${rsiX.toFixed(0)} — ${mover} stretched`);
+ const st=stochRead(I,n,e,dir);stochParts(add,st,dir);
+ // 1) Is the move INTO the level weakening?
+ const j1=Math.min(e,ce),w=[rows[j1-2],rows[j1-1],rows[j1]],Dn=w.map(dna),weak=[];
+ const bodyIn=Dn.map(d=>d.dir===-dir?d.body:0);if(bodyIn[0]>.3&&bodyIn[2]<bodyIn[0]*.6)weak.push(`${mover}' candle bodies shrinking into ${lvName}`);
+ const tail=Dn.map(d=>dir>0?d.lower:d.upper);if(tail[2]>=.3&&tail[2]>tail[0]+.1)weak.push(`${dir>0?"lower":"upper"} wicks growing — ${turner} absorbing at the level`);
+ const rg=w.map(x=>x.high-x.low);if(rg[0]>0&&rg[2]<rg[0]*.65)weak.push("candle ranges contracting into the level");
+ const loc=Dn.map(d=>dir>0?d.closeLoc:1-d.closeLoc);if(loc[2]>loc[0]+.2)weak.push(`closes pulling away from the ${dir>0?"lows":"highs"}`);
+ const prevSame=zz.pivots.filter(p=>p.type===(dir>0?"LOW":"HIGH")).at(-1);
+ if(prevSame&&prevSame.i<e-1&&Number.isFinite(I.rsi[e])&&Number.isFinite(I.rsi[prevSame.i])&&(dir>0?(P<=prevSame.price+.2*a&&I.rsi[e]>I.rsi[prevSame.i]+3):(P>=prevSame.price-.2*a&&I.rsi[e]<I.rsi[prevSame.i]-3)))weak.push("RSI divergence — this push is weaker than the last one");
+ weak.slice(0,4).forEach(t=>add(5,t));
+ // 2) Is the bounce side BUILDING strength?
+ const tc=rows[n],tcd=dna(tc),liveCol=Math.sign((tc.close-tc.open)*dir),R=ctx.radar;
+ const radarExh=R&&R.ready&&R.trend===-dir?R.exh/100:0,tickTurn=R&&R.ready&&R.tickBuy!=null?clamp((dir>0?R.tickBuy-.5:.5-R.tickBuy)*2,-1,1):0,accTurn=R&&R.ready?clamp(dir*R.acc,-1,1):0,build=[];
+ if(liveCol>0&&tcd.body>.3)build.push(`current candle printing ${dir>0?"green":"red"} off the level`);
+ if(tickTurn>.2)build.push(`live ticks turning ${dir>0?"up":"down"}`);
+ if(accTurn>.15)build.push(`price speed accelerating ${dir>0?"up":"down"}`);
+ if(radarExh>=.5)build.push(`momentum radar: ${mover} exhausted (${Math.round(radarExh*100)}%)`);
+ build.forEach(t=>add(5,t));
+ if(liveCol<0&&tcd.body>.3)add(-6,`current candle still ${dir>0?"red":"green"} — ${mover} not done yet`);
+ const ec=rows[e],rng=Math.max(ec.high-ec.low,1e-12),wick=(dir>0?Math.min(ec.open,ec.close)-ec.low:ec.high-Math.max(ec.open,ec.close))/rng;
+ if(wick>=.4&&rng>=.3*a)add(8*Math.min(1,wick/.6),`rejection wick at the level (${Math.round(wick*100)}% of range)`);
+ let ext=P;for(let j=Math.max(0,e-15);j<e;j++)ext=dir>0?Math.max(ext,rows[j].high):Math.min(ext,rows[j].low);
+ const legA=dir*(ext-P)/a;
+ if(legA<.8)add(-8,`small move into the level (${legA.toFixed(1)}× ATR)`);else if(legA>=2.5)add(5,`strong push into the level (${legA.toFixed(1)}× ATR) — room to snap back`);
+ const sl=Number.isFinite(I.ema[ce])&&Number.isFinite(I.ema[ce-10])?(I.ema[ce]-I.ema[ce-10])/(10*a):0,trendAgainst=clamp(-dir*sl/.15,-1,1);
+ if(trendAgainst>.5)add(-10,`bigger trend still pushing ${dir>0?"down":"up"} (EMA 50) — the level may break`);else if(trendAgainst<-.3)add(4,`bounce goes with the bigger trend (EMA 50)`);
+ const bounceA=dir*(livePrice-P)/a,turned=dir*(livePrice-P)>=dev,late=bounceA>INST_LATE_ATR;
+ if(late)add(-10,`price already bounced ${bounceA.toFixed(1)}× ATR — late entry`);
+ if(ctx.failDirs&&ctx.failDirs.has(dir))add(-10,`the last ${side} on this pair lost — demanding more evidence`);
+ const score=clamp(parts.reduce((s,x)=>s+x.pts,0),0,100);
+ const feats=[1,clamp(L.sc,0,1),Math.min(touches,3)/3,round,rsiExt,st.ext,0,clamp(wick/.6,0,1),weak.length>=2?1:0,clamp(legA/5,0,1.5),radarExh,tickTurn,liveCol,trendAgainst,0,clamp(bounceA,0,1.5),st.cross,1];
+ const base={mode:"level",dir,side,e,time:rows[e].time,P,price:livePrice,a,score,parts,feats,legA,bounceA,dev,sr:{level:L.v,src:L.src,touches,prox:L.sc},rsiX,kX:st.kX,st,weak,build,zz,need:P+dir*dev};
+ if(!turned){const ready=weak.length>=1||st.ext>.2||st.cross;return{...base,state:ready&&score>=35?"watch":"track",why:`testing ${lvName} ${fx(L.v)} — ${weak.length?weak[0]:`waiting for ${mover} to weaken`}`};}
+ return{...base,state:late?"late":"turn"};
+}
+// ---- Market regime (Intel Core): trend / range / chop / volatility spike ----
+function marketRegime(rows,k){
+ if(k<60)return{ready:false};
+ const N=20,a=atrAt(rows,k),net=rows[k].close-rows[k-N].close;let path=0;for(let i=k-N+1;i<=k;i++)path+=Math.abs(rows[i].close-rows[i-1].close);
+ const er=path>0?Math.abs(net)/path:0,atrS=atrAt(rows,k,5),atrL=atrAt(rows,k,50),vr=atrL>0?atrS/atrL:1,slope=net/(N*a);
+ if(vr>=1.8)return{ready:true,er,vr,slope,dir:0,name:"VOLATILITY SPIKE",cls:"cy",tip:"bars raised — wait for calm",adj:{level:-8,zigzag:-8,counter:0}};
+ if(er>=.38&&Math.abs(slope)>=.08){const dir=Math.sign(net);return{ready:true,er,vr,slope,dir,name:dir>0?"TRENDING UP":"TRENDING DOWN",cls:dir>0?"up":"dn",tip:"counter-trend turns need more proof",adj:{level:0,zigzag:0,counter:-10}};}
+ if(er<=.18)return vr<.75?{ready:true,er,vr,slope,dir:0,name:"DEAD / COMPRESSED",cls:"wt",tip:"tiny moves — signals tightened",adj:{level:-4,zigzag:-6,counter:0}}
+  :{ready:true,er,vr,slope,dir:0,name:"CHOPPY",cls:"wt",tip:"whipsaw risk — signals tightened",adj:{level:-6,zigzag:-6,counter:0}};
+ return{ready:true,er,vr,slope,dir:0,name:"RANGING",cls:"cy",tip:"level bounces favoured",adj:{level:6,zigzag:3,counter:0}};
 }
 // ---- AI learning engine: logistic regression, trained on replayed history + your live results ----
 const sigm=z=>1/(1+Math.exp(-clamp(z,-30,30)));
@@ -1258,7 +1389,7 @@ applyChartTz();
 const cs=chart.addSeries(LW.CandlestickSeries,{upColor:"#22e66b",downColor:"#ff3b4e",borderVisible:false,wickUpColor:"#22e66b",wickDownColor:"#ff3b4e",
  autoscaleInfoProvider:orig=>{const r=orig();const lv=fcLevels();if(!r||!r.priceRange||!lv.length)return r;r.priceRange.minValue=Math.min(r.priceRange.minValue,...lv);r.priceRange.maxValue=Math.max(r.priceRange.maxValue,...lv);return r;}});
 const ln=(c,p,w=1)=>chart.addSeries(LW.LineSeries,{color:c,lineWidth:w,priceLineVisible:false,lastValueVisible:false},p);
-const superUpS=ln("#9be04a",0,2),superDnS=ln("#ee3a26",0,2),zigzagS=ln("#ff765e",0,2),rsiS=ln("#ffffff",1,2),wrS=ln("#c084fc",2,2),aroonUpS=ln("#22e66b",3,2),aroonDownS=ln("#ff3b4e",3,2),stochKS=ln("#38bdf8",4,1);
+const superUpS=ln("#9be04a",0,2),superDnS=ln("#ee3a26",0,2),zigzagS=ln("#ff765e",0,2),rsiS=ln("#ffffff",1,2),wrS=ln("#c084fc",2,2),aroonUpS=ln("#22e66b",3,2),aroonDownS=ln("#ff3b4e",3,2),stochKS=ln("#38bdf8",4,1),stochDS=ln("#f59e0b",4,1);
 superUpS.applyOptions({lastValueVisible:true,title:"Supertrend ▲",crosshairMarkerVisible:false});
 superDnS.applyOptions({lastValueVisible:true,title:"Supertrend ▼",crosshairMarkerVisible:false});
 rsiS.applyOptions({lastValueVisible:true,title:"RSI 9",priceFormat:{type:"price",precision:0,minMove:1}});
@@ -1269,7 +1400,7 @@ aroonDownS.applyOptions({lastValueVisible:true,title:"Aroon Down · Period 5",pr
 const guide=(s,p)=>s.createPriceLine({price:p,color:"#3a4a75",lineWidth:1,lineStyle:2,axisLabelVisible:true,title:""});
 const level=(series,price,color,width)=>series.createPriceLine({price,color,lineWidth:width,lineStyle:0,axisLabelVisible:true,title:String(price)});
 level(rsiS,75,"#ff3b30",4);level(rsiS,50,"#ffd84a",4);level(rsiS,1,"#7fffd4",4);[-20,-80].forEach(p=>guide(wrS,p));
-level(stochKS,95,"#ff3b30",4);level(stochKS,1,"#7fffd4",4);
+level(stochKS,80,"#ff3b30",2);level(stochKS,20,"#7fffd4",2);stochDS.applyOptions({title:"%D"});
 [0,100].forEach(p=>{aroonUpS.createPriceLine({price:p,color:"#3a4a75",lineWidth:1,lineStyle:2,axisLabelVisible:true,title:""});});
 try{const panes=chart.panes();[1,2,3,4].forEach(i=>panes[i]?.setHeight(i===4?72:62));}catch(e){}
 function fcLevels(){if(!FC||FC.pair!==pair||FC.tf!==tf)return[];const v=[];if(FC.magnet)v.push(FC.magnet.target);if(FC.zone)v.push(FC.zone.lo,FC.zone.hi);if(FC.zones)v.push(FC.zones.up.hi,FC.zones.dn.lo);return v.filter(Number.isFinite);}
@@ -1285,7 +1416,7 @@ function paint(full){if(!candles.length)return ind;const I=calc(candles),T=candl
   // Like Pocket Option: the live leg snaps to the forming candle the moment it makes a new extreme.
   const lc=candles.at(-1);if(pd&&lc.time+tf>nowS()&&lc.time>pd.time&&(pd.dir>0?lc.low<pd.price:lc.high>pd.price)){if(zp.length&&zp.at(-1).time===pd.time)zp.pop();zp.push({time:lc.time,value:pd.dir>0?lc.low:lc.high});}
   zigzagS.setData(zp);}
- const sets=[[superUpS,upPts],[superDnS,dnPts],[rsiS,pts(I.rsi)],[wrS,pts(I.wr)],[aroonUpS,pts(I.aroon.up)],[aroonDownS,pts(I.aroon.down)],[stochKS,pts(I.stoch.k)]];
+ const sets=[[superUpS,upPts],[superDnS,dnPts],[rsiS,pts(I.rsi)],[wrS,pts(I.wr)],[aroonUpS,pts(I.aroon.up)],[aroonDownS,pts(I.aroon.down)],[stochKS,pts(I.stoch.k)],[stochDS,pts(I.stoch.d)]];
  sets.forEach(([series,data])=>{if(full)series.setData(data);else if(data.length)series.update(data[data.length-1]);});
  {const lastDir=I.supertrend.direction.at(-1);superUpS.applyOptions({lastValueVisible:lastDir>0});superDnS.applyOptions({lastValueVisible:lastDir<0});}
  paintFractals();return I;
@@ -1341,7 +1472,7 @@ function memMerge(p,rows){const base=memBase[p]||loadMem(p),m=new Map(base.map(c
 function aggregateCandles(src,seconds,base=baseRes){if(seconds<=base)return src.slice();const out=[];for(const c of src){const bucket=Math.floor(c.time/seconds)*seconds,last=out[out.length-1];if(!last||last.time!==bucket)out.push({time:bucket,open:c.open,high:c.high,low:c.low,close:c.close});else{last.high=Math.max(last.high,c.high);last.low=Math.min(last.low,c.low);last.close=c.close;}}return out;}
 function getSignalRows(){return aggregateCandles(memRows,tf,baseRes);}
 function contiguousTail(rows,step,max){let i=rows.length-1;while(i>0&&rows.length-i<max&&rows[i].time-rows[i-1].time<=step*3)i--;return rows.slice(i);}
-function renderCandles(){if(!candles.length)return;const dg=digits();cs.applyOptions({priceFormat:{type:"price",precision:dg,minMove:10**-dg}});const ts=chart.timeScale();let vr=null;try{vr=needFit?null:ts.getVisibleLogicalRange();}catch(e){}cs.setData(chartType==="ha"?heikinAshi(candles):candles);ind=paint(true);try{if(needFit){const n=candles.length,span=$("chart").clientWidth<600?20:55;ts.setVisibleLogicalRange({from:n-span,to:n+10});needFit=false;}else if(vr)ts.setVisibleLogicalRange(vr);}catch(e){}}
+function renderCandles(){if(!candles.length)return;const dg=digits();cs.applyOptions({priceFormat:{type:"price",precision:dg,minMove:10**-dg}});const ts=chart.timeScale();let vr=null;try{vr=needFit?null:ts.getVisibleLogicalRange();}catch(e){}cs.setData(chartType==="ha"?heikinAshi(candles):candles);ind=paint(true);try{if(needFit){cs.priceScale().applyOptions({autoScale:true});const n=candles.length,span=$("chart").clientWidth<600?20:55;ts.setVisibleLogicalRange({from:n-span,to:n+10});needFit=false;}else if(vr)ts.setVisibleLogicalRange(vr);}catch(e){}}
 // Heikin Ashi is a VIEW only. The engine always reads real OHLC candles.
 function heikinAshi(rows){const out=[];let po=null,pc=null;for(const c of rows){const hc=(c.open+c.high+c.low+c.close)/4,ho=po==null?(c.open+c.close)/2:(po+pc)/2;out.push({time:c.time,open:ho,high:Math.max(c.high,ho,hc),low:Math.min(c.low,ho,hc),close:hc});po=ho;pc=hc;}return out;}
 function spacingOf(rows){if(rows.length<3)return 0;const d=[];for(let i=1;i<rows.length;i++)d.push(rows[i].time-rows[i-1].time);d.sort((a,b)=>a-b);return d[Math.floor(d.length/2)];}
@@ -1556,6 +1687,12 @@ let earlyOscCache=null;
 const INST={sens:"balanced",sound:true,lastBar:{"1":-99,"-1":-99},last:null,fireUntil:0,lastFiredId:null};
 try{const p=JSON.parse(localStorage.getItem("apex_inst")||"{}");if(INST_SENS[p.sens])INST.sens=p.sens;if(p.sound===false)INST.sound=false;}catch(e){}
 function saveInstPrefs(){try{localStorage.setItem("apex_inst",JSON.stringify({sens:INST.sens,sound:INST.sound}));}catch(e){}}
+const INTEL={guard:true};let REGIME=null;
+try{const p=JSON.parse(localStorage.getItem("apex_intel")||"{}");if(p.guard===false)INTEL.guard=false;}catch(e){}
+// Edge guard: last 20 finished signals on this pair/timeframe below break-even → raise the bar.
+function edgeGuard(){const be=1/(1+PAYOUT),rec=JOURNAL.filter(j=>j.pair===pair&&j.tf===tf&&(j.res==="Win"||j.res==="Loss")).slice(0,20),n=rec.length,w=rec.filter(j=>j.res==="Win").length,p=n?w/n:null,losing=n>=10&&p<be;return{n,w,p,be,losing,active:INTEL.guard&&losing};}
+const instKey=r=>`${pair}|${tf}|${r.time}|${r.dir}${r.mode==="level"?"|L":""}`;
+const ACTIVE_STATES=["turn","late","watch"];
 function earlyReset(){earlyLockedStamp=0;earlyCandidate=null;earlyHistory=[];signalLatch=null;earlyOscCache=null;INST.last=null;INST.lastBar={"1":-99,"-1":-99};AI.replay=[];AI.key=null;AI.replayN=0;AI.ready=false;AI.w=null;AI.n=0;AI.rule=AI.filt=AI.ruleAll=null;AI.acc=null;AI.helps=null;
  $('earlyDir').textContent='WAIT · SCANNING ZIGZAG';$('earlyDir').className='edir wait';$('earlyMeta').textContent='Instant engine follows the live ZigZag leg and fires the moment it turns.';$('earlyConf').textContent='INSTANT ENGINE';
  $("instDir").textContent="STARTING…";$("instDir").className="idir mu";$("instScore").textContent="—";$("instScore").className="iscore";$("instWhy").innerHTML="";}
@@ -1567,41 +1704,59 @@ function runInstant(){
  const rows=all.slice(-400),now=nowS(),forming=rows.at(-1).time+tf>now,n=rows.length-1;
  const ik=`${pair}|${tf}|${rows.at(-1).time}|${rows.at(-1).close}`;
  if(!earlyOscCache||earlyOscCache.key!==ik)earlyOscCache={key:ik,I:instInd(rows)};
+ earlyOscCache.rows=rows;
+ const I=earlyOscCache.I,price=rows.at(-1).close;
  const failDirs=new Set();JOURNAL.slice(0,6).forEach(j=>{if(j.pair===pair&&j.tf===tf&&j.res==="Loss"&&now-j.exp<tf*6)failDirs.add(j.dir);});
- const r=instantCore(rows,n,forming,rows.at(-1).close,earlyOscCache.I,{radar:RADAR,failDirs});
+ const ctx={radar:RADAR,failDirs};
+ REGIME=marketRegime(rows,forming?n-1:n);
+ // 1) ZigZag turn off a fresh 12-candle swing. 2) If none is live, the level-bounce engine watches S/R right now.
+ let r=instantCore(rows,n,forming,price,I,ctx);
+ if(!ACTIVE_STATES.includes(r.state))r=levelCore(rows,n,forming,price,I,{...ctx,zz:r.zz});
  const S=INST_SENS[INST.sens],bar=Math.floor(now/tf);
+ // Intel: regime-adaptive scoring
+ if(r.dir&&r.parts&&Number.isFinite(r.score)&&REGIME&&REGIME.ready){
+  let adj=r.mode==="level"?REGIME.adj.level:REGIME.adj.zigzag,txt=`${REGIME.name.toLowerCase()} market`;
+  if(REGIME.dir&&r.dir===-REGIME.dir){adj+=REGIME.adj.counter;txt+=` — this ${r.side} fights the trend`;}
+  else if(REGIME.dir&&r.dir===REGIME.dir){adj+=4;txt+=` — this ${r.side} goes with the trend`;}
+  if(adj){r.parts.push({pts:adj,txt:`Intel regime: ${txt}`});r.score=clamp(r.score+adj,0,100);}
+ }
+ const G=edgeGuard();r.guard=G.active;
+ const minBar=S.min+(r.mode==="level"?4:0)+(G.active?12:0),legNeed=r.mode==="level"?S.leg*.6:S.leg;r.bar=minBar;
  r.ai=AI.ready&&r.feats?aiPredict(r.feats):null;
  r.aiGate=AI.ready&&AI.helps!==false;
- if(r.state==="late"){const done=JOURNAL.find(j=>j.key===`${pair}|${tf}|${r.time}|${r.dir}`);if(done){r.state="fired";r.entry=done;}}
+ if(r.state==="late"){const done=JOURNAL.find(j=>j.key===instKey(r));if(done){r.state="fired";r.entry=done;}}
  if(r.state==="turn"){
-  const key=`${pair}|${tf}|${r.time}|${r.dir}`,done=JOURNAL.find(j=>j.key===key);
+  const key=instKey(r),done=JOURNAL.find(j=>j.key===key);
   r.key=key;
-  const scoreOk=r.score>=S.min,legOk=r.legA>=S.leg,aiOk=!r.aiGate||r.ai>=S.ai,aiBoost=r.aiGate&&r.ai>=S.ai+.08&&r.score>=S.min-10&&legOk;
+  const scoreOk=r.score>=minBar,legOk=r.legA>=legNeed,aiOk=!r.aiGate||r.ai>=S.ai,aiBoost=r.aiGate&&r.ai>=S.ai+.08&&r.score>=minBar-10&&legOk;
   const cool=bar-INST.lastBar[r.dir]<INST_COOLDOWN;
   if(done){r.state="fired";r.entry=done;}
   else if(cool){r.state="skip";r.skipWhy=`cooldown — a ${r.side} fired ${bar-INST.lastBar[r.dir]} candle(s) ago`;}
   else if(((scoreOk&&legOk&&aiOk)||aiBoost)){
-   const e=openSignal({src:"instant",dir:r.dir,price:r.price,score:r.score,aiP:r.ai,feats:r.feats,key,why:r.parts.filter(p=>p.pts>0).slice(1,4).map(p=>p.txt).join("; ")});
+   const e=openSignal({src:"instant",mode:r.mode,dir:r.dir,price:r.price,score:r.score,aiP:r.ai,feats:r.feats,key,why:r.parts.filter(p=>p.pts>0).slice(1,4).map(p=>p.txt).join("; ")});
    if(e){INST.lastBar[r.dir]=bar;r.state="fired";r.entry=e;r.fresh=true;}
-  }else r.skipWhy=!legOk?`leg only ${r.legA.toFixed(1)}× ATR (needs ${S.leg})`:!scoreOk?`score ${r.score} below the ${S.min} bar`:`AI gives it only ${Math.round(r.ai*100)}% (needs ${Math.round(S.ai*100)}%)`,r.state=r.state==="turn"?"skip":r.state;
+  }else r.skipWhy=!legOk?`move into it only ${r.legA.toFixed(1)}× ATR (needs ${legNeed.toFixed(1)})`:!scoreOk?`score ${r.score} below the ${minBar} bar${G.active?" (edge guard +12)":""}`:`AI gives it only ${Math.round(r.ai*100)}% (needs ${Math.round(S.ai*100)}%)`,r.state=r.state==="turn"?"skip":r.state;
  }
  INST.last=r;renderInstant(r);
 }
 function renderInstant(r){
- const D=$("instDir"),Sc=$("instScore"),why=$("instWhy"),card=$("instCard"),S=INST_SENS[INST.sens];
+ const D=$("instDir"),Sc=$("instScore"),why=$("instWhy"),card=$("instCard"),S=INST_SENS[INST.sens],lvl=r.mode==="level";
  const cls=r.dir>0?"buy":r.dir<0?"sell":"";let head="SCANNING",dcls="mu",meta="";
- if(r.state==="none"||!r.dir){head="SCANNING · NO SWING YET";meta=r.why?`Waiting: ${r.why}.`:"Following the live ZigZag.";}
- else if(r.state==="track"){head=`FOLLOWING ${r.dir>0?"DROP":"RALLY"}`;meta=r.why?`${r.why}.`:`Tracking the new swing ${r.dir>0?"low":"high"} ${fx(r.P)} — no support/weakness there yet.`;}
- else if(r.state==="watch"){head=`⚠ GET READY · ${r.side}`;dcls="wait";meta=`New swing ${r.dir>0?"low":"high"} ${fx(r.P)} is at a ${r.sr?(r.dir>0?"support":"resistance"):"weak point"}. Signal fires the moment price turns ${r.dir>0?"up":"down"} through ${fx(r.need)}.`;}
+ const lvTxt=r.sr?`${r.dir>0?"support":"resistance"} ${fx(r.sr.level)}`:"";
+ if(r.state==="none"||!r.dir){head=lvl?"WATCHING S/R LEVELS":"SCANNING · NO SWING YET";meta=r.why?`${r.why[0].toUpperCase()+r.why.slice(1)}.`:"Following the live ZigZag and support/resistance.";}
+ else if(r.state==="track"){head=lvl?`TESTING ${r.dir>0?"SUPPORT":"RESISTANCE"}`:`FOLLOWING ${r.dir>0?"DROP":"RALLY"}`;meta=r.why?`${r.why[0].toUpperCase()+r.why.slice(1)}.`:`Tracking ${fx(r.P)}.`;}
+ else if(r.state==="watch"){head=`⚠ GET READY · ${r.side}`;dcls="wait";meta=lvl?`Price is reacting at ${lvTxt}${r.weak&&r.weak.length?` — ${r.weak[0]}`:""}. Fires the moment price turns ${r.dir>0?"up":"down"} through ${fx(r.need)}.`:`New swing ${r.dir>0?"low":"high"} ${fx(r.P)} is at a ${r.sr?(r.dir>0?"support":"resistance"):"weak point"}. Signal fires the moment price turns ${r.dir>0?"up":"down"} through ${fx(r.need)}.`;}
  else if(r.state==="late"){head=`TURN MISSED · TOO LATE`;dcls="wait";meta=`Price already moved ${r.bounceA.toFixed(1)}× ATR off ${fx(r.P)}. Chasing now is a bad entry.`;}
- else if(r.state==="skip"){head=`TURN · SKIPPED`;dcls="wait";meta=`ZigZag turned at ${fx(r.P)} but ${r.skipWhy}.`;}
+ else if(r.state==="skip"){head=lvl?`LEVEL BOUNCE · SKIPPED`:`TURN · SKIPPED`;dcls="wait";meta=`${lvl?`Bounce off ${lvTxt}`:`ZigZag turned at ${fx(r.P)}`} but ${r.skipWhy}.`;}
  else if(r.state==="fired"){const e=r.entry,left=Math.max(0,Math.round(e.exp-nowS()));
-  head=e.res==="Pending"?`⚡ ${r.side} NOW`:`${r.side} ${e.res.toUpperCase()}`;dcls=cls;
-  meta=e.res==="Pending"?`Entered ${fx(e.entry)} the moment the ZigZag turned at ${fx(r.P)} · ${left}s left`:`Closed ${fx(e.exit)} vs entry ${fx(e.entry)}`;}
+  head=e.res==="Pending"?`⚡ ${r.side} NOW${lvl?" · LEVEL BOUNCE":""}`:`${r.side} ${e.res.toUpperCase()}`;dcls=cls;
+  meta=e.res==="Pending"?`Entered ${fx(e.entry)} as price ${lvl?`bounced off ${lvTxt}`:`turned at ${fx(r.P)}`} · expires at ${e.next?"the next ":""}candle close ${tzClock(e.exp)} (${fmtLeft(left)})`:`Closed ${fx(e.exit)} vs entry ${fx(e.entry)}`;}
  D.textContent=head;D.className="idir "+dcls;
  Sc.textContent=Number.isFinite(r.score)?r.score:"—";Sc.className="iscore "+(r.state==="fired"?cls:"");
  $("instMeta").textContent=meta;
- $("instBar").style.width=(r.score||0)+"%";$("instScoreV").textContent=Number.isFinite(r.score)?`${r.score} / bar ${S.min}`:"—";
+ const dots=(k,m)=>"●".repeat(Math.min(k,m))+"○".repeat(Math.max(0,m-k));
+ $("instStr").innerHTML=lvl&&r.dir&&r.weak?`${r.dir>0?"Sellers":"Buyers"} weakening <i class="wt">${dots(r.weak.length,4)}</i> · ${r.dir>0?"Buyers":"Sellers"} building <i class="${r.dir>0?"up2":"dn2"}">${dots(r.build.length,4)}</i> · Stoch ${Number.isFinite(r.st?.kN)?r.st.kN.toFixed(0):"—"}`:(r.st&&r.dir?`Stochastic ${r.st.kN.toFixed(0)} ${r.st.kN>=80?"· over high":r.st.kN<=20?"· over low":"· neutral"}`:"");
+ $("instBar").style.width=(r.score||0)+"%";$("instScoreV").textContent=Number.isFinite(r.score)?`${r.score} / bar ${r.bar??S.min}${r.guard?" 🛡":""}`:"—";
  $("instAiBar").style.width=(r.ai!=null?r.ai*100:0)+"%";
  $("instAiV").textContent=r.ai!=null?`${Math.round(r.ai*100)}%${r.aiGate?"":" · advisory"}`:AI.ready?"—":`learning ${AI.n}/40`;
  why.innerHTML=(r.parts||[]).slice(1).sort((a,b)=>Math.abs(b.pts)-Math.abs(a.pts)).slice(0,6).map(p=>`<li class="${p.pts<0?"neg":""}">${p.pts>0?"+":""}${p.pts} ${escapeHtml(p.txt)}</li>`).join("");
@@ -1626,12 +1781,15 @@ let JOURNAL=(()=>{try{const a=JSON.parse(localStorage.getItem(JR_KEY)||"[]");ret
 function saveJournal(){try{localStorage.setItem(JR_KEY,JSON.stringify(JOURNAL.slice(0,1500)));}catch(e){}}
 function openSignal(o){
  if(!o.key||JOURNAL.some(j=>j.key===o.key))return null;
- const t=nowS(),hs=holdSec();
- const e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),key:o.key,pair,tf,src:o.src,dir:o.dir,entry:o.price,t:+t.toFixed(1),exp:Math.round(t+hs),hold:hs,
+ const t=nowS(),al=alignedExpiry(t),hs=Math.round(al.hs);
+ const e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),key:o.key,pair,tf,src:o.src,mode:o.mode||null,next:al.next,dir:o.dir,entry:o.price,t:+t.toFixed(1),exp:al.exp,hold:hs,
   stake:+$("amt").value||5,score:o.score??null,aiP:o.aiP!=null?+o.aiP.toFixed(3):null,feats:o.feats?o.feats.map(v=>+(+v).toFixed(3)):null,why:String(o.why||"").slice(0,240),res:"Pending",exit:null};
  JOURNAL.unshift(e);if(JOURNAL.length>1500)JOURNAL.length=1500;saveJournal();signalAlert(e);drawStats();try{paintFractals();}catch(_){}
  return e;
 }
+// Expiry lands exactly on a candle close, so the trade countdown = the timeframe countdown (like the broker's
+// "Expiration time"). With under 10 s left in the candle it rolls to the next close instead of a coin-flip entry.
+function alignedExpiry(t){const h=holdSec();if(h<tf||h%tf)return{exp:Math.round(t+h),hs:h,next:false};let end=Math.ceil(t/tf)*tf,next=false;if(end-t<10){end+=tf;next=true;}end+=h-tf;return{exp:end,hs:end-t,next};}
 function priceAt(sec){
  const ms=sec*1000;
  if(tickBuf.length&&tickBuf[0].t+clockOffset<=ms){for(const x of tickBuf){if(x.t+clockOffset>=ms)return x.t+clockOffset-ms<4000?{p:x.p,src:"tick"}:null;}return null;}
@@ -1688,10 +1846,31 @@ function exportJournal(){
 let audioCtx=null;
 function beep(freq=880,dur=.18){if(!INST.sound)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.value=freq;g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.25,audioCtx.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+dur);o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur+.02);}catch(e){}}
 document.addEventListener("pointerdown",()=>{try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume();}catch(e){}},{once:true});
+// iPhone Safari has no Notification API unless the site is added to the Home Screen, which is why the old button
+// said "Alerts not supported here". Alerts now always work in-app: a top banner with the trade countdown, sound,
+// a flashing tab title, and a screen wake lock so the phone doesn't sleep and miss a signal.
+const ALERT={on:false,shown:null,titleT:null};try{ALERT.on=localStorage.getItem("apex_alert")==="1";}catch(e){}
+let wakeLock=null;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const standalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+async function keepAwake(on){try{if(on&&!wakeLock&&"wakeLock"in navigator){wakeLock=await navigator.wakeLock.request("screen");wakeLock.addEventListener("release",()=>{wakeLock=null;renderAlertBtn();});}else if(!on&&wakeLock){await wakeLock.release();wakeLock=null;}}catch(e){}renderAlertBtn();}
+function renderAlertBtn(){const b=$("instNotify");if(!b)return;b.textContent=ALERT.on?`🔔 Alerts ON${wakeLock?" · screen awake":""}`:"🔔 Turn on alerts";b.classList.toggle("on",ALERT.on);
+ const h=$("alertHint");if(!h)return;h.hidden=!ALERT.on;const sys="Notification"in window&&Notification.permission==="granted";
+ h.textContent=sys?"Banner + sound in the app, plus system notifications while the tab is in the background.":isIOS&&!standalone?"iPhone: banner + sound work while ApexScan is open, and the screen stays awake. For lock-screen alerts, tap Share → Add to Home Screen and open ApexScan from there.":"Banner + sound while ApexScan is open; the screen stays awake.";}
+function showAlertOverlay(e){const o=$("alertOv");o.className=e.dir>0?"buy":"sell";o.hidden=false;
+ $("aoDir").textContent=`${e.src==="instant"?"⚡ ":""}${e.dir>0?"CALL ▲":"PUT ▼"} · ${A[e.pair].n}${e.mode==="level"?" · level bounce":""}`;
+ $("aoMeta").textContent=`Entry ${fx(e.entry)} · expires ${tzClock(e.exp)}${e.score!=null?` · score ${e.score}`:""}`;ALERT.shown=e.id;updateAlertOverlay();
+ clearInterval(ALERT.titleT);const base="ApexScan Pro";let f=0;ALERT.titleT=setInterval(()=>{document.title=f++%2?base:`${e.dir>0?"▲ CALL":"▼ PUT"} ${A[e.pair].n}`;if(f>16){clearInterval(ALERT.titleT);document.title=base;}},700);}
+function updateAlertOverlay(){const o=$("alertOv");if(o.hidden)return;const e=JOURNAL.find(j=>j.id===ALERT.shown);if(!e){o.hidden=true;return;}
+ if(e.res!=="Pending"){$("aoCd").textContent=e.res.toUpperCase();if(nowS()>e.exp+5)o.hidden=true;return;}
+ $("aoCd").textContent=fmtLeft(Math.max(0,Math.round(e.exp-nowS())));}
 function signalAlert(e){
+ showAlertOverlay(e);
  if(INST.sound){beep(e.dir>0?988:523,.16);setTimeout(()=>beep(e.dir>0?1319:392,.2),190);try{navigator.vibrate&&navigator.vibrate([180,80,180]);}catch(_){}}
- try{if(document.hidden&&"Notification"in window&&Notification.permission==="granted")new Notification(`${e.src==="instant"?"⚡ ":""}${e.dir>0?"CALL":"PUT"} · ${A[e.pair].n}`,{body:`Entry ${fx(e.entry)} · ${durTxt(e.hold)}${e.score!=null?` · score ${e.score}`:""}`,tag:e.key});}catch(_){}
+ try{if(ALERT.on&&document.hidden&&"Notification"in window&&Notification.permission==="granted")new Notification(`${e.src==="instant"?"⚡ ":""}${e.dir>0?"CALL":"PUT"} · ${A[e.pair].n}`,{body:`Entry ${fx(e.entry)} · expires ${tzClock(e.exp)}${e.score!=null?` · score ${e.score}`:""}`,tag:e.key});}catch(_){}
 }
+document.addEventListener("pointerdown",()=>{if(ALERT.on&&!wakeLock)keepAwake(true);});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ALERT.on&&!wakeLock)keepAwake(true);});
 
 // ---------- AI learning engine runtime ----------
 const AI={w:null,n:0,nHist:0,nLive:0,ready:false,acc:null,base:null,rule:null,filt:null,helps:null,trainedAt:0,key:null,replay:[],replayN:0,busy:false,ruleAll:null};
@@ -1705,9 +1884,9 @@ async function aiRebuild(){
   const R=all.slice(0,closedN).slice(-1500),I=instInd(R),H=Math.max(1,Math.min(5,Math.round(holdSec()/tf))),samples=[],fired=new Set(),lastI={"1":-99,"-1":-99};
   for(let i=60;i<R.length-H;i++){
    if(i%200===0){await new Promise(r=>setTimeout(r,0));if(`${pair}|${tf}`!==key)return;}
-   const r=instantCore(R,i,true,R[i].close,I,{});
-   if(r.state!=="turn"&&r.state!=="late")continue;
-   const k=r.time+"|"+r.dir;if(fired.has(k))continue;fired.add(k);
+   let r=instantCore(R,i,true,R[i].close,I,{});
+   if(r.state!=="turn"&&r.state!=="late"){r=levelCore(R,i,true,R[i].close,I,{zz:r.zz});if(r.state!=="turn"&&r.state!=="late")continue;}
+   const k=r.time+"|"+r.dir+"|"+r.mode;if(fired.has(k))continue;fired.add(k);
    if(i-lastI[r.dir]<INST_COOLDOWN)continue;lastI[r.dir]=i;
    const ent=R[i].close,ex=R[i+H].close;if(ex===ent)continue;
    samples.push({x:r.feats,y:r.dir*(ex-ent)>0?1:0,score:r.score,legA:r.legA,t:R[i].time,wt:1});
@@ -1746,6 +1925,36 @@ function renderAI(){
  const en=$("en_learn");if(en){en.className="ck "+(AI.ready?"ok":"run");const sp=en.querySelector("small");const txt=AI.ready?`${AI.n} setups · ${AI.helps===false?"advisory":"gatekeeper"}`:`learning ${AI.n}/40`;if(sp)sp.textContent=txt;else en.innerHTML=`<span>AI Learning Engine<small>${txt}</small></span>`;}
 }
 
+// ---------- INTEL CORE ----------
+function renderIntel(){
+ const set=(id,v,c)=>{const e=$(id);if(!e)return;e.textContent=v;if(c!==undefined)e.className=c;};
+ const R=REGIME,be=1/(1+PAYOUT);
+ if(R&&R.ready){set("igReg",R.name,R.cls==="up"?"up2":R.cls==="dn"?"dn2":R.cls==="cy"?"cyt":"wt");set("igRegS",`efficiency ${Math.round(R.er*100)}% · volatility ${R.vr.toFixed(2)}× normal · ${R.tip}`);}
+ else{set("igReg","—","");set("igRegS","needs 60 candles");}
+ const I=earlyOscCache?.I,rows=earlyOscCache?.rows||[],n=rows.length-1;
+ const k=I?I.stoch.k[n]:null,d=I?I.stoch.d[n]:null;
+ if(Number.isFinite(k)){set("igSto",`${k.toFixed(0)} / ${Number.isFinite(d)?d.toFixed(0):"—"} · ${k>=80?"OVER HIGH":k<=20?"OVER LOW":"NEUTRAL"}`,k>=80?"dn2":k<=20?"up2":"");
+  set("igStoS",k>=80?"CALLs penalised · a %K cross down through %D boosts PUTs":k<=20?"PUTs penalised · a %K cross up through %D boosts CALLs":`%K ${Number.isFinite(d)&&k>d?"above":"below"} %D · no extreme`);}
+ else{set("igSto","—","");set("igStoS","waiting for candles");}
+ const G=edgeGuard();
+ set("igEdge",!G.n?"No results yet":G.losing?(INTEL.guard?"TIGHTENED +12":"LOSING · guard off"):G.n<10?"Judging…":"OK",G.losing?"dn2":G.n>=10?"up2":"");
+ set("igEdgeS",G.n?`${A[pair].n} ${TF[tf]}: ${G.w}/${G.n} won (${Math.round(G.p*100)}%) · break-even ${(G.be*100).toFixed(1)}%`:"starts judging after 10 finished signals on this pair");
+ const cal=JOURNAL.filter(j=>j.aiP!=null&&(j.res==="Win"||j.res==="Loss"));
+ if(cal.length>=10){const ap=cal.reduce((s,j)=>s+j.aiP,0)/cal.length,act=cal.filter(j=>j.res==="Win").length/cal.length,gap=ap-act;
+  set("igCal",Math.abs(gap)<.05?"HONEST":gap>0?"OVERCONFIDENT":"UNDERCONFIDENT",Math.abs(gap)<.05?"up2":"wt");set("igCalS",`AI said ${Math.round(ap*100)}% on average · actually won ${Math.round(act*100)}% of ${cal.length}`);}
+ else{set("igCal","Collecting","");set("igCalS",`${cal.length}/10 AI-scored results so far`);}
+ const g={};JOURNAL.forEach(j=>{if(j.res!=="Win"&&j.res!=="Loss")return;const key=j.pair+"|"+j.tf;g[key]=g[key]||{n:0,w:0,p:j.pair,tf:j.tf};g[key].n++;if(j.res==="Win")g[key].w++;});
+ const best=Object.values(g).filter(x=>x.n>=8).sort((a,b)=>b.w/b.n-a.w/a.n)[0];
+ if(best){const p=best.w/best.n;set("igBest",`${A[best.p]?.n||best.p} ${TF[best.tf]||""}`,p>=be?"up2":"dn2");set("igBestS",`${best.w}/${best.n} won (${Math.round(p*100)}%)${p<be?" · still below break-even":""}`);}
+ else{set("igBest","Not enough data","");set("igBestS","needs 8 finished signals on a pair");}
+ const v=[];if(R&&R.ready&&R.dir)v.push(R.dir);if(RADAR&&RADAR.ready&&Math.abs(RADAR.x)>.2)v.push(Math.sign(RADAR.x));
+ if(Number.isFinite(k)&&Number.isFinite(d)){if(k>d&&k<80)v.push(1);else if(k<d&&k>20)v.push(-1);}
+ if(I&&Number.isFinite(I.ema[n]))v.push(rows[n].close>I.ema[n]?1:-1);
+ const up=v.filter(x=>x>0).length,dn=v.length-up;
+ set("igBias",!v.length?"—":up>dn?`UP · ${up}/${v.length} agree`:dn>up?`DOWN · ${dn}/${v.length} agree`:"SPLIT",up>dn?"up2":dn>up?"dn2":"wt");
+ set("igBiasS","regime, radar, stochastic and EMA 50 votes — context only, not a signal");
+ const b=$("guardBtn");if(b){b.textContent=INTEL.guard?"🛡 Edge guard ON":"🛡 Edge guard OFF";b.classList.toggle("on",INTEL.guard);}
+}
 // ---------- MOMENTUM RADAR (live: candles + ticks) ----------
 // Buying/selling pressure, tick acceleration, momentum change, sudden volatility and exhaustion.
 // Goal: flag a bullish (or bearish) move that is weakening BEFORE the candles visibly reverse.
@@ -1954,7 +2163,7 @@ function showForecast(){const f=FC;if(!f)return;const s=sig||{dir:f.dir},d=s.dir
  $("en").textContent="Ref: "+fx(f.price);$("hold").textContent=holdLabel();
  $("why").innerHTML=buildReasons(f,s).map(x=>`<li>${x}</li>`).join("");
  $("rec").innerHTML=d?`Recommendation: <b class="${d>0?"up2":"dn2"}">${d>0?"CALL":"PUT"} – ${durTxt(holdSec())}</b>`:`Recommendation: <b class="wt">WAIT</b> — no entry`;
- const set=(id,v,pre="")=>{const e=$(id);if(!e)return;e.textContent=pre+(v?"▲":"▼");e.className=v?"ok":"no";};if($("i_zz")){$("i_zz").textContent=f.zz?.last?`${f.zz.last.type} · ${f.k-f.zz.last.i} bars ago`:"WAIT";$ ("i_zz").className="";}set("i_aroon",f.votes.aroon,`${f.aroon.direction>0?"UP":f.aroon.direction<0?"DOWN":"NEUTRAL"} · `);set("i_rsi",f.osc.rsi>=50,`${f.osc.rsi.toFixed(1)} · `);if($("i_stoch")){$("i_stoch").textContent=`${f.osc.stochK.toFixed(1)} / ${f.osc.stochD.toFixed(1)}`;$ ("i_stoch").className=f.osc.stochK>=95?"no":f.osc.stochK<=1?"ok":"";}set("i_wr",f.votes.wr,f.osc.wr.toFixed(0)+" ");set("i_sr",f.votes.sr);{const e=$("i_frac");if(e){const x=f.fractalWarning?f.oppFrac:(f.pendingOppFrac||f.withFrac);e.textContent=x?(x.dir>0?"▲ LOW":"▼ HIGH")+(f.pendingOppFrac===x?` · ${x.right}/${FRACTAL_N}`:""):"NONE";e.className=x?(x.dir>0?"ok":"no"):"";}}
+ const set=(id,v,pre="")=>{const e=$(id);if(!e)return;e.textContent=pre+(v?"▲":"▼");e.className=v?"ok":"no";};if($("i_zz")){$("i_zz").textContent=f.zz?.last?`${f.zz.last.type} · ${f.k-f.zz.last.i} bars ago`:"WAIT";$ ("i_zz").className="";}set("i_aroon",f.votes.aroon,`${f.aroon.direction>0?"UP":f.aroon.direction<0?"DOWN":"NEUTRAL"} · `);set("i_rsi",f.osc.rsi>=50,`${f.osc.rsi.toFixed(1)} · `);if($("i_stoch")){$("i_stoch").textContent=`${f.osc.stochK.toFixed(1)} / ${f.osc.stochD.toFixed(1)}`;$ ("i_stoch").className=f.osc.stochK>=80?"no":f.osc.stochK<=20?"ok":"";}set("i_wr",f.votes.wr,f.osc.wr.toFixed(0)+" ");set("i_sr",f.votes.sr);{const e=$("i_frac");if(e){const x=f.fractalWarning?f.oppFrac:(f.pendingOppFrac||f.withFrac);e.textContent=x?(x.dir>0?"▲ LOW":"▼ HIGH")+(f.pendingOppFrac===x?` · ${x.right}/${FRACTAL_N}`:""):"NONE";e.className=x?(x.dir>0?"ok":"no"):"";}}
  renderTrack();
 }
 function cq(cols){return`<span class="cq">${cols.map(v=>`<i class="${v>0?"g":v<0?"r":""}"></i>`).join("")}</span>`;}
@@ -2100,9 +2309,12 @@ function summarizeFC(f){return{direction:f.dir>0?"UP":f.dir<0?"DOWN":"WAIT",evid
  patternMemory:{matches:f.pm.n,up:f.pm.up,down:f.pm.down},evidence:f.parts};}
 
 async function runDeepScan(){const signalRows=getSignalRows();if(deepBusy||signalRows.length<8)return;deepBusy=true;$("deep").disabled=true;$("deep").textContent="CLAUDE ANALYZING…";try{const recent=signalRows.slice(-40),formationBrain={direction:$("formationDir").textContent,summary:$("formationSummary").textContent,pattern:$("formationType").textContent,samples:Number($("formationSamples").textContent)||0,wickPressure:$("formationWicks").textContent,priorMovement:$("formationMomentum").textContent,method:"Nearest historical analogs of the last 3 completed candles; informational estimate, not calibrated probability."},body={symbol:A[pair].symbol,pair,market:"POCKET OPTION OTC",scanTimeframe:TF[tf],forecast:"next candle",price:recent.at(-1).close,formationBrain,fourCandleScan:FC?summarizeFC(FC):null,recentCandles:recent.map(({time,open,high,low,close})=>({time,open,high,low,close}))};const res=await fetch(ENDPOINTS.claude,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await res.json().catch(()=>({error:"Claude returned invalid JSON"}));if(!res.ok)throw new Error(j.error||`Claude endpoint HTTP ${res.status}`);const result=j.deepScan||j.analysis||j;const textOut=typeof result==="string"?result:JSON.stringify(result,null,2);$("aiDet").hidden=false;$("aiDet").open=true;$("aiDet").querySelector("summary").textContent="Claude deep scan";$("aiBody").innerHTML=`<div style="white-space:pre-wrap">${escapeHtml(textOut)}</div>`;}catch(e){$("aiDet").hidden=false;$("aiDet").open=true;$("aiBody").innerHTML=`<div class="dn2">${escapeHtml(e.message)}. Check the Claude Netlify function and API key.</div>`;}finally{deepBusy=false;$("deep").disabled=false;$("deep").textContent="◎ OPTIONAL CLAUDE DEEP SCAN";}}
-function tick(){updateDataAudit();try{renderRadar();}catch(e){}if(feedOk&&lastFeedAt&&Date.now()-lastFeedAt>45000){feedOk=false;setFeedState(false,"OTC DATA · STALE");setStatus("No fresh provider update received for 45 seconds; confirmed scans are blocked","bad");}const now=Math.floor(nowS()),r=tf-now%tf,mmss=fmtLeft(r);$("timer").textContent=`${TF[tf]} SIGNAL · ${mmss}`;$("cnt").textContent=mmss;if(now%15===0)updateSyncNote();$("cbar").style.width=((tf-r)/tf*100)+"%";$("clk").textContent=tzTxt(tzMin)+" "+tzClock(nowS());try{evaluateEarlySignal();}catch(e){}
+function tick(){updateDataAudit();try{renderRadar();}catch(e){}if(feedOk&&lastFeedAt&&Date.now()-lastFeedAt>45000){feedOk=false;setFeedState(false,"OTC DATA · STALE");setStatus("No fresh provider update received for 45 seconds; confirmed scans are blocked","bad");}const now=Math.floor(nowS()),r=tf-now%tf,mmss=fmtLeft(r);$("timer").textContent=`${TF[tf]} SIGNAL · ${mmss}`;$("cnt").textContent=mmss;$("instCd").textContent=mmss;$("instCdL").textContent=`${TF[tf].toUpperCase()} CANDLE CLOSES IN`;updateAlertOverlay();if(now%2===0){try{renderIntel();}catch(e){}}if(now%15===0)updateSyncNote();$("cbar").style.width=((tf-r)/tf*100)+"%";$("clk").textContent=tzTxt(tzMin)+" "+tzClock(nowS());try{evaluateEarlySignal();}catch(e){}
  settleJournal();if(now%2===0)renderActive();$("hold").textContent=holdLabel();
- const lc=candles.at(-1),fc=$("fc"),wrap=$("chart").parentElement;if(lc&&wrap){const x=chart.timeScale().timeToCoordinate(lc.time),y=cs.priceToCoordinate(lc.close);if(x!=null&&y!=null&&Date.now()<formingMarkerUntil){fc.style.display="block";fc.style.left=Math.max(58,Math.min(wrap.clientWidth-58,x))+"px";fc.style.top=Math.max(8,y-66)+"px";}else fc.style.display="none";}else fc.style.display="none";}
+ const lc=candles.at(-1),fc=$("fc"),wrap=$("chart").parentElement;
+ // Watchdog: if the latest candle is on screen horizontally but outside the price axis, re-enable autoscale.
+ if(lc){try{const x=chart.timeScale().timeToCoordinate(lc.time),y=cs.priceToCoordinate(lc.close),ph=chart.panes()[0].getHeight();if(x!=null&&(y==null||y<0||y>ph))cs.priceScale().applyOptions({autoScale:true});}catch(e){}}
+ if(lc&&wrap){const x=chart.timeScale().timeToCoordinate(lc.time),y=cs.priceToCoordinate(lc.close);if(x!=null&&y!=null&&Date.now()<formingMarkerUntil){fc.style.display="block";fc.style.left=Math.max(58,Math.min(wrap.clientWidth-58,x))+"px";fc.style.top=Math.max(8,y-66)+"px";}else fc.style.display="none";}else fc.style.display="none";}
 function buildTfUi(){$("tfs").innerHTML=Object.entries(TF).map(([v,n])=>`<button data-v="${v}"${+v===tf?' class="on"':""}>${n}</button>`).join("");$("tfT").innerHTML=Object.entries(TF).map(([v,n])=>`<option value="${v}">${n}</option>`).join("");$("tfT").value=String(tf);
  $("tz").innerHTML=TZS.map(m=>`<option value="${m}">${tzTxt(m)}${m===525?" (broker chart)":""}</option>`).join("");$("tz").value=String(tzMin);
  $("dur").innerHTML=`<option value="smart">Smart hold (momentum + volume)</option><option value="auto">Match time frame (1 candle)</option>`+DURS.map(v=>`<option value="${v}">${durTxt(v)}</option>`).join("");$("dur").value=String(hold);$("ctype").value=chartType;}
@@ -2111,7 +2323,9 @@ function updateSyncNote(){const el=$("syncNote");if(!el)return;
   `Chart clock: <b>${tzTxt(tzMin)} ${tzClock(nowS())}</b> (UTC ${new Date(nowMs()).toISOString().slice(11,19)}). The engine runs on UTC; 30s/1m candle boundaries are identical in every time zone, so only the displayed time shifts. Live ticks correct this device's clock drift.`+(feedNote?` Data: ${feedNote}.`:"")+` Paper hold: ${durTxt(holdSec())}${hold==="auto"?" (1 candle)":hold==="smart"?" (smart)":""}.`;}
 function fill(sel){const opt=([k,v])=>`<option value="${k}">${v.n}</option>`;sel.innerHTML=`<optgroup label="POCKET OPTION OTC PAIRS">${Object.entries(A).map(opt).join("")}</optgroup>`;}fill($("pairL"));fill($("pairT"));
 function clearChartForSelection(){
- try{cs.setData([]);[superUpS,superDnS,zigzagS,rsiS,wrS,aroonUpS,aroonDownS,stochKS].forEach(series=>series.setData([]));chart.timeScale().fitContent();}catch(e){}
+ // A finger-drag on the price axis turns autoscale OFF, and Lightweight Charts keeps it off across pairs — the
+ // new pair's candles were then drawn off-screen (e.g. axis stuck at 1.09 while GBP/USD trades at 1.26). Reset it.
+ try{cs.setData([]);[superUpS,superDnS,zigzagS,rsiS,wrS,aroonUpS,aroonDownS,stochKS,stochDS].forEach(series=>series.setData([]));cs.priceScale().applyOptions({autoScale:true});chart.timeScale().fitContent();}catch(e){}
 }
 function resetScan({reloadHistory=true,keepStream=false}={}){FC=null;sig=null;feedOk=false;lastFeedAt=0;historyLoaded=false;if(!keepStream){tickBuf=[];tickSec=new Map();clockSamples=[];clockOffset=0;}smartHoldS=null;if(feedAbortController){try{feedAbortController.abort();}catch(e){}}radarTrail=[];RADAR=null;$("rTrail").setAttribute("points","");$("rAlert").style.display="none";$("dnaT").innerHTML='<tbody><tr><td class="note">No scan yet</td></tr></tbody>';$("dnaSvg").innerHTML="";$("dnaSub").textContent="";$("dnaMom").textContent="Momentum read appears after the first scan.";$("dnaPats").innerHTML='<span class="note">No scan yet</span>';$("plBody").innerHTML='<tr><td colspan="4" class="note">No scan yet</td></tr>';$("slState").textContent="WAITING FOR SCAN";$("slState").className="slstate wt";$("slGrade").textContent="—";$("slGrade").className="slgrade C";$("slSvg").innerHTML="";$("slChecks").innerHTML="";$("slQ").style.width=$("slC").style.width="0%";$("slQv").textContent=$("slCv").textContent="—";$("slRP").innerHTML='<span class="tag">REVERSE PSYCHOLOGY</span>No sketchy candles yet.';lastFormationKey=0;earlyReset();chartTraps=[];candles=[];memRows=[];clearChartForSelection();applyPriceLines();lastAutoStamp=0;lastFormingTime=0;formingMarkerUntil=0;needFit=true;engines("");
  if(reloadHistory&&!keepStream)closeLiveStream();
@@ -2134,8 +2348,20 @@ $("scan4").onclick=()=>doScan("MANUAL");
 $("instSens").value=INST.sens;$("instSound").setAttribute("aria-pressed",INST.sound);
 $("instSens").onchange=e=>{INST.sens=e.target.value;saveInstPrefs();aiTrain();try{runInstant();}catch(_){}};
 $("instSound").onclick=e=>{INST.sound=!INST.sound;e.currentTarget.setAttribute("aria-pressed",INST.sound);saveInstPrefs();if(INST.sound)beep(880,.1);};
-$("instNotify").onclick=async()=>{try{if(!("Notification"in window)){$("instNotify").textContent="Alerts not supported here";return;}const p=await Notification.requestPermission();$("instNotify").textContent=p==="granted"?"🔔 Alerts on":"🔕 Alerts blocked";$("instNotify").classList.toggle("on",p==="granted");}catch(e){}};
-try{if("Notification"in window&&Notification.permission==="granted"){$("instNotify").textContent="🔔 Alerts on";$("instNotify").classList.add("on");}}catch(e){}
+$("instNotify").onclick=async()=>{
+ ALERT.on=!ALERT.on;try{localStorage.setItem("apex_alert",ALERT.on?"1":"0");}catch(e){}
+ if(ALERT.on){
+  INST.sound=true;$("instSound").setAttribute("aria-pressed",true);saveInstPrefs();
+  try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();}catch(e){} // this tap unlocks iPhone audio
+  beep(988,.12);
+  try{if("Notification"in window&&Notification.permission==="default")await Notification.requestPermission();}catch(e){}
+  await keepAwake(true);
+ }else await keepAwake(false);
+ renderAlertBtn();};
+renderAlertBtn();
+$("aoX").onclick=()=>{$("alertOv").hidden=true;};
+$("fitBtn").onclick=()=>{try{cs.priceScale().applyOptions({autoScale:true});}catch(e){}needFit=true;renderCandles();};
+$("guardBtn").onclick=()=>{INTEL.guard=!INTEL.guard;try{localStorage.setItem("apex_intel",JSON.stringify({guard:INTEL.guard}));}catch(e){}renderIntel();try{runInstant();}catch(e){}};
 $("jrCsv").onclick=exportJournal;
 $("jrClear").onclick=()=>{if(!confirmClear){confirmClear=true;$("jrClear").textContent="Tap again to erase all";setTimeout(()=>{confirmClear=false;$("jrClear").textContent="Reset journal";},4000);return;}confirmClear=false;JOURNAL=[];saveJournal();$("jrClear").textContent="Reset journal";drawStats();aiTrain();try{paintFractals();}catch(_){}};
 let confirmClear=false;$("deep").onclick=runDeepScan;
