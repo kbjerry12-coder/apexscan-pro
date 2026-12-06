@@ -172,6 +172,38 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
 @media(min-width:1100px){#transparencyCard,#formationCard{order:7}}
 
 #earlyBox[hidden]{display:none!important}
+
+/* Instant turn engine + AI + journal */
+#instCard{order:1}#aiCard{order:3}
+.inst{border-color:rgba(250,204,21,.6);box-shadow:0 0 24px rgba(250,204,21,.12)}
+.inst h3 .sw{margin-left:auto}
+.instmain{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.idir{font-size:25px;font-weight:900;line-height:1.1}
+.idir.buy{color:var(--up)}.idir.sell{color:var(--dn)}.idir.wait{color:var(--warn)}.idir.mu{color:var(--mu)}
+.iscore{min-width:60px;text-align:center;font:800 19px Orbitron,sans-serif;border:1px solid var(--ln);border-radius:12px;padding:6px 8px}
+.iscore.buy{color:var(--up);border-color:var(--up)}.iscore.sell{color:var(--dn);border-color:var(--dn)}
+.inst.fire{animation:fire .55s ease-in-out 8}
+.inst.fire.buy{--fc:rgba(34,230,107,.95)}.inst.fire.sell{--fc:rgba(255,59,78,.95)}
+@keyframes fire{50%{box-shadow:0 0 38px var(--fc,#facc15);border-color:var(--fc,#facc15)}}
+.ireasons{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:#d7e0fa}.ireasons li{margin:3px 0}.ireasons li.neg{color:#ffb0b9}
+.iactive{margin-top:10px;padding:10px;border-radius:12px;border:1px solid var(--ln);font-weight:800;text-align:center;font-size:15px}
+.iactive.buy{border-color:rgba(34,230,107,.7);background:rgba(34,230,107,.08);color:var(--up)}
+.iactive.sell{border-color:rgba(255,59,78,.7);background:rgba(255,59,78,.08);color:var(--dn)}
+.iactive small{display:block;font-size:11.5px;color:var(--mu);font-weight:700;margin-top:2px}
+.irow{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap;font-size:12.5px;color:#b8c6ee;font-weight:700}
+.irow select{width:auto;font-size:13px;padding:7px 10px}
+.mini{background:#0a1226;border:1px solid var(--ln);border-radius:10px;padding:7px 11px;font-weight:700;font-size:12.5px;cursor:pointer;color:#dbe4ff}
+.mini.on{border-color:var(--vio);background:rgba(139,92,246,.18)}
+.aiw{display:grid;grid-template-columns:1fr 84px 50px;gap:8px;align-items:center;font-size:12px;padding:4px 0;border-top:1px solid rgba(90,120,255,.12)}
+.aiw span{color:#c4d0f0}.aiw b{text-align:right}
+.bar2{height:7px;border-radius:4px;background:#14203d;position:relative;overflow:hidden}
+.bar2 i{position:absolute;top:0;bottom:0;border-radius:4px}
+.jstat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin-bottom:8px}
+.jstat div{border:1px solid var(--ln);border-radius:10px;padding:6px 2px}.jstat small{display:block;color:var(--mu);font-size:10.5px}.jstat b{font-size:17px}
+.jlog{max-height:300px;overflow:auto;margin-top:8px}
+.tag2{display:inline-block;font-size:10px;font-weight:900;border-radius:6px;padding:1px 5px;background:#3a2d06;color:#fde68a;margin-left:4px}
+.tag2.c{background:#14243f;color:#a5f3fc}
+@media(prefers-reduced-motion:reduce){.inst.fire{animation:none}}
 </style>
 </head>
 <body>
@@ -181,7 +213,7 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
     <div><b>APEXSCAN <i>PRO</i></b><small>OTC INTELLIGENCE TERMINAL</small></div>
   </div>
   <div class="hr"><span class="pill" id="feedBadge"><span class="dot"></span>OTC FEED: CONNECTING</span><span class="pill" id="clk">UTC --:--:--</span></div>
-  <nav id="nav"><button class="on" data-go="top">⌂ Dashboard</button><button data-go="tlCard">Scan History</button><button data-go="pmCard">Pattern Memory</button><button data-go="slCard">Straight-Line</button><button data-go="radarCard">Momentum Radar</button><button data-go="dnaCard">Candle DNA</button><button data-go="plCard">Pattern Library</button><button data-go="fkCard">Fakeout Library</button><button data-go="perfCard">Paper Trade</button></nav>
+  <nav id="nav"><button class="on" data-go="top">⌂ Dashboard</button><button data-go="instCard">⚡ Instant</button><button data-go="jrCard">Journal</button><button data-go="aiCard">AI Engine</button><button data-go="tlCard">Scan History</button><button data-go="pmCard">Pattern Memory</button><button data-go="slCard">Straight-Line</button><button data-go="radarCard">Momentum Radar</button><button data-go="dnaCard">Candle DNA</button><button data-go="plCard">Pattern Library</button><button data-go="fkCard">Fakeout Library</button><button data-go="perfCard">Paper Trade</button></nav>
 </header>
 
 <main class="app" id="top">
@@ -218,6 +250,8 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
       <div class="ck" id="en_rp">Reverse-Psychology Check</div>
       <div class="ck" id="en_mag">Magnet &amp; Reaction Zone</div>
       <div class="ck" id="en_ai">Internal Direction Engine</div>
+      <div class="ck" id="en_inst">⚡ Instant Turn Engine (no wait)</div>
+      <div class="ck" id="en_learn">AI Learning Engine</div>
     </section>
     <section class="card wr" id="cWr">
       <div class="lbl" style="text-align:center">WIN RATE (PAPER)</div>
@@ -236,7 +270,7 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
         <span class="pill" id="next"><span class="dot"></span>Confirmed Scan: New Completed Bar</span>
       </div>
       <div class="cw"><div id="chart"></div><canvas id="ov"></canvas><div id="fc">FORMING<br>CANDLE<br>(NEW)<br>↓</div></div>
-      <div class="legend"><span><i style="background:rgba(34,211,238,.5)"></i>Scanned 4 candles</span><span><i style="background:var(--dn)"></i>Bearish trap (false breakout / sweep)</span><span><i style="background:var(--up)"></i>Bullish trap (wick trap / reclaim)</span><span><i style="background:#22e66b;height:3px"></i>Magnet path</span><span><i style="background:rgba(255,80,140,.5)"></i>Reaction zone</span><span><i style="background:#c084fc"></i>Candle pattern</span><span><i style="background:#ee3a26;height:3px"></i>Supertrend sell line (red, above price)</span><span><i style="background:#9be04a;height:3px"></i>Supertrend buy line (green, below price)</span><span style="color:#ee3a26">▲ red arrow above candle = SELL fractal (period 5)</span><span style="color:#9be04a">▼ green arrow below candle = BUY fractal (period 5)</span><span>● BUY / SELL = candle crossed the line after a fractal · faded arrow = still forming (x/5)</span><span>Chart overlay: selected chart timeframe. Confirmed signal authority: ZigZag 9-12-5 swing reversals on the selected 30s or 1m candles. CALL/PUT arrows sit on the confirming candle with their score; faded “skip” = confirmed but below the confidence bar. Lower panes: RSI (9), Williams %R (14), Aroon (5), Stochastic (14,3,3).</span></div>
+      <div class="legend"><span><i style="background:rgba(34,211,238,.5)"></i>Scanned 4 candles</span><span><i style="background:var(--dn)"></i>Bearish trap (false breakout / sweep)</span><span><i style="background:var(--up)"></i>Bullish trap (wick trap / reclaim)</span><span><i style="background:#22e66b;height:3px"></i>Magnet path</span><span><i style="background:rgba(255,80,140,.5)"></i>Reaction zone</span><span><i style="background:#c084fc"></i>Candle pattern</span><span><i style="background:#ee3a26;height:3px"></i>Supertrend sell line (red, above price)</span><span><i style="background:#9be04a;height:3px"></i>Supertrend buy line (green, below price)</span><span style="color:#ee3a26">▲ red arrow above candle = SELL fractal (period 5)</span><span style="color:#9be04a">▼ green arrow below candle = BUY fractal (period 5)</span><span>● BUY / SELL = candle crossed the line after a fractal · faded arrow = still forming (x/5)</span><span>Chart overlay: selected chart timeframe. ⚡ INSTANT signals fire the moment the ZigZag turns off a new low/high (mid-candle, like Pocket Option); ⚡ markers show their result ✓/✕. Confirmed signals: ZigZag 9-12-5 swing confirmed by the next closed candle. CALL/PUT arrows sit on the confirming candle with their score; faded “skip” = confirmed but below the confidence bar. Lower panes: RSI (9), Williams %R (14), Aroon (5), Stochastic (14,3,3).</span></div>
       <div class="btnrow">
         <button class="scanbtn" id="scan4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><path d="M8 8l8 8M16 8l-8 8" opacity=".55"/></svg>SCAN CONFIRMED CANDLES</button>
         <button class="deep" id="deep">◎ OPTIONAL CLAUDE DEEP SCAN</button>
@@ -299,6 +333,16 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
   </div>
 
   <div class="col right">
+    <section class="card inst" id="instCard" aria-live="polite">
+      <h3>⚡ INSTANT TURN SIGNAL <small id="instSub">no confirmation wait</small><button class="sw" id="instSound" aria-pressed="true" aria-label="Sound and vibration on signal"></button></h3>
+      <div class="instmain"><div class="idir mu" id="instDir">STARTING…</div><div class="iscore" id="instScore">—</div></div>
+      <div class="fsub" id="instMeta">Fires the moment the ZigZag turns off a new low or high — mid-candle, like the Pocket Option line — when price is at support/resistance or the move is exhausted.</div>
+      <div class="rm"><span>Turn score</span><div class="rbar c"><i id="instBar"></i></div><b id="instScoreV">—</b></div>
+      <div class="rm"><span>AI win probability</span><div class="rbar g"><i id="instAiBar"></i></div><b id="instAiV">—</b></div>
+      <ul class="ireasons" id="instWhy"></ul>
+      <div class="iactive" id="instActive" hidden></div>
+      <div class="irow">Sensitivity <select id="instSens" aria-label="Instant signal sensitivity"><option value="aggressive">Aggressive · more signals</option><option value="balanced">Balanced</option><option value="strict">Strict · fewer, cleaner</option></select><button class="mini" id="instNotify">🔔 Phone alerts</button></div>
+    </section>
     <section class="card sigc" id="sig">
       <h3>SELECTED-TIMEFRAME CONFIRMED SIGNAL</h3>
       <div class="fdir" id="dir">— No scan yet</div>
@@ -334,6 +378,13 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
       <div class="cnt" id="cnt">00:00</div>
       <div class="bar"><i id="cbar"></i></div>
       <div class="sync" id="syncNote">Syncing with the feed clock…</div>
+    </section>
+    <section class="card vio" id="aiCard">
+      <h3>AI LEARNING ENGINE <small id="aiSub">waiting for history</small></h3>
+      <div class="kv" id="aiKv"><span>Status</span><b>Collecting setups…</b></div>
+      <div class="lbl" style="margin-top:12px">WHAT THE AI TRUSTS ON THIS PAIR</div>
+      <div id="aiW"><div class="note">Weights appear after the first training run.</div></div>
+      <div class="note" id="aiNote">The model replays every ZigZag turn in the stored history, learns which conditions won, then keeps learning from each of your live results. It is tested on the most recent 30% of setups it did not train on, and it only blocks signals if that test shows it helps.</div>
     </section>
     <section class="card transparency" id="transparencyCard">
       <h3>DATA TRANSPARENCY <small>LIVE SOURCE AUDIT</small></h3>
@@ -391,10 +442,15 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
   </div>
 
   <div class="bottom2">
-    <section class="card"><h3>Recent Paper Signals</h3><div id="log"></div></section>
+    <section class="card" id="jrCard"><h3>SIGNAL JOURNAL <small id="jrSub">every signal, win and loss · saved on this device</small></h3>
+      <div class="jstat"><div><small>Today</small><b id="jrToday">—</b></div><div><small>⚡ Instant</small><b id="jrInst">—</b></div><div><small>Confirmed</small><b id="jrConf">—</b></div><div><small>Streak</small><b id="jrStreak">—</b></div></div>
+      <table class="t"><thead><tr><th>Breakdown</th><th class="r">Trades</th><th class="r">Win %</th></tr></thead><tbody id="jrBreak"><tr><td colspan="3" class="note">No results yet</td></tr></tbody></table>
+      <div class="jlog"><table class="t"><thead><tr><th>Time</th><th>Signal</th><th class="r">Entry → Exit</th><th class="r">Result</th></tr></thead><tbody id="log"><tr><td colspan="4" class="note">No signals yet.</td></tr></tbody></table></div>
+      <div class="btnrow"><button class="mini" id="jrCsv">⬇ Export CSV</button><button class="mini" id="jrClear">Reset journal</button></div>
+    </section>
     <section class="card" id="perfCard"><h3>Performance (Paper Trade)</h3>
       <div class="perf"><div><small>Win Rate</small><b class="W" id="pw">—</b></div><div><small>Total</small><b id="pt">0</b></div><div><small>Wins</small><b class="W" id="pwi">0</b></div><div><small>Losses</small><b class="Lo" id="pl2">0</b></div><div><small>P/L</small><b id="pp">$0.00</b></div></div>
-      <div class="note">Paper entries are generated by the internal candle engine alone. Results come from the live feed and are not proof of profitability.</div>
+      <div class="note">Every instant and confirmed signal is recorded in the journal and settled from the live feed at expiry (ties refund). Totals survive reloads. Past results are not proof of future profit.</div>
     </section>
     <section class="card"><h3>Active Indicators <small>(scan candle 4)</small></h3>
       <div class="inds"><span>ZigZag<i id="i_zz">–</i></span><span>RSI 9<i id="i_rsi">–</i></span><span>Stochastic<i id="i_stoch">–</i></span><span>Aroon<i id="i_aroon">–</i></span><span>S/R<i id="i_sr">–</i></span><span>Williams %R<i id="i_wr">–</i></span></div>
@@ -454,7 +510,7 @@ function ema(a,n){if(!a.length)return[];const k=2/(n+1);let prev=a[0];return a.m
 const RSI_PERIOD=9,WR_N=14,AROON_PERIOD=5,SUPER_ATR_PERIOD=10,SUPER_MULTIPLIER=3.0;
 // ZigZag 9-12-5 (same inputs as the broker chart). CONFIRM_BARS = closed candles after the extreme that
 // must fail to break it before a signal fires. This is what stops the signal from repainting.
-const ZZ_DEVIATION=9,ZZ_DEPTH=12,ZZ_BACKSTEP=5,ZZ_CONFIRM_BARS=2;
+const ZZ_DEVIATION=9,ZZ_DEPTH=12,ZZ_BACKSTEP=5,ZZ_CONFIRM_BARS=1; // was 2: closed confirmation now needs only the next candle; the instant engine fires even earlier
 const ZZ_MIN_SCORE=60,ZZ_EXPIRY_CANDLES=2,ZZ_HISTORY=600,ZZ_RSI_OB=70,ZZ_RSI_OS=30;
 const STOCH_K=14,STOCH_D=3,STOCH_SMOOTH=3;
 function calcSupertrend(rows,period=SUPER_ATR_PERIOD,mult=SUPER_MULTIPLIER){
@@ -1089,9 +1145,95 @@ function runEngine(rows,tf,nowSec,ext={}){
  return{s,k,tf,price,atr:a,swingBox,supertrend:{value:I.supertrend.line[k],direction:stDir,period:SUPER_ATR_PERIOD,multiplier:SUPER_MULTIPLIER},aroon:{up:I.aroon.up[k]??0,down:I.aroon.down[k]??0,direction:aroonDir,cross:I.aroon.cross[k]??0,period:AROON_PERIOD},win:win.map(c=>({...c})),scanTimes:win.map(c=>c.time),forecastTime:c4.time+tf,dnas,traps,pm,lib,votes,bullV,nV,osc,plib,ml,patWin,patNow,patPrev,radar:R||null,tq,sk,conf,grade,fr,timing,fresh,oppFrac,withFrac,pendingOppFrac,fractalWarning,entry,armed,zz,zzScore,zzTrack,adaptiveMin,sigNow,stochCross,hold,mode,straightMode:SM,net,hh,hl,parts,score,risk,riskWhy:rr,dir,waitWhy,magnet,zone,zones,
   invalidation:dir>0?c4.low:dir<0?c4.high:null};
 }
+// ================= INSTANT TURN ENGINE (no confirmation wait) =================
+// Pocket Option draws the ZigZag's last leg live: as soon as price turns back from a new extreme by the
+// deviation, the line snaps to that extreme. This engine fires at that same moment, mid-candle if needed,
+// instead of waiting for closed confirmation candles. Every turn is scored for support/resistance at the
+// extreme, weakness of the move into it, and the AI model's learned win probability.
+const INST_SENS={
+ aggressive:{min:46,ai:.50,leg:.8,label:"Aggressive"},
+ balanced:{min:56,ai:.53,leg:1.1,label:"Balanced"},
+ strict:{min:66,ai:.57,leg:1.5,label:"Strict"}};
+const INST_COOLDOWN=3,INST_LATE_ATR=1.1,INST_MIN_BOUNCE_ATR=.12;
+const FEAT_NAMES=["Bias","At support / resistance","Level touches","Round-number level","RSI 9 extreme","Stochastic extreme","RSI divergence","Rejection wick","Bodies shrinking into extreme","Leg size","Opposite side exhausted","Ticks turning","Turn candle colour","Trend against signal","Higher low / lower high","Bounce already made"];
+function emaArr(rows,n=50){return ema(rows.map(r=>r.close),n);}
+function instInd(rows){return{rsi:calcRSI(rows),stoch:calcStochastic(rows),ema:emaArr(rows,50)};}
+function srLevelsFor(rows,e,dir,zz){
+ const out=[];
+ zz.pivots.filter(p=>p.i<e-1).slice(-10).forEach(p=>out.push({v:p.price,w:p.type===(dir>0?"LOW":"HIGH")?1:.6,src:p.type==="LOW"?"prior swing low":"prior swing high"}));
+ const pre=rows.slice(Math.max(0,e-150),Math.max(0,e-2));
+ if(pre.length>10){const sw=swings(pre);(dir>0?sw.L:sw.H).slice(-12).forEach(v=>out.push({v,w:.8,src:dir>0?"support":"resistance"}));
+  const p30=pre.slice(-30);out.push({v:dir>0?Math.min(...p30.map(x=>x.low)):Math.max(...p30.map(x=>x.high)),w:.7,src:dir>0?"30-candle low":"30-candle high"});}
+ return out;
+}
+// rows[n] is the newest candle. live=true → rows[n] is still forming (or, in replay, the candle being judged at its close).
+function instantCore(rows,n,live,livePrice,I,ctx={}){
+ const ce=live?n-1:n;if(ce<ZZ_DEPTH+20)return{state:"none",why:"not enough candles"};
+ const zz=calcZigZag(rows,ce),last=zz.last,pend=zz.pending;
+ if(!pend||(last&&pend.i<=last.i))return{state:"none",why:"no developing swing",zz};
+ const dir=pend.dir,side=dir>0?"CALL":"PUT",lowHigh=dir>0?"low":"high";
+ let e=pend.i,P=pend.price;
+ if(live&&rows[n]&&(dir>0?rows[n].low<P:rows[n].high>P)){e=n;P=dir>0?rows[n].low:rows[n].high;}
+ const a=atrAt(rows,Math.max(1,ce)),dev=Math.max(zz.devAbs,a*INST_MIN_BOUNCE_ATR);
+ for(let j=Math.max(0,e-ZZ_DEPTH+1);j<e;j++){if(dir>0?rows[j].low<P:rows[j].high>P)return{state:"track",dir,why:`price is between swings — no fresh 12-candle ${lowHigh} yet`,zz};}
+ if(last&&e-last.i<ZZ_BACKSTEP)return{state:"track",dir,why:`new ${lowHigh} too close to the last swing (backstep ${ZZ_BACKSTEP})`,zz};
+ const prevW=rows.slice(Math.max(0,e-ZZ_DEPTH),e),from=last?last.price:(dir>0?Math.max(...prevW.map(x=>x.high)):Math.min(...prevW.map(x=>x.low)));
+ const legA=dir*(from-P)/a,bounce=dir*(livePrice-P),bounceA=bounce/a,turned=bounce>=dev,late=bounceA>INST_LATE_ATR;
+ const parts=[],add=(pts,txt)=>{if(pts)parts.push({pts:Math.round(pts),txt});};
+ add(25,`ZigZag turned off a new swing ${lowHigh} at ${fx(P)}`);
+ // Support / resistance at the extreme
+ const lv=srLevelsFor(rows,e,dir,zz);let best=null;lv.forEach(L=>{const d=Math.abs(L.v-P)/a;const sc=(1-d/.5)*L.w;if(d<=.5&&(!best||sc>best.sc))best={...L,d,sc};});
+ const srProx=best?clamp(best.sc,0,1):0,touches=lv.filter(L=>Math.abs(L.v-P)<=.35*a).length;
+ const step=Math.pow(10,Math.ceil(Math.log10(Math.max(a*3,1e-12)))),roundD=Math.abs(P-Math.round(P/step)*step)/a,round=roundD<=.2?1:0;
+ if(best)add(20*srProx,`price hit ${dir>0?"support":"resistance"} ${fx(best.v)} (${best.src})`);
+ if(touches>=2)add(5,`${touches} levels stacked at this price`);
+ if(round)add(4,`round-number level ${fx(Math.round(P/step)*step)}`);
+ // Weakness of the move into the extreme
+ const rr=[e-1,e].map(j=>I.rsi[j]).filter(Number.isFinite),kk=[e-1,e].map(j=>I.stoch.k[j]).filter(Number.isFinite);
+ const rsiX=rr.length?(dir>0?Math.min(...rr):Math.max(...rr)):50,kX=kk.length?(dir>0?Math.min(...kk):Math.max(...kk)):50;
+ const rsiExt=clamp(dir>0?(40-rsiX)/20:(rsiX-60)/20,-1,1),stochExt=clamp(dir>0?(30-kX)/20:(kX-70)/20,-1,1);
+ if(rsiExt>0)add(12*rsiExt,`RSI 9 ${rsiX.toFixed(0)} — ${dir>0?"sellers":"buyers"} stretched`);
+ if(stochExt>0)add(8*stochExt,`Stochastic ${kX.toFixed(0)} ${dir>0?"oversold":"overbought"}`);
+ const prevSame=zz.pivots.filter(p=>p.type===(dir>0?"LOW":"HIGH")).at(-1);
+ let div=0,hl=0;
+ if(prevSame&&Number.isFinite(I.rsi[e])&&Number.isFinite(I.rsi[prevSame.i])){
+  if(dir>0&&P<prevSame.price&&I.rsi[e]>I.rsi[prevSame.i]+3)div=1;
+  if(dir<0&&P>prevSame.price&&I.rsi[e]<I.rsi[prevSame.i]-3)div=1;}
+ if(div)add(12,`RSI divergence: price made a ${dir>0?"lower low":"higher high"} but RSI did not — the move is weak`);
+ if(prevSame&&(dir>0?P>prevSame.price:P<prevSame.price)){hl=1;add(6,`${dir>0?"higher low":"lower high"} vs the last swing (${fx(prevSame.price)})`);}
+ const ec=rows[e],rng=Math.max(ec.high-ec.low,1e-12),wick=(dir>0?Math.min(ec.open,ec.close)-ec.low:ec.high-Math.max(ec.open,ec.close))/rng;
+ if(wick>=.4&&rng>=.3*a)add(10*Math.min(1,wick/.6),`rejection wick on the turn candle (${Math.round(wick*100)}% of range)`);
+ const bb=rows.slice(Math.max(0,e-3),e).map(c=>(c.close-c.open)*-dir),shrink=bb.length===3&&bb[0]>0&&Math.max(0,bb[2])<bb[0]*.7?1:0;
+ if(shrink)add(6,`${dir>0?"red":"green"} candle bodies shrinking into the ${lowHigh}`);
+ if(legA>=3)add(6,`strong leg into the turn (${legA.toFixed(1)}× ATR) — room to snap back`);else if(legA<1)add(-12,`weak leg into the turn (${legA.toFixed(1)}× ATR)`);
+ const R=ctx.radar,radarExh=R&&R.ready&&R.trend===-dir?R.exh/100:0,tickTurn=R&&R.ready&&R.tickBuy!=null?clamp((dir>0?R.tickBuy-.5:.5-R.tickBuy)*2,-1,1):0;
+ if(radarExh>=.5)add(8,`momentum radar: ${dir>0?"sellers":"buyers"} exhausted (${Math.round(radarExh*100)}%)`);
+ if(tickTurn>.2)add(6,`live ticks turning ${dir>0?"up":"down"}`);
+ const tc=rows[n],liveCol=Math.sign((tc.close-tc.open)*dir);
+ if(liveCol>0)add(5,`turn candle is ${dir>0?"green":"red"}`);else if(liveCol<0)add(-6,`turn candle still ${dir>0?"red":"green"}`);
+ const sl=Number.isFinite(I.ema[ce])&&Number.isFinite(I.ema[ce-10])?(I.ema[ce]-I.ema[ce-10])/(10*a):0,trendAgainst=clamp(-dir*sl/.15,-1,1);
+ if(trendAgainst>.5)add(-8,`bigger trend still pushing ${dir>0?"down":"up"} (EMA 50)`);else if(trendAgainst<-.3)add(4,`turn goes with the bigger trend (EMA 50)`);
+ if(late)add(-10,`price already bounced ${bounceA.toFixed(1)}× ATR — late entry`);
+ if(ctx.failDirs&&ctx.failDirs.has(dir))add(-10,`the last ${side} on this pair lost — demanding more evidence`);
+ const score=clamp(parts.reduce((s,x)=>s+x.pts,0),0,100);
+ const feats=[1,srProx,Math.min(touches,3)/3,round,rsiExt,stochExt,div,clamp(wick/.6,0,1),shrink,clamp(legA/5,0,1.5),radarExh,tickTurn,liveCol,trendAgainst,hl,clamp(bounceA,0,1.5)];
+ const base={dir,side,e,time:rows[e].time,P,price:livePrice,a,score,parts,feats,legA,bounceA,dev,sr:best?{level:best.v,src:best.src,touches,prox:srProx}:null,rsiX,kX,zz,need:P+dir*dev};
+ if(!turned){const near=legA>=1&&(srProx>=.5||div||(rsiExt>.25&&stochExt>.25));return{...base,state:near?"watch":"track"};}
+ return{...base,state:late?"late":"turn"};
+}
+// ---- AI learning engine: logistic regression, trained on replayed history + your live results ----
+const sigm=z=>1/(1+Math.exp(-clamp(z,-30,30)));
+const dotW=(w,x)=>w.reduce((s,v,i)=>s+v*(x[i]||0),0);
+function trainLR(samples,epochs=40,lr=.06,l2=.002){
+ const D=FEAT_NAMES.length,w=new Array(D).fill(0);let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const idx=samples.map((_,i)=>i);
+ for(let ep=0;ep<epochs;ep++){for(let i=idx.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]];}
+  const r=lr/(1+ep*.05);for(const k of idx){const s=samples[k],g=(sigm(dotW(w,s.x))-s.y)*(s.wt||1);for(let d=0;d<D;d++)w[d]-=r*(g*(s.x[d]||0)+(d?l2*w[d]:0));}}
+ return w;
+}
 // ==/ENGINE==
 
-let pair="EURUSD_otc",tf=60,needFit=true,hold=60,auto=true,candles=[],memRows=[],ind=null,trade=null,scanBusy=false,sig=null,FC=null,chartTraps=[],plines=[],timeline=[],W=0,L=0,pnl=0,log=[],lastFeedAt=0,deepBusy=false,feedBusy=false,feedRequestId=0,feedAbortController=null,liveSource=null,streamPair=null,streamRetryTimer=null,streamRetryAttempt=0,streamWantedPair=null,streamGeneration=0,lastFormingTime=0,formingMarkerUntil=0,lastAutoStamp=0,lastPaperEntryStamp=0,lastFormationKey=0,lastTickAt=0,historyLoaded=false,memBase={},lastMemSave=0,dnaSel=3,feedOk=false,earlyLockedStamp=0,earlyCandidate=null,earlyHistory=[],tickBuf=[],radarTrail=[],RADAR=null,straightMode=(()=>{try{return localStorage.getItem("apex_straight")!=="0";}catch(e){return true;}})(),
+let pair="EURUSD_otc",tf=60,needFit=true,hold=60,auto=true,candles=[],memRows=[],ind=null,scanBusy=false,sig=null,FC=null,chartTraps=[],plines=[],timeline=[],W=0,L=0,pnl=0,lastFeedAt=0,deepBusy=false,feedBusy=false,feedRequestId=0,feedAbortController=null,liveSource=null,streamPair=null,streamRetryTimer=null,streamRetryAttempt=0,streamWantedPair=null,streamGeneration=0,lastFormingTime=0,formingMarkerUntil=0,lastAutoStamp=0,lastPaperEntryStamp=0,lastFormationKey=0,lastTickAt=0,historyLoaded=false,memBase={},lastMemSave=0,dnaSel=3,feedOk=false,earlyLockedStamp=0,earlyCandidate=null,earlyHistory=[],tickBuf=[],radarTrail=[],RADAR=null,straightMode=(()=>{try{return localStorage.getItem("apex_straight")!=="0";}catch(e){return true;}})(),
  baseRes=30,clockOffset=0,clockSamples=[],chartType="candles",feedNote="",
  tzMin=525,          // chart display time zone in minutes from UTC (default UTC+8:45, matching the broker chart)
  tickSec=new Map(),  // live tick counts per second → tick volume per candle
@@ -1107,7 +1249,7 @@ function noteClock(tickMs){const off=tickMs-Date.now();if(!Number.isFinite(off)|
 const holdSec=()=>hold==="smart"?(smartHoldS||tf):hold==="auto"?tf:hold;
 try{const st=JSON.parse(localStorage.getItem("apex_prefs")||"{}");if(st.chartType)chartType=st.chartType;tzMin=525;hold=st.hold==="auto"||st.hold==="smart"?st.hold:st.hold?+st.hold:"smart";}catch(e){hold="smart";}
 function savePrefs(){try{localStorage.setItem("apex_prefs",JSON.stringify({tf,chartType,hold,tzMin}));}catch(e){}}
-const holdLabel=()=>"Hold: "+durTxt(holdSec())+(hold==="smart"?" (smart)":"")+(trade?` · ${trade.left}s · expires ${tzClock(trade.targetTime)}`:"");
+const holdLabel=()=>{const p=typeof JOURNAL!=="undefined"?JOURNAL.find(j=>j.res==="Pending"&&j.pair===pair):null;return"Hold: "+durTxt(holdSec())+(hold==="smart"?" (smart)":"")+(p?` · ${Math.max(0,Math.round(p.exp-nowS()))}s · expires ${tzClock(p.exp)}`:"");};
 const $=id=>document.getElementById(id);
 const LW=LightweightCharts;
 const chart=LW.createChart($("chart"),{autoSize:true,layout:{background:{type:"solid",color:"#050a17"},textColor:"#9fb0d8",fontSize:11},grid:{vertLines:{color:"rgba(70,90,160,.12)"},horzLines:{color:"rgba(70,90,160,.12)"}},rightPriceScale:{borderColor:"#1b2a4a"},timeScale:{borderColor:"#1b2a4a",timeVisible:true,secondsVisible:true,rightOffset:12}});
@@ -1140,6 +1282,8 @@ function paint(full){if(!candles.length)return ind;const I=calc(candles),T=candl
  const zzForChart=calcZigZag(candles,candles.length-(candles.at(-1).time+tf>nowS()?2:1));
  {const zp=zzForChart.pivots.map(x=>({time:x.time,value:x.price})),pd=zzForChart.pending;
   if(pd&&(!zp.length||pd.time>zp.at(-1).time))zp.push({time:pd.time,value:pd.price}); // live leg, like the broker chart
+  // Like Pocket Option: the live leg snaps to the forming candle the moment it makes a new extreme.
+  const lc=candles.at(-1);if(pd&&lc.time+tf>nowS()&&lc.time>pd.time&&(pd.dir>0?lc.low<pd.price:lc.high>pd.price)){if(zp.length&&zp.at(-1).time===pd.time)zp.pop();zp.push({time:lc.time,value:pd.dir>0?lc.low:lc.high});}
   zigzagS.setData(zp);}
  const sets=[[superUpS,upPts],[superDnS,dnPts],[rsiS,pts(I.rsi)],[wrS,pts(I.wr)],[aroonUpS,pts(I.aroon.up)],[aroonDownS,pts(I.aroon.down)],[stochKS,pts(I.stoch.k)]];
  sets.forEach(([series,data])=>{if(full)series.setData(data);else if(data.length)series.update(data[data.length-1]);});
@@ -1160,6 +1304,11 @@ function paintFractals(){
  const zI={rsi:calcRSI(candles),stoch:calcStochastic(candles)};
  ZZ.signals.forEach((x,idx)=>{const c=candles[x.confirmedAt];if(!c)return;const sc=scoreZigZag(candles,x,ZZ.signals.slice(0,idx),zI).score,ok=sc>=ZZ_MIN_SCORE;
   m.push({time:c.time,position:x.dir>0?"belowBar":"aboveBar",color:ok?(x.dir>0?"#9be04a":"#ee3a26"):(x.dir>0?"rgba(155,224,74,.4)":"rgba(238,58,38,.4)"),shape:x.dir>0?"arrowUp":"arrowDown",text:`${ok?(x.dir>0?"CALL":"PUT"):"skip"} ${sc}`});});
+ // Journal signals (instant ⚡ and confirmed ✓) with their real result.
+ const have=new Set(candles.map(c=>c.time));
+ (typeof JOURNAL!=="undefined"?JOURNAL:[]).forEach(j=>{if(j.pair!==pair||j.tf!==tf)return;const t=Math.floor(j.t/tf)*tf;if(!have.has(t))return;
+  const r=j.res==="Win"?" ✓":j.res==="Loss"?" ✕":j.res==="Pending"?" …":"";
+  m.push({time:t,position:j.dir>0?"belowBar":"aboveBar",color:j.res==="Loss"?"#f5b942":j.dir>0?"#22e66b":"#ff3b4e",shape:"circle",text:`${j.src==="instant"?"⚡":""}${j.dir>0?"CALL":"PUT"}${r}`});});
  m.sort((a,b)=>a.time-b.time);try{fracMarkers.setMarkers(m);}catch(e){}
 }
 function digits(){const d=A[pair].d;if(Number.isFinite(d))return d;const p=Math.abs(candles.at(-1)?.close||memRows.at(-1)?.close||0);if(!p)return 5;return p>=1000?2:p>=10?4:p>=1?5:Math.min(10,Math.max(5,Math.ceil(-Math.log10(p))+4));}
@@ -1238,7 +1387,7 @@ function processFeedRows(base){
  if(sourceAge>maxAge){setFeedState(false,"OTC DATA · STALE");setStatus(`OTCharts data is stale (${Math.round(sourceAge)}s since the latest ${TF[tf]} bar). Confirmed scans are blocked.`,"bad");return;}
  lastFeedAt=Date.now();setFeedState(true,"OTCHARTS · "+(sourceAge<tf?"CURRENT BAR":"HISTORY"));
  try{RADAR=computeRadar();}catch(e){RADAR=null;}
- resolveTimeline();settleTrade();evaluateEarlySignal(); // Early callouts use the forming bar; confirmed scans still use closed bars only.
+ resolveTimeline();settleJournal();evaluateEarlySignal();if(!AI.busy)setTimeout(()=>aiRebuild().catch(e=>console.error(e)),50); // Early callouts use the forming bar; confirmed scans still use closed bars only.
  const sr=getSignalRows(),sl=sr.at(-1),si=sl?(sl.time+tf>nowS()?sr.at(-2):sl):null; if(auto&&!scanBusy&&si&&si.time!==lastAutoStamp){lastAutoStamp=si.time;doScan("AUTO");}
 }
 // ---------- Live ticks → candles ----------
@@ -1402,81 +1551,199 @@ function updateFormationForecast(){
 }
 window.addEventListener("online",updateDataAudit);window.addEventListener("offline",updateDataAudit);
 
-// ---------- Live developing-candle EARLY signal engine ----------
+// ---------- Live INSTANT signal runner (replaces the old watch-only early box) ----------
 let earlyOscCache=null;
-function earlyReset(){earlyLockedStamp=0;earlyCandidate=null;earlyHistory=[];signalLatch=null;earlyOscCache=null;$('earlyDir').textContent='WAIT · ZIGZAG MONITORING';$('earlyDir').className='edir wait';$('earlyMeta').textContent='Watching developing and recently formed ZigZag swing highs/lows.';$('earlyConf').textContent='ZIGZAG · CONFIRMATION PENDING';}
+const INST={sens:"balanced",sound:true,lastBar:{"1":-99,"-1":-99},last:null,fireUntil:0,lastFiredId:null};
+try{const p=JSON.parse(localStorage.getItem("apex_inst")||"{}");if(INST_SENS[p.sens])INST.sens=p.sens;if(p.sound===false)INST.sound=false;}catch(e){}
+function saveInstPrefs(){try{localStorage.setItem("apex_inst",JSON.stringify({sens:INST.sens,sound:INST.sound}));}catch(e){}}
+function earlyReset(){earlyLockedStamp=0;earlyCandidate=null;earlyHistory=[];signalLatch=null;earlyOscCache=null;INST.last=null;INST.lastBar={"1":-99,"-1":-99};AI.replay=[];AI.key=null;AI.replayN=0;AI.ready=false;AI.w=null;AI.n=0;AI.rule=AI.filt=AI.ruleAll=null;AI.acc=null;AI.helps=null;
+ $('earlyDir').textContent='WAIT · SCANNING ZIGZAG';$('earlyDir').className='edir wait';$('earlyMeta').textContent='Instant engine follows the live ZigZag leg and fires the moment it turns.';$('earlyConf').textContent='INSTANT ENGINE';
+ $("instDir").textContent="STARTING…";$("instDir").className="idir mu";$("instScore").textContent="—";$("instScore").className="iscore";$("instWhy").innerHTML="";}
 const tickVol=t=>{let s=0;for(let x=t;x<t+tf;x++)s+=tickSec.get(x)||0;return s;};
-// Early heads-up monitors the forming candle; a rejection can trigger an intrabar scan.
-function evaluateEarlySignal(){
- const rows=getSignalRows();
- if(!feedOk||rows.length<ZZ_DEPTH+ZZ_CONFIRM_BARS+4||Date.now()-lastFeedAt>45000)return;
- const now=nowS(),forming=rows.at(-1).time+tf>now,ce=forming?rows.length-2:rows.length-1;
- if(ce<ZZ_DEPTH)return;
- const closed=rows.slice(0,ce+1),zz=calcZigZag(closed,closed.length-1),last=zz.last;
- const live=forming?rows.at(-1):null;
- // RSI + Stochastic alignment. Calculate these two indicators from COMPLETED
- // candles only, and cache them until a new candle closes. Do not call calc()
- // here: calc() also rebuilds Supertrend/Aroon and is used by the chart engine.
- // Rebuilding every second caused unnecessary main-thread work and could stall
- // chart/panel rendering on mobile devices.
- const oscKey=`${pair}|${tf}|${closed.length}|${closed.at(-1).time}`;
- if(!earlyOscCache||earlyOscCache.key!==oscKey){
-  const rsiValues=calcRSI(closed),stochValues=calcStochastic(closed);
-  earlyOscCache={key:oscKey,rsi:rsiValues,stoch:stochValues};
+function evaluateEarlySignal(){try{runInstant();}catch(e){console.error(e);}}
+function runInstant(){
+ const all=getSignalRows();
+ if(!feedOk||all.length<60||Date.now()-lastFeedAt>45000)return;
+ const rows=all.slice(-400),now=nowS(),forming=rows.at(-1).time+tf>now,n=rows.length-1;
+ const ik=`${pair}|${tf}|${rows.at(-1).time}|${rows.at(-1).close}`;
+ if(!earlyOscCache||earlyOscCache.key!==ik)earlyOscCache={key:ik,I:instInd(rows)};
+ const failDirs=new Set();JOURNAL.slice(0,6).forEach(j=>{if(j.pair===pair&&j.tf===tf&&j.res==="Loss"&&now-j.exp<tf*6)failDirs.add(j.dir);});
+ const r=instantCore(rows,n,forming,rows.at(-1).close,earlyOscCache.I,{radar:RADAR,failDirs});
+ const S=INST_SENS[INST.sens],bar=Math.floor(now/tf);
+ r.ai=AI.ready&&r.feats?aiPredict(r.feats):null;
+ r.aiGate=AI.ready&&AI.helps!==false;
+ if(r.state==="late"){const done=JOURNAL.find(j=>j.key===`${pair}|${tf}|${r.time}|${r.dir}`);if(done){r.state="fired";r.entry=done;}}
+ if(r.state==="turn"){
+  const key=`${pair}|${tf}|${r.time}|${r.dir}`,done=JOURNAL.find(j=>j.key===key);
+  r.key=key;
+  const scoreOk=r.score>=S.min,legOk=r.legA>=S.leg,aiOk=!r.aiGate||r.ai>=S.ai,aiBoost=r.aiGate&&r.ai>=S.ai+.08&&r.score>=S.min-10&&legOk;
+  const cool=bar-INST.lastBar[r.dir]<INST_COOLDOWN;
+  if(done){r.state="fired";r.entry=done;}
+  else if(cool){r.state="skip";r.skipWhy=`cooldown — a ${r.side} fired ${bar-INST.lastBar[r.dir]} candle(s) ago`;}
+  else if(((scoreOk&&legOk&&aiOk)||aiBoost)){
+   const e=openSignal({src:"instant",dir:r.dir,price:r.price,score:r.score,aiP:r.ai,feats:r.feats,key,why:r.parts.filter(p=>p.pts>0).slice(1,4).map(p=>p.txt).join("; ")});
+   if(e){INST.lastBar[r.dir]=bar;r.state="fired";r.entry=e;r.fresh=true;}
+  }else r.skipWhy=!legOk?`leg only ${r.legA.toFixed(1)}× ATR (needs ${S.leg})`:!scoreOk?`score ${r.score} below the ${S.min} bar`:`AI gives it only ${Math.round(r.ai*100)}% (needs ${Math.round(S.ai*100)}%)`,r.state=r.state==="turn"?"skip":r.state;
  }
- const ok=closed.length-1,OI=earlyOscCache;
- const rsi=OI.rsi[ok]??50,rsiPrev=OI.rsi[ok-1]??rsi;
- const kNow=OI.stoch.k[ok]??50,dNow=OI.stoch.d[ok]??50;
- const kPrev=OI.stoch.k[ok-1]??kNow,dPrev=OI.stoch.d[ok-1]??dNow;
- const oversold=rsi<=35&&kNow<=25&&dNow<=30;
- const overbought=rsi>=65&&kNow>=75&&dNow>=70;
- const stochUp=kNow>dNow&&kPrev<=dPrev,stochDown=kNow<dNow&&kPrev>=dPrev;
- const priceUp=!!live&&(live.close>live.open||live.close>closed.at(-1).close||live.close-live.low>(live.high-live.low)*.55);
- const priceDown=!!live&&(live.close<live.open||live.close<closed.at(-1).close||live.high-live.close>(live.high-live.low)*.55);
- const oscCallTurn=oversold&&(rsi>rsiPrev||stochUp)&&priceUp;
- const oscPutTurn=overbought&&(rsi<rsiPrev||stochDown)&&priceDown;
- const oscSide=oversold?1:overbought?-1:0;
- const oscTurn=oscCallTurn?1:oscPutTurn?-1:0;
- // Follow the developing ZigZag leg (the same 9-12-5 engine that makes confirmed signals).
- let candidate=null;const pend=zz.pending;
- if(pend&&(!last||pend.i>last.i)){
-  const rightBars=closed.length-1-pend.i,need=pend.dir<0?pend.price-zz.devAbs:pend.price+zz.devAbs,latest=closed.at(-1);
-  const heldClosed=rightBars>0&&(pend.dir<0?latest.close<=need:latest.close>=need);
-  const liveBroke=!!live&&(pend.dir<0?live.high>pend.price:live.low<pend.price);
-  const liveAway=!!live&&!liveBroke&&(pend.dir<0?live.close<=need:live.close>=need);
-  candidate={dir:pend.dir,type:pend.type,price:pend.price,index:pend.i,rightBars,need,closedReject:heldClosed,liveReject:liveAway,liveBroke};
+ INST.last=r;renderInstant(r);
+}
+function renderInstant(r){
+ const D=$("instDir"),Sc=$("instScore"),why=$("instWhy"),card=$("instCard"),S=INST_SENS[INST.sens];
+ const cls=r.dir>0?"buy":r.dir<0?"sell":"";let head="SCANNING",dcls="mu",meta="";
+ if(r.state==="none"||!r.dir){head="SCANNING · NO SWING YET";meta=r.why?`Waiting: ${r.why}.`:"Following the live ZigZag.";}
+ else if(r.state==="track"){head=`FOLLOWING ${r.dir>0?"DROP":"RALLY"}`;meta=r.why?`${r.why}.`:`Tracking the new swing ${r.dir>0?"low":"high"} ${fx(r.P)} — no support/weakness there yet.`;}
+ else if(r.state==="watch"){head=`⚠ GET READY · ${r.side}`;dcls="wait";meta=`New swing ${r.dir>0?"low":"high"} ${fx(r.P)} is at a ${r.sr?(r.dir>0?"support":"resistance"):"weak point"}. Signal fires the moment price turns ${r.dir>0?"up":"down"} through ${fx(r.need)}.`;}
+ else if(r.state==="late"){head=`TURN MISSED · TOO LATE`;dcls="wait";meta=`Price already moved ${r.bounceA.toFixed(1)}× ATR off ${fx(r.P)}. Chasing now is a bad entry.`;}
+ else if(r.state==="skip"){head=`TURN · SKIPPED`;dcls="wait";meta=`ZigZag turned at ${fx(r.P)} but ${r.skipWhy}.`;}
+ else if(r.state==="fired"){const e=r.entry,left=Math.max(0,Math.round(e.exp-nowS()));
+  head=e.res==="Pending"?`⚡ ${r.side} NOW`:`${r.side} ${e.res.toUpperCase()}`;dcls=cls;
+  meta=e.res==="Pending"?`Entered ${fx(e.entry)} the moment the ZigZag turned at ${fx(r.P)} · ${left}s left`:`Closed ${fx(e.exit)} vs entry ${fx(e.entry)}`;}
+ D.textContent=head;D.className="idir "+dcls;
+ Sc.textContent=Number.isFinite(r.score)?r.score:"—";Sc.className="iscore "+(r.state==="fired"?cls:"");
+ $("instMeta").textContent=meta;
+ $("instBar").style.width=(r.score||0)+"%";$("instScoreV").textContent=Number.isFinite(r.score)?`${r.score} / bar ${S.min}`:"—";
+ $("instAiBar").style.width=(r.ai!=null?r.ai*100:0)+"%";
+ $("instAiV").textContent=r.ai!=null?`${Math.round(r.ai*100)}%${r.aiGate?"":" · advisory"}`:AI.ready?"—":`learning ${AI.n}/40`;
+ why.innerHTML=(r.parts||[]).slice(1).sort((a,b)=>Math.abs(b.pts)-Math.abs(a.pts)).slice(0,6).map(p=>`<li class="${p.pts<0?"neg":""}">${p.pts>0?"+":""}${p.pts} ${escapeHtml(p.txt)}</li>`).join("");
+ if(r.fresh){card.classList.remove("fire","buy","sell");void card.offsetWidth;card.classList.add("fire",cls);}
+ renderActive();
+ // mirror into the chart's early box
+ $('earlyDir').textContent=head;$('earlyDir').className='edir '+(dcls==="buy"?"buy":dcls==="sell"?"sell":"wait");
+ $('earlyMeta').textContent=meta;$('earlyConf').textContent=`SCORE ${Number.isFinite(r.score)?r.score:"—"}${r.ai!=null?` · AI ${Math.round(r.ai*100)}%`:""}`;
+ const en=$("en_inst");if(en){en.className="ck "+(r.state==="fired"?"ok":r.state==="watch"?"run":"");}
+}
+function renderActive(){
+ const el=$("instActive"),p=JOURNAL.find(j=>j.res==="Pending"&&j.pair===pair);
+ if(!p){el.hidden=true;return;}
+ const left=Math.max(0,Math.round(p.exp-nowS())),cur=candles.at(-1)?.close,winning=Number.isFinite(cur)?(cur-p.entry)*p.dir>0:null;
+ el.hidden=false;el.className="iactive "+(p.dir>0?"buy":"sell");
+ el.innerHTML=`${p.dir>0?"▲ CALL":"▼ PUT"} ACTIVE · ${left}s left<small>${p.src==="instant"?"⚡ instant":"confirmed"} · entry ${fx(p.entry)} · now ${fx(cur)} ${winning==null?"":winning?"· in profit":"· against"} · expires ${tzClock(p.exp)}</small>`;
+}
+
+// ---------- Signal journal: every signal, win and loss, saved on this device ----------
+const JR_KEY="apex_journal_v2";
+let JOURNAL=(()=>{try{const a=JSON.parse(localStorage.getItem(JR_KEY)||"[]");return Array.isArray(a)?a:[];}catch(e){return[];}})();
+function saveJournal(){try{localStorage.setItem(JR_KEY,JSON.stringify(JOURNAL.slice(0,1500)));}catch(e){}}
+function openSignal(o){
+ if(!o.key||JOURNAL.some(j=>j.key===o.key))return null;
+ const t=nowS(),hs=holdSec();
+ const e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),key:o.key,pair,tf,src:o.src,dir:o.dir,entry:o.price,t:+t.toFixed(1),exp:Math.round(t+hs),hold:hs,
+  stake:+$("amt").value||5,score:o.score??null,aiP:o.aiP!=null?+o.aiP.toFixed(3):null,feats:o.feats?o.feats.map(v=>+(+v).toFixed(3)):null,why:String(o.why||"").slice(0,240),res:"Pending",exit:null};
+ JOURNAL.unshift(e);if(JOURNAL.length>1500)JOURNAL.length=1500;saveJournal();signalAlert(e);drawStats();try{paintFractals();}catch(_){}
+ return e;
+}
+function priceAt(sec){
+ const ms=sec*1000;
+ if(tickBuf.length&&tickBuf[0].t+clockOffset<=ms){for(const x of tickBuf){if(x.t+clockOffset>=ms)return x.t+clockOffset-ms<4000?{p:x.p,src:"tick"}:null;}return null;}
+ const base=memBase[storeKey()]||[],c=base.find(b=>b.time<=sec&&sec<b.time+baseRes);
+ if(c&&nowS()>=c.time+baseRes)return{p:sec-c.time<baseRes/2?c.open:c.close,src:"candle"};
+ return null;
+}
+function settleJournal(){
+ const now=nowS();let ch=false;
+ for(const j of JOURNAL){if(j.res!=="Pending")continue;if(now<j.exp+.5)continue;
+  if(j.pair!==pair){if(now>j.exp+600){j.res="Void";ch=true;}continue;}
+  if(Date.now()-lastFeedAt>45000)continue;
+  const px=priceAt(j.exp);
+  if(!px){if(now>j.exp+300){j.res="Void";ch=true;}continue;}
+  j.exit=px.p;j.exitSrc=px.src;const mv=(px.p-j.entry)*j.dir;j.res=mv>0?"Win":mv<0?"Loss":"Tie";ch=true;
+  if(j.pair===pair&&INST.sound)beep(j.res==="Win"?1320:220,.12);
  }
- // If a fresh provisional pivot is not available, keep the last confirmed swing
- // as context rather than displaying a misleading opposite-side watch.
- if(candidate){
-  const side=candidate.dir<0?"PUT":"CALL";
-  const oscAligned=oscSide===candidate.dir;
-  const oscTurnAligned=oscTurn===candidate.dir;
-  const stage=(candidate.closedReject||candidate.liveReject||oscTurnAligned&&candidate.dir===oscSide)?"EARLY REVERSAL":"EARLY "+side+" WATCH";
-  $('earlyDir').textContent=`⚡ ${stage}`;
-  $('earlyDir').className='edir '+((candidate.closedReject||candidate.liveReject)?(candidate.dir<0?"sell":"buy"):"wait");
-  const evidence=candidate.liveBroke?"price still pushing the extreme":candidate.liveReject?"live candle pulling away":candidate.closedReject?"closed candles pulling away":"extreme is being monitored";
-  const oscText=oscAligned?`RSI ${rsi.toFixed(1)} + Stoch ${kNow.toFixed(1)}/${dNow.toFixed(1)} aligned ${side} zone${oscTurnAligned?" · momentum turning":" · waiting for momentum turn"}`:`oscillators not aligned · RSI ${rsi.toFixed(1)}, Stoch ${kNow.toFixed(1)}/${dNow.toFixed(1)}`;
-  const progress=candidate.liveBroke?`live candle is extending the ${candidate.type.toLowerCase()} · count restarts`:`${Math.min(candidate.rightBars,ZZ_CONFIRM_BARS)}/${ZZ_CONFIRM_BARS} closed candles holding · confirm needs a close ${candidate.dir<0?"≤":"≥"} ${fx(candidate.need)}`;
-  $('earlyMeta').textContent=`Potential swing ${candidate.type.toLowerCase()} at ${fx(candidate.price)} · ${evidence} · ${oscText} · ${progress}${candidate.trend?` · box trend ${candidate.trend}`:""}. ${side} is a heads-up only until the swing is confirmed on closed candles.`;
-  $('earlyConf').textContent=`${candidate.closedReject||candidate.liveReject?"PULLING AWAY":"WATCH ONLY"} · ${Math.min(candidate.rightBars,ZZ_CONFIRM_BARS)}/${ZZ_CONFIRM_BARS}`;
-  earlyCandidate={dir:candidate.dir,stamp:rows.at(-1).time,pair,price:candidate.price,stage};
-  // Heads-up only. Confirmed CALL/PUT come from closed candles, so a forming candle can never trigger an entry.
-  return;
- }
- if(oscSide){
-  const side=oscSide>0?"CALL":"PUT",turn=oscTurn===oscSide;
-  $('earlyDir').textContent=turn?`⚡ ${side} MOMENTUM TURN`:`👀 WATCHING ${side} · ${oscSide>0?"OVERSOLD":"OVERBOUGHT"}`;
-  $('earlyDir').className='edir '+(turn?(oscSide>0?"buy":"sell"):"wait");
-  $('earlyMeta').textContent=`RSI 9 ${rsi.toFixed(1)} and Stochastic ${kNow.toFixed(1)}/${dNow.toFixed(1)} are both ${oscSide>0?"low": "high"}. ${turn?"Momentum is turning; checking price rejection and ZigZag structure before a confirmed callout.":"Watching for RSI to turn and Stochastic %K to cross %D with price movement in the reversal direction."}`;
-  $('earlyConf').textContent=turn?"OSCILLATOR TURN · PROVISIONAL":"DUAL EXTREME · WATCH ONLY · NO ENTRY";
- }else{
-  $('earlyDir').textContent=last?`WAIT · LAST SWING ${last.type}`:'WAIT · SEARCHING FOR SWING';
-  $('earlyDir').className='edir wait';
-  $('earlyMeta').textContent=last?`Last confirmed ${last.type.toLowerCase()} ${fx(last.price)}. Monitoring new highs/lows for the next ${last.dir<0?"CALL":"PUT"} reversal. RSI ${rsi.toFixed(1)} · Stoch ${kNow.toFixed(1)}/${dNow.toFixed(1)}.`:`Waiting for enough completed candles to identify a swing. RSI ${rsi.toFixed(1)} · Stoch ${kNow.toFixed(1)}/${dNow.toFixed(1)}.`;
-  $('earlyConf').textContent='ZIGZAG + RSI 9 / STOCHASTIC 14,3,3';
- }
- earlyCandidate=null;
+ if(ch){saveJournal();drawStats();aiTrain();try{paintFractals();}catch(_){}}
+}
+const jrPct=a=>{const w=a.filter(j=>j.res==="Win").length,l=a.filter(j=>j.res==="Loss").length;return{w,l,n:w+l,p:w+l?Math.round(w/(w+l)*100):null};};
+function drawStats(){
+ const done=JOURNAL.filter(j=>j.res==="Win"||j.res==="Loss");
+ W=done.filter(j=>j.res==="Win").length;L=done.length-W;pnl=done.reduce((s,j)=>s+(j.res==="Win"?j.stake*PAYOUT:-j.stake),0);
+ const tot=W+L,wr=tot?(W/tot*100).toFixed(1)+"%":"—";
+ $("wr").textContent=wr;$("pw").textContent=wr;$("w1").textContent=$("pwi").textContent=W;$("l1").textContent=$("pl2").textContent=L;$("pt").textContent=tot;
+ $("pp").textContent=(pnl<0?"-$":"$")+Math.abs(pnl).toFixed(2);$("pp").className=pnl<0?"Lo":pnl>0?"W":"";$("hold").textContent=holdLabel();
+ const fmt=o=>o.n?`${o.w}-${o.l}`:"—",day=new Date().toDateString();
+ const today=jrPct(done.filter(j=>new Date(j.t*1000).toDateString()===day)),inst=jrPct(done.filter(j=>j.src==="instant")),conf=jrPct(done.filter(j=>j.src!=="instant"));
+ $("jrToday").textContent=fmt(today);$("jrInst").textContent=inst.n?`${inst.p}%`:"—";$("jrConf").textContent=conf.n?`${conf.p}%`:"—";
+ let st=0,sr=null;for(const j of done){if(sr==null)sr=j.res;if(j.res!==sr)break;st++;}
+ $("jrStreak").innerHTML=sr?`<span class="${sr==="Win"?"W":"Lo"}">${st}${sr==="Win"?"W":"L"}</span>`:"—";
+ const rowsB=[];const addB=(label,arr)=>{const o=jrPct(arr);if(o.n)rowsB.push(`<tr><td>${label}</td><td class="r">${o.n}</td><td class="r ${o.p>=Math.ceil(100/(1+PAYOUT))?"up2":"dn2"}">${o.p}%</td></tr>`);};
+ addB(`${A[pair].n} · ${TF[tf]}`,done.filter(j=>j.pair===pair&&j.tf===tf));
+ addB("⚡ Instant · score ≥ 70",done.filter(j=>j.src==="instant"&&j.score>=70));
+ addB("⚡ Instant · AI ≥ 60%",done.filter(j=>j.src==="instant"&&j.aiP>=.6));
+ addB("CALL signals",done.filter(j=>j.dir>0));addB("PUT signals",done.filter(j=>j.dir<0));
+ const hrs={};done.forEach(j=>{const h=new Date(j.t*1000).getHours();(hrs[h]=hrs[h]||[]).push(j);});
+ const bestH=Object.entries(hrs).filter(([,a])=>a.length>=5).map(([h,a])=>[h,jrPct(a)]).sort((x,y)=>y[1].p-x[1].p)[0];
+ if(bestH)rowsB.push(`<tr><td>Best hour (${String(bestH[0]).padStart(2,"0")}:00 local)</td><td class="r">${bestH[1].n}</td><td class="r up2">${bestH[1].p}%</td></tr>`);
+ $("jrBreak").innerHTML=rowsB.join("")||`<tr><td colspan="3" class="note">No finished trades yet — results appear here as signals expire.</td></tr>`;
+ $("jrSub").textContent=`${JOURNAL.length} signal${JOURNAL.length===1?"":"s"} saved · break-even ${(100/(1+PAYOUT)).toFixed(1)}% at ${Math.round(PAYOUT*100)}% payout`;
+ $("log").innerHTML=JOURNAL.length?JOURNAL.slice(0,40).map(j=>{const dg=Number.isFinite(A[j.pair]?.d)?A[j.pair].d:digits();const f=v=>Number.isFinite(v)?v.toFixed(dg):"…";
+  return`<tr><td>${new Date(j.t*1000).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"})}<br><small class="note">${escapeHtml(A[j.pair]?.n||j.pair)} ${TF[j.tf]||""}</small></td><td><b class="${j.dir>0?"up2":"dn2"}">${j.dir>0?"CALL":"PUT"}</b><span class="tag2 ${j.src==="instant"?"":"c"}">${j.src==="instant"?"⚡":"✓"}</span><br><small class="note">${j.score!=null?`score ${j.score}`:""}${j.aiP!=null?` · AI ${Math.round(j.aiP*100)}%`:""} · ${durTxt(j.hold)}</small></td><td class="r">${f(j.entry)}<br><small class="note">→ ${f(j.exit)}</small></td><td class="r"><b class="${j.res==="Win"?"W":j.res==="Loss"?"Lo":"P"}">${j.res}</b></td></tr>`;}).join(""):`<tr><td colspan="4" class="note">No signals yet.</td></tr>`;
+ renderActive();
+}
+function exportJournal(){
+ const head=["time_utc","pair","timeframe","source","direction","entry","exit","hold_sec","score","ai_prob","result","stake","reasons"];
+ const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+ const lines=[head.join(",")].concat(JOURNAL.map(j=>[new Date(j.t*1000).toISOString(),A[j.pair]?.n||j.pair,TF[j.tf]||j.tf,j.src,j.dir>0?"CALL":"PUT",j.entry,j.exit??"",j.hold,j.score??"",j.aiP??"",j.res,j.stake,j.why].map(q).join(",")));
+ const blob=new Blob([lines.join("\n")],{type:"text/csv"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`apexscan-journal-${new Date().toISOString().slice(0,10)}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+}
+
+// ---------- Alerts ----------
+let audioCtx=null;
+function beep(freq=880,dur=.18){if(!INST.sound)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.value=freq;g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.25,audioCtx.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+dur);o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur+.02);}catch(e){}}
+document.addEventListener("pointerdown",()=>{try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume();}catch(e){}},{once:true});
+function signalAlert(e){
+ if(INST.sound){beep(e.dir>0?988:523,.16);setTimeout(()=>beep(e.dir>0?1319:392,.2),190);try{navigator.vibrate&&navigator.vibrate([180,80,180]);}catch(_){}}
+ try{if(document.hidden&&"Notification"in window&&Notification.permission==="granted")new Notification(`${e.src==="instant"?"⚡ ":""}${e.dir>0?"CALL":"PUT"} · ${A[e.pair].n}`,{body:`Entry ${fx(e.entry)} · ${durTxt(e.hold)}${e.score!=null?` · score ${e.score}`:""}`,tag:e.key});}catch(_){}
+}
+
+// ---------- AI learning engine runtime ----------
+const AI={w:null,n:0,nHist:0,nLive:0,ready:false,acc:null,base:null,rule:null,filt:null,helps:null,trainedAt:0,key:null,replay:[],replayN:0,busy:false,ruleAll:null};
+function aiPredict(x){return AI.w?sigm(dotW(AI.w,x)):null;}
+async function aiRebuild(){
+ if(AI.busy)return;const key=`${pair}|${tf}`,all=getSignalRows();if(all.length<120)return;
+ const closedN=all.at(-1).time+tf>nowS()?all.length-1:all.length;
+ if(AI.key===key&&closedN-AI.replayN<20)return;
+ AI.busy=true;$("aiSub").textContent="replaying history…";
+ try{
+  const R=all.slice(0,closedN).slice(-1500),I=instInd(R),H=Math.max(1,Math.min(5,Math.round(holdSec()/tf))),samples=[],fired=new Set(),lastI={"1":-99,"-1":-99};
+  for(let i=60;i<R.length-H;i++){
+   if(i%200===0){await new Promise(r=>setTimeout(r,0));if(`${pair}|${tf}`!==key)return;}
+   const r=instantCore(R,i,true,R[i].close,I,{});
+   if(r.state!=="turn"&&r.state!=="late")continue;
+   const k=r.time+"|"+r.dir;if(fired.has(k))continue;fired.add(k);
+   if(i-lastI[r.dir]<INST_COOLDOWN)continue;lastI[r.dir]=i;
+   const ent=R[i].close,ex=R[i+H].close;if(ex===ent)continue;
+   samples.push({x:r.feats,y:r.dir*(ex-ent)>0?1:0,score:r.score,legA:r.legA,t:R[i].time,wt:1});
+  }
+  AI.replay=samples;AI.key=key;AI.replayN=closedN;AI.H=H;
+ }finally{AI.busy=false;}
+ aiTrain();
+}
+function aiTrain(){
+ const live=JOURNAL.filter(j=>j.feats&&j.feats.length===FEAT_NAMES.length&&(j.res==="Win"||j.res==="Loss")).map(j=>({x:j.feats,y:j.res==="Win"?1:0,wt:2,t:j.t,score:j.score,legA:(j.feats[9]||0)*5,live:true}));
+ const all=[...AI.replay,...live].sort((a,b)=>a.t-b.t),S=INST_SENS[INST.sens];
+ AI.nHist=AI.replay.length;AI.nLive=live.length;AI.n=all.length;
+ const wr=a=>a.length?a.filter(s=>s.y).length/a.length:null;
+ AI.ruleAll={n:AI.replay.filter(s=>s.score>=S.min&&s.legA>=S.leg).length,p:wr(AI.replay.filter(s=>s.score>=S.min&&s.legA>=S.leg))};
+ if(all.length<40){AI.ready=false;renderAI();return;}
+ const cut=Math.floor(all.length*.7),tr=all.slice(0,cut),te=all.slice(cut),w0=trainLR(tr);
+ let ok=0;te.forEach(s=>{if((sigm(dotW(w0,s.x))>=.5)===(s.y===1))ok++;});
+ const ruleT=te.filter(s=>s.score>=S.min&&s.legA>=S.leg),aiT=ruleT.filter(s=>sigm(dotW(w0,s.x))>=S.ai);
+ AI.acc=ok/te.length;AI.base=wr(te);AI.rule={n:ruleT.length,p:wr(ruleT)};AI.filt={n:aiT.length,p:wr(aiT)};
+ AI.helps=aiT.length>=8&&ruleT.length>=8?AI.filt.p>=AI.rule.p:null;
+ AI.w=trainLR(all);AI.ready=true;AI.trainedAt=Date.now();renderAI();
+}
+function renderAI(){
+ const pc=v=>v==null?"—":Math.round(v*100)+"%";
+ $("aiSub").textContent=AI.ready?`trained on ${AI.n} setups · ${A[pair].n} ${TF[tf]}`:`collecting setups (${AI.n}/40)`;
+ const role=!AI.ready?"Learning — not filtering yet":AI.helps===true?"Gatekeeper — it beat the rules on unseen data":AI.helps===false?"Advisory only — did not beat the rules on unseen data yet":"Gatekeeper (small test sample)";
+ $("aiKv").innerHTML=`<span>Role</span><b class="${AI.helps===false?"wt":"up2"}">${role}</b>
+  <span>History turns replayed</span><b>${AI.nHist}${AI.H?` · ${AI.H}-candle expiry`:""}</b>
+  <span>Your live results learned</span><b>${AI.nLive}</b>
+  <span>Rule engine win % (history)</span><b>${AI.ruleAll&&AI.ruleAll.n?`${pc(AI.ruleAll.p)} of ${AI.ruleAll.n}`:"—"}</b>
+  <span>Unseen test · rules only</span><b>${AI.rule&&AI.rule.n?`${pc(AI.rule.p)} of ${AI.rule.n}`:"—"}</b>
+  <span>Unseen test · rules + AI</span><b class="${AI.helps?"up2":""}">${AI.filt&&AI.filt.n?`${pc(AI.filt.p)} of ${AI.filt.n}`:"—"}</b>
+  <span>Prediction accuracy (unseen)</span><b>${AI.acc!=null?`${pc(AI.acc)} vs ${pc(AI.base)} base`:"—"}</b>`;
+ if(AI.w){const top=AI.w.map((v,i)=>({v,i})).slice(1).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v)).slice(0,7),mx=Math.max(...top.map(t=>Math.abs(t.v)),.01);
+  $("aiW").innerHTML=top.map(t=>{const w=Math.abs(t.v)/mx*50;return`<div class="aiw"><span>${escapeHtml(FEAT_NAMES[t.i])}</span><div class="bar2"><i style="left:${t.v>=0?50:50-w}%;width:${w}%;background:${t.v>=0?"var(--up)":"var(--dn)"}"></i></div><b class="${t.v>=0?"up2":"dn2"}">${t.v>=0?"helps":"hurts"}</b></div>`;}).join("");}
+ const en=$("en_learn");if(en){en.className="ck "+(AI.ready?"ok":"run");const sp=en.querySelector("small");const txt=AI.ready?`${AI.n} setups · ${AI.helps===false?"advisory":"gatekeeper"}`:`learning ${AI.n}/40`;if(sp)sp.textContent=txt;else en.innerHTML=`<span>AI Learning Engine<small>${txt}</small></span>`;}
 }
 
 // ---------- MOMENTUM RADAR (live: candles + ticks) ----------
@@ -1577,7 +1844,6 @@ async function refreshFeed(){
   if(requestId===feedRequestId&&reqPair===pair&&selectedTf===tf&&e?.name!=="AbortError"){
    setFeedState(false,"OTC DATA · ERROR");
    setStatus("OTC candle load failed — "+e.message,"bad");
-   if(trade){const pending=log.find(x=>x.res==="Pending");if(pending)pending.res="Void";trade=null;drawStats();}
   }
  }finally{
   if(requestId===feedRequestId){feedBusy=false;feedAbortController=null;}
@@ -1620,11 +1886,10 @@ async function doScan(kind,useLive=false){
  if(f.hold)smartHoldS=f.hold.sec;
  if(FC===f){
   rec.dir=f.dir;saveTimeline();renderTimeline();showForecast();
-  if(f.dir&&!trade&&f.forecastTime!==lastPaperEntryStamp&&candles.length){
-   const entryTime=Math.floor(nowS());lastPaperEntryStamp=f.forecastTime;
-   if(f.hold)smartHoldS=f.hold.sec;
-   const hs=holdSec();trade={call:f.dir>0,entry:candles.at(-1).close,left:hs,stake:+$("amt").value||5,pair,tf:tf,chartTf:tf,hold:hs,entryTime,targetTime:entryTime+hs};
-   log.unshift({call:trade.call,pair,tf:trade.tf,res:"Pending",entry:trade.entry,hold:hs,stake:trade.stake,stamp:f.forecastTime,kind});
+  if(f.dir&&f.sigNow&&f.forecastTime!==lastPaperEntryStamp&&candles.length){
+   lastPaperEntryStamp=f.forecastTime;if(f.hold)smartHoldS=f.hold.sec;
+   // Same pivot already traded by the instant engine → no duplicate entry.
+   openSignal({src:"confirmed",dir:f.dir,price:candles.at(-1).close,score:f.conf,aiP:null,feats:null,key:`${pair}|${tf}|${f.sigNow.time}|${f.dir}`,why:`ZigZag ${f.dir>0?"low":"high"} ${fx(f.sigNow.price)} confirmed by the next closed candle · confidence ${f.conf}`});
   }
   setStatus(`Confirmed ${TF[tf]} ZigZag scan complete · 4 completed candles`,"ok");drawStats();
  }
@@ -1824,10 +2089,6 @@ function drawOverlay(){requestAnimationFrame(drawOverlay);if(document.hidden)ret
 requestAnimationFrame(drawOverlay);
 
 // ---------- Paper trades + stats ----------
-function drawStats(){const tot=W+L,wr=tot?(W/tot*100).toFixed(1)+"%":"—";$("wr").textContent=wr;$("pw").textContent=wr;$("w1").textContent=$("pwi").textContent=W;$("l1").textContent=$("pl2").textContent=L;$("pt").textContent=tot;$("pp").textContent=(pnl<0?"-$":"$")+Math.abs(pnl).toFixed(2);$("pp").className=pnl<0?"Lo":pnl>0?"W":"";$("hold").textContent=holdLabel();$("log").innerHTML=log.length?log.slice(0,4).map(x=>`<div class="rw"><i class="${x.call?"up2":"dn2"}">${x.call?"CALL":"PUT"}</i><span>${A[x.pair].n}</span><span>${TF[x.tf]}</span><b class="${x.res==="Win"?"W":x.res==="Loss"?"Lo":"P"}">${x.res}</b></div>`).join(""):'<div class="note">No paper entries yet.</div>';}
-function settleTrade(){if(!trade||!candles.length)return;const now=nowS();if(now<trade.targetTime||Date.now()-lastFeedAt>45000)return;
- const tickAt=tickBuf.find(x=>x.t+clockOffset>=trade.targetTime*1000),resultCandle=candles.find(c=>c.time+tf>=trade.targetTime&&c.time+tf<=now);
- if(!tickAt&&!resultCandle)return;const cur=tickAt?tickAt.p:resultCandle.close,win=trade.call?cur>trade.entry:cur<trade.entry;win?W++:L++;pnl+=win?trade.stake*PAYOUT:-trade.stake;const item=log.find(x=>x.res==="Pending");if(item)item.res=win?"Win":"Loss";trade=null;drawStats();}
 // Compact summary sent to the optional Claude deep scan.
 function summarizeFC(f){return{direction:f.dir>0?"UP":f.dir<0?"DOWN":"WAIT",evidenceScore:f.score,fakeoutRisk:f.risk,riskReasons:f.riskWhy,waitReasons:f.waitWhy,
  candleDNA:f.dnas.map((d,i)=>({candle:i+1,type:d.type,bodyStrength:+d.body.toFixed(2),upperWick:+d.upper.toFixed(2),lowerWick:+d.lower.toFixed(2),closesIn:d.closeAt,inControl:d.press,srRejection:d.rej?d.rej.kind:null})),
@@ -1840,7 +2101,7 @@ function summarizeFC(f){return{direction:f.dir>0?"UP":f.dir<0?"DOWN":"WAIT",evid
 
 async function runDeepScan(){const signalRows=getSignalRows();if(deepBusy||signalRows.length<8)return;deepBusy=true;$("deep").disabled=true;$("deep").textContent="CLAUDE ANALYZING…";try{const recent=signalRows.slice(-40),formationBrain={direction:$("formationDir").textContent,summary:$("formationSummary").textContent,pattern:$("formationType").textContent,samples:Number($("formationSamples").textContent)||0,wickPressure:$("formationWicks").textContent,priorMovement:$("formationMomentum").textContent,method:"Nearest historical analogs of the last 3 completed candles; informational estimate, not calibrated probability."},body={symbol:A[pair].symbol,pair,market:"POCKET OPTION OTC",scanTimeframe:TF[tf],forecast:"next candle",price:recent.at(-1).close,formationBrain,fourCandleScan:FC?summarizeFC(FC):null,recentCandles:recent.map(({time,open,high,low,close})=>({time,open,high,low,close}))};const res=await fetch(ENDPOINTS.claude,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await res.json().catch(()=>({error:"Claude returned invalid JSON"}));if(!res.ok)throw new Error(j.error||`Claude endpoint HTTP ${res.status}`);const result=j.deepScan||j.analysis||j;const textOut=typeof result==="string"?result:JSON.stringify(result,null,2);$("aiDet").hidden=false;$("aiDet").open=true;$("aiDet").querySelector("summary").textContent="Claude deep scan";$("aiBody").innerHTML=`<div style="white-space:pre-wrap">${escapeHtml(textOut)}</div>`;}catch(e){$("aiDet").hidden=false;$("aiDet").open=true;$("aiBody").innerHTML=`<div class="dn2">${escapeHtml(e.message)}. Check the Claude Netlify function and API key.</div>`;}finally{deepBusy=false;$("deep").disabled=false;$("deep").textContent="◎ OPTIONAL CLAUDE DEEP SCAN";}}
 function tick(){updateDataAudit();try{renderRadar();}catch(e){}if(feedOk&&lastFeedAt&&Date.now()-lastFeedAt>45000){feedOk=false;setFeedState(false,"OTC DATA · STALE");setStatus("No fresh provider update received for 45 seconds; confirmed scans are blocked","bad");}const now=Math.floor(nowS()),r=tf-now%tf,mmss=fmtLeft(r);$("timer").textContent=`${TF[tf]} SIGNAL · ${mmss}`;$("cnt").textContent=mmss;if(now%15===0)updateSyncNote();$("cbar").style.width=((tf-r)/tf*100)+"%";$("clk").textContent=tzTxt(tzMin)+" "+tzClock(nowS());try{evaluateEarlySignal();}catch(e){}
- if(trade){trade.left=Math.max(0,trade.entryTime+trade.hold-now);drawStats();settleTrade();}
+ settleJournal();if(now%2===0)renderActive();$("hold").textContent=holdLabel();
  const lc=candles.at(-1),fc=$("fc"),wrap=$("chart").parentElement;if(lc&&wrap){const x=chart.timeScale().timeToCoordinate(lc.time),y=cs.priceToCoordinate(lc.close);if(x!=null&&y!=null&&Date.now()<formingMarkerUntil){fc.style.display="block";fc.style.left=Math.max(58,Math.min(wrap.clientWidth-58,x))+"px";fc.style.top=Math.max(8,y-66)+"px";}else fc.style.display="none";}else fc.style.display="none";}
 function buildTfUi(){$("tfs").innerHTML=Object.entries(TF).map(([v,n])=>`<button data-v="${v}"${+v===tf?' class="on"':""}>${n}</button>`).join("");$("tfT").innerHTML=Object.entries(TF).map(([v,n])=>`<option value="${v}">${n}</option>`).join("");$("tfT").value=String(tf);
  $("tz").innerHTML=TZS.map(m=>`<option value="${m}">${tzTxt(m)}${m===525?" (broker chart)":""}</option>`).join("");$("tz").value=String(tzMin);
@@ -1852,7 +2113,7 @@ function fill(sel){const opt=([k,v])=>`<option value="${k}">${v.n}</option>`;sel
 function clearChartForSelection(){
  try{cs.setData([]);[superUpS,superDnS,zigzagS,rsiS,wrS,aroonUpS,aroonDownS,stochKS].forEach(series=>series.setData([]));chart.timeScale().fitContent();}catch(e){}
 }
-function resetScan({reloadHistory=true,keepStream=false}={}){FC=null;sig=null;feedOk=false;lastFeedAt=0;historyLoaded=false;if(!keepStream){tickBuf=[];tickSec=new Map();clockSamples=[];clockOffset=0;}smartHoldS=null;if(feedAbortController){try{feedAbortController.abort();}catch(e){}}radarTrail=[];RADAR=null;$("rTrail").setAttribute("points","");$("rAlert").style.display="none";$("dnaT").innerHTML='<tbody><tr><td class="note">No scan yet</td></tr></tbody>';$("dnaSvg").innerHTML="";$("dnaSub").textContent="";$("dnaMom").textContent="Momentum read appears after the first scan.";$("dnaPats").innerHTML='<span class="note">No scan yet</span>';$("plBody").innerHTML='<tr><td colspan="4" class="note">No scan yet</td></tr>';$("slState").textContent="WAITING FOR SCAN";$("slState").className="slstate wt";$("slGrade").textContent="—";$("slGrade").className="slgrade C";$("slSvg").innerHTML="";$("slChecks").innerHTML="";$("slQ").style.width=$("slC").style.width="0%";$("slQv").textContent=$("slCv").textContent="—";$("slRP").innerHTML='<span class="tag">REVERSE PSYCHOLOGY</span>No sketchy candles yet.';lastFormationKey=0;earlyReset();chartTraps=[];candles=[];memRows=[];clearChartForSelection();applyPriceLines();trade=null;log=[];lastAutoStamp=0;lastFormingTime=0;formingMarkerUntil=0;needFit=true;engines("");
+function resetScan({reloadHistory=true,keepStream=false}={}){FC=null;sig=null;feedOk=false;lastFeedAt=0;historyLoaded=false;if(!keepStream){tickBuf=[];tickSec=new Map();clockSamples=[];clockOffset=0;}smartHoldS=null;if(feedAbortController){try{feedAbortController.abort();}catch(e){}}radarTrail=[];RADAR=null;$("rTrail").setAttribute("points","");$("rAlert").style.display="none";$("dnaT").innerHTML='<tbody><tr><td class="note">No scan yet</td></tr></tbody>';$("dnaSvg").innerHTML="";$("dnaSub").textContent="";$("dnaMom").textContent="Momentum read appears after the first scan.";$("dnaPats").innerHTML='<span class="note">No scan yet</span>';$("plBody").innerHTML='<tr><td colspan="4" class="note">No scan yet</td></tr>';$("slState").textContent="WAITING FOR SCAN";$("slState").className="slstate wt";$("slGrade").textContent="—";$("slGrade").className="slgrade C";$("slSvg").innerHTML="";$("slChecks").innerHTML="";$("slQ").style.width=$("slC").style.width="0%";$("slQv").textContent=$("slCv").textContent="—";$("slRP").innerHTML='<span class="tag">REVERSE PSYCHOLOGY</span>No sketchy candles yet.';lastFormationKey=0;earlyReset();chartTraps=[];candles=[];memRows=[];clearChartForSelection();applyPriceLines();lastAutoStamp=0;lastFormingTime=0;formingMarkerUntil=0;needFit=true;engines("");
  if(reloadHistory&&!keepStream)closeLiveStream();
  ENG.concat("en_ai").forEach(id=>{const sp=$(id).querySelector("span");if(sp){sp.querySelector("small")?.remove();$(id).innerHTML=sp.innerHTML;}});
  $("dir").className="fdir";$("dir").textContent="— No scan yet";$("sig").className="card sigc";["k_conf","k_st","k_fr","k_hold","k_score","k_mem","k_risk","k_mag","k_zone","k_ai"].forEach(id=>$(id).textContent="—");
@@ -1869,7 +2130,15 @@ $("auto").onclick=e=>{auto=!auto;e.currentTarget.setAttribute("aria-pressed",aut
 $("slMode").setAttribute("aria-pressed",straightMode);
 $("slMode").onclick=e=>{straightMode=!straightMode;e.currentTarget.setAttribute("aria-pressed",straightMode);try{localStorage.setItem("apex_straight",straightMode?"1":"0");}catch(_){}
  if(feedOk&&!scanBusy){lastAutoStamp=candles.at(-1)?.time||0;doScan("MANUAL");}};
-$("scan4").onclick=()=>doScan("MANUAL");$("deep").onclick=runDeepScan;
+$("scan4").onclick=()=>doScan("MANUAL");
+$("instSens").value=INST.sens;$("instSound").setAttribute("aria-pressed",INST.sound);
+$("instSens").onchange=e=>{INST.sens=e.target.value;saveInstPrefs();aiTrain();try{runInstant();}catch(_){}};
+$("instSound").onclick=e=>{INST.sound=!INST.sound;e.currentTarget.setAttribute("aria-pressed",INST.sound);saveInstPrefs();if(INST.sound)beep(880,.1);};
+$("instNotify").onclick=async()=>{try{if(!("Notification"in window)){$("instNotify").textContent="Alerts not supported here";return;}const p=await Notification.requestPermission();$("instNotify").textContent=p==="granted"?"🔔 Alerts on":"🔕 Alerts blocked";$("instNotify").classList.toggle("on",p==="granted");}catch(e){}};
+try{if("Notification"in window&&Notification.permission==="granted"){$("instNotify").textContent="🔔 Alerts on";$("instNotify").classList.add("on");}}catch(e){}
+$("jrCsv").onclick=exportJournal;
+$("jrClear").onclick=()=>{if(!confirmClear){confirmClear=true;$("jrClear").textContent="Tap again to erase all";setTimeout(()=>{confirmClear=false;$("jrClear").textContent="Reset journal";},4000);return;}confirmClear=false;JOURNAL=[];saveJournal();$("jrClear").textContent="Reset journal";drawStats();aiTrain();try{paintFractals();}catch(_){}};
+let confirmClear=false;$("deep").onclick=runDeepScan;
 $("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;[...$("nav").children].forEach(x=>x.classList.toggle("on",x===b));const t=$(b.dataset.go);if(t)t.scrollIntoView({behavior:"smooth",block:"start"});};
 window.addEventListener("online",()=>{refreshFeed();});
 window.addEventListener("offline",()=>{setFeedState(false,"NETWORK OFFLINE");setStatus("Network offline · OTC history refresh will resume when internet returns","bad");updateDataAudit();});
@@ -1883,7 +2152,7 @@ setInterval(()=>{
 },15000);
 // Refresh OTC candle history when the page becomes visible again.
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshFeed();});
-buildTfUi();setFeedState(false,"OTC FEED: CONNECTING");renderPatternGuide();resetScan();updateDataAudit();setInterval(tick,1000);tick();
+buildTfUi();setFeedState(false,"OTC FEED: CONNECTING");renderPatternGuide();resetScan();renderAI();updateDataAudit();setInterval(tick,1000);tick();
 </script>
 </body>
 </html>
