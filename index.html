@@ -1364,7 +1364,21 @@ function evaluateEarlySignal(){
  if(ce<ZZ_DEPTH)return;
  const closed=rows.slice(0,ce+1),zz=calcZigZag(closed,closed.length-1),last=zz.last;
  const live=forming?rows.at(-1):null;
- const structure=zz.pivots.slice(-4).map(x=>`${x.structure}@${fx(x.price)}`).join(' → ');
+ // RSI + Stochastic alignment: extremes create a WATCH state; a turn in both
+ // momentum and price upgrades it to EARLY REVERSAL. Never trade an extreme touch alone.
+ const oscRows=rows,OI=calc(oscRows),ok=oscRows.length-1;
+ const rsi=OI.rsi[ok]??50,rsiPrev=OI.rsi[ok-1]??rsi;
+ const kNow=OI.stoch.k[ok]??50,dNow=OI.stoch.d[ok]??50;
+ const kPrev=OI.stoch.k[ok-1]??kNow,dPrev=OI.stoch.d[ok-1]??dNow;
+ const oversold=rsi<=35&&kNow<=25&&dNow<=30;
+ const overbought=rsi>=65&&kNow>=75&&dNow>=70;
+ const stochUp=kNow>dNow&&kPrev<=dPrev,stochDown=kNow<dNow&&kPrev>=dPrev;
+ const priceUp=!!live&&(live.close>live.open||live.close>closed.at(-1).close||live.close-live.low>(live.high-live.low)*.55);
+ const priceDown=!!live&&(live.close<live.open||live.close<closed.at(-1).close||live.high-live.close>(live.high-live.low)*.55);
+ const oscCallTurn=oversold&&(rsi>rsiPrev||stochUp)&&priceUp;
+ const oscPutTurn=overbought&&(rsi<rsiPrev||stochDown)&&priceDown;
+ const oscSide=oversold?1:overbought?-1:0;
+ const oscTurn=oscCallTurn?1:oscPutTurn?-1:0;
  const sample=closed.at(-1).close,decimals=(String(sample).split(".")[1]||"").length;
  const pointSize=Math.pow(10,-decimals),minSwing=ZZ_DEVIATION*pointSize;
  const atr=atrAt(closed,closed.length-1),retraceNeed=Math.max(minSwing*.35,atr*.12);
@@ -1436,12 +1450,15 @@ function evaluateEarlySignal(){
  // as context rather than displaying a misleading opposite-side watch.
  if(candidate){
   const side=candidate.dir<0?"PUT":"CALL";
-  const stage=(candidate.closedReject||candidate.liveReject)?"EARLY REVERSAL":"EARLY "+side+" WATCH";
+  const oscAligned=oscSide===candidate.dir;
+  const oscTurnAligned=oscTurn===candidate.dir;
+  const stage=(candidate.closedReject||candidate.liveReject||oscTurnAligned&&candidate.dir===oscSide)?"EARLY REVERSAL":"EARLY "+side+" WATCH";
   $('earlyDir').textContent=`⚡ ${stage}`;
   $('earlyDir').className='edir '+((candidate.closedReject||candidate.liveReject)?(candidate.dir<0?"sell":"buy"):"wait");
   const evidence=candidate.liveReject?"live wick rejection":candidate.closedReject?"first closed-candle rejection":"extreme is being monitored";
+  const oscText=oscAligned?`RSI ${rsi.toFixed(1)} + Stoch ${kNow.toFixed(1)}/${dNow.toFixed(1)} aligned ${side} zone${oscTurnAligned?" · momentum turning":" · waiting for momentum turn"}`:`oscillators not aligned · RSI ${rsi.toFixed(1)}, Stoch ${kNow.toFixed(1)}/${dNow.toFixed(1)}`;
   const progress=ZZ_CONFIRM_BARS>0?`${candidate.rightBars}/${ZZ_CONFIRM_BARS} closed confirmation candles`:`single-candle rejection check · no extra confirmation wait`;
-  $('earlyMeta').textContent=`Potential swing ${candidate.type.toLowerCase()} at ${fx(candidate.price)} · ${evidence} · ${progress}${candidate.trend?` · box trend ${candidate.trend}`:""}. ${side} is provisional until the ZigZag confirmation rule is met.`;
+  $('earlyMeta').textContent=`Potential swing ${candidate.type.toLowerCase()} at ${fx(candidate.price)} · ${evidence} · ${oscText} · ${progress}${candidate.trend?` · box trend ${candidate.trend}`:""}. ${side} is provisional until reversal evidence is present.`;
   $('earlyConf').textContent=`${candidate.closedReject||candidate.liveReject?"REVERSAL EVIDENCE":"WATCH ONLY"} · ${progress}`;
   earlyCandidate={dir:candidate.dir,stamp:rows.at(-1).time,pair,price:candidate.price,stage};
   if(candidate.liveReject&&live&&auto&&!scanBusy&&earlyLockedStamp!==live.time){
@@ -1450,10 +1467,18 @@ function evaluateEarlySignal(){
   }
   return;
  }
- $('earlyDir').textContent=last?`WAIT · LAST SWING ${last.type}`:'WAIT · SEARCHING FOR SWING';
- $('earlyDir').className='edir wait';
- $('earlyMeta').textContent=last?`Last confirmed ${last.type.toLowerCase()} ${fx(last.price)}. Monitoring new highs/lows for the next ${last.dir<0?"CALL":"PUT"} reversal.`:'Waiting for enough completed candles to identify a swing.';
- $('earlyConf').textContent='ZIGZAG · ATR REVERSAL / HH-LH-HL-LL';
+ if(oscSide){
+  const side=oscSide>0?"CALL":"PUT",turn=oscTurn===oscSide;
+  $('earlyDir').textContent=turn?`⚡ ${side} MOMENTUM TURN`:`👀 WATCHING ${side} · ${oscSide>0?"OVERSOLD":"OVERBOUGHT"}`;
+  $('earlyDir').className='edir '+(turn?(oscSide>0?"buy":"sell"):"wait");
+  $('earlyMeta').textContent=`RSI 9 ${rsi.toFixed(1)} and Stochastic ${kNow.toFixed(1)}/${dNow.toFixed(1)} are both ${oscSide>0?"low": "high"}. ${turn?"Momentum is turning; checking price rejection and ZigZag structure before a confirmed callout.":"Watching for RSI to turn and Stochastic %K to cross %D with price movement in the reversal direction."}`;
+  $('earlyConf').textContent=turn?"OSCILLATOR TURN · PROVISIONAL":"DUAL EXTREME · WATCH ONLY · NO ENTRY";
+ }else{
+  $('earlyDir').textContent=last?`WAIT · LAST SWING ${last.type}`:'WAIT · SEARCHING FOR SWING';
+  $('earlyDir').className='edir wait';
+  $('earlyMeta').textContent=last?`Last confirmed ${last.type.toLowerCase()} ${fx(last.price)}. Monitoring new highs/lows for the next ${last.dir<0?"CALL":"PUT"} reversal. RSI ${rsi.toFixed(1)} · Stoch ${kNow.toFixed(1)}/${dNow.toFixed(1)}.`:`Waiting for enough completed candles to identify a swing. RSI ${rsi.toFixed(1)} · Stoch ${kNow.toFixed(1)}/${dNow.toFixed(1)}.`;
+  $('earlyConf').textContent='ZIGZAG + RSI 9 / STOCHASTIC 14,3,3';
+ }
  earlyCandidate=null;
 }
 
@@ -1620,7 +1645,7 @@ function buildReasons(f,s){
  if(f.entry&&f.entry.frac)out.push(`<b>Reversal pivot</b>: ${f.entry.d>0?"swing low → CALL":"swing high → PUT"} at ${fx(f.entry.frac.price)}; rejection detected on the pivot candle.`);
  else if(f.armed)out.push(`<b>Developing ZigZag pivot</b>: ${f.armed.dir>0?"possible swing low / CALL":"possible swing high / PUT"} at ${fx(f.armed.price)}; it is provisional until confirmation.`);
  out.push(`Fractal (period ${FRACTAL_N}) context: ${f.withFrac?`supporting ${fdesc(f.withFrac)}`:"no recent supporting fractal"}${f.oppFrac?`; opposing ${fdesc(f.oppFrac)}`:""}${f.pendingOppFrac?`; faded ${f.pendingOppFrac.right}/${FRACTAL_N} early warning ${fdesc(f.pendingOppFrac)}`:""}. Confirmed arrows appear 5 candles after the pivot; faded arrows show right-side confirmation progress and can disappear. `);
- out.push(`Signal rule: adaptive ZigZag reversal. A confirmed swing low generates CALL; a confirmed swing high generates PUT. Pivots confirm when price reverses by at least 0.42 ATR (or ${ZZ_DEVIATION} quote points), then classify HH/LH/HL/LL. No fixed right-side candle wait. RSI 9 and Stochastic 14,3,3 are context only and never override ZigZag.`);
+ out.push(`Signal rule: adaptive ZigZag reversal. A confirmed swing low generates CALL; a confirmed swing high generates PUT. Pivots confirm when price reverses by at least 0.42 ATR (or ${ZZ_DEVIATION} quote points), then classify HH/LH/HL/LL. No fixed right-side candle wait. RSI 9 + Stochastic 14,3,3 create dual-extreme WATCH zones (RSI ≤35 and Stoch K/D ≤25/30 for CALL; RSI ≥65 and Stoch K/D ≥75/70 for PUT). A momentum turn upgrades WATCH to EARLY REVERSAL; price and ZigZag evidence are still required for a confirmed signal.`);
  {const h=f.hold;out.push(`Smart hold: <b>${h.candles} candle${h.candles>1?"s":""} (${durTxt(h.sec)})</b> — momentum ${h.mom}% (${h.m>=0?"+":""}${h.m.toFixed(2)} ATR/candle in the signal direction), ${h.volSrc} ${h.vr.toFixed(2)}× normal${h.volSide<0?" but on the opposite side":""}, exhaustion ${h.exh}%. Score ${h.score}/100 (≥72 → 3 candles, ≥50 → 2, else 1). Hold duration uses momentum, volume/range and exhaustion only — no fractal input.`);}
  const t=f.tq,fail=t.checks.filter(c=>!c.pass);
  out.push(`Straight-line check (last ${t.N} candles): <b class="${t.ok?(t.dir>0?"up2":"dn2"):"wt"}">${t.state}</b> — quality ${t.quality}/100, ${t.checks.length-fail.length}/${t.checks.length} checks passed${fail.length?` (failed: ${fail.map(c=>`${c.n.toLowerCase()} ${c.v}`).join(", ")})`:""}.${t.jumpy?` Jumpy because ${escapeHtml(t.jumpyWhy.join("; "))}.`:""}`);
