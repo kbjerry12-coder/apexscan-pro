@@ -311,7 +311,7 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
         <span>Evidence score</span><b id="k_score">—</b>
         <span>Pattern memory</span><b id="k_mem">—</b>
         <span>Fakeout risk</span><b id="k_risk">—</b>
-        <span>Magnet target</span><b id="k_mag">—</b>
+        <span>Projected reversal target</span><b id="k_mag">—</b>
         <span>Reaction zone</span><b id="k_zone">—</b>
         <span>Internal engine</span><b id="k_ai">—</b>
         <span>Engine track record</span><b id="k_track">—</b>
@@ -452,7 +452,7 @@ const colorOf=c=>c.close>c.open?1:c.close<c.open?-1:0;
 function ema(a,n){if(!a.length)return[];const k=2/(n+1);let prev=a[0];return a.map((v,i)=>(prev=i?v*k+prev*(1-k):v));}
 // ZigZag is the independent signal source. Supertrend remains visual/context only.
 const RSI_PERIOD=9,WR_N=14,AROON_PERIOD=5,SUPER_ATR_PERIOD=10,SUPER_MULTIPLIER=3.0;
-const ZZ_DEVIATION=9,ZZ_DEPTH=12,ZZ_BACKSTEP=5,ZZ_CONFIRM_BARS=2;
+const ZZ_DEVIATION=9,ZZ_DEPTH=12,ZZ_BACKSTEP=5,ZZ_CONFIRM_BARS=0;
 const STOCH_K=14,STOCH_D=3,STOCH_SMOOTH=3;
 function calcSupertrend(rows,period=SUPER_ATR_PERIOD,mult=SUPER_MULTIPLIER){
  // Standard Supertrend using Wilder-smoothed ATR and carried final bands.
@@ -601,7 +601,7 @@ function calcStochastic(rows,kPeriod=STOCH_K,dPeriod=STOCH_D,smooth=STOCH_SMOOTH
  for(let i=0;i<rows.length;i++){if(i>=kPeriod+smooth-2){const a=raw.slice(i-smooth+1,i+1);if(a.every(Number.isFinite))k[i]=a.reduce((x,y)=>x+y,0)/smooth;}if(i>=kPeriod+smooth+dPeriod-3){const a=k.slice(i-dPeriod+1,i+1);if(a.every(Number.isFinite))d[i]=a.reduce((x,y)=>x+y,0)/dPeriod;}}
  return{k,d,raw,kPeriod,dPeriod,smooth,movingAverage:"SMA"};
 }
-// Confirmed ZigZag pivots: left depth + two closed right-side candles.
+// Immediate ZigZag candidates: left depth only; reversal evidence is checked separately.
 // ATR deviation filters tiny swings; backstep keeps nearby same-side pivots from clustering.
 function calcZigZag(rows,through=rows.length-1){
  const pivots=[];if(through<ZZ_DEPTH+ZZ_CONFIRM_BARS)return{pivots,last:null,pending:null};
@@ -619,7 +619,7 @@ function calcZigZag(rows,through=rows.length-1){
   if(!candidate)continue;
   const pivotAtr=atrAt(rows,i),right=rows.slice(i+1,i+ZZ_CONFIRM_BARS+1);
   const retrace=candidate.dir<0?candidate.price-Math.min(...right.map(x=>x.low)):Math.max(...right.map(x=>x.high))-candidate.price;
-  if(retrace<minDeviation)continue;
+  if(ZZ_CONFIRM_BARS>0&&retrace<minDeviation)continue;
   if(last&&candidate.dir===last.dir){const moreExtreme=candidate.dir<0?candidate.price>last.price:candidate.price<last.price;if(moreExtreme&&candidate.i-last.i>=ZZ_BACKSTEP){pivots[pivots.length-1]=candidate;last=candidate;}continue;}
   if(last&&Math.abs(candidate.price-last.price)<minDeviation)continue;
   pivots.push(candidate);last=candidate;
@@ -991,12 +991,22 @@ function runEngine(rows,tf,nowSec,ext={}){
    trend:boxUpSteps>boxDownSteps?"UP":boxDownSteps>boxUpSteps?"DOWN":"MIXED",
    highRejectionAtr:+boxHighReject.toFixed(2),lowRejectionAtr:+boxLowReject.toFixed(2),
    upperWick:boxLast.upper,lowerWick:boxLast.lower};
- const newPivot=lastPivot&&lastPivot.i+ZZ_CONFIRM_BARS===k?lastPivot:null;
+ const pivotNow=lastPivot&&lastPivot.i===k?lastPivot:null;
+ const pivotCandle=hist[k],pivotDna=dna(pivotCandle),pivotRange=Math.max(pivotCandle.high-pivotCandle.low,1e-12);
+ const minReject=Math.max(a*.08,ZZ_DEVIATION*(Math.pow(10,-((String(pivotCandle.close).split(".")[1]||"").length)))*.35);
+ const highReject=!!pivotNow&&pivotNow.dir<0&&
+   pivotCandle.high-pivotCandle.close>=minReject&&
+   (pivotDna.upper>=.18||pivotCandle.close<pivotCandle.open);
+ const lowReject=!!pivotNow&&pivotNow.dir>0&&
+   pivotCandle.close-pivotCandle.low>=minReject&&
+   (pivotDna.lower>=.18||pivotCandle.close>pivotCandle.open);
+ const newPivot=highReject||lowReject?{...pivotNow,reversalEvidence:true,rejection:highReject?pivotCandle.high-pivotCandle.close:pivotCandle.close-pivotCandle.low}:null;
  dir=newPivot?newPivot.dir:0;waitWhy.length=0;mode="zigzag-wait";
- if(newPivot){mode=dir>0?"zigzag-call":"zigzag-put";waitWhy.push(`confirmed ZigZag ${newPivot.type.toLowerCase()} at ${fx(newPivot.price)}; reversal direction ${dir>0?"up":"down"}`);}
- else if(zz.pending)waitWhy.push(`developing ZigZag ${zz.pending.type.toLowerCase()} at ${fx(zz.pending.price)} — waiting for ${ZZ_CONFIRM_BARS} closed confirmation candles`);
- else if(lastPivot)waitWhy.push(`last confirmed ZigZag ${lastPivot.type.toLowerCase()} is ${k-lastPivot.i} candles old; waiting for the next swing`);
- else waitWhy.push("waiting for enough candles to confirm the first ZigZag swing");
+ if(newPivot){mode=dir>0?"zigzag-call":"zigzag-put";waitWhy.push(`swing ${newPivot.type.toLowerCase()} detected at ${fx(newPivot.price)} with ${highReject?"bearish":"bullish"} rejection in the same candle; no extra confirmation candles required`);}
+ else if(pivotNow)waitWhy.push(`potential swing ${pivotNow.type.toLowerCase()} at ${fx(pivotNow.price)}; waiting for rejection evidence in this candle`);
+ else if(zz.pending)waitWhy.push(`developing ZigZag ${zz.pending.type.toLowerCase()} at ${fx(zz.pending.price)}; watching for rejection, no two-candle wait`);
+ else if(lastPivot)waitWhy.push(`last ZigZag ${lastPivot.type.toLowerCase()} is ${k-lastPivot.i} candles old; monitoring the next opposite swing`);
+ else waitWhy.push("waiting for enough left-side candles to identify a swing");
  // RSI(9) and Stochastic(14,3,3) are context/confirmation only; they never override ZigZag direction.
  const stochCross=osc.stochK>osc.stochD&&I.stoch.k[k-1]<=I.stoch.d[k-1]?1:osc.stochK<osc.stochD&&I.stoch.k[k-1]>=I.stoch.d[k-1]?-1:0;
  const zzConfirm=!!newPivot;
@@ -1031,16 +1041,16 @@ function runEngine(rows,tf,nowSec,ext={}){
 // ==/ENGINE==
 
 let pair="EURUSD_otc",tf=60,needFit=true,hold=60,auto=true,candles=[],memRows=[],ind=null,trade=null,scanBusy=false,sig=null,FC=null,chartTraps=[],plines=[],timeline=[],W=0,L=0,pnl=0,log=[],lastFeedAt=0,deepBusy=false,feedBusy=false,feedRequestId=0,feedAbortController=null,liveSource=null,streamPair=null,streamRetryTimer=null,streamRetryAttempt=0,streamWantedPair=null,streamGeneration=0,lastFormingTime=0,formingMarkerUntil=0,lastAutoStamp=0,lastPaperEntryStamp=0,lastFormationKey=0,lastTickAt=0,historyLoaded=false,memBase={},lastMemSave=0,dnaSel=3,feedOk=false,earlyLockedStamp=0,earlyCandidate=null,earlyHistory=[],tickBuf=[],radarTrail=[],RADAR=null,straightMode=(()=>{try{return localStorage.getItem("apex_straight")!=="0";}catch(e){return true;}})(),
- baseRes=60,clockOffset=0,clockSamples=[],chartType="candles",feedNote="",
+ baseRes=30,clockOffset=0,clockSamples=[],chartType="candles",feedNote="",
  tzMin=525,          // chart display time zone in minutes from UTC (default UTC+8:45, matching the broker chart)
  tickSec=new Map(),  // live tick counts per second → tick volume per candle
- smartHoldS=null;    // latest smart-hold duration in seconds
+ smartHoldS=null,signalLatch=null; // latest smart-hold duration and per-candle signal lock
 const TZS=[-600,-480,-420,-360,-300,-240,-180,0,60,120,180,210,240,270,300,330,345,360,390,420,480,525,540,570,600,630,660,720,765,780,840];
 const tzTxt=m=>{const s=m<0?"-":"+",a=Math.abs(m);return m===0?"UTC":`UTC${s}${Math.floor(a/60)}${a%60?":"+String(a%60).padStart(2,"0"):""}`;};
 // Shift a UTC timestamp (seconds) into the chart time zone and format it. Candle boundaries (30s / 1m) are
 // identical in every time zone, so this only changes the clock shown — the engine always runs on UTC.
 const tzClock=(t,sec=true)=>new Date((t+tzMin*60)*1000).toISOString().slice(11,sec?19:16);
-// OTC candle timestamps are UTC-normalized by the data endpoint.
+// OTC candle timestamps are UTC-normalized. Canonical base resolution is 30s for both scanner timeframes.
 const nowMs=()=>Date.now()+clockOffset,nowS=()=>nowMs()/1000;
 function noteClock(tickMs){const off=tickMs-Date.now();if(!Number.isFinite(off)||Math.abs(off)>120000)return;clockSamples.push(off);if(clockSamples.length>60)clockSamples.shift();const so=[...clockSamples].sort((a,b)=>a-b);clockOffset=so[Math.floor(so.length/2)];}
 const holdSec=()=>hold==="smart"?(smartHoldS||tf):hold==="auto"?tf:hold;
@@ -1300,7 +1310,7 @@ function openLiveStream(forPair){
 function updateDataAudit(){
  const set=(id,v)=>{const e=$(id);if(e)e.textContent=v;};
  set("auditMarket",historyLoaded?"OTCharts · Pocket Option OTC":"OTCharts · waiting for history");
- set("auditStream",historyLoaded?"Live OTCharts stream + candle refresh":"Waiting for candle history");
+ set("auditStream",historyLoaded?"One OTCharts stream · shared 30s base → 30s / 1m":"Waiting for candle history");
  set("auditTick",lastFeedAt?`${Math.max(0,Math.round((Date.now()-lastFeedAt)/1000))}s ago`:(historyLoaded?"No provider update yet":"—"));
  const ua=navigator.userAgent||"";set("auditDevice",/iphone|ipad|android|mobile/i.test(ua)?"Mobile browser":"Laptop / desktop browser");
  set("auditNetwork",navigator.onLine?"Online":"Offline");
@@ -1337,9 +1347,9 @@ function updateFormationForecast(){
 window.addEventListener("online",updateDataAudit);window.addEventListener("offline",updateDataAudit);
 
 // ---------- Live developing-candle EARLY signal engine ----------
-function earlyReset(){earlyLockedStamp=0;earlyCandidate=null;earlyHistory=[];$('earlyDir').textContent='WAIT · ZIGZAG MONITORING';$('earlyDir').className='edir wait';$('earlyMeta').textContent='Watching developing and recently formed ZigZag swing highs/lows.';$('earlyConf').textContent='ZIGZAG · CONFIRMATION PENDING';}
+function earlyReset(){earlyLockedStamp=0;earlyCandidate=null;earlyHistory=[];signalLatch=null;$('earlyDir').textContent='WAIT · ZIGZAG MONITORING';$('earlyDir').className='edir wait';$('earlyMeta').textContent='Watching developing and recently formed ZigZag swing highs/lows.';$('earlyConf').textContent='ZIGZAG · CONFIRMATION PENDING';}
 const tickVol=t=>{let s=0;for(let x=t;x<t+tf;x++)s+=tickSec.get(x)||0;return s;};
-// Early heads-up uses a forming candidate only; confirmed signals are generated from closed candles.
+// Early heads-up monitors the forming candle; a rejection can trigger an intrabar scan.
 function evaluateEarlySignal(){
  const rows=getSignalRows();
  if(!feedOk||rows.length<ZZ_DEPTH+ZZ_CONFIRM_BARS+4||Date.now()-lastFeedAt>45000)return;
@@ -1366,7 +1376,7 @@ function evaluateEarlySignal(){
   // The next provisional pivot must alternate from the last confirmed ZigZag side.
   if(last&&(dir===last.dir||i<=last.i))continue;
   const right=closed.slice(i+1),rightBars=right.length;
-  if(rightBars>=ZZ_CONFIRM_BARS)continue;
+  if(ZZ_CONFIRM_BARS>0&&rightBars>=ZZ_CONFIRM_BARS)continue;
   const rightExtreme=rightBars?(dir<0?Math.min(...right.map(c=>c.low)):Math.max(...right.map(c=>c.high))):price;
   const retrace=dir<0?price-rightExtreme:rightExtreme-price;
   const latest=closed.at(-1),latestDna=dna(latest);
@@ -1422,16 +1432,20 @@ function evaluateEarlySignal(){
   $('earlyDir').textContent=`⚡ ${stage}`;
   $('earlyDir').className='edir '+((candidate.closedReject||candidate.liveReject)?(candidate.dir<0?"sell":"buy"):"wait");
   const evidence=candidate.liveReject?"live wick rejection":candidate.closedReject?"first closed-candle rejection":"extreme is being monitored";
-  const progress=`${candidate.rightBars}/${ZZ_CONFIRM_BARS} closed confirmation candles`;
+  const progress=ZZ_CONFIRM_BARS>0?`${candidate.rightBars}/${ZZ_CONFIRM_BARS} closed confirmation candles`:`single-candle rejection check · no extra confirmation wait`;
   $('earlyMeta').textContent=`Potential swing ${candidate.type.toLowerCase()} at ${fx(candidate.price)} · ${evidence} · ${progress}${candidate.trend?` · box trend ${candidate.trend}`:""}. ${side} is provisional until the ZigZag confirmation rule is met.`;
   $('earlyConf').textContent=`${candidate.closedReject||candidate.liveReject?"REVERSAL EVIDENCE":"WATCH ONLY"} · ${progress}`;
   earlyCandidate={dir:candidate.dir,stamp:rows.at(-1).time,pair,price:candidate.price,stage};
+  if(candidate.liveReject&&live&&auto&&!scanBusy&&earlyLockedStamp!==live.time){
+   earlyLockedStamp=live.time;
+   doScan("AUTO",true);
+  }
   return;
  }
  $('earlyDir').textContent=last?`WAIT · LAST SWING ${last.type}`:'WAIT · SEARCHING FOR SWING';
  $('earlyDir').className='edir wait';
  $('earlyMeta').textContent=last?`Last confirmed ${last.type.toLowerCase()} ${fx(last.price)}. Monitoring new highs/lows for the next ${last.dir<0?"CALL":"PUT"} reversal.`:'Waiting for enough completed candles to identify a swing.';
- $('earlyConf').textContent='ZIGZAG · '+ZZ_DEPTH+' DEPTH / '+ZZ_CONFIRM_BARS+' CONFIRM';
+ $('earlyConf').textContent='ZIGZAG · '+ZZ_DEPTH+' DEPTH / NO RIGHT-SIDE WAIT';
  earlyCandidate=null;
 }
 
@@ -1513,24 +1527,24 @@ function renderRadar(){
 
 async function refreshFeed(){
  if(!navigator.onLine){setFeedState(false,"OTC FEED · OFFLINE");return;}
- // A pair/timeframe change must not be blocked by an older in-flight request.
- // Abort the previous request and let only the newest selection update the chart.
+ // Always keep one canonical 30s base series. The same incoming OTCharts ticks
+ // update that series; the selected 30s or 1m chart is aggregated locally.
  const requestId=++feedRequestId;
  if(feedAbortController){try{feedAbortController.abort();}catch(e){}}
  const controller=new AbortController();
  feedAbortController=controller;
  feedBusy=true;
- const reqPair=pair,reqTf=tf;
- baseRes=reqTf;
+ const reqPair=pair,selectedTf=tf,baseTf=30;
+ baseRes=baseTf;
  try{
-  const got=await fetchLiveCandles(reqTf,reqPair,controller.signal);
-  if(requestId!==feedRequestId||reqPair!==pair||reqTf!==tf)return;
-  baseRes=reqTf;
-  feedNote=`${DATA_PROVIDER} · ${got.symbol} · native ${TF[reqTf]} candles`;
+  const got=await fetchLiveCandles(baseTf,reqPair,controller.signal);
+  if(requestId!==feedRequestId||reqPair!==pair||selectedTf!==tf)return;
+  baseRes=baseTf;
+  feedNote=`${DATA_PROVIDER} · ${got.symbol} · shared 30s base candles`;
   processFeedRows(memMerge(storeKey(),got.rows));
   updateSyncNote();
  }catch(e){
-  if(requestId===feedRequestId&&reqPair===pair&&reqTf===tf&&e?.name!=="AbortError"){
+  if(requestId===feedRequestId&&reqPair===pair&&selectedTf===tf&&e?.name!=="AbortError"){
    setFeedState(false,"OTC DATA · ERROR");
    setStatus("OTC candle load failed — "+e.message,"bad");
    if(trade){const pending=log.find(x=>x.res==="Pending");if(pending)pending.res="Void";trade=null;drawStats();}
@@ -1554,13 +1568,20 @@ function engineNotes(f){const n=(id,t)=>{const el=$(id);if(!el.querySelector("sp
  n("en_fractal",f.fractalWarning?`${f.oppFrac.dir<0?"red ▲ sell fractal":"green ▼ buy fractal"} reversal caution`:f.pendingOppFrac?`${f.pendingOppFrac.dir<0?"faded red ▼":"faded green ▲"} early warning`:f.withFrac?`${f.withFrac.dir<0?"red ▲ sell fractal":"green ▼ buy fractal"} supports trend`:"no recent fractal");
  n("en_hold",`${f.hold.candles} candle${f.hold.candles>1?"s":""} · score ${f.hold.score} · ${f.hold.volSrc.split(" (")[0]}`);
  n("en_mem",`${f.pm.n} matches`);n("en_mom",`${f.net>=0?"+":""}${f.net.toFixed(2)} ATR`);n("en_mag",f.magnet?fx(f.magnet.target):"two-sided");}
-async function doScan(kind){
+async function doScan(kind,useLive=false){
  if(scanBusy)return;
  if(!feedOk||!memRows.length||Date.now()-lastFeedAt>45000){setStatus("Scan blocked — live feed is not fresh","bad");return;}
  const signalRows=getSignalRows();
-  let f;try{if(signalRows.length<LOOK+12)throw new Error(`Need at least ${LOOK+12} ${TF[tf]} candles to scan (have ${signalRows.length})`);RADAR=computeRadar();f=runEngine(signalRows,tf,nowS(),{radar:RADAR,straight:straightMode,vol:tickVol});}catch(e){setStatus(e.message,"bad");return;}
+  let f;try{if(signalRows.length<LOOK+12)throw new Error(`Need at least ${LOOK+12} ${TF[tf]} candles to scan (have ${signalRows.length})`);RADAR=computeRadar();f=runEngine(signalRows,tf,useLive?nowS()+tf:nowS(),{radar:RADAR,straight:straightMode,vol:tickVol});}catch(e){setStatus(e.message,"bad");return;}
+ const latchKey=`${pair}|${tf}|${f.forecastTime}`;
+ if(signalLatch&&signalLatch.key===latchKey&&signalLatch.dir){
+  f.dir=signalLatch.dir;f.mode=signalLatch.mode;f.conf=signalLatch.conf;f.grade=signalLatch.grade;
+  f.magnet=signalLatch.magnet;f.zone=signalLatch.zone;f.entry=signalLatch.entry;f.invalidation=signalLatch.invalidation;
+ }else if(f.dir){
+  signalLatch={key:latchKey,dir:f.dir,mode:f.mode,conf:f.conf,grade:f.grade,magnet:f.magnet,zone:f.zone,entry:f.entry,invalidation:f.invalidation};
+ }
  scanBusy=true;$("scan4").disabled=true;f.pair=pair;f.kind=kind;f.at=Date.now();
- setStatus(`Scanning completed ${TF[tf]} OTC candles with independent ZigZag engine ${hm(f.scanTimes[0])} → ${hm(f.scanTimes[3])}…`,"busy");
+ setStatus(`Scanning ${useLive?'forming':'completed'} ${TF[tf]} OTC candles with independent ZigZag engine ${hm(f.scanTimes[0])} → ${hm(f.scanTimes[3])}…`,"busy");
  FC=f;chartTraps=[];for(let i=LOOK+1;i<candles.length;i++){if(candles[i].time>=f.forecastTime)break;chartTraps.push(...trapsAt(candles,i));}
  await animateEngines();engineNotes(f);applyPriceLines();try{cs.applyOptions({});}catch(e){}
  sig={dir:f.dir,engineOnly:true};showForecast();renderPanels();
@@ -1585,10 +1606,10 @@ function buildReasons(f,s){
  const lean=f.dir||Math.sign(f.score),dirTxt=f.dir>0?"UP":f.dir<0?"DOWN":"WAIT";
  out.push(`Scanned 4 closed candles ${hm(f.scanTimes[0])}–${hm(f.scanTimes[3])} UTC (${cols}).`);
  out.push(`Signal source: independent ZigZag. Deviation ${ZZ_DEVIATION}, depth ${ZZ_DEPTH}, backstep ${ZZ_BACKSTEP}; a swing is confirmed after ${ZZ_CONFIRM_BARS} closed right-side candles. Supertrend is chart context only.`);
- if(f.swingBox)out.push(`Swing-box scan: inspected all ${f.swingBox.count} candles from the developing/last pivot zone. Box trend ${f.swingBox.trend}; higher-high steps ${f.swingBox.higherHighs}, lower-low steps ${f.swingBox.lowerLows}; upper rejection ${f.swingBox.highRejectionAtr} ATR, lower rejection ${f.swingBox.lowRejectionAtr} ATR. High/low touch alone is a watch, not a confirmed reversal.`);
+ if(f.swingBox)out.push(`Swing-box scan: inspected all ${f.swingBox.count} candles from the developing/last pivot zone. Box trend ${f.swingBox.trend}; higher-high steps ${f.swingBox.higherHighs}, lower-low steps ${f.swingBox.lowerLows}; upper rejection ${f.swingBox.highRejectionAtr} ATR, lower rejection ${f.swingBox.lowRejectionAtr} ATR. High/low touch alone is a watch; rejection evidence triggers the reversal callout.`);
  if(f.timing)out.push(`Flip timing: <b>${f.timing.state}</b>. The next candle flips the Supertrend if it closes ${f.timing.dir>0?"below":"above"} ${fx(f.timing.trig)}; price is ${f.timing.gap.toFixed(2)} ATR ${f.timing.gap>=0?"away":"beyond it"}${Number.isFinite(f.timing.eta)?`, ≈${f.timing.eta.toFixed(1)} candles away at the current speed`:", and moving away from it"}.`);
  const fdesc=x=>`${x.dir<0?"red ▲ fractal (sell)":"green ▼ fractal (buy)"} at ${fx(x.price)} (${f.k-x.i} candles ago)`;
- if(f.entry&&f.entry.frac)out.push(`<b>Confirmed ZigZag pivot</b>: ${f.entry.d>0?"swing low → CALL":"swing high → PUT"} at ${fx(f.entry.frac.price)}; confirmed after ${ZZ_CONFIRM_BARS} closed candles.`);
+ if(f.entry&&f.entry.frac)out.push(`<b>Reversal pivot</b>: ${f.entry.d>0?"swing low → CALL":"swing high → PUT"} at ${fx(f.entry.frac.price)}; rejection detected on the pivot candle.`);
  else if(f.armed)out.push(`<b>Developing ZigZag pivot</b>: ${f.armed.dir>0?"possible swing low / CALL":"possible swing high / PUT"} at ${fx(f.armed.price)}; it is provisional until confirmation.`);
  out.push(`Fractal (period ${FRACTAL_N}) context: ${f.withFrac?`supporting ${fdesc(f.withFrac)}`:"no recent supporting fractal"}${f.oppFrac?`; opposing ${fdesc(f.oppFrac)}`:""}${f.pendingOppFrac?`; faded ${f.pendingOppFrac.right}/${FRACTAL_N} early warning ${fdesc(f.pendingOppFrac)}`:""}. Confirmed arrows appear 5 candles after the pivot; faded arrows show right-side confirmation progress and can disappear. `);
  out.push(`Signal rule: independent ZigZag reversal. A confirmed swing low generates CALL; a confirmed swing high generates PUT. The pivot requires ${ZZ_DEPTH} left-side candles, ${ZZ_CONFIRM_BARS} closed right-side confirmation candles, and a ${ZZ_DEVIATION} quote-point minimum swing filter. RSI 9 and Stochastic 14,3,3 are context only and never override ZigZag.`);
@@ -1621,7 +1642,7 @@ function buildReasons(f,s){
 function showForecast(){const f=FC;if(!f)return;const s=sig||{dir:f.dir},d=s.dir,card=$("sig"),el=$("dir");
  card.className="card sigc "+(d>0?"up":d<0?"dn":"wait");el.className="fdir "+(d>0?"up":d<0?"dn":"wait");
  el.textContent=d>0?"↗ CALL / BULLISH BIAS":d<0?"↘ PUT / BEARISH BIAS":"⏸ WAIT / NO CLEAR EDGE";
- const MODE_TXT={"zigzag-call":["CALL · CONFIRMED ZIGZAG LOW","#9cffc4"],"zigzag-put":["PUT · CONFIRMED ZIGZAG HIGH","#ffb0b9"],flip:["FRESH SUPERTREND FLIP","#9cffc4"],continuation:["SUPERTREND CONTINUATION","#a5f3fc"],supertrend:["SUPERTREND ONLY · 1M ATR 10 × 3.0","#9cffc4"],reverse:["REVERSE-PSYCHOLOGY FADE","#d8b4fe"],straight:["STRAIGHT-LINE CONTINUATION","#9cffc4"],smooth:["SMOOTH-CANDLE SIGNAL","#a5f3fc"]};
+ const MODE_TXT={"zigzag-call":["CALL · SWING LOW REVERSAL","#9cffc4"],"zigzag-put":["PUT · SWING HIGH REVERSAL","#ffb0b9"],flip:["FRESH SUPERTREND FLIP","#9cffc4"],continuation:["SUPERTREND CONTINUATION","#a5f3fc"],supertrend:["SUPERTREND ONLY · 1M ATR 10 × 3.0","#9cffc4"],reverse:["REVERSE-PSYCHOLOGY FADE","#d8b4fe"],straight:["STRAIGHT-LINE CONTINUATION","#9cffc4"],smooth:["SMOOTH-CANDLE SIGNAL","#a5f3fc"]};
  if(d&&MODE_TXT[f.mode])el.innerHTML+=`<small style="display:block;font-size:12px;letter-spacing:.06em;color:${MODE_TXT[f.mode][1]}">${MODE_TXT[f.mode][0]} · GRADE ${f.grade} · ${TF[f.tf]}</small>`;
  $("k_conf").innerHTML=`<span class="${f.dir?"up2":"wt"}">${f.conf}%</span> · grade ${f.dir?f.grade:"—"}`;
  $("k_st").innerHTML=f.dir?`<span class="${f.dir>0?"up2":"dn2"}">ZIGZAG ${f.dir>0?"LOW":"HIGH"} CONFIRMED ✓</span> · ${ZZ_CONFIRM_BARS} closed bars`:f.armed?`<span class="wt">DEVELOPING · ${f.armed.dir>0?"LOW":"HIGH"}</span>`:"Waiting for next pivot";
@@ -1807,7 +1828,7 @@ function resetScan({reloadHistory=true,keepStream=false}={}){FC=null;sig=null;fe
  refreshFeed();if(!keepStream)openLiveStream(pair);updateSyncNote();
  drawStats();}
 function setPair(k){pair=k;$("pairL").value=$("pairT").value=k;resetScan();}
-function setTf(v){tf=+v;baseRes=tf;$("tfT").value=String(tf);[...$("tfs").children].forEach(b=>b.classList.toggle("on",b.dataset.v==v));savePrefs();resetScan({keepStream:true});}
+function setTf(v){tf=+v;baseRes=30;$("tfT").value=String(tf);[...$("tfs").children].forEach(b=>b.classList.toggle("on",b.dataset.v==v));savePrefs();resetScan({keepStream:true});}
 $("pairL").onchange=$("pairT").onchange=e=>setPair(e.target.value);$("tfs").onclick=e=>{const b=e.target.closest("button[data-v]");if(b)setTf(b.dataset.v);};$("tfT").onchange=e=>setTf(e.target.value);$("tz").onchange=e=>{tzMin=+e.target.value;savePrefs();applyChartTz();renderTimeline();if(FC)showForecast();updateSyncNote();};
 $("dur").onchange=e=>{const v=e.target.value;hold=v==="auto"||v==="smart"?v:+v;savePrefs();drawStats();updateSyncNote();};
 $("ctype").onchange=e=>{chartType=e.target.value;savePrefs();renderCandles();updateSyncNote();};
@@ -1821,8 +1842,13 @@ $("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;[...$("nav"
 window.addEventListener("online",()=>{refreshFeed();});
 window.addEventListener("offline",()=>{setFeedState(false,"NETWORK OFFLINE");setStatus("Network offline · OTC history refresh will resume when internet returns","bad");updateDataAudit();});
 window.addEventListener("pagehide",()=>{const k=storeKey();if(memBase[k])saveMem(k,memBase[k].slice(0,-1));});
-// OTC candle history fallback: refresh OTCharts candles every 15 seconds while the live stream is connected.
-setInterval(()=>{if(document.hidden||feedBusy||!navigator.onLine)return;refreshFeed();},15000);
+// History fallback only when the single live tick stream is not delivering fresh ticks.
+// Avoid polling the candle endpoint while the live stream is healthy.
+setInterval(()=>{
+ if(document.hidden||feedBusy||!navigator.onLine)return;
+ const streamHealthy=liveSource&&liveSource.readyState===EventSource.OPEN&&lastTickAt&&Date.now()-lastTickAt<20000;
+ if(!streamHealthy)refreshFeed();
+},15000);
 // Refresh OTC candle history when the page becomes visible again.
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshFeed();});
 buildTfUi();setFeedState(false,"OTC FEED: CONNECTING");renderPatternGuide();resetScan();updateDataAudit();setInterval(tick,1000);tick();
