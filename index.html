@@ -314,7 +314,7 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
         <span class="pill" id="next"><span class="dot"></span>Confirmed Scan: New Completed Bar</span>
       </div>
       <div class="cw"><div id="chart"></div><canvas id="ov"></canvas><div id="fc">FORMING<br>CANDLE<br>(NEW)<br>↓</div></div>
-      <div class="legend"><span><i style="background:#22e66b;height:3px"></i>Trend line: green above / red below</span><span><i style="background:#ff765e"></i>ZigZag swing path</span><span><i style="background:rgba(34,211,238,.5)"></i>Trend Speed histogram</span></div>
+      <div class="legend"><span><i style="background:#22e66b;height:3px"></i>Single adaptive trend line · close-confirmed green / red</span><span><i style="background:#ff765e"></i>ZigZag swing path</span><span><i style="background:rgba(34,211,238,.5)"></i>Trend Speed histogram</span></div>
       <section class="indicator-dock" aria-label="Chart indicator visibility">
         <div class="indicator-dock-head"><b>ACTIVE CHART INDICATORS</b><span>MINIMAL CHART MODE</span></div>
         <div class="indicator-switches">
@@ -331,7 +331,7 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
         <button class="mini on" id="tsaCandles" type="button" aria-pressed="true">Trend candles ON</button>
         <button class="mini on" id="tsaTableToggle" type="button" aria-pressed="true">Wave table ON</button>
       </div>
-      <div class="note">Main indicator · Trend Speed Analyzer (Zeiierman) · dynamic trend overlay + trend-speed histogram. Adapted from © Zeiierman under CC BY-NC-SA 4.0; non-commercial use only, share-alike required.</div>
+      <div class="note">Main indicator · Trend Speed Analyzer (Zeiierman) · single adaptive trend line (color flips only on completed-candle close beyond the prior line) + trend-speed histogram. Adapted from © Zeiierman under CC BY-NC-SA 4.0; non-commercial use only, share-alike required.</div>
       <div class="tsa-stats" id="tsaStats" aria-live="polite">
         <div class="tsa-stat"><small>Trend direction</small><b>Waiting for candles</b></div>
         <div class="tsa-stat"><small>Trend speed</small><b>—</b></div>
@@ -1463,7 +1463,7 @@ const cs=chart.addSeries(LW.CandlestickSeries,{upColor:"#22e66b",downColor:"#ff3
  autoscaleInfoProvider:orig=>{const r=orig();const lv=fcLevels();if(!r||!r.priceRange||!lv.length)return r;r.priceRange.minValue=Math.min(r.priceRange.minValue,...lv);r.priceRange.maxValue=Math.max(r.priceRange.maxValue,...lv);return r;}});
 const ln=(c,p,w=1)=>chart.addSeries(LW.LineSeries,{color:c,lineWidth:w,priceLineVisible:false,lastValueVisible:false},p);
 const superUpS=ln("#9be04a",0,2),superDnS=ln("#ee3a26",0,2),zigzagS=ln("#ff765e",0,2),rsiS=ln("#ffffff",0,2),wrS=ln("#c084fc",0,2),aroonUpS=ln("#22e66b",0,2),aroonDownS=ln("#ff3b4e",0,2),stochKS=ln("#38bdf8",0,1),stochDS=ln("#f59e0b",0,1);
-const tsaUpS=ln("#22e66b",0,2),tsaDnS=ln("#ff3b4e",0,2);
+const tsaLineS=ln("#22e66b",0,3); // one continuous line; each data point supplies its active trend color
 const tsaHistS=chart.addSeries(LW.HistogramSeries,{priceLineVisible:false,lastValueVisible:true,base:0}, 1);
 [superUpS,superDnS,rsiS,wrS,aroonUpS,aroonDownS,stochKS,stochDS].forEach(s=>s.applyOptions({visible:false}));
 tsaHistS.applyOptions({title:"Trend Speed Analyzer · Zeiierman",priceFormat:{type:"volume",precision:2}});
@@ -1472,7 +1472,7 @@ const IND_DEFAULT={tsa:true,zigzag:true};
 let IND={...IND_DEFAULT};
 try{const savedInd=JSON.parse(localStorage.getItem("apex_indicators")||"null");if(savedInd)IND={...IND_DEFAULT,...savedInd};}catch(_){}
 function applyIndicatorVisibility(){
- const pairs=[["tsa",[tsaUpS,tsaDnS,tsaHistS]],["zigzag",[zigzagS]]];
+ const pairs=[["tsa",[tsaLineS,tsaHistS]],["zigzag",[zigzagS]]];
  pairs.forEach(([key,series])=>series.forEach(s=>s.applyOptions({visible:!!IND[key]})));
  [superUpS,superDnS,rsiS,wrS,aroonUpS,aroonDownS,stochKS,stochDS].forEach(s=>s.applyOptions({visible:false}));
  document.querySelectorAll("[data-indicator]").forEach(el=>{el.checked=!!IND[el.dataset.indicator];});
@@ -1497,22 +1497,37 @@ function fcLevels(){if(!FC||FC.pair!==pair||FC.tf!==tf)return[];const v=[];if(FC
 
 function calcTrendSpeed(rows){
  const n=rows.length,close=rows.map(x=>x.close),open=rows.map(x=>x.open),maxLen=Math.max(1,Number(TSA.maxLength)||50),accel=Math.max(0,Number(TSA.accel)||0),coll=Math.max(5,Number(TSA.collection)||100);
- const dyn=[],speed=[],hist=[],upLine=[],dnLine=[],bullW=[],bearW=[];let ema=null,sp=0,segStart=0;
+ const dyn=[],speed=[],hist=[],trendLine=[],trendState=[],bullW=[],bearW=[];let ema=null,sp=0,segStart=0;
  let rc=null,ro=null;
+ // Only completed candles may confirm a structure break. The live candle can
+ // move the adaptive line, but it inherits the last confirmed trend direction.
+ const last=rows.length-1;
+ const completedEnd=last>=0&&rows[last].time+tf>nowS()?last-1:last;
+ let trend=0;
  for(let i=0;i<n;i++){
   const lo=Math.max(0,i-199),mx=Math.max(...close.slice(lo,i+1).map(Math.abs)),norm=mx? (close[i]+mx)/(2*mx):.5;
   const dl=5+norm*(maxLen-5),delta=Math.abs(close[i]-(i?close[i-1]:close[i]));
   const maxDelta=Math.max(...close.slice(Math.max(0,i-199),i+1).map((v,j,a)=>j?Math.abs(v-a[j-1]):0));
   const af=maxDelta?delta/maxDelta:0,alpha=Math.min(1,(2/(dl+1))*(1+af*accel));
   ema=ema==null?close[i]:alpha*close[i]+(1-alpha)*ema;dyn.push(ema);
-  rc=rc==null?close[i]:rc+(close[i]-rc)/10;ro=ro==null?open[i]:ro+(open[i]-ro)/10; 
-  const bullish=close[i]>ema&& (i===0||close[i-1]<=dyn[i-1]);
-  const bearish=close[i]<ema&& (i===0||close[i-1]>=dyn[i-1]);
+  rc=rc==null?close[i]:rc+(close[i]-rc)/10;ro=ro==null?open[i]:ro+(open[i]-ro)/10;
+  // Keep the original Trend Speed wave segmentation independent of trend confirmation.
+  const bullish=close[i]>ema&&(i===0||close[i-1]<=dyn[i-1]);
+  const bearish=close[i]<ema&&(i===0||close[i-1]>=dyn[i-1]);
   if(i===0){segStart=0;sp=0;}
   if(bullish&&i>0){const segment=speed.slice(segStart,i);if(segment.length)bearW.unshift(Math.min(...segment));segStart=i;}
   else if(bearish&&i>0){const segment=speed.slice(segStart,i);if(segment.length)bullW.unshift(Math.max(...segment));segStart=i;}
-  // Use the current smoothed momentum spread. Accumulating it bar after bar
-  // creates artificial lag and can keep the color green after momentum has turned down.
+  if(i===0){
+   // Seed the initial direction from the first candle body; subsequent changes
+   // are exclusively close-confirmed against the prior adaptive-line value.
+   trend=close[i]>=open[i]?1:-1;
+  }else if(i<=completedEnd){
+   const priorLine=dyn[i-1];
+   if(close[i]>priorLine)trend=1;
+   else if(close[i]<priorLine)trend=-1;
+  }
+  trendState.push(trend||1);
+  // Preserve the original Trend Speed momentum calculation.
   sp=rc-ro;speed.push(sp);
  }
  const wmaAt=(arr,i,p)=>{if(i<p-1)return null;let sum=0,weight=0;for(let j=0;j<p;j++){const v=arr[i-p+1+j];if(!Number.isFinite(v))return null;const wt=j+1;sum+=v*wt;weight+=wt;}return sum/weight;};
@@ -1520,11 +1535,10 @@ function calcTrendSpeed(rows){
  for(let i=0;i<n;i++){const a=wmaAt(speed,i,half),b=wmaAt(speed,i,5);raw.push(a==null||b==null?null:2*a-b);}
  const hma=raw.map((_,i)=>wmaAt(raw,i,root));
  for(let i=0;i<n;i++){
-  // One adaptive price-following line: green when candle closes at/above it;
-  // red on the first candle close below it. The two data series alternate
-  // invisibly so the chart displays one continuous color-changing line.
-  if(close[i]>=dyn[i]){upLine.push({time:rows[i].time,value:dyn[i]});dnLine.push({time:rows[i].time});}
-  else{upLine.push({time:rows[i].time});dnLine.push({time:rows[i].time,value:dyn[i]});}
+  // Single plotted series. Color is metadata on each point, not a second
+  // green/red series. Trend flips only after a completed candle closes across
+  // the previous candle's adaptive line; wick-only breaks never change it.
+  trendLine.push({time:rows[i].time,value:dyn[i],color:trendState[i]>0?"#22e66b":"#ff3b4e"});
   const from=Math.max(0,i-coll+1),win=speed.slice(from,i+1),mn=Math.min(...win),mx=Math.max(...win),range=mx-mn;
   const z=range?(speed[i]-mn)/range:.5;
   let color;
@@ -1532,11 +1546,11 @@ function calcTrendSpeed(rows){
   else{const q=Math.min(1,Math.max(0,(z-.5)*2));color=`rgb(${Math.round(130+(34-130)*q)},${Math.round(255+(230-255)*q)},${Math.round(195+(107-195)*q)})`;}
   if(Number.isFinite(hma[i]))hist.push({time:rows[i].time,value:hma[i],color});
  }
- return {dyn,speed,hma,hist,upLine,dnLine,bullW,bearW};
+ return {dyn,speed,hma,hist,trendLine,trendState,bullW,bearW};
 }
 function renderTrendSpeed(rows,full){
  const R=calcTrendSpeed(rows),last=rows.length-1;
- tsaUpS.setData(R.upLine);tsaDnS.setData(R.dnLine);tsaHistS.setData(R.hist);
+ tsaLineS.setData(R.trendLine);tsaHistS.setData(R.hist);
  const latest=R.speed[last]||0,positive=latest>=0,avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,max=a=>a.length?Math.max(...a):null;
  const ba=avg(R.bullW.slice(0,TSA.lookback)),be=avg(R.bearW.slice(0,TSA.lookback)),bm=max(R.bullW.slice(0,TSA.lookback)),bem=R.bearW.length?Math.min(...R.bearW.slice(0,TSA.lookback)):null;
  const ratio=(x,y)=>x!=null&&y!=null&&Math.abs(y)>1e-12?x/Math.abs(y):null;
@@ -1618,7 +1632,7 @@ function memMerge(p,rows){const base=memBase[p]||loadMem(p),m=new Map(base.map(c
 function aggregateCandles(src,seconds,base=baseRes){if(seconds<=base)return src.slice();const out=[];for(const c of src){const bucket=Math.floor(c.time/seconds)*seconds,last=out[out.length-1];if(!last||last.time!==bucket)out.push({time:bucket,open:c.open,high:c.high,low:c.low,close:c.close});else{last.high=Math.max(last.high,c.high);last.low=Math.min(last.low,c.low);last.close=c.close;}}return out;}
 function getSignalRows(){return aggregateCandles(memRows,tf,baseRes);}
 function contiguousTail(rows,step,max){let i=rows.length-1;while(i>0&&rows.length-i<max&&rows[i].time-rows[i-1].time<=step*3)i--;return rows.slice(i);}
-function renderCandles(){if(!candles.length)return;const dg=digits();cs.applyOptions({priceFormat:{type:"price",precision:dg,minMove:10**-dg}});const ts=chart.timeScale();let vr=null;try{vr=needFit?null:ts.getVisibleLogicalRange();}catch(e){}const displayRows=chartType==="ha"?heikinAshi(candles):candles;const trendPaint=calcTrendSpeed(candles);cs.setData(TSA.colorCandles?displayRows.map((c,i)=>{const col=candles[i].close>=trendPaint.dyn[i]?"#22e66b":"#ff3b4e";return {...c,color:col,wickColor:col,borderColor:col};}):displayRows);ind=paint(true);try{if(needFit){cs.priceScale().applyOptions({autoScale:true});const n=candles.length,span=$("chart").clientWidth<600?20:55;ts.setVisibleLogicalRange({from:n-span,to:n+10});needFit=false;}else if(vr)ts.setVisibleLogicalRange(vr);}catch(e){}}
+function renderCandles(){if(!candles.length)return;const dg=digits();cs.applyOptions({priceFormat:{type:"price",precision:dg,minMove:10**-dg}});const ts=chart.timeScale();let vr=null;try{vr=needFit?null:ts.getVisibleLogicalRange();}catch(e){}const displayRows=chartType==="ha"?heikinAshi(candles):candles;const trendPaint=calcTrendSpeed(candles);cs.setData(TSA.colorCandles?displayRows.map((c,i)=>{const col=trendPaint.trendState[i]>0?"#22e66b":"#ff3b4e";return {...c,color:col,wickColor:col,borderColor:col};}):displayRows);ind=paint(true);try{if(needFit){cs.priceScale().applyOptions({autoScale:true});const n=candles.length,span=$("chart").clientWidth<600?20:55;ts.setVisibleLogicalRange({from:n-span,to:n+10});needFit=false;}else if(vr)ts.setVisibleLogicalRange(vr);}catch(e){}}
 // Heikin Ashi is a VIEW only. The engine always reads real OHLC candles.
 function heikinAshi(rows){const out=[];let po=null,pc=null;for(const c of rows){const hc=(c.open+c.high+c.low+c.close)/4,ho=po==null?(c.open+c.close)/2:(po+pc)/2;out.push({time:c.time,open:ho,high:Math.max(c.high,ho,hc),low:Math.min(c.low,ho,hc),close:hc});po=ho;pc=hc;}return out;}
 function spacingOf(rows){if(rows.length<3)return 0;const d=[];for(let i=1;i<rows.length;i++)d.push(rows[i].time-rows[i-1].time);d.sort((a,b)=>a-b);return d[Math.floor(d.length/2)];}
@@ -2472,7 +2486,7 @@ function fill(sel){const opt=([k,v])=>`<option value="${k}">${v.n}</option>`;sel
 function clearChartForSelection(){
  // A finger-drag on the price axis turns autoscale OFF, and Lightweight Charts keeps it off across pairs — the
  // new pair's candles were then drawn off-screen (e.g. axis stuck at 1.09 while GBP/USD trades at 1.26). Reset it.
- try{cs.setData([]);[superUpS,superDnS,zigzagS,rsiS,wrS,aroonUpS,aroonDownS,stochKS,stochDS,tsaUpS,tsaDnS,tsaHistS].forEach(series=>series.setData([]));cs.priceScale().applyOptions({autoScale:true});chart.timeScale().fitContent();}catch(e){}
+ try{cs.setData([]);[superUpS,superDnS,zigzagS,rsiS,wrS,aroonUpS,aroonDownS,stochKS,stochDS,tsaLineS,tsaHistS].forEach(series=>series.setData([]));cs.priceScale().applyOptions({autoScale:true});chart.timeScale().fitContent();}catch(e){}
 }
 function resetScan({reloadHistory=true,keepStream=false}={}){FC=null;sig=null;feedOk=false;lastFeedAt=0;historyLoaded=false;if(!keepStream){tickBuf=[];tickSec=new Map();clockSamples=[];clockOffset=0;}smartHoldS=null;if(feedAbortController){try{feedAbortController.abort();}catch(e){}}radarTrail=[];RADAR=null;$("rTrail").setAttribute("points","");$("rAlert").style.display="none";$("dnaT").innerHTML='<tbody><tr><td class="note">No scan yet</td></tr></tbody>';$("dnaSvg").innerHTML="";$("dnaSub").textContent="";$("dnaMom").textContent="Momentum read appears after the first scan.";$("dnaPats").innerHTML='<span class="note">No scan yet</span>';$("plBody").innerHTML='<tr><td colspan="4" class="note">No scan yet</td></tr>';$("slState").textContent="WAITING FOR SCAN";$("slState").className="slstate wt";$("slGrade").textContent="—";$("slGrade").className="slgrade C";$("slSvg").innerHTML="";$("slChecks").innerHTML="";$("slQ").style.width=$("slC").style.width="0%";$("slQv").textContent=$("slCv").textContent="—";$("slRP").innerHTML='<span class="tag">REVERSE PSYCHOLOGY</span>No sketchy candles yet.';lastFormationKey=0;earlyReset();chartTraps=[];candles=[];memRows=[];clearChartForSelection();applyPriceLines();lastAutoStamp=0;lastFormingTime=0;formingMarkerUntil=0;needFit=true;engines("");
  if(reloadHistory&&!keepStream)closeLiveStream();
