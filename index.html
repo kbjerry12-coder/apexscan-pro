@@ -233,6 +233,19 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
 .tsa-stat small{display:block;color:var(--mu);font-size:9px;text-transform:uppercase;letter-spacing:.04em}
 .tsa-stat b{display:block;font-size:12px;margin-top:3px;overflow-wrap:anywhere}
 .tsa-up{color:#22e66b}.tsa-dn{color:#ff6677}
+.indicator-dock{margin:10px 0;padding:12px;border:1px solid rgba(34,211,238,.35);border-radius:13px;background:linear-gradient(135deg,rgba(8,20,43,.96),rgba(17,10,42,.92));box-shadow:inset 0 0 22px rgba(34,211,238,.045),0 0 18px rgba(34,211,238,.07)}
+.indicator-dock-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.indicator-dock-head b{font:800 11px Orbitron,Inter,sans-serif;letter-spacing:.08em;color:#d9faff}
+.indicator-dock-head span{font-size:9px;letter-spacing:.08em;color:var(--cy)}
+.indicator-switches{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:7px}
+.indicator-switches label{display:flex;align-items:center;gap:7px;padding:8px 9px;border:1px solid rgba(90,120,255,.25);border-radius:9px;background:rgba(4,10,24,.75);font-size:11px;font-weight:800;color:#d7e5ff;cursor:pointer}
+.indicator-switches label:has(input:checked){border-color:rgba(34,211,238,.65);box-shadow:0 0 10px rgba(34,211,238,.12);color:#eaffff}
+.indicator-switches input{width:15px;height:15px;margin:0;accent-color:#22d3ee}
+.indicator-actions{display:flex;align-items:center;gap:8px;margin-top:9px}
+.indicator-actions #indCount{margin-left:auto;color:var(--mu);font-size:10px;font-weight:800}
+.cw{border:1px solid rgba(90,120,255,.18);box-shadow:inset 0 0 28px rgba(34,211,238,.035)}
+#chart{touch-action:pan-x pan-y}
+
 @media(max-width:420px){.tsa-controls label{min-width:72px}.tsa-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
@@ -302,6 +315,19 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
       </div>
       <div class="cw"><div id="chart"></div><canvas id="ov"></canvas><div id="fc">FORMING<br>CANDLE<br>(NEW)<br>↓</div></div>
       <div class="legend"><span><i style="background:rgba(34,211,238,.5)"></i>Scanned 4 candles</span><span><i style="background:var(--dn)"></i>Bearish trap (false breakout / sweep)</span><span><i style="background:var(--up)"></i>Bullish trap (wick trap / reclaim)</span><span><i style="background:#22e66b;height:3px"></i>Magnet path</span><span><i style="background:rgba(255,80,140,.5)"></i>Reaction zone</span><span><i style="background:#c084fc"></i>Candle pattern</span><span><i style="background:#ee3a26;height:3px"></i>Supertrend sell line (red, above price)</span><span><i style="background:#9be04a;height:3px"></i>Supertrend buy line (green, below price)</span><span style="color:#ee3a26">▲ red arrow above candle = SELL fractal (period 5)</span><span style="color:#9be04a">▼ green arrow below candle = BUY fractal (period 5)</span><span>● BUY / SELL = candle crossed the line after a fractal · faded arrow = still forming (x/5)</span><span>Chart overlay: selected chart timeframe. ⚡ INSTANT signals fire the moment the ZigZag turns off a new low/high (mid-candle, like Pocket Option); ⚡ markers show their result ✓/✕. Confirmed signals: ZigZag 1-1-1 reversal on the selected timeframe — line turns at a candle HIGH (above the candle) = SELL / PUT, line turns at a candle LOW (below the candle) = BUY / CALL. Confirmed after 1 closed candle; trade expiry = 1 candle of that timeframe. Early ⚡ entries are off. CALL/PUT arrows sit on the confirming candle with their score; faded “skip” = confirmed but below the confidence bar. ⚡ LEVEL BOUNCE signals fire when price reacts at support/resistance and the move into it is weakening — no waiting for a 12-candle swing. Lower panes: RSI (9), Williams %R (14), Aroon (5), Stochastic (4,3,3 SMA · %K blue, %D orange · 80 overbought / 20 oversold).</span></div>
+      <section class="indicator-dock" aria-label="Chart indicator visibility">
+        <div class="indicator-dock-head"><b>INDICATOR VISIBILITY</b><span>SHOW ONLY WHAT YOU NEED</span></div>
+        <div class="indicator-switches">
+          <label><input type="checkbox" data-indicator="tsa" checked> <span>Trend Speed</span></label>
+          <label><input type="checkbox" data-indicator="supertrend" checked> <span>SuperTrend</span></label>
+          <label><input type="checkbox" data-indicator="zigzag" checked> <span>ZigZag</span></label>
+          <label><input type="checkbox" data-indicator="rsi" checked> <span>RSI</span></label>
+          <label><input type="checkbox" data-indicator="stoch" checked> <span>Stochastic</span></label>
+          <label><input type="checkbox" data-indicator="wr" checked> <span>Williams %R</span></label>
+          <label><input type="checkbox" data-indicator="aroon" checked> <span>Aroon</span></label>
+        </div>
+        <div class="indicator-actions"><button class="mini" id="indAllOn" type="button">ALL ON</button><button class="mini" id="indAllOff" type="button">ALL OFF</button><span id="indCount">7 / 7 visible</span></div>
+      </section>
       <div class="tsa-controls" aria-label="Trend Speed Analyzer settings">
         <label>MAX LENGTH<input id="tsaMax" type="number" min="1" max="300" step="1" value="50"></label>
         <label>ACCELERATOR<input id="tsaAccel" type="number" min="0" max="20" step=".1" value="5"></label>
@@ -1435,7 +1461,7 @@ function savePrefs(){try{localStorage.setItem("apex_prefs",JSON.stringify({tf,ch
 const holdLabel=()=>{const p=typeof JOURNAL!=="undefined"?JOURNAL.find(j=>j.res==="Pending"&&j.pair===pair):null;return"Hold: "+durTxt(holdSec())+(hold==="smart"?" (smart)":"")+(p?` · ${Math.max(0,Math.round(p.exp-nowS()))}s · expires ${tzClock(p.exp)}`:"");};
 const $=id=>document.getElementById(id);
 const LW=LightweightCharts;
-const chart=LW.createChart($("chart"),{autoSize:true,layout:{background:{type:"solid",color:"#050a17"},textColor:"#9fb0d8",fontSize:11},grid:{vertLines:{color:"rgba(70,90,160,.12)"},horzLines:{color:"rgba(70,90,160,.12)"}},rightPriceScale:{borderColor:"#1b2a4a"},timeScale:{borderColor:"#1b2a4a",timeVisible:true,secondsVisible:true,rightOffset:12}});
+const chart=LW.createChart($("chart"),{autoSize:true,layout:{background:{type:"solid",color:"#050a17"},textColor:"#9fb0d8",fontSize:11},grid:{vertLines:{color:"rgba(70,90,160,.12)"},horzLines:{color:"rgba(70,90,160,.12)"}},rightPriceScale:{borderColor:"#1b2a4a"},timeScale:{borderColor:"#1b2a4a",timeVisible:true,secondsVisible:true,rightOffset:8,lockVisibleTimeRangeOnResize:true}});
 function applyChartTz(){chart.applyOptions({localization:{timeFormatter:t=>tzClock(+t)+" "+tzTxt(tzMin)},timeScale:{tickMarkFormatter:(t,type)=>{const s=new Date((+t+tzMin*60)*1000).toISOString();return type<=1?s.slice(0,7):type===2?s.slice(5,10):type===3?s.slice(11,16):s.slice(11,19);}}});}
 applyChartTz();
 const cs=chart.addSeries(LW.CandlestickSeries,{upColor:"#22e66b",downColor:"#ff3b4e",borderVisible:false,wickUpColor:"#22e66b",wickDownColor:"#ff3b4e",
@@ -1446,6 +1472,26 @@ const tsaUpS=ln("#22e66b",0,2),tsaDnS=ln("#ff3b4e",0,2);
 const tsaHistS=chart.addSeries(LW.HistogramSeries,{priceLineVisible:false,lastValueVisible:true,base:0}, 5);
 tsaHistS.applyOptions({title:"Trend Speed Analyzer · Zeiierman",priceFormat:{type:"volume",precision:2}});
 let TSA={maxLength:50,accel:5,collection:100,lookback:100,colorCandles:true,table:true};
+const IND_DEFAULT={tsa:true,supertrend:true,zigzag:true,rsi:true,stoch:true,wr:true,aroon:true};
+let IND={...IND_DEFAULT};
+try{const savedInd=JSON.parse(localStorage.getItem("apex_indicators")||"null");if(savedInd)IND={...IND_DEFAULT,...savedInd};}catch(_){}
+function applyIndicatorVisibility(){
+ const pairs=[
+  ["tsa",[tsaUpS,tsaDnS,tsaHistS]],
+  ["supertrend",[superUpS,superDnS]],
+  ["zigzag",[zigzagS]],
+  ["rsi",[rsiS]],
+  ["stoch",[stochKS,stochDS]],
+  ["wr",[wrS]],
+  ["aroon",[aroonUpS,aroonDownS]]
+ ];
+ pairs.forEach(([key,series])=>series.forEach(s=>s.applyOptions({visible:!!IND[key]})));
+ document.querySelectorAll("[data-indicator]").forEach(el=>{el.checked=!!IND[el.dataset.indicator];});
+ const count=Object.values(IND).filter(Boolean).length;
+ const counter=$("indCount");if(counter)counter.textContent=`${count} / ${Object.keys(IND_DEFAULT).length} visible`;
+ try{localStorage.setItem("apex_indicators",JSON.stringify(IND));}catch(_){}
+}
+
 superUpS.applyOptions({lastValueVisible:true,title:"Supertrend ▲",crosshairMarkerVisible:false});
 superDnS.applyOptions({lastValueVisible:true,title:"Supertrend ▼",crosshairMarkerVisible:false});
 rsiS.applyOptions({lastValueVisible:true,title:"RSI 9",priceFormat:{type:"price",precision:0,minMove:1}});
@@ -1475,17 +1521,21 @@ function calcTrendSpeed(rows){
   const bullish=close[i]>ema&& (i===0||close[i-1]<=dyn[i-1]);
   const bearish=close[i]<ema&& (i===0||close[i-1]>=dyn[i-1]);
   if(i===0){segStart=0;sp=0;}
-  if(bullish&&i>0){const segment=speed.slice(segStart,i);if(segment.length)bearW.unshift(Math.min(...segment));segStart=i;sp=rc-ro;}
-  else if(bearish&&i>0){const segment=speed.slice(segStart,i);if(segment.length)bullW.unshift(Math.max(...segment));segStart=i;sp=rc-ro;}
-  sp+=rc-ro;speed.push(sp);
+  if(bullish&&i>0){const segment=speed.slice(segStart,i);if(segment.length)bearW.unshift(Math.min(...segment));segStart=i;}
+  else if(bearish&&i>0){const segment=speed.slice(segStart,i);if(segment.length)bullW.unshift(Math.max(...segment));segStart=i;}
+  // Use the current smoothed momentum spread. Accumulating it bar after bar
+  // creates artificial lag and can keep the color green after momentum has turned down.
+  sp=rc-ro;speed.push(sp);
  }
  const wmaAt=(arr,i,p)=>{if(i<p-1)return null;let sum=0,weight=0;for(let j=0;j<p;j++){const v=arr[i-p+1+j];if(!Number.isFinite(v))return null;const wt=j+1;sum+=v*wt;weight+=wt;}return sum/weight;};
  const half=Math.max(1,Math.floor(5/2)),root=Math.max(1,Math.round(Math.sqrt(5))),raw=[];
  for(let i=0;i<n;i++){const a=wmaAt(speed,i,half),b=wmaAt(speed,i,5);raw.push(a==null||b==null?null:2*a-b);}
  const hma=raw.map((_,i)=>wmaAt(raw,i,root));
  for(let i=0;i<n;i++){
-  const a=Math.max(0,i-1),wma=(close[a]+2*close[i])/3;
-  if(wma>dyn[i]){upLine.push({time:rows[i].time,value:dyn[i]});dnLine.push({time:rows[i].time});}else{upLine.push({time:rows[i].time});dnLine.push({time:rows[i].time,value:dyn[i]});}
+  // Keep the overlay line and histogram in the same regime: the first negative
+  // trend-speed value flips the active line red; it stays red while speed remains < 0.
+  if(speed[i]>=0){upLine.push({time:rows[i].time,value:dyn[i]});dnLine.push({time:rows[i].time});}
+  else{upLine.push({time:rows[i].time});dnLine.push({time:rows[i].time,value:dyn[i]});}
   const from=Math.max(0,i-coll+1),win=speed.slice(from,i+1),mn=Math.min(...win),mx=Math.max(...win),range=mx-mn;
   const z=range?(speed[i]-mn)/range:.5;
   let color;
@@ -2420,8 +2470,8 @@ async function runDeepScan(){const signalRows=getSignalRows();if(deepBusy||signa
 function tick(){updateDataAudit();try{renderRadar();}catch(e){}if(feedOk&&lastFeedAt&&Date.now()-lastFeedAt>45000){feedOk=false;setFeedState(false,"OTC DATA · STALE");setStatus("No fresh provider update received for 45 seconds; confirmed scans are blocked","bad");}const now=Math.floor(nowS()),r=tf-now%tf,mmss=fmtLeft(r);$("timer").textContent=`${TF[tf]} SIGNAL · ${mmss}`;$("cnt").textContent=mmss;$("instCd").textContent=mmss;$("instCdL").textContent=`${TF[tf].toUpperCase()} CANDLE CLOSES IN`;updateAlertOverlay();if(now%2===0){try{renderIntel();}catch(e){}}if(now%15===0)updateSyncNote();$("cbar").style.width=((tf-r)/tf*100)+"%";$("clk").textContent=tzTxt(tzMin)+" "+tzClock(nowS());try{evaluateEarlySignal();}catch(e){}
  settleJournal();if(now%2===0)renderActive();$("hold").textContent=holdLabel();
  const lc=candles.at(-1),fc=$("fc"),wrap=$("chart").parentElement;
- // Watchdog: if the latest candle is on screen horizontally but outside the price axis, re-enable autoscale.
- if(lc){try{const x=chart.timeScale().timeToCoordinate(lc.time),y=cs.priceToCoordinate(lc.close),ph=chart.panes()[0].getHeight();if(x!=null&&(y==null||y<0||y>ph))cs.priceScale().applyOptions({autoScale:true});}catch(e){}}
+ // Do not force autoscale here: doing so overrides manual zoom/vertical scaling.
+ // The user can restore a clean view with the explicit Fit button.
  if(lc&&wrap){const x=chart.timeScale().timeToCoordinate(lc.time),y=cs.priceToCoordinate(lc.close);if(x!=null&&y!=null&&Date.now()<formingMarkerUntil){fc.style.display="block";fc.style.left=Math.max(58,Math.min(wrap.clientWidth-58,x))+"px";fc.style.top=Math.max(8,y-66)+"px";}else fc.style.display="none";}else fc.style.display="none";}
 function buildTfUi(){$("tfs").innerHTML=Object.entries(TF).map(([v,n])=>`<button data-v="${v}"${+v===tf?' class="on"':""}>${n}</button>`).join("");$("tfT").innerHTML=Object.entries(TF).map(([v,n])=>`<option value="${v}">${n}</option>`).join("");$("tfT").value=String(tf);
  $("tz").innerHTML=TZS.map(m=>`<option value="${m}">${tzTxt(m)}${m===525?" (broker chart)":""}</option>`).join("");$("tz").value=String(tzMin);
@@ -2501,6 +2551,13 @@ $("instNotify").onclick=async()=>{
 renderAlertBtn();
 $("aoX").onclick=()=>{$("alertOv").hidden=true;};
 $("fitBtn").onclick=()=>{try{cs.priceScale().applyOptions({autoScale:true});}catch(e){}needFit=true;renderCandles();};
+document.querySelectorAll("[data-indicator]").forEach(el=>el.addEventListener("change",e=>{
+ IND[e.currentTarget.dataset.indicator]=e.currentTarget.checked;
+ applyIndicatorVisibility();
+}));
+$("indAllOn").onclick=()=>{IND={...IND_DEFAULT};applyIndicatorVisibility();};
+$("indAllOff").onclick=()=>{IND=Object.fromEntries(Object.keys(IND_DEFAULT).map(k=>[k,false]));applyIndicatorVisibility();};
+
 $("guardBtn").onclick=()=>{INTEL.guard=!INTEL.guard;try{localStorage.setItem("apex_intel",JSON.stringify({guard:INTEL.guard}));}catch(e){}renderIntel();try{runInstant();}catch(e){}};
 $("jrCsv").onclick=exportJournal;
 $("jrClear").onclick=()=>{if(!confirmClear){confirmClear=true;$("jrClear").textContent="Tap again to erase all";setTimeout(()=>{confirmClear=false;$("jrClear").textContent="Reset journal";},4000);return;}confirmClear=false;JOURNAL=[];saveJournal();$("jrClear").textContent="Reset journal";drawStats();aiTrain();try{paintFractals();}catch(_){}};
@@ -2518,7 +2575,7 @@ setInterval(()=>{
 },15000);
 // Refresh OTC candle history when the page becomes visible again.
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshFeed();});
-buildTfUi();setFeedState(false,"OTC FEED: CONNECTING");renderPatternGuide();resetScan();renderAI();updateDataAudit();setInterval(tick,1000);tick();
+buildTfUi();applyIndicatorVisibility();setFeedState(false,"OTC FEED: CONNECTING");renderPatternGuide();resetScan();renderAI();updateDataAudit();setInterval(tick,1000);tick();
 </script>
 </body>
 </html>
