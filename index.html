@@ -222,6 +222,18 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
 .ib b{display:block;font-size:14px;font-weight:900;margin-top:3px}.ib span{display:block;font-size:10.5px;color:var(--mu);margin-top:3px;line-height:1.35}
 .cyt{color:var(--cy)}
 #intelCard{order:2}
+
+/* Trend Speed Analyzer (Zeiierman) */
+.tsa-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:10px 0;padding:10px;border:1px solid rgba(34,211,238,.28);border-radius:11px;background:rgba(4,10,24,.65)}
+.tsa-controls label{display:flex;flex-direction:column;gap:4px;color:#aebde0;font-size:10px;font-weight:800;letter-spacing:.04em;min-width:90px;flex:1}
+.tsa-controls input{padding:7px 8px;font-size:13px;min-width:0}
+.tsa-controls .mini{align-self:end}
+.tsa-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+.tsa-stat{border:1px solid rgba(90,120,255,.22);border-radius:9px;padding:7px;background:#070e20;min-width:0}
+.tsa-stat small{display:block;color:var(--mu);font-size:9px;text-transform:uppercase;letter-spacing:.04em}
+.tsa-stat b{display:block;font-size:12px;margin-top:3px;overflow-wrap:anywhere}
+.tsa-up{color:#22e66b}.tsa-dn{color:#ff6677}
+@media(max-width:420px){.tsa-controls label{min-width:72px}.tsa-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -262,7 +274,7 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
       <div class="ck" id="en_hold">Smart Hold · Momentum + Tick Volume</div>
       <div class="ck" id="en_aroon">Aroon · Period 5</div>
       <div class="ck" id="en_sr">Support / Resistance</div>
-      <div class="ck" id="en_osc">RSI (9) · Stochastic (14,3,3) &amp; Williams %R (14)</div>
+      <div class="ck" id="en_osc">RSI (9) · Stochastic (4,3,3) &amp; Williams %R (14)</div>
       <div class="ck" id="en_mom">Momentum &amp; Structure</div>
       <div class="ck" id="en_sl">Straight-Line Continuation</div>
       <div class="ck" id="en_rp">Reverse-Psychology Check</div>
@@ -289,7 +301,21 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
         <span class="pill" id="next"><span class="dot"></span>Confirmed Scan: New Completed Bar</span>
       </div>
       <div class="cw"><div id="chart"></div><canvas id="ov"></canvas><div id="fc">FORMING<br>CANDLE<br>(NEW)<br>↓</div></div>
-      <div class="legend"><span><i style="background:rgba(34,211,238,.5)"></i>Scanned 4 candles</span><span><i style="background:var(--dn)"></i>Bearish trap (false breakout / sweep)</span><span><i style="background:var(--up)"></i>Bullish trap (wick trap / reclaim)</span><span><i style="background:#22e66b;height:3px"></i>Magnet path</span><span><i style="background:rgba(255,80,140,.5)"></i>Reaction zone</span><span><i style="background:#c084fc"></i>Candle pattern</span><span><i style="background:#ee3a26;height:3px"></i>Supertrend sell line (red, above price)</span><span><i style="background:#9be04a;height:3px"></i>Supertrend buy line (green, below price)</span><span style="color:#ee3a26">▲ red arrow above candle = SELL fractal (period 5)</span><span style="color:#9be04a">▼ green arrow below candle = BUY fractal (period 5)</span><span>● BUY / SELL = candle crossed the line after a fractal · faded arrow = still forming (x/5)</span><span>Chart overlay: selected chart timeframe. ⚡ INSTANT signals fire the moment the ZigZag turns off a new low/high (mid-candle, like Pocket Option); ⚡ markers show their result ✓/✕. Confirmed signals: ZigZag 9-12-5 swing (≥2 ATR leg, ≥0.6 ATR pullback) held for 3 closed candles, in the direction of a clean trend. Early ⚡ entries are off. CALL/PUT arrows sit on the confirming candle with their score; faded “skip” = confirmed but below the confidence bar. ⚡ LEVEL BOUNCE signals fire when price reacts at support/resistance and the move into it is weakening — no waiting for a 12-candle swing. Lower panes: RSI (9), Williams %R (14), Aroon (5), Stochastic (14,3,3 SMA · %K blue, %D orange · 80 overbought / 20 oversold).</span></div>
+      <div class="legend"><span><i style="background:rgba(34,211,238,.5)"></i>Scanned 4 candles</span><span><i style="background:var(--dn)"></i>Bearish trap (false breakout / sweep)</span><span><i style="background:var(--up)"></i>Bullish trap (wick trap / reclaim)</span><span><i style="background:#22e66b;height:3px"></i>Magnet path</span><span><i style="background:rgba(255,80,140,.5)"></i>Reaction zone</span><span><i style="background:#c084fc"></i>Candle pattern</span><span><i style="background:#ee3a26;height:3px"></i>Supertrend sell line (red, above price)</span><span><i style="background:#9be04a;height:3px"></i>Supertrend buy line (green, below price)</span><span style="color:#ee3a26">▲ red arrow above candle = SELL fractal (period 5)</span><span style="color:#9be04a">▼ green arrow below candle = BUY fractal (period 5)</span><span>● BUY / SELL = candle crossed the line after a fractal · faded arrow = still forming (x/5)</span><span>Chart overlay: selected chart timeframe. ⚡ INSTANT signals fire the moment the ZigZag turns off a new low/high (mid-candle, like Pocket Option); ⚡ markers show their result ✓/✕. Confirmed signals: ZigZag 1-1-1 reversal on the selected timeframe — line turns at a candle HIGH (above the candle) = SELL / PUT, line turns at a candle LOW (below the candle) = BUY / CALL. Confirmed after 1 closed candle; trade expiry = 1 candle of that timeframe. Early ⚡ entries are off. CALL/PUT arrows sit on the confirming candle with their score; faded “skip” = confirmed but below the confidence bar. ⚡ LEVEL BOUNCE signals fire when price reacts at support/resistance and the move into it is weakening — no waiting for a 12-candle swing. Lower panes: RSI (9), Williams %R (14), Aroon (5), Stochastic (4,3,3 SMA · %K blue, %D orange · 80 overbought / 20 oversold).</span></div>
+      <div class="tsa-controls" aria-label="Trend Speed Analyzer settings">
+        <label>MAX LENGTH<input id="tsaMax" type="number" min="1" max="300" step="1" value="50"></label>
+        <label>ACCELERATOR<input id="tsaAccel" type="number" min="0" max="20" step=".1" value="5"></label>
+        <label>COLLECTION<input id="tsaCollect" type="number" min="5" max="1000" step="5" value="100"></label>
+        <label>WAVE LOOKBACK<input id="tsaLookback" type="number" min="1" max="1000" step="1" value="100"></label>
+        <button class="mini on" id="tsaCandles" type="button" aria-pressed="true">Trend candles ON</button>
+        <button class="mini on" id="tsaTableToggle" type="button" aria-pressed="true">Wave table ON</button>
+      </div>
+      <div class="note">Main indicator · Trend Speed Analyzer (Zeiierman) · dynamic trend overlay + trend-speed histogram. Adapted from © Zeiierman under CC BY-NC-SA 4.0; non-commercial use only, share-alike required.</div>
+      <div class="tsa-stats" id="tsaStats" aria-live="polite">
+        <div class="tsa-stat"><small>Trend direction</small><b>Waiting for candles</b></div>
+        <div class="tsa-stat"><small>Trend speed</small><b>—</b></div>
+        <div class="tsa-stat"><small>Average wave ratio</small><b>—</b></div>
+      </div>
       <div class="btnrow">
         <button class="scanbtn" id="scan4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><path d="M8 8l8 8M16 8l-8 8" opacity=".55"/></svg>SCAN CONFIRMED CANDLES</button>
         <button class="deep" id="deep">◎ OPTIONAL CLAUDE DEEP SCAN</button>
@@ -369,7 +395,7 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
       <h3>🧠 INTEL CORE <small>regime · edge guard · AI honesty</small></h3>
       <div class="intelgrid">
         <div class="ib"><small>Market regime</small><b id="igReg">—</b><span id="igRegS">needs 60 candles</span></div>
-        <div class="ib"><small>Stochastic 14,3,3</small><b id="igSto">—</b><span id="igStoS">—</span></div>
+        <div class="ib"><small>Stochastic 4,3,3</small><b id="igSto">—</b><span id="igStoS">—</span></div>
         <div class="ib"><small>Edge guard</small><b id="igEdge">—</b><span id="igEdgeS">—</span></div>
         <div class="ib"><small>AI honesty check</small><b id="igCal">—</b><span id="igCalS">—</span></div>
         <div class="ib"><small>Best pair on your record</small><b id="igBest">—</b><span id="igBestS">—</span></div>
@@ -496,6 +522,12 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
 
 <script>
 // APEXSCAN PRO OTC Edition — OTCharts candles + live ticks + deterministic confirmed 4-candle engine.
+// Trend Speed Analyzer adaptation based on © Zeiierman Pine Script source.
+// Original license: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).
+// This JavaScript implementation is an adaptation for Lightweight Charts; it is not the original Pine runtime.
+// Trend Speed Analyzer adaptation based on © Zeiierman Pine Script source.
+// Original license: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).
+// This JavaScript implementation is an adaptation for Lightweight Charts; it is not the original Pine runtime.
 // Preserved from the existing paper-trade model (directional win/loss accounting).
 const PAYOUT = 0.92;
 // Pocket Option OTC pairs supplied by OTCharts.
@@ -544,17 +576,20 @@ const colorOf=c=>c.close>c.open?1:c.close<c.open?-1:0;
 function ema(a,n){if(!a.length)return[];const k=2/(n+1);let prev=a[0];return a.map((v,i)=>(prev=i?v*k+prev*(1-k):v));}
 // ZigZag is the independent signal source. Supertrend remains visual/context only.
 const RSI_PERIOD=9,WR_N=14,AROON_PERIOD=5,SUPER_ATR_PERIOD=10,SUPER_MULTIPLIER=3.0;
-// ZigZag 9-12-5 (same inputs as the broker chart). CONFIRM_BARS = closed candles after the extreme that
-// must fail to break it before a signal fires. This is what stops the signal from repainting.
-const ZZ_DEVIATION=9,ZZ_DEPTH=12,ZZ_BACKSTEP=5,ZZ_CONFIRM_BARS=3; // 3 closed candles must fail to break the swing before it counts (was 1 = too early)
-// ===== QUALITY SETTINGS (no early swings, only clean trends) =====
+// ZigZag 1-1-1 (deviation-depth-backstep, same order as the broker chart). CONFIRM_BARS = closed candles after
+// the extreme that must fail to break it before a signal fires. 1 = the very next closed candle.
+const ZZ_DEVIATION=1,ZZ_DEPTH=1,ZZ_BACKSTEP=1,ZZ_CONFIRM_BARS=1;
+// ===== SIGNAL SETTINGS =====
+// Every confirmed ZigZag reversal is a signal, on the selected timeframe (30s and 1m each run their own ZigZag):
+//   line turns at a candle HIGH (line ABOVE the candle) → SELL / PUT
+//   line turns at a candle LOW  (line BELOW the candle) → BUY / CALL
+const ZZ_EVERY_REVERSAL=true;  // true = no trend filter and no score bar; the confidence score is still shown for info
 const EARLY_SIGNALS=false;     // false = the ⚡ instant / level-bounce engine only shows "get ready", it never opens a trade
-const ZZ_MIN_REVERSAL_ATR=0.6; // price must pull back at least 0.6 × ATR from the extreme (9 points alone is tiny on 5-decimal pairs)
-const ZZ_MIN_LEG_ATR=2.0;      // the swing into the pivot must be at least 2 × ATR, so micro wiggles are ignored
-const ZZ_REQUIRE_TREND=true;   // true = only trade in a trending market, in the trend's direction (higher low → CALL in uptrend, lower high → PUT in downtrend)
-                               // false = allow ranging markets too; chop, dead markets, spikes and counter-trend swings stay blocked
-const ZZ_MIN_SCORE=70,ZZ_EXPIRY_CANDLES=2,ZZ_HISTORY=600,ZZ_RSI_OB=70,ZZ_RSI_OS=30;
-const STOCH_K=14,STOCH_D=3,STOCH_SMOOTH=3;
+const ZZ_MIN_REVERSAL_ATR=0;   // 0 = only the 1-point deviation is needed (no ATR pullback filter)
+const ZZ_MIN_LEG_ATR=0;        // 0 = every swing counts, however small
+const ZZ_REQUIRE_TREND=false;  // ignored while ZZ_EVERY_REVERSAL is true
+const ZZ_MIN_SCORE=70,ZZ_EXPIRY_CANDLES=1,ZZ_HISTORY=600,ZZ_RSI_OB=70,ZZ_RSI_OS=30; // expiry 1 candle = trade matches the timeframe
+const STOCH_K=4,STOCH_D=3,STOCH_SMOOTH=3; // Stochastic 4,3,3 (SMA)
 function calcSupertrend(rows,period=SUPER_ATR_PERIOD,mult=SUPER_MULTIPLIER){
  // Standard Supertrend using Wilder-smoothed ATR and carried final bands.
  const line=[],direction=[],upper=[],lower=[],tr=[],atr=[];
@@ -715,7 +750,7 @@ function calcStochastic(rows,kPeriod=STOCH_K,dPeriod=STOCH_D,smooth=STOCH_SMOOTH
 function zzPointSize(rows,end){let d=0;for(let i=Math.max(0,end-60);i<=end;i++){const n=(String(rows[i].close).split(".")[1]||"").length;if(n>d)d=n;}return Math.pow(10,-Math.min(d,10));}
 function calcZigZag(rows,through=rows.length-1){
  const pivots=[],signals=[],end=Math.min(through,rows.length-1);
- const base={depth:ZZ_DEPTH,deviation:ZZ_DEVIATION,backstep:ZZ_BACKSTEP,confirmBars:ZZ_CONFIRM_BARS,method:"ZigZag 9-12-5 · confirmed, non-repainting"};
+ const base={depth:ZZ_DEPTH,deviation:ZZ_DEVIATION,backstep:ZZ_BACKSTEP,confirmBars:ZZ_CONFIRM_BARS,method:`ZigZag ${ZZ_DEVIATION}-${ZZ_DEPTH}-${ZZ_BACKSTEP} · confirmed, non-repainting`};
  if(!rows.length||end<ZZ_DEPTH+1)return{...base,pivots,signals,last:null,pending:null,pointSize:0,devAbs:0};
  const pointSize=zzPointSize(rows,end),dev=ZZ_DEVIATION*pointSize,start=Math.max(0,end-ZZ_HISTORY);
  let look=null,ext=-1;
@@ -1148,20 +1183,20 @@ function runEngine(rows,tf,nowSec,ext={}){
  const zzI={rsi:I.rsi,stoch:I.stoch},zzTrack=zigzagTrack(hist,zz,zzI,k);
  // Self-check: if signals that passed the bar have lost money on this pair's history, raise the bar.
  const breakeven=1/(1+PAYOUT),passRate=zzTrack.pass.n?zzTrack.pass.w/zzTrack.pass.n:null;
- const adaptiveMin=ZZ_MIN_SCORE+(zzTrack.pass.n>=20&&passRate<breakeven?10:0);
+ const adaptiveMin=ZZ_EVERY_REVERSAL?0:ZZ_MIN_SCORE+(zzTrack.pass.n>=20&&passRate<breakeven?10:0);
  const zzScore=sigNow?scoreZigZag(hist,sigNow,zz.signals.slice(0,-1),zzI):null;
  dir=0;waitWhy.length=0;mode="zigzag-wait";
  // Trend filter: only take swings that line up with a clean trend.
  const regime=marketRegime(hist,k);let trendBlock=null;
- if(sigNow&&regime.ready){
+ if(sigNow&&!ZZ_EVERY_REVERSAL&&regime.ready){
   const side=sigNow.dir>0?"CALL":"PUT";
   if(/CHOPPY|DEAD|VOLATILITY/.test(regime.name))trendBlock=`the market is ${regime.name.toLowerCase()} — no clean trend to follow`;
   else if(regime.dir&&sigNow.dir===-regime.dir)trendBlock=`a ${side} would fight the ${regime.name.toLowerCase()} market`;
   else if(ZZ_REQUIRE_TREND&&!regime.dir)trendBlock=`the market is ${regime.name.toLowerCase()}, not trending — trend-only mode is on`;
- }else if(sigNow&&ZZ_REQUIRE_TREND)trendBlock="not enough candles yet to judge the trend";
+ }else if(sigNow&&!ZZ_EVERY_REVERSAL&&ZZ_REQUIRE_TREND)trendBlock="not enough candles yet to judge the trend";
  if(sigNow&&trendBlock){waitWhy.push(`ZigZag ${sigNow.type.toLowerCase()} confirmed at ${fx(sigNow.price)} but skipped: ${trendBlock}`);}
  else if(sigNow&&zzScore.score>=adaptiveMin){dir=sigNow.dir;mode=dir>0?"zigzag-call":"zigzag-put";
-  waitWhy.push(`swing ${sigNow.type.toLowerCase()} (${sigNow.structure}) at ${fx(sigNow.price)} confirmed after ${k-sigNow.i} candles failed to break it; confidence ${zzScore.score}/100`);}
+  waitWhy.push(`ZigZag line turned at a candle ${sigNow.dir<0?"HIGH (above the candle) → SELL":"LOW (below the candle) → BUY"}: swing ${sigNow.type.toLowerCase()} (${sigNow.structure}) at ${fx(sigNow.price)} confirmed after ${k-sigNow.i} candles failed to break it; confidence ${zzScore.score}/100`);}
  else if(sigNow){const weak=zzScore.parts.filter(x=>x.pts<0).map(x=>x.txt);
   waitWhy.push(`a ZigZag ${sigNow.type.toLowerCase()} confirmed at ${fx(sigNow.price)} but its confidence is ${zzScore.score}/100, below the ${adaptiveMin} bar${weak.length?` (${weak.join("; ")})`:" (too little supporting evidence)"}`);}
  else if(zz.pending&&(!lastPivot||zz.pending.i>lastPivot.i)){const need=zz.pending.dir<0?zz.pending.price-zz.devAbs:zz.pending.price+zz.devAbs;
@@ -1228,7 +1263,7 @@ function instantCore(rows,n,live,livePrice,I,ctx={}){
  let e=pend.i,P=pend.price;
  if(live&&rows[n]&&(dir>0?rows[n].low<P:rows[n].high>P)){e=n;P=dir>0?rows[n].low:rows[n].high;}
  const a=atrAt(rows,Math.max(1,ce)),dev=Math.max(zz.devAbs,a*INST_MIN_BOUNCE_ATR);
- for(let j=Math.max(0,e-ZZ_DEPTH+1);j<e;j++){if(dir>0?rows[j].low<P:rows[j].high>P)return{state:"track",dir,why:`price is between swings — no fresh 12-candle ${lowHigh} yet`,zz};}
+ for(let j=Math.max(0,e-ZZ_DEPTH+1);j<e;j++){if(dir>0?rows[j].low<P:rows[j].high>P)return{state:"track",dir,why:`price is between swings — no fresh ${ZZ_DEPTH}-candle ${lowHigh} yet`,zz};}
  if(last&&e-last.i<ZZ_BACKSTEP)return{state:"track",dir,why:`new ${lowHigh} too close to the last swing (backstep ${ZZ_BACKSTEP})`,zz};
  const prevW=rows.slice(Math.max(0,e-ZZ_DEPTH),e),from=last?last.price:(dir>0?Math.max(...prevW.map(x=>x.high)):Math.min(...prevW.map(x=>x.low)));
  const legA=dir*(from-P)/a,bounce=dir*(livePrice-P),bounceA=bounce/a,turned=bounce>=dev,late=bounceA>INST_LATE_ATR;
@@ -1274,7 +1309,7 @@ function instantCore(rows,n,live,livePrice,I,ctx={}){
  if(!turned){const near=legA>=1&&(srProx>=.5||div||(rsiExt>.25&&stochExt>.25));return{...base,state:near?"watch":"track"};}
  return{...base,state:late?"late":"turn"};
 }
-// ---- Stochastic 14,3,3 (SMA) read: over high (≥80) / over low (≤20), and %K crossing %D out of the zone ----
+// ---- Stochastic 4,3,3 (SMA) read: over high (≥80) / over low (≤20), and %K crossing %D out of the zone ----
 function stochRead(I,n,e,dir){
  const K=I.stoch.k,D=I.stoch.d,kk=[e-1,e,n].map(j=>K[j]).filter(Number.isFinite);
  const kX=kk.length?(dir>0?Math.min(...kk):Math.max(...kk)):50,kN=Number.isFinite(K[n])?K[n]:kX;
@@ -1283,7 +1318,7 @@ function stochRead(I,n,e,dir){
  return{kX,kN,ext,cross,wrong:dir>0?kN>=80:kN<=20};
 }
 function stochParts(add,st,dir){
- if(st.ext>0)add(14*st.ext,`Stochastic 14,3,3 at ${st.kX.toFixed(0)} — ${dir>0?(st.kX<=20?"over low (below 20)":"near over low"):(st.kX>=80?"over high (above 80)":"near over high")}`);
+ if(st.ext>0)add(14*st.ext,`Stochastic ${STOCH_K},${STOCH_D},${STOCH_SMOOTH} at ${st.kX.toFixed(0)} — ${dir>0?(st.kX<=20?"over low (below 20)":"near over low"):(st.kX>=80?"over high (above 80)":"near over high")}`);
  if(st.cross)add(10,`Stochastic %K crossed ${dir>0?"up":"down"} through %D out of the ${dir>0?"oversold":"overbought"} zone`);
  if(st.wrong)add(-15,`Stochastic ${st.kN.toFixed(0)} is ${dir>0?"over high":"over low"} — a ${dir>0?"CALL":"PUT"} here is chasing`);
 }
@@ -1395,7 +1430,7 @@ const tzClock=(t,sec=true)=>new Date((t+tzMin*60)*1000).toISOString().slice(11,s
 const nowMs=()=>Date.now()+clockOffset,nowS=()=>nowMs()/1000;
 function noteClock(tickMs){const off=tickMs-Date.now();if(!Number.isFinite(off)||Math.abs(off)>120000)return;clockSamples.push(off);if(clockSamples.length>60)clockSamples.shift();const so=[...clockSamples].sort((a,b)=>a-b);clockOffset=so[Math.floor(so.length/2)];}
 const holdSec=()=>hold==="smart"?(smartHoldS||tf):hold==="auto"?tf:hold;
-try{const st=JSON.parse(localStorage.getItem("apex_prefs")||"{}");if(st.chartType)chartType=st.chartType;tzMin=525;hold=st.hold==="auto"||st.hold==="smart"?st.hold:st.hold?+st.hold:"smart";}catch(e){hold="smart";}
+try{const st=JSON.parse(localStorage.getItem("apex_prefs")||"{}");if(st.chartType)chartType=st.chartType;tzMin=525;hold="auto";}catch(e){hold="auto";} // trade expiry always starts as 1 candle of the selected timeframe
 function savePrefs(){try{localStorage.setItem("apex_prefs",JSON.stringify({tf,chartType,hold,tzMin}));}catch(e){}}
 const holdLabel=()=>{const p=typeof JOURNAL!=="undefined"?JOURNAL.find(j=>j.res==="Pending"&&j.pair===pair):null;return"Hold: "+durTxt(holdSec())+(hold==="smart"?" (smart)":"")+(p?` · ${Math.max(0,Math.round(p.exp-nowS()))}s · expires ${tzClock(p.exp)}`:"");};
 const $=id=>document.getElementById(id);
@@ -1407,10 +1442,14 @@ const cs=chart.addSeries(LW.CandlestickSeries,{upColor:"#22e66b",downColor:"#ff3
  autoscaleInfoProvider:orig=>{const r=orig();const lv=fcLevels();if(!r||!r.priceRange||!lv.length)return r;r.priceRange.minValue=Math.min(r.priceRange.minValue,...lv);r.priceRange.maxValue=Math.max(r.priceRange.maxValue,...lv);return r;}});
 const ln=(c,p,w=1)=>chart.addSeries(LW.LineSeries,{color:c,lineWidth:w,priceLineVisible:false,lastValueVisible:false},p);
 const superUpS=ln("#9be04a",0,2),superDnS=ln("#ee3a26",0,2),zigzagS=ln("#ff765e",0,2),rsiS=ln("#ffffff",1,2),wrS=ln("#c084fc",2,2),aroonUpS=ln("#22e66b",3,2),aroonDownS=ln("#ff3b4e",3,2),stochKS=ln("#38bdf8",4,1),stochDS=ln("#f59e0b",4,1);
+const tsaUpS=ln("#22e66b",0,2),tsaDnS=ln("#ff3b4e",0,2);
+const tsaHistS=chart.addSeries(LW.HistogramSeries,{priceLineVisible:false,lastValueVisible:true,base:0}, 5);
+tsaHistS.applyOptions({title:"Trend Speed Analyzer · Zeiierman",priceFormat:{type:"volume",precision:2}});
+let TSA={maxLength:50,accel:5,collection:100,lookback:100,colorCandles:true,table:true};
 superUpS.applyOptions({lastValueVisible:true,title:"Supertrend ▲",crosshairMarkerVisible:false});
 superDnS.applyOptions({lastValueVisible:true,title:"Supertrend ▼",crosshairMarkerVisible:false});
 rsiS.applyOptions({lastValueVisible:true,title:"RSI 9",priceFormat:{type:"price",precision:0,minMove:1}});
-stochKS.applyOptions({lastValueVisible:true,title:"Stochastic %K · 14,3,3 SMA",priceFormat:{type:"price",precision:0,minMove:1}});
+stochKS.applyOptions({lastValueVisible:true,title:"Stochastic %K · 4,3,3 SMA",priceFormat:{type:"price",precision:0,minMove:1}});
 wrS.applyOptions({lastValueVisible:true,title:"Williams %R 14",priceFormat:{type:"price",precision:0,minMove:1}});
 aroonUpS.applyOptions({lastValueVisible:true,title:"Aroon Up · Period 5",priceFormat:{type:"price",precision:0,minMove:1}});
 aroonDownS.applyOptions({lastValueVisible:true,title:"Aroon Down · Period 5",priceFormat:{type:"price",precision:0,minMove:1}});
@@ -1419,8 +1458,59 @@ const level=(series,price,color,width)=>series.createPriceLine({price,color,line
 level(rsiS,75,"#ff3b30",4);level(rsiS,50,"#ffd84a",4);level(rsiS,1,"#7fffd4",4);[-20,-80].forEach(p=>guide(wrS,p));
 level(stochKS,80,"#ff3b30",2);level(stochKS,20,"#7fffd4",2);stochDS.applyOptions({title:"%D"});
 [0,100].forEach(p=>{aroonUpS.createPriceLine({price:p,color:"#3a4a75",lineWidth:1,lineStyle:2,axisLabelVisible:true,title:""});});
-try{const panes=chart.panes();[1,2,3,4].forEach(i=>panes[i]?.setHeight(i===4?72:62));}catch(e){}
+try{const panes=chart.panes();[1,2,3,4].forEach(i=>panes[i]?.setHeight(i===4?72:62));panes[5]?.setHeight(112);}catch(e){}
 function fcLevels(){if(!FC||FC.pair!==pair||FC.tf!==tf)return[];const v=[];if(FC.magnet)v.push(FC.magnet.target);if(FC.zone)v.push(FC.zone.lo,FC.zone.hi);if(FC.zones)v.push(FC.zones.up.hi,FC.zones.dn.lo);return v.filter(Number.isFinite);}
+
+function calcTrendSpeed(rows){
+ const n=rows.length,close=rows.map(x=>x.close),open=rows.map(x=>x.open),maxLen=Math.max(1,Number(TSA.maxLength)||50),accel=Math.max(0,Number(TSA.accel)||0),coll=Math.max(5,Number(TSA.collection)||100);
+ const dyn=[],speed=[],hist=[],upLine=[],dnLine=[],bullW=[],bearW=[];let ema=null,sp=0,segStart=0;
+ let rc=null,ro=null;
+ for(let i=0;i<n;i++){
+  const lo=Math.max(0,i-199),mx=Math.max(...close.slice(lo,i+1).map(Math.abs)),norm=mx? (close[i]+mx)/(2*mx):.5;
+  const dl=5+norm*(maxLen-5),delta=Math.abs(close[i]-(i?close[i-1]:close[i]));
+  const maxDelta=Math.max(...close.slice(Math.max(0,i-199),i+1).map((v,j,a)=>j?Math.abs(v-a[j-1]):0));
+  const af=maxDelta?delta/maxDelta:0,alpha=Math.min(1,(2/(dl+1))*(1+af*accel));
+  ema=ema==null?close[i]:alpha*close[i]+(1-alpha)*ema;dyn.push(ema);
+  rc=rc==null?close[i]:rc+(close[i]-rc)/10;ro=ro==null?open[i]:ro+(open[i]-ro)/10; 
+  const bullish=close[i]>ema&& (i===0||close[i-1]<=dyn[i-1]);
+  const bearish=close[i]<ema&& (i===0||close[i-1]>=dyn[i-1]);
+  if(i===0){segStart=0;sp=0;}
+  if(bullish&&i>0){const segment=speed.slice(segStart,i);if(segment.length)bearW.unshift(Math.min(...segment));segStart=i;sp=rc-ro;}
+  else if(bearish&&i>0){const segment=speed.slice(segStart,i);if(segment.length)bullW.unshift(Math.max(...segment));segStart=i;sp=rc-ro;}
+  sp+=rc-ro;speed.push(sp);
+ }
+ const wmaAt=(arr,i,p)=>{if(i<p-1)return null;let sum=0,weight=0;for(let j=0;j<p;j++){const v=arr[i-p+1+j];if(!Number.isFinite(v))return null;const wt=j+1;sum+=v*wt;weight+=wt;}return sum/weight;};
+ const half=Math.max(1,Math.floor(5/2)),root=Math.max(1,Math.round(Math.sqrt(5))),raw=[];
+ for(let i=0;i<n;i++){const a=wmaAt(speed,i,half),b=wmaAt(speed,i,5);raw.push(a==null||b==null?null:2*a-b);}
+ const hma=raw.map((_,i)=>wmaAt(raw,i,root));
+ for(let i=0;i<n;i++){
+  const a=Math.max(0,i-1),wma=(close[a]+2*close[i])/3;
+  if(wma>dyn[i]){upLine.push({time:rows[i].time,value:dyn[i]});dnLine.push({time:rows[i].time});}else{upLine.push({time:rows[i].time});dnLine.push({time:rows[i].time,value:dyn[i]});}
+  const from=Math.max(0,i-coll+1),win=speed.slice(from,i+1),mn=Math.min(...win),mx=Math.max(...win),range=mx-mn;
+  const z=range?(speed[i]-mn)/range:.5;
+  let color;
+  if(speed[i]<0){const q=Math.min(1,Math.max(0,z*2));color=`rgb(${Math.round(239+(247-239)*q)},${Math.round(68+(140-68)*q)},${Math.round(68+(140-68)*q)})`;}
+  else{const q=Math.min(1,Math.max(0,(z-.5)*2));color=`rgb(${Math.round(130+(34-130)*q)},${Math.round(255+(230-255)*q)},${Math.round(195+(107-195)*q)})`;}
+  if(Number.isFinite(hma[i]))hist.push({time:rows[i].time,value:hma[i],color});
+ }
+ return {dyn,speed,hma,hist,upLine,dnLine,bullW,bearW};
+}
+function renderTrendSpeed(rows,full){
+ const R=calcTrendSpeed(rows),last=rows.length-1;
+ tsaUpS.setData(R.upLine);tsaDnS.setData(R.dnLine);tsaHistS.setData(R.hist);
+ const latest=R.speed[last]||0,positive=latest>=0,avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,max=a=>a.length?Math.max(...a):null;
+ const ba=avg(R.bullW.slice(0,TSA.lookback)),be=avg(R.bearW.slice(0,TSA.lookback)),bm=max(R.bullW.slice(0,TSA.lookback)),bem=R.bearW.length?Math.min(...R.bearW.slice(0,TSA.lookback)):null;
+ const ratio=(x,y)=>x!=null&&y!=null&&Math.abs(y)>1e-12?x/Math.abs(y):null;
+ const fmt=v=>v==null||!Number.isFinite(v)?"—":v.toFixed(2);
+ const ar=ratio(ba,be),mr=ratio(bm,bem),cur=positive?ratio(latest,ba):ratio(latest,be);
+ const stats=$("tsaStats");
+ if(stats){
+  stats.innerHTML=`<div class="tsa-stat"><small>Trend direction</small><b class="${positive?"tsa-up":"tsa-dn"}">${positive?"BULLISH":"BEARISH"}</b></div><div class="tsa-stat"><small>Trend speed</small><b class="${positive?"tsa-up":"tsa-dn"}">${fmt(latest)}</b></div><div class="tsa-stat"><small>Current wave / average</small><b>${fmt(cur)}${cur==null?"":"x"}</b></div><div class="tsa-stat"><small>Average wave ratio</small><b>${fmt(ar)}${ar==null?"":"x"}</b></div><div class="tsa-stat"><small>Maximum wave ratio</small><b>${fmt(mr)}${mr==null?"":"x"}</b></div><div class="tsa-stat"><small>Dominance</small><b class="${(ba||0)-Math.abs(be||0)>=0?"tsa-up":"tsa-dn"}">${ba==null||be==null?"Need more waves":((ba-Math.abs(be))>=0?"Bullish +":"Bearish ")+fmt(Math.abs((ba||0)-Math.abs(be||0)))}</b></div>`;
+  stats.hidden=!TSA.table;
+ }
+ return R;
+}
+
 function paint(full){if(!candles.length)return ind;const I=calc(candles),T=candles.map(x=>x.time);
  const pts=(arr,f=v=>v)=>arr.map((v,i)=>v==null||!Number.isFinite(f(v))?null:{time:T[i],value:f(v)}).filter(Boolean);
  // Whitespace points ({time} only) break the line, so the green line never joins across a red stretch
@@ -1436,7 +1526,7 @@ function paint(full){if(!candles.length)return ind;const I=calc(candles),T=candl
  const sets=[[superUpS,upPts],[superDnS,dnPts],[rsiS,pts(I.rsi)],[wrS,pts(I.wr)],[aroonUpS,pts(I.aroon.up)],[aroonDownS,pts(I.aroon.down)],[stochKS,pts(I.stoch.k)],[stochDS,pts(I.stoch.d)]];
  sets.forEach(([series,data])=>{if(full)series.setData(data);else if(data.length)series.update(data[data.length-1]);});
  {const lastDir=I.supertrend.direction.at(-1);superUpS.applyOptions({lastValueVisible:lastDir>0});superDnS.applyOptions({lastValueVisible:lastDir<0});}
- paintFractals();return I;
+ const TSA_R=renderTrendSpeed(candles,full);paintFractals();return I;
 }
 // Fractal arrows: red ▼ above a fractal high, green ▲ below a fractal low. Faded = pending period-5 confirmation.
 const fracMarkers=typeof LW.createSeriesMarkers==="function"?LW.createSeriesMarkers(cs,[]):null;
@@ -1450,7 +1540,7 @@ function paintFractals(){
  // ZigZag signals are drawn on the CONFIRMING candle (where the entry really happens), with their score.
  // Faded = confirmed but below the confidence bar (skipped).
  const zI={rsi:calcRSI(candles),stoch:calcStochastic(candles)};
- ZZ.signals.forEach((x,idx)=>{const c=candles[x.confirmedAt];if(!c)return;const sc=scoreZigZag(candles,x,ZZ.signals.slice(0,idx),zI).score,ok=sc>=ZZ_MIN_SCORE;
+ ZZ.signals.forEach((x,idx)=>{const c=candles[x.confirmedAt];if(!c)return;const sc=scoreZigZag(candles,x,ZZ.signals.slice(0,idx),zI).score,ok=ZZ_EVERY_REVERSAL||sc>=ZZ_MIN_SCORE;
   m.push({time:c.time,position:x.dir>0?"belowBar":"aboveBar",color:ok?(x.dir>0?"#9be04a":"#ee3a26"):(x.dir>0?"rgba(155,224,74,.4)":"rgba(238,58,38,.4)"),shape:x.dir>0?"arrowUp":"arrowDown",text:`${ok?(x.dir>0?"CALL":"PUT"):"skip"} ${sc}`});});
  // Journal signals (instant ⚡ and confirmed ✓) with their real result.
  const have=new Set(candles.map(c=>c.time));
@@ -1489,7 +1579,7 @@ function memMerge(p,rows){const base=memBase[p]||loadMem(p),m=new Map(base.map(c
 function aggregateCandles(src,seconds,base=baseRes){if(seconds<=base)return src.slice();const out=[];for(const c of src){const bucket=Math.floor(c.time/seconds)*seconds,last=out[out.length-1];if(!last||last.time!==bucket)out.push({time:bucket,open:c.open,high:c.high,low:c.low,close:c.close});else{last.high=Math.max(last.high,c.high);last.low=Math.min(last.low,c.low);last.close=c.close;}}return out;}
 function getSignalRows(){return aggregateCandles(memRows,tf,baseRes);}
 function contiguousTail(rows,step,max){let i=rows.length-1;while(i>0&&rows.length-i<max&&rows[i].time-rows[i-1].time<=step*3)i--;return rows.slice(i);}
-function renderCandles(){if(!candles.length)return;const dg=digits();cs.applyOptions({priceFormat:{type:"price",precision:dg,minMove:10**-dg}});const ts=chart.timeScale();let vr=null;try{vr=needFit?null:ts.getVisibleLogicalRange();}catch(e){}cs.setData(chartType==="ha"?heikinAshi(candles):candles);ind=paint(true);try{if(needFit){cs.priceScale().applyOptions({autoScale:true});const n=candles.length,span=$("chart").clientWidth<600?20:55;ts.setVisibleLogicalRange({from:n-span,to:n+10});needFit=false;}else if(vr)ts.setVisibleLogicalRange(vr);}catch(e){}}
+function renderCandles(){if(!candles.length)return;const dg=digits();cs.applyOptions({priceFormat:{type:"price",precision:dg,minMove:10**-dg}});const ts=chart.timeScale();let vr=null;try{vr=needFit?null:ts.getVisibleLogicalRange();}catch(e){}const displayRows=chartType==="ha"?heikinAshi(candles):candles;const trendPaint=calcTrendSpeed(candles);cs.setData(TSA.colorCandles?displayRows.map((c,i)=>{const v=trendPaint.speed[i]||0,col=trendPaint.hist[i]?.color||"#22e66b";return {...c,color:col,wickColor:col,borderColor:col};}):displayRows);ind=paint(true);try{if(needFit){cs.priceScale().applyOptions({autoScale:true});const n=candles.length,span=$("chart").clientWidth<600?20:55;ts.setVisibleLogicalRange({from:n-span,to:n+10});needFit=false;}else if(vr)ts.setVisibleLogicalRange(vr);}catch(e){}}
 // Heikin Ashi is a VIEW only. The engine always reads real OHLC candles.
 function heikinAshi(rows){const out=[];let po=null,pc=null;for(const c of rows){const hc=(c.open+c.high+c.low+c.close)/4,ho=po==null?(c.open+c.close)/2:(po+pc)/2;out.push({time:c.time,open:ho,high:Math.max(c.high,ho,hc),low:Math.min(c.low,ho,hc),close:hc});po=ho;pc=hc;}return out;}
 function spacingOf(rows){if(rows.length<3)return 0;const d=[];for(let i=1;i<rows.length;i++)d.push(rows[i].time-rows[i-1].time);d.sort((a,b)=>a-b);return d[Math.floor(d.length/2)];}
@@ -2085,7 +2175,7 @@ function engineNotes(f){const n=(id,t)=>{const el=$(id);if(!el.querySelector("sp
  n("en_dna",`${f.dnas[3].type.split(" (")[0]} · ${f.dnas[3].press}`);n("en_wick",`U ${Math.round(f.dnas[3].upper*100)}% · L ${Math.round(f.dnas[3].lower*100)}%${f.dnas[3].rej?` · ${f.dnas[3].rej.kind} rejection`:""}`);
  n("en_pat",f.patNow.length?f.patNow.map(p=>p.name).join(", "):f.patPrev.length?`${f.patPrev[0].name} (candle 3)`:"none completing");
  n("en_radar",f.radar&&f.radar.ready?f.radar.head.replace("⚠ ","").replace("⚡ ",""):"waiting");
- n("en_supertrend",`9-12-5 · ${f.zz.signals.length} swings in history · bar ${f.adaptiveMin}${f.zzTrack.pass.n?` · ${pctOf(f.zzTrack.pass)}% won`:""}`);n("en_aroon",`${f.aroon.direction>0?"BUY":f.aroon.direction<0?"SELL":"NEUTRAL"} · Up ${f.aroon.up.toFixed(0)} / Down ${f.aroon.down.toFixed(0)} · Period 5`);n("en_sr",f.votes.sr?"support-side bias":"resistance-side bias");n("en_osc",`RSI 9 ${f.osc.rsi.toFixed(1)} · Stoch K ${f.osc.stochK.toFixed(1)} / D ${f.osc.stochD.toFixed(1)} · %R ${f.osc.wr.toFixed(0)}`);n("en_fake",f.traps.length?`${f.traps.length} trap${f.traps.length>1?"s":""}`:"none");
+ n("en_supertrend",`${ZZ_DEVIATION}-${ZZ_DEPTH}-${ZZ_BACKSTEP} ·${f.zz.signals.length} swings in history · bar ${f.adaptiveMin}${f.zzTrack.pass.n?` · ${pctOf(f.zzTrack.pass)}% won`:""}`);n("en_aroon",`${f.aroon.direction>0?"BUY":f.aroon.direction<0?"SELL":"NEUTRAL"} · Up ${f.aroon.up.toFixed(0)} / Down ${f.aroon.down.toFixed(0)} · Period 5`);n("en_sr",f.votes.sr?"support-side bias":"resistance-side bias");n("en_osc",`RSI 9 ${f.osc.rsi.toFixed(1)} · Stoch K ${f.osc.stochK.toFixed(1)} / D ${f.osc.stochD.toFixed(1)} · %R ${f.osc.wr.toFixed(0)}`);n("en_fake",f.traps.length?`${f.traps.length} trap${f.traps.length>1?"s":""}`:"none");
  n("en_sl",f.straightMode?`${f.tq.state.toLowerCase()} · ${f.tq.quality}/100`:"mode off");n("en_rp",f.sk?`candle ${f.sk.q}: ${f.sk.verdict}`:"no sketchy candles");
  n("en_sttime",f.dir?`${f.dir>0?"CALL":"PUT"} · confirmed ZigZag ${f.dir>0?"low":"high"} · ${f.conf}/100`:f.sigNow?`swing confirmed but scored ${f.conf} · skipped`:f.armed?`${f.armed.dir>0?"possible low / CALL":"possible high / PUT"} · ${Math.min(f.armed.rightBars,ZZ_CONFIRM_BARS)}/${ZZ_CONFIRM_BARS}`:"waiting for pivot");
  n("en_fractal",f.fractalWarning?`${f.oppFrac.dir<0?"red ▲ sell fractal":"green ▼ buy fractal"} reversal caution`:f.pendingOppFrac?`${f.pendingOppFrac.dir<0?"faded red ▼":"faded green ▲"} early warning`:f.withFrac?`${f.withFrac.dir<0?"red ▲ sell fractal":"green ▼ buy fractal"} supports trend`:"no recent fractal");
@@ -2116,7 +2206,7 @@ async function doScan(kind,useLive=false){
   if(f.dir&&f.sigNow&&f.forecastTime!==lastPaperEntryStamp&&candles.length){
    lastPaperEntryStamp=f.forecastTime;if(f.hold)smartHoldS=f.hold.sec;
    // Same pivot already traded by the instant engine → no duplicate entry.
-   openSignal({src:"confirmed",dir:f.dir,price:candles.at(-1).close,score:f.conf,aiP:null,feats:null,key:`${pair}|${tf}|${f.sigNow.time}|${f.dir}`,why:`ZigZag ${f.dir>0?"low":"high"} ${fx(f.sigNow.price)} confirmed by 3 closed candles · confidence ${f.conf}`});
+   openSignal({src:"confirmed",dir:f.dir,price:candles.at(-1).close,score:f.conf,aiP:null,feats:null,key:`${pair}|${tf}|${f.sigNow.time}|${f.dir}`,why:`ZigZag ${f.dir>0?"low":"high"} ${fx(f.sigNow.price)} confirmed by ${ZZ_CONFIRM_BARS} closed candle${ZZ_CONFIRM_BARS>1?"s":""} · confidence ${f.conf}`});
   }
   setStatus(`Confirmed ${TF[tf]} ZigZag scan complete · 4 completed candles`,"ok");drawStats();
  }
@@ -2136,7 +2226,7 @@ function buildReasons(f,s){
  if(f.zzScore)out.push(`<b>ZigZag confidence ${f.zzScore.score}/100</b> (bar: ${f.adaptiveMin}): ${f.zzScore.parts.map(x=>`<span class="${x.pts>0?"up2":"dn2"}">${x.pts>0?"+":""}${x.pts}</span> ${escapeHtml(x.txt)}`).join(" · ")}.`);
  {const T=f.zzTrack,pc=o=>o.n?`${o.w}/${o.n} won (${pctOf(o)}%)`:"none yet";out.push(`<b>ZigZag track record</b> on this pair's stored history (${T.expiry}-candle expiry): all signals ${pc(T.all)} · score ≥${ZZ_MIN_SCORE}: ${pc(T.pass)} · score ≥80: ${pc(T.hi)}. Break-even at ${Math.round(PAYOUT*100)}% payout is ${(100/(1+PAYOUT)).toFixed(1)}%.${f.adaptiveMin>ZZ_MIN_SCORE?` Signals above ${ZZ_MIN_SCORE} have been losing here, so the bot raised its bar to ${f.adaptiveMin}.`:""} Small samples are noisy.`);}
  out.push(`Fractal (period ${FRACTAL_N}) context: ${f.withFrac?`supporting ${fdesc(f.withFrac)}`:"no recent supporting fractal"}${f.oppFrac?`; opposing ${fdesc(f.oppFrac)}`:""}${f.pendingOppFrac?`; faded ${f.pendingOppFrac.right}/${FRACTAL_N} early warning ${fdesc(f.pendingOppFrac)}`:""}. Confirmed arrows appear 5 candles after the pivot; faded arrows show right-side confirmation progress and can disappear. `);
- out.push(`Signal rule: a confirmed swing low = CALL, a confirmed swing high = PUT, classified HH/LH/HL/LL. Each one is scored 0-100 for RSI 9 / Stochastic 14,3,3 extremes, a rejection wick, a retest of an earlier high/low, swing strength, fading momentum and the confirming candle. Only swings scoring at least ${f.adaptiveMin} are sent. The live early box is a heads-up only and never places an entry on a forming candle.`);
+ out.push(`Signal rule: when the ZigZag line turns at a candle LOW (line below the candle) = BUY / CALL; when it turns at a candle HIGH (line above the candle) = SELL / PUT. Classified HH/LH/HL/LL and run separately on each timeframe; trade expiry = 1 ${TF[f.tf]} candle. Each one is scored 0-100 for RSI 9 / Stochastic ${STOCH_K},${STOCH_D},${STOCH_SMOOTH} extremes, a rejection wick, a retest of an earlier high/low, swing strength, fading momentum and the confirming candle. ${ZZ_EVERY_REVERSAL?"Every confirmed reversal is sent; the score is shown for information only.":`Only swings scoring at least ${f.adaptiveMin} are sent.`} The live early box is a heads-up only and never places an entry on a forming candle.`);
  {const h=f.hold;out.push(`Smart hold: <b>${h.candles} candle${h.candles>1?"s":""} (${durTxt(h.sec)})</b> — momentum ${h.mom}% (${h.m>=0?"+":""}${h.m.toFixed(2)} ATR/candle in the signal direction), ${h.volSrc} ${h.vr.toFixed(2)}× normal${h.volSide<0?" but on the opposite side":""}, exhaustion ${h.exh}%. Score ${h.score}/100 (≥72 → 3 candles, ≥50 → 2, else 1). Hold duration uses momentum, volume/range and exhaustion only — no fractal input.`);}
  const t=f.tq,fail=t.checks.filter(c=>!c.pass);
  out.push(`Straight-line check (last ${t.N} candles): <b class="${t.ok?(t.dir>0?"up2":"dn2"):"wt"}">${t.state}</b> — quality ${t.quality}/100, ${t.checks.length-fail.length}/${t.checks.length} checks passed${fail.length?` (failed: ${fail.map(c=>`${c.n.toLowerCase()} ${c.v}`).join(", ")})`:""}.${t.jumpy?` Jumpy because ${escapeHtml(t.jumpyWhy.join("; "))}.`:""}`);
@@ -2343,7 +2433,7 @@ function fill(sel){const opt=([k,v])=>`<option value="${k}">${v.n}</option>`;sel
 function clearChartForSelection(){
  // A finger-drag on the price axis turns autoscale OFF, and Lightweight Charts keeps it off across pairs — the
  // new pair's candles were then drawn off-screen (e.g. axis stuck at 1.09 while GBP/USD trades at 1.26). Reset it.
- try{cs.setData([]);[superUpS,superDnS,zigzagS,rsiS,wrS,aroonUpS,aroonDownS,stochKS,stochDS].forEach(series=>series.setData([]));cs.priceScale().applyOptions({autoScale:true});chart.timeScale().fitContent();}catch(e){}
+ try{cs.setData([]);[superUpS,superDnS,zigzagS,rsiS,wrS,aroonUpS,aroonDownS,stochKS,stochDS,tsaUpS,tsaDnS,tsaHistS].forEach(series=>series.setData([]));cs.priceScale().applyOptions({autoScale:true});chart.timeScale().fitContent();}catch(e){}
 }
 function resetScan({reloadHistory=true,keepStream=false}={}){FC=null;sig=null;feedOk=false;lastFeedAt=0;historyLoaded=false;if(!keepStream){tickBuf=[];tickSec=new Map();clockSamples=[];clockOffset=0;}smartHoldS=null;if(feedAbortController){try{feedAbortController.abort();}catch(e){}}radarTrail=[];RADAR=null;$("rTrail").setAttribute("points","");$("rAlert").style.display="none";$("dnaT").innerHTML='<tbody><tr><td class="note">No scan yet</td></tr></tbody>';$("dnaSvg").innerHTML="";$("dnaSub").textContent="";$("dnaMom").textContent="Momentum read appears after the first scan.";$("dnaPats").innerHTML='<span class="note">No scan yet</span>';$("plBody").innerHTML='<tr><td colspan="4" class="note">No scan yet</td></tr>';$("slState").textContent="WAITING FOR SCAN";$("slState").className="slstate wt";$("slGrade").textContent="—";$("slGrade").className="slgrade C";$("slSvg").innerHTML="";$("slChecks").innerHTML="";$("slQ").style.width=$("slC").style.width="0%";$("slQv").textContent=$("slCv").textContent="—";$("slRP").innerHTML='<span class="tag">REVERSE PSYCHOLOGY</span>No sketchy candles yet.';lastFormationKey=0;earlyReset();chartTraps=[];candles=[];memRows=[];clearChartForSelection();applyPriceLines();lastAutoStamp=0;lastFormingTime=0;formingMarkerUntil=0;needFit=true;engines("");
  if(reloadHistory&&!keepStream)closeLiveStream();
@@ -2357,6 +2447,38 @@ function setTf(v){tf=+v;baseRes=30;$("tfT").value=String(tf);[...$("tfs").childr
 $("pairL").onchange=$("pairT").onchange=e=>setPair(e.target.value);$("tfs").onclick=e=>{const b=e.target.closest("button[data-v]");if(b)setTf(b.dataset.v);};$("tfT").onchange=e=>setTf(e.target.value);$("tz").onchange=e=>{tzMin=+e.target.value;savePrefs();applyChartTz();renderTimeline();if(FC)showForecast();updateSyncNote();};
 $("dur").onchange=e=>{const v=e.target.value;hold=v==="auto"||v==="smart"?v:+v;savePrefs();drawStats();updateSyncNote();};
 $("ctype").onchange=e=>{chartType=e.target.value;savePrefs();renderCandles();updateSyncNote();};
+function applyTsaSettings(){
+ const num=(id,min,max,fallback)=>Math.min(max,Math.max(min,Number($(id).value)||fallback));
+ TSA.maxLength=num("tsaMax",1,300,50);TSA.accel=num("tsaAccel",0,20,5);TSA.collection=num("tsaCollect",5,1000,100);TSA.lookback=num("tsaLookback",1,1000,100);
+ try{localStorage.setItem("apex_tsa",JSON.stringify(TSA));}catch(e){}
+ renderCandles();
+}
+try{const savedTsa=JSON.parse(localStorage.getItem("apex_tsa")||"null");if(savedTsa)TSA={...TSA,...savedTsa};}catch(e){}
+$("tsaMax").value=TSA.maxLength;$("tsaAccel").value=TSA.accel;$("tsaCollect").value=TSA.collection;$("tsaLookback").value=TSA.lookback;
+["tsaMax","tsaAccel","tsaCollect","tsaLookback"].forEach(id=>$(id).addEventListener("change",applyTsaSettings));
+$("tsaCandles").classList.toggle("on",TSA.colorCandles);$("tsaCandles").setAttribute("aria-pressed",TSA.colorCandles);
+$("tsaCandles").textContent=TSA.colorCandles?"Trend candles ON":"Trend candles OFF";
+$("tsaCandles").onclick=e=>{TSA.colorCandles=!TSA.colorCandles;e.currentTarget.classList.toggle("on",TSA.colorCandles);e.currentTarget.setAttribute("aria-pressed",TSA.colorCandles);e.currentTarget.textContent=TSA.colorCandles?"Trend candles ON":"Trend candles OFF";applyTsaSettings();};
+$("tsaTableToggle").classList.toggle("on",TSA.table);$("tsaTableToggle").setAttribute("aria-pressed",TSA.table);
+$("tsaTableToggle").textContent=TSA.table?"Wave table ON":"Wave table OFF";
+$("tsaTableToggle").onclick=e=>{TSA.table=!TSA.table;e.currentTarget.classList.toggle("on",TSA.table);e.currentTarget.setAttribute("aria-pressed",TSA.table);e.currentTarget.textContent=TSA.table?"Wave table ON":"Wave table OFF";try{localStorage.setItem("apex_tsa",JSON.stringify(TSA));}catch(_){}renderCandles();};
+
+function applyTsaSettings(){
+ const num=(id,min,max,fallback)=>Math.min(max,Math.max(min,Number($(id).value)||fallback));
+ TSA.maxLength=num("tsaMax",5,300,50);TSA.accel=num("tsaAccel",0,20,5);TSA.collection=num("tsaCollect",5,1000,100);TSA.lookback=num("tsaLookback",1,1000,100);
+ try{localStorage.setItem("apex_tsa",JSON.stringify(TSA));}catch(e){}
+ renderCandles();
+}
+try{const savedTsa=JSON.parse(localStorage.getItem("apex_tsa")||"null");if(savedTsa)TSA={...TSA,...savedTsa};}catch(e){}
+$("tsaMax").value=TSA.maxLength;$("tsaAccel").value=TSA.accel;$("tsaCollect").value=TSA.collection;$("tsaLookback").value=TSA.lookback;
+["tsaMax","tsaAccel","tsaCollect","tsaLookback"].forEach(id=>$(id).addEventListener("change",applyTsaSettings));
+$("tsaCandles").classList.toggle("on",TSA.colorCandles);$("tsaCandles").setAttribute("aria-pressed",TSA.colorCandles);
+$("tsaCandles").textContent=TSA.colorCandles?"Trend candles ON":"Trend candles OFF";
+$("tsaCandles").onclick=e=>{TSA.colorCandles=!TSA.colorCandles;e.currentTarget.classList.toggle("on",TSA.colorCandles);e.currentTarget.setAttribute("aria-pressed",TSA.colorCandles);e.currentTarget.textContent=TSA.colorCandles?"Trend candles ON":"Trend candles OFF";applyTsaSettings();};
+$("tsaTableToggle").classList.toggle("on",TSA.table);$("tsaTableToggle").setAttribute("aria-pressed",TSA.table);
+$("tsaTableToggle").textContent=TSA.table?"Wave table ON":"Wave table OFF";
+$("tsaTableToggle").onclick=e=>{TSA.table=!TSA.table;e.currentTarget.classList.toggle("on",TSA.table);e.currentTarget.setAttribute("aria-pressed",TSA.table);e.currentTarget.textContent=TSA.table?"Wave table ON":"Wave table OFF";try{localStorage.setItem("apex_tsa",JSON.stringify(TSA));}catch(_){}renderCandles();};
+
 $("mn").onclick=()=>$("amt").value=Math.max(1,(+$("amt").value||5)-1);$("pl").onclick=()=>$("amt").value=(+$("amt").value||5)+1;
 $("auto").onclick=e=>{auto=!auto;e.currentTarget.setAttribute("aria-pressed",auto);$("next").lastChild.textContent=auto?"Confirmed Scan: New Completed Bar":"Auto scan off";};
 $("slMode").setAttribute("aria-pressed",straightMode);
