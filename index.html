@@ -222,6 +222,22 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
 .ib b{display:block;font-size:14px;font-weight:900;margin-top:3px}.ib span{display:block;font-size:10.5px;color:var(--mu);margin-top:3px;line-height:1.35}
 .cyt{color:var(--cy)}
 #intelCard{order:2}
+/* v7 · Trend safety & entry timing */
+#guideCard{order:1}
+.guide{border-color:rgba(34,230,107,.55);box-shadow:0 0 24px rgba(34,230,107,.1)}
+.gdrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gdrow>div{border:1px solid rgba(90,120,255,.22);border-radius:10px;padding:8px 10px;background:rgba(4,10,24,.55)}
+.gdrow small{display:block;color:var(--mu);font-size:10px;letter-spacing:.06em}
+.gdrow b{display:block;font-size:17px;font-weight:900;margin-top:2px}
+.gdentry{margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--ln);text-align:center}
+.gdentry.buy{border-color:rgba(34,230,107,.75);background:rgba(34,230,107,.08)}
+.gdentry.sell{border-color:rgba(255,59,78,.75);background:rgba(255,59,78,.08)}
+.gdentry.ready{border-color:rgba(245,185,66,.7);background:rgba(245,185,66,.07)}
+.gdact{font-size:22px;font-weight:900;line-height:1.15}
+.gdentry.buy .gdact{color:var(--up)}.gdentry.sell .gdact{color:var(--dn)}.gdentry.ready .gdact,.gdentry.wait .gdact{color:var(--warn)}
+.gdwhen{font-size:12.5px;color:#d7e0fa;margin-top:5px;line-height:1.45}
+.guide.fire{animation:fire .55s ease-in-out 6}.guide.fire.buy{--fc:rgba(34,230,107,.95)}.guide.fire.sell{--fc:rgba(255,59,78,.95)}
+@media(prefers-reduced-motion:reduce){.guide.fire{animation:none}}
 
 /* Trend Speed Analyzer (Zeiierman) */
 .tsa-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:10px 0;padding:10px;border:1px solid rgba(34,211,238,.28);border-radius:11px;background:rgba(4,10,24,.65)}
@@ -280,7 +296,7 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
 html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
 .chartbox.fs{position:fixed;inset:0;z-index:80;margin:0;background:radial-gradient(900px 400px at 50% -10%,#0e1c44,#03060f 60%) #03060f;padding:calc(env(safe-area-inset-top,0px) + 6px) calc(env(safe-area-inset-right,0px) + 6px) calc(env(safe-area-inset-bottom,0px) + 6px) calc(env(safe-area-inset-left,0px) + 6px);display:flex;flex-direction:column;gap:6px}
 .chartbox.fs .fsbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.fsbar select{width:auto;font-size:13px;padding:7px 9px}.fsbar .seg{gap:4px}.fsbar .seg button{padding:7px 12px;flex:none;font-size:12.5px}
+.fsbar select{width:auto;font-size:13px;padding:7px 9px}.fsbar .seg{gap:4px;flex-wrap:wrap}.fsbar .seg button{padding:7px 12px;flex:none;font-size:12.5px}
 .fsbar .fscd{font:800 15px Orbitron,sans-serif;border:1px solid var(--vio);border-radius:10px;padding:6px 10px;font-variant-numeric:tabular-nums}
 .fsbar .fssig{font-weight:900;font-size:13px;border:1px solid var(--ln);border-radius:10px;padding:7px 10px}
 .fsbar .fsx{margin-left:auto}
@@ -329,7 +345,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
     <div><b>APEXSCAN <i>PRO</i></b><small>EXTREME INTELLIGENCE SIGNAL BOT</small></div>
   </div>
   <div class="hr"><span class="pill" id="feedBadge"><span class="dot"></span>OTC FEED: CONNECTING</span><span class="pill" id="clk">UTC --:--:--</span></div>
-  <nav id="nav"><button class="on" data-go="top">⌂ Dashboard</button><button data-go="visionCard">📷 Vision</button><button data-go="fmCard">🧬 Memory</button><button data-go="instCard">⚡ Instant</button><button data-go="intelCard">🧠 Intel</button><button data-go="jrCard">Journal</button><button data-go="aiCard">AI Engine</button><button data-go="tlCard">Scan History</button><button data-go="pmCard">Pattern Memory</button><button data-go="slCard">Straight-Line</button><button data-go="radarCard">Momentum Radar</button><button data-go="dnaCard">Candle DNA</button><button data-go="plCard">Pattern Library</button><button data-go="fkCard">Fakeout Library</button><button data-go="perfCard">Paper Trade</button></nav>
+  <nav id="nav"><button class="on" data-go="top">⌂ Dashboard</button><button data-go="visionCard">📷 Vision</button><button data-go="fmCard">🧬 Memory</button><button data-go="guideCard">🎯 Entry</button><button data-go="instCard">⚡ Instant</button><button data-go="intelCard">🧠 Intel</button><button data-go="jrCard">Journal</button><button data-go="aiCard">AI Engine</button><button data-go="tlCard">Scan History</button><button data-go="pmCard">Pattern Memory</button><button data-go="slCard">Straight-Line</button><button data-go="radarCard">Momentum Radar</button><button data-go="dnaCard">Candle DNA</button><button data-go="plCard">Pattern Library</button><button data-go="fkCard">Fakeout Library</button><button data-go="perfCard">Paper Trade</button></nav>
 </header>
 
 <main class="app" id="top">
@@ -398,6 +414,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
           <div class="sp-box sp-full"><div class="sp-h"><span>CONFLUENCE</span><span id="spVoting">— voting</span></div><div class="sp-conf"><b id="spConf">—</b></div><div class="sp-rail"><i id="spKnob"></i></div><div class="sp-votes" id="spVotes"></div></div>
           <div class="sp-box"><div class="sp-h"><span>Q-TREND</span><span id="spQtAge">—</span></div><b id="spQt">—</b><small class="sp-note" id="spQtNote">—</small></div>
           <div class="sp-box"><div class="sp-h"><span>CANDLE MEMORY</span><span id="spFmN">—</span></div><b id="spFm">—</b><small class="sp-note" id="spFmNote">—</small></div>
+          <div class="sp-box sp-full" id="spGdBox"><div class="sp-h"><span>TREND SAFETY · ENTRY</span><span id="spGdS">—</span></div><b id="spGd">—</b><small class="sp-note" id="spGdNote">—</small></div>
           <div class="sp-box sp-sig sp-full" id="spSigBox"><div class="sp-h"><span>BOT SIGNAL</span><span id="spSigT">—</span></div><b id="spSig">WAIT</b><small class="sp-note" id="spSigNote">—</small></div>
         </aside>
       </div></div>
@@ -528,6 +545,15 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
   </div>
 
   <div class="col right">
+    <section class="card guide" id="guideCard" aria-live="polite">
+      <h3>🎯 TREND SAFETY &amp; ENTRY <small id="gdSub">waiting for candles</small></h3>
+      <div class="gdrow"><div><small>TREND</small><b id="gdTrend">—</b></div><div><small>KEEP TRADING WITH IT?</small><b id="gdSafe">—</b></div></div>
+      <div class="rm"><span>Trend safety</span><div class="rbar g"><i id="gdBar"></i></div><b id="gdScore">—</b></div>
+      <div class="gdentry wait" id="gdEntry"><div class="gdact" id="gdAct">WAITING</div><div class="gdwhen" id="gdWhen">Reads the trend, pullbacks and the candle timer to time the entry.</div></div>
+      <ul class="ireasons" id="gdWhy"></ul>
+      <div class="note" id="gdTrack"></div>
+      <div class="note">Safety = how many trend readings agree (Q-Trend, Trend Speed, EMA 50, market regime, straight-line check) minus warning signs (exhaustion, momentum loss, overbought/oversold, opposite candle patterns, price close to the Q-Trend flip level). "Enter now" calls are logged and settled at candle close so you can see whether they actually win. It is a read of the chart, not a guarantee.</div>
+    </section>
     <section class="card inst" id="instCard" aria-live="polite">
       <h3>⚡ INSTANT TURN SIGNAL <small id="instSub">no confirmation wait</small><button class="sw" id="instSound" aria-pressed="true" aria-label="Sound and vibration on signal"></button></h3>
       <div class="instmain"><div class="idir mu" id="instDir">STARTING…</div><div class="iscore" id="instScore">—</div></div>
@@ -722,8 +748,12 @@ const A = {
   ZARUSD_otc:{n:"ZAR/USD OTC",symbol:"ZARUSD_otc",venue:"otc",d:"auto"},
   USDPHP_otc:{n:"USD/PHP OTC",symbol:"USDPHP_otc",venue:"otc",d:"auto"}
 };
-// OTCharts candle intervals, in seconds.
-const TF={30:"30s",60:"1m"};
+// Candle intervals, in seconds (Pocket Option's full set).
+// 5s/10s/15s use a native sub-30s base series; 30s and up share the 30s base, and 2m+ also pull native
+// history from the candle endpoint (when it serves that interval) so higher timeframes have enough bars to scan.
+const TF={5:"5s",10:"10s",15:"15s",30:"30s",60:"1m",120:"2m",180:"3m",300:"5m",600:"10m",900:"15m",1800:"30m",3600:"1h",14400:"4h",86400:"1d"};
+const baseFor=t=>t<30?t:30;           // base resolution the live ticks are bucketed into
+const HTF_MIN=120;                     // timeframes from here up also fetch native history
 const DURS=[5,10,15,30,60,120,180,300,600,900,1800,3600,14400];
 const durTxt=s=>s<60?`${s} sec`:s<3600?`${s/60} min`:`${s/3600} h`;
 const MARKET_MODE="otc",DATA_PROVIDER="OTCharts";
@@ -741,7 +771,7 @@ const RSI_PERIOD=9,WR_N=14,AROON_PERIOD=5,SUPER_ATR_PERIOD=10,SUPER_MULTIPLIER=3
 // the extreme that must fail to break it before a signal fires. 1 = the very next closed candle.
 const ZZ_DEVIATION=1,ZZ_DEPTH=1,ZZ_BACKSTEP=1,ZZ_CONFIRM_BARS=1;
 // ===== SIGNAL SETTINGS =====
-// Every confirmed ZigZag reversal is a signal, on the selected timeframe (30s and 1m each run their own ZigZag):
+// Every confirmed ZigZag reversal is a signal, on the selected timeframe (every timeframe runs its own ZigZag):
 //   line turns at a candle HIGH (line ABOVE the candle) → SELL / PUT
 //   line turns at a candle LOW  (line BELOW the candle) → BUY / CALL
 const ZZ_EVERY_REVERSAL=true;  // true = no trend filter and no score bar; the confidence score is still shown for info
@@ -1676,14 +1706,14 @@ let pair="EURUSD_otc",tf=60,needFit=true,hold=60,auto=true,candles=[],memRows=[]
  smartHoldS=null,signalLatch=null; // latest smart-hold duration and per-candle signal lock
 const TZS=[-600,-480,-420,-360,-300,-240,-180,0,60,120,180,210,240,270,300,330,345,360,390,420,480,525,540,570,600,630,660,720,765,780,840];
 const tzTxt=m=>{const s=m<0?"-":"+",a=Math.abs(m);return m===0?"UTC":`UTC${s}${Math.floor(a/60)}${a%60?":"+String(a%60).padStart(2,"0"):""}`;};
-// Shift a UTC timestamp (seconds) into the chart time zone and format it. Candle boundaries (30s / 1m) are
+// Shift a UTC timestamp (seconds) into the chart time zone and format it. Candle boundaries (5s to 4h) are
 // identical in every time zone, so this only changes the clock shown — the engine always runs on UTC.
 const tzClock=(t,sec=true)=>new Date((t+tzMin*60)*1000).toISOString().slice(11,sec?19:16);
 // OTC candle timestamps are UTC-normalized. Canonical base resolution is 30s for both scanner timeframes.
 const nowMs=()=>Date.now()+clockOffset,nowS=()=>nowMs()/1000;
 function noteClock(tickMs){const off=tickMs-Date.now();if(!Number.isFinite(off)||Math.abs(off)>120000)return;clockSamples.push(off);if(clockSamples.length>60)clockSamples.shift();const so=[...clockSamples].sort((a,b)=>a-b);clockOffset=so[Math.floor(so.length/2)];}
 const holdSec=()=>hold==="smart"?(smartHoldS||tf):hold==="auto"?tf:hold;
-try{const st=JSON.parse(localStorage.getItem("apex_prefs")||"{}");if(st.chartType)chartType=st.chartType;tzMin=525;hold="auto";}catch(e){hold="auto";} // trade expiry always starts as 1 candle of the selected timeframe
+try{const st=JSON.parse(localStorage.getItem("apex_prefs")||"{}");if(st.chartType)chartType=st.chartType;if(TF[st.tf]){tf=+st.tf;baseRes=baseFor(tf);}tzMin=525;hold="auto";}catch(e){hold="auto";} // trade expiry always starts as 1 candle of the selected timeframe
 function savePrefs(){try{localStorage.setItem("apex_prefs",JSON.stringify({tf,chartType,hold,tzMin}));}catch(e){}}
 const holdLabel=()=>{const p=typeof JOURNAL!=="undefined"?JOURNAL.find(j=>j.res==="Pending"&&j.pair===pair):null;return"Hold: "+durTxt(holdSec())+(hold==="smart"?" (smart)":"")+(p?` · ${Math.max(0,Math.round(p.exp-nowS()))}s · expires ${tzClock(p.exp)}`:"");};
 const $=id=>document.getElementById(id);
@@ -1870,8 +1900,21 @@ const MEM_CAP=4000,memKey=p=>p.endsWith("@30")?"apex_mem_"+p.slice(0,-3):"apex_m
 function loadMem(p){try{const a=JSON.parse(localStorage.getItem(memKey(p))||"[]");return a.map(r=>({time:r[0],open:r[1],high:r[2],low:r[3],close:r[4]})).filter(x=>[x.time,x.open,x.high,x.low,x.close].every(Number.isFinite));}catch(e){return[];}}
 function saveMem(p,rows){try{localStorage.setItem(memKey(p),JSON.stringify(rows.map(c=>[c.time,c.open,c.high,c.low,c.close])));}catch(e){}}
 function memMerge(p,rows){const base=memBase[p]||loadMem(p),m=new Map(base.map(c=>[c.time,c]));rows.forEach(c=>m.set(c.time,c));const out=[...m.values()].sort((a,b)=>a.time-b.time).slice(-MEM_CAP);memBase[p]=out;if(Date.now()-lastMemSave>30000){lastMemSave=Date.now();saveMem(p,out.slice(0,-1));}return out;}
-function aggregateCandles(src,seconds,base=baseRes){if(seconds<=base)return src.slice();const out=[];for(const c of src){const bucket=Math.floor(c.time/seconds)*seconds,last=out[out.length-1];if(!last||last.time!==bucket)out.push({time:bucket,open:c.open,high:c.high,low:c.low,close:c.close});else{last.high=Math.max(last.high,c.high);last.low=Math.min(last.low,c.low);last.close=c.close;}}return out;}
-function getSignalRows(){return aggregateCandles(memRows,tf,baseRes);}
+function aggregateCandles(src,seconds,base=baseRes,off=0){if(seconds<=base)return src.slice();const out=[];for(const c of src){const bucket=Math.floor((c.time-off)/seconds)*seconds+off,last=out[out.length-1];if(!last||last.time!==bucket)out.push({time:bucket,open:c.open,high:c.high,low:c.low,close:c.close});else{last.high=Math.max(last.high,c.high);last.low=Math.min(last.low,c.low);last.close=c.close;}}return out;}
+function getSignalRows(){return aggregateCandles(memRows,tf,baseRes,tfOffset);}
+// Native higher-timeframe history (from the endpoint) + live buckets built from the base series.
+// The first aggregated bucket is skipped when native history covers it, because the base series may start mid-bucket.
+let htfRows={},tfOffset=0;
+const htfKey=()=>`${pair}@${tf}`;
+function buildTfRows(base){
+ const nat=tf>=HTF_MIN?htfRows[htfKey()]:null;
+ if(!nat||!nat.length){tfOffset=0;return aggregateCandles(base,tf,baseRes,0);}
+ const o=((nat.at(-1).time%tf)+tf)%tf;tfOffset=o;
+ const agg=aggregateCandles(base,tf,baseRes,o),m=new Map(nat.map(c=>[c.time,c]));
+ agg.forEach((c,i)=>{if(i===0&&m.has(c.time))return;m.set(c.time,c);});
+ return[...m.values()].sort((a,b)=>a.time-b.time);
+}
+const tfLeft=now=>tf-((now-tfOffset)%tf+tf)%tf;
 function contiguousTail(rows,step,max){let i=rows.length-1;while(i>0&&rows.length-i<max&&rows[i].time-rows[i-1].time<=step*3)i--;return rows.slice(i);}
 function renderCandles(){if(!candles.length)return;const dg=digits();cs.applyOptions({priceFormat:{type:"price",precision:dg,minMove:10**-dg}});const ts=chart.timeScale();let vr=null;try{vr=needFit?null:ts.getVisibleLogicalRange();}catch(e){}const displayRows=chartType==="ha"?heikinAshi(candles):candles;const trendPaint=calcTrendSpeed(candles);renderQTrend();const qtOn=IND.qtrend&&QT.bars&&QTR;cs.setData(displayRows.map((c,i)=>{let col=null;if(qtOn){const qi=QTR.byTime.get(candles[i].time);if(qi!=null)col=QTR.ls[qi]==="B"?QT_BUY:QT_SELL;}if(!col&&TSA.colorCandles)col=trendPaint.trendState[i]>0?"#22e66b":"#ff3b4e";return col?{...c,color:col,wickColor:col,borderColor:col}:c;}));ind=paint(true);try{if(needFit){cs.priceScale().applyOptions({autoScale:true});const n=candles.length,span=$("chart").clientWidth<600?20:55;ts.setVisibleLogicalRange({from:n-span,to:n+10});needFit=false;}else if(vr)ts.setVisibleLogicalRange(vr);}catch(e){}}
 // Heikin Ashi is a VIEW only. The engine always reads real OHLC candles.
@@ -1910,7 +1953,7 @@ async function fetchLiveCandles(tfReq, pairKey=pair, signal){
 }
 function processFeedRows(base){
  if(!base?.length)return;
- const all=aggregateCandles(base,tf),view=contiguousTail(all,tf,300);
+ const all=buildTfRows(base),view=contiguousTail(all,tf,300);
  const need=LOOK+12;
  if(view.length<need){candles=view;memRows=all;renderCandles();historyLoaded=true;updateDataAudit();setStatus(`Loading ${TF[tf]} OTC history · ${view.length}/${need} candles needed before scanning`,"busy");return;}
  const last=view.at(-1),sourceAge=Math.max(0,nowS()-base.at(-1).time-baseRes),maxAge=Math.max(120,tf*1.5);
@@ -2047,7 +2090,7 @@ function openLiveStream(forPair){
 function updateDataAudit(){
  const set=(id,v)=>{const e=$(id);if(e)e.textContent=v;};
  set("auditMarket",historyLoaded?"OTCharts · Pocket Option OTC":"OTCharts · waiting for history");
- set("auditStream",historyLoaded?"One OTCharts stream · shared 30s base → 30s / 1m":"Waiting for candle history");
+ set("auditStream",historyLoaded?`One OTCharts stream · ${TF[baseRes]} base → ${TF[tf]}${tf>=HTF_MIN&&htfRows[htfKey()]?" + native history":""}`:"Waiting for candle history");
  set("auditTick",lastFeedAt?`${Math.max(0,Math.round((Date.now()-lastFeedAt)/1000))}s ago`:(historyLoaded?"No provider update yet":"—"));
  const ua=navigator.userAgent||"";set("auditDevice",/iphone|ipad|android|mobile/i.test(ua)?"Mobile browser":"Laptop / desktop browser");
  set("auditNetwork",navigator.onLine?"Online":"Offline");
@@ -2057,7 +2100,7 @@ function updateDataAudit(){
 function candleFeatures(c){const r=Math.max(c.high-c.low,1e-12),body=Math.abs(c.close-c.open)/r;return [c.close>c.open?1:c.close<c.open?-1:0,body,(c.high-Math.max(c.open,c.close))/r,(Math.min(c.open,c.close)-c.low)/r,(c.close-c.low)/r];}
 function formationClass(c){const f=candleFeatures(c),[dir,body,upper,lower,loc]=f;if(body<.16)return "Doji / indecision";if(lower>.48&&upper<.22)return "Lower-wick rejection";if(upper>.48&&lower<.22)return "Upper-wick rejection";if(body>.72)return dir>0?"Strong bullish body":"Strong bearish body";if(dir>0&&loc>.72)return "Bullish close near high";if(dir<0&&loc<.28)return "Bearish close near low";return "Mixed / spinning candle";}
 function updateFormationForecast(){
- const rows=aggregateCandles(memRows,tf);if(rows.length<16)return;
+ const rows=getSignalRows();if(rows.length<16)return;
  // Exclude the newest candle because it may still be developing. The forecast is for the candle after the last completed bar.
  const closed=rows.slice(0,-1);if(closed.length<15)return;
  const target=closed.slice(-3);const key=target.at(-1).time;if(key===lastFormationKey)return;lastFormationKey=key;
@@ -2097,7 +2140,7 @@ const ACTIVE_STATES=["turn","late","watch"];
 function earlyReset(){earlyLockedStamp=0;earlyCandidate=null;earlyHistory=[];signalLatch=null;earlyOscCache=null;INST.last=null;INST.lastBar={"1":-99,"-1":-99};AI.replay=[];AI.key=null;AI.replayN=0;AI.ready=false;AI.w=null;AI.n=0;AI.rule=AI.filt=AI.ruleAll=null;AI.acc=null;AI.helps=null;
  $('earlyDir').textContent='WAIT · SCANNING ZIGZAG';$('earlyDir').className='edir wait';$('earlyMeta').textContent='Instant engine follows the live ZigZag leg and fires the moment it turns.';$('earlyConf').textContent='INSTANT ENGINE';
  $("instDir").textContent="STARTING…";$("instDir").className="idir mu";$("instScore").textContent="—";$("instScore").className="iscore";$("instWhy").innerHTML="";}
-const tickVol=t=>{let s=0;for(let x=t;x<t+tf;x++)s+=tickSec.get(x)||0;return s;};
+const tickVol=t=>{let s=0;if(tf>1200){for(const[x,v]of tickSec)if(x>=t&&x<t+tf)s+=v;return s;}for(let x=t;x<t+tf;x++)s+=tickSec.get(x)||0;return s;};
 function evaluateEarlySignal(){try{runInstant();}catch(e){console.error(e);}}
 function runInstant(){
  const all=getSignalRows();
@@ -2191,7 +2234,7 @@ function openSignal(o){
 }
 // Expiry lands exactly on a candle close, so the trade countdown = the timeframe countdown (like the broker's
 // "Expiration time"). With under 10 s left in the candle it rolls to the next close instead of a coin-flip entry.
-function alignedExpiry(t){const h=holdSec();if(h<tf||h%tf)return{exp:Math.round(t+h),hs:h,next:false};let end=Math.ceil(t/tf)*tf,next=false;if(end-t<10){end+=tf;next=true;}end+=h-tf;return{exp:end,hs:end-t,next};}
+function alignedExpiry(t){const h=holdSec();if(h<tf||h%tf)return{exp:Math.round(t+h),hs:h,next:false};let end=t+tfLeft(t),next=false;if(end-t<10){end+=tf;next=true;}end+=h-tf;return{exp:end,hs:end-t,next};}
 function priceAt(sec){
  const ms=sec*1000;
  if(tickBuf.length&&tickBuf[0].t+clockOffset<=ms){for(const x of tickBuf){if(x.t+clockOffset>=ms)return x.t+clockOffset-ms<4000?{p:x.p,src:"tick"}:null;}return null;}
@@ -2435,20 +2478,27 @@ function renderRadar(){
 
 async function refreshFeed(){
  if(!navigator.onLine){setFeedState(false,"OTC FEED · OFFLINE");return;}
- // Always keep one canonical 30s base series. The same incoming OTCharts ticks
+ // Keep one canonical base series (30s, or 5s/10s/15s for the sub-30s timeframes). The same incoming OTCharts ticks
  // update that series; the selected 30s or 1m chart is aggregated locally.
  const requestId=++feedRequestId;
  if(feedAbortController){try{feedAbortController.abort();}catch(e){}}
  const controller=new AbortController();
  feedAbortController=controller;
  feedBusy=true;
- const reqPair=pair,selectedTf=tf,baseTf=30;
+ const reqPair=pair,selectedTf=tf,baseTf=baseFor(tf);
  baseRes=baseTf;
  try{
+  let htfNote="";
+  if(selectedTf>=HTF_MIN){
+   try{const h=await fetchLiveCandles(selectedTf,reqPair,controller.signal);
+    if(requestId!==feedRequestId||reqPair!==pair||selectedTf!==tf)return;
+    htfRows[`${reqPair}@${selectedTf}`]=h.rows;htfNote=` + ${h.rows.length} native ${TF[selectedTf]} bars`;}
+   catch(e){if(e?.name==="AbortError")throw e;htfNote=` (native ${TF[selectedTf]} history unavailable: building ${TF[selectedTf]} candles from ${TF[baseTf]} data only, so the chart fills up over time)`;}
+  }
   const got=await fetchLiveCandles(baseTf,reqPair,controller.signal);
   if(requestId!==feedRequestId||reqPair!==pair||selectedTf!==tf)return;
   baseRes=baseTf;
-  feedNote=`${DATA_PROVIDER} · ${got.symbol} · shared 30s base candles`;
+  feedNote=`${DATA_PROVIDER} · ${got.symbol} · ${TF[baseTf]} base candles${htfNote}`;
   processFeedRows(memMerge(storeKey(),got.rows));
   updateSyncNote();
  }catch(e){
@@ -2721,7 +2771,7 @@ function summarizeFC(f){return{direction:f.dir>0?"UP":f.dir<0?"DOWN":"WAIT",evid
  qtrendSignalScore:f.qtScore?{score:f.qtScore.score,blocked:f.qtScore.blocked,memory:f.qtScore.mem}:null};}
 
 async function runDeepScan(){const signalRows=getSignalRows();if(deepBusy||signalRows.length<8)return;deepBusy=true;$("deep").disabled=true;$("deep").textContent="CLAUDE ANALYZING…";try{const recent=signalRows.slice(-40),formationBrain={direction:$("formationDir").textContent,summary:$("formationSummary").textContent,pattern:$("formationType").textContent,samples:Number($("formationSamples").textContent)||0,wickPressure:$("formationWicks").textContent,priorMovement:$("formationMomentum").textContent,method:"Nearest historical analogs of the last 3 completed candles; informational estimate, not calibrated probability."},body={symbol:A[pair].symbol,pair,market:"POCKET OPTION OTC",scanTimeframe:TF[tf],forecast:"next candle",price:recent.at(-1).close,formationBrain,fourCandleScan:FC?summarizeFC(FC):null,recentCandles:recent.map(({time,open,high,low,close})=>({time,open,high,low,close}))};const res=await fetch(ENDPOINTS.claude,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await res.json().catch(()=>({error:"Claude returned invalid JSON"}));if(!res.ok)throw new Error(j.error||`Claude endpoint HTTP ${res.status}`);const result=j.deepScan||j.analysis||j;const textOut=typeof result==="string"?result:JSON.stringify(result,null,2);$("aiDet").hidden=false;$("aiDet").open=true;$("aiDet").querySelector("summary").textContent="Claude deep scan";$("aiBody").innerHTML=`<div style="white-space:pre-wrap">${escapeHtml(textOut)}</div>`;}catch(e){$("aiDet").hidden=false;$("aiDet").open=true;$("aiBody").innerHTML=`<div class="dn2">${escapeHtml(e.message)}. Check the Claude Netlify function and API key.</div>`;}finally{deepBusy=false;$("deep").disabled=false;$("deep").textContent="◎ OPTIONAL CLAUDE DEEP SCAN";}}
-function tick(){updateDataAudit();try{updateSide();}catch(e){console.error(e);}if(Math.floor(nowS())%5===0){try{renderFM();}catch(e){console.error(e);}}try{renderRadar();}catch(e){}if(feedOk&&lastFeedAt&&Date.now()-lastFeedAt>45000){feedOk=false;setFeedState(false,"OTC DATA · STALE");setStatus("No fresh provider update received for 45 seconds; confirmed scans are blocked","bad");}const now=Math.floor(nowS()),r=tf-now%tf,mmss=fmtLeft(r);$("timer").textContent=`${TF[tf]} SIGNAL · ${mmss}`;$("cnt").textContent=mmss;$("instCd").textContent=mmss;$("instCdL").textContent=`${TF[tf].toUpperCase()} CANDLE CLOSES IN`;updateAlertOverlay();if(now%2===0){try{renderIntel();}catch(e){}}if(now%15===0)updateSyncNote();$("cbar").style.width=((tf-r)/tf*100)+"%";$("clk").textContent=tzTxt(tzMin)+" "+tzClock(nowS());try{evaluateEarlySignal();}catch(e){}
+function tick(){updateDataAudit();try{renderGuide();}catch(e){console.error(e);}try{updateSide();}catch(e){console.error(e);}if(Math.floor(nowS())%5===0){try{renderFM();}catch(e){console.error(e);}}try{renderRadar();}catch(e){}if(feedOk&&lastFeedAt&&Date.now()-lastFeedAt>45000){feedOk=false;setFeedState(false,"OTC DATA · STALE");setStatus("No fresh provider update received for 45 seconds; confirmed scans are blocked","bad");}const now=Math.floor(nowS()),r=tfLeft(now),mmss=fmtLeft(r);$("timer").textContent=`${TF[tf]} SIGNAL · ${mmss}`;$("cnt").textContent=mmss;$("instCd").textContent=mmss;$("instCdL").textContent=`${TF[tf].toUpperCase()} CANDLE CLOSES IN`;updateAlertOverlay();if(now%2===0){try{renderIntel();}catch(e){}}if(now%15===0)updateSyncNote();$("cbar").style.width=((tf-r)/tf*100)+"%";$("clk").textContent=tzTxt(tzMin)+" "+tzClock(nowS());try{evaluateEarlySignal();}catch(e){}
  settleJournal();if(now%2===0)renderActive();$("hold").textContent=holdLabel();
  const lc=candles.at(-1),fc=$("fc"),wrap=$("chart").parentElement;
  // Do not force autoscale here: doing so overrides manual zoom/vertical scaling.
@@ -2731,8 +2781,8 @@ function buildTfUi(){$("tfs").innerHTML=$("fsTf").innerHTML=Object.entries(TF).m
  $("tz").innerHTML=TZS.map(m=>`<option value="${m}">${tzTxt(m)}${m===525?" (broker chart)":""}</option>`).join("");$("tz").value=String(tzMin);
  $("dur").innerHTML=`<option value="smart">Smart hold (momentum + volume)</option><option value="auto">Match time frame (1 candle)</option>`+DURS.map(v=>`<option value="${v}">${durTxt(v)}</option>`).join("");$("dur").value=String(hold);$("ctype").value=chartType;}
 function updateSyncNote(){const el=$("syncNote");if(!el)return;
- el.innerHTML=`<b>OTC candle sync:</b> Chart <b>${TF[tf]}</b>${chartType==="ha"?" · Heikin Ashi view":" · Candles"}. Confirmed CALL/PUT/WAIT and early ZigZag monitoring use the selected <b>${TF[tf]} candles</b>; 30s and 1m each run their own independent swing scan. `+
-  `Chart clock: <b>${tzTxt(tzMin)} ${tzClock(nowS())}</b> (UTC ${new Date(nowMs()).toISOString().slice(11,19)}). The engine runs on UTC; 30s/1m candle boundaries are identical in every time zone, so only the displayed time shifts. Live ticks correct this device's clock drift.`+(feedNote?` Data: ${feedNote}.`:"")+` Paper hold: ${durTxt(holdSec())}${hold==="auto"?" (1 candle)":hold==="smart"?" (smart)":""}.`;}
+ el.innerHTML=`<b>OTC candle sync:</b> Chart <b>${TF[tf]}</b>${chartType==="ha"?" · Heikin Ashi view":" · Candles"}. Confirmed CALL/PUT/WAIT and early ZigZag monitoring use the selected <b>${TF[tf]} candles</b>; every timeframe runs its own independent swing scan. `+
+  `Chart clock: <b>${tzTxt(tzMin)} ${tzClock(nowS())}</b> (UTC ${new Date(nowMs()).toISOString().slice(11,19)}). The engine runs on UTC; candle boundaries up to 4h are identical in every time zone, so only the displayed time shifts (1d candles follow the feed day boundary). Live ticks correct this device's clock drift.`+(feedNote?` Data: ${feedNote}.`:"")+` Paper hold: ${durTxt(holdSec())}${hold==="auto"?" (1 candle)":hold==="smart"?" (smart)":""}.`;}
 function fill(sel){const opt=([k,v])=>`<option value="${k}">${v.n}</option>`;sel.innerHTML=`<optgroup label="POCKET OPTION OTC PAIRS">${Object.entries(A).map(opt).join("")}</optgroup>`;}fill($("pairL"));fill($("pairT"));fill($("pairF"));
 function clearChartForSelection(){
  // A finger-drag on the price axis turns autoscale OFF, and Lightweight Charts keeps it off across pairs — the
@@ -2747,7 +2797,7 @@ function resetScan({reloadHistory=true,keepStream=false}={}){FC=null;sig=null;fe
  refreshFeed();if(!keepStream)openLiveStream(pair);updateSyncNote();
  drawStats();}
 function setPair(k){fmSave();pair=k;$("pairL").value=$("pairT").value=$("pairF").value=k;resetScan();}
-function setTf(v){fmSave();tf=+v;baseRes=30;$("tfT").value=String(tf);[...$("tfs").children,...$("fsTf").children].forEach(b=>b.classList.toggle("on",b.dataset.v==v));savePrefs();resetScan({keepStream:true});}
+function setTf(v){fmSave();tf=+v;baseRes=baseFor(tf);tfOffset=0;$("tfT").value=String(tf);[...$("tfs").children,...$("fsTf").children].forEach(b=>b.classList.toggle("on",b.dataset.v==v));savePrefs();resetScan({keepStream:true});}
 $("pairL").onchange=$("pairT").onchange=$("pairF").onchange=e=>setPair(e.target.value);$("fsTf").onclick=e=>{const b=e.target.closest("button[data-v]");if(b)setTf(b.dataset.v);};$("tfs").onclick=e=>{const b=e.target.closest("button[data-v]");if(b)setTf(b.dataset.v);};$("tfT").onchange=e=>setTf(e.target.value);$("tz").onchange=e=>{tzMin=+e.target.value;savePrefs();applyChartTz();renderTimeline();if(FC)showForecast();updateSyncNote();};
 $("dur").onchange=e=>{const v=e.target.value;hold=v==="auto"||v==="smart"?v:+v;savePrefs();drawStats();updateSyncNote();};
 $("ctype").onchange=e=>{chartType=e.target.value;savePrefs();renderCandles();updateSyncNote();};
@@ -3025,7 +3075,7 @@ function computeConfluence(){
  return{votes,score,voting,total:votes.length,buy,radar:rb};
 }
 function updateSide(){
- const now=Math.floor(nowS()),cd=fmtLeft(tf-now%tf),set=(id,v,c)=>{const e=$(id);if(!e)return;e.textContent=v;if(c!==undefined)e.className=c;};
+ const now=Math.floor(nowS()),cd=fmtLeft(tfLeft(now)),set=(id,v,c)=>{const e=$(id);if(!e)return;e.textContent=v;if(c!==undefined)e.className=c;};
  set("spCd",cd);set("fsCd",cd);set("spPay",Math.round(PAYOUT*100)+"%");set("spBe",(100/(1+PAYOUT)).toFixed(1)+"%");
  const C=computeConfluence();
  if(C){const bp=Math.round(C.buy*100);set("spBuy",bp+"%");set("spSell",(100-bp)+"%");$("spBuyBar").style.width=bp+"%";$("spSellBar").style.width=(100-bp)+"%";
@@ -3044,6 +3094,98 @@ function updateSide(){
  set("spSig",txt,cls==="buy"?"up2":cls==="sell"?"dn2":"wt");set("spSigNote",note);set("spSigT",p?"ACTIVE":"LAST SCAN");
  const box=$("spSigBox");if(box)box.className="sp-box sp-sig sp-full "+cls;set("fsSig",txt,"fssig "+(cls==="buy"?"up2":cls==="sell"?"dn2":"wt"));
  if(!OHLC_HOVER&&candles.length)setOhlc(candles.at(-1));
+}
+
+// ---------- TREND SAFETY & ENTRY TIMING ----------
+// 1) Which way is the trend, and is it still safe to keep taking trades with it?
+// 2) Where is the entry: this candle, the next candle, or wait for a pullback?
+const GD={key:null,track:(()=>{try{const a=JSON.parse(localStorage.getItem("apex_guide")||"[]");return Array.isArray(a)?a:[];}catch(e){return[];}})(),lastAct:null};
+function gdSave(){try{localStorage.setItem("apex_guide",JSON.stringify(GD.track.slice(0,400)));}catch(e){}}
+function guideCompute(){
+ if(!candles.length||!ind)return{ready:false,why:"waiting for candles"};
+ const rows=candles,n=rows.length-1,now=nowS(),forming=rows[n].time+tf>now,ce=forming?n-1:n;
+ if(ce<40)return{ready:false,why:`collecting candles (${ce+1}/41)`};
+ const a=atrAt(rows,ce),c=rows[ce],fc=forming?rows[n]:null,price=rows[n].close,parts=[],add=(pts,txt)=>{pts=Math.round(pts);if(pts)parts.push({pts,txt});};
+ // ---- trend direction (Q-Trend leads, the others confirm) ----
+ const qi=QTR?QTR.byTime.get(c.time):null,qd=qi==null?0:QTR.ls[qi]==="B"?1:QTR.ls[qi]==="S"?-1:0,q=qi!=null?qtSummary(QTR,qi):null;
+ const td=TSA_LAST&&TSA_LAST.trendState[ce]!=null?(TSA_LAST.trendState[ce]>0?1:-1):0;
+ const e50=ema(rows.slice(0,ce+1).map(x=>x.close),50),eNow=e50.at(-1),ed=ce>=50&&Number.isFinite(eNow)?Math.sign(c.close-eNow):0,eSlope=ce>=60?(eNow-e50.at(-11))/(10*a):0;
+ const reg=marketRegime(rows,ce),tq=trendQuality(rows,ce,a);
+ const votes=[qd,td,ed,reg.ready?reg.dir:0,tq.dir&&tq.quality>=55?tq.dir:0],sum=votes.reduce((x,v)=>x+v,0);
+ const d=qd||Math.sign(sum);
+ if(!d)return{ready:true,d:0,score:0,safe:"NO TREND",act:"NO TRADE",cls:"wait",when:"No clear trend. Trend-following entries are off until Q-Trend and the trend line pick a side.",parts:[]};
+ const side=d>0?"CALL":"PUT",col=d>0?"green":"red",anti=d>0?"red":"green",agree=votes.filter(v=>v===d).length,against=votes.filter(v=>v===-d).length;
+ let score=40;
+ if(qd===d)add(12,`Q-Trend ${d>0?"BUY":"SELL"} trend for ${q?q.age:"?"} candles`);
+ if(td===d)add(8,"Trend Speed line agrees");else if(td===-d)add(-10,"Trend Speed line has flipped against the trend");
+ if(ed===d)add(6,`price ${d>0?"above":"below"} EMA 50`);else if(ed===-d)add(-8,`price ${d>0?"below":"above"} EMA 50`);
+ if(eSlope*d>.03)add(4,"EMA 50 sloping with the trend");else if(eSlope*d<-.03)add(-5,"EMA 50 sloping against the trend");
+ if(reg.ready){if(reg.dir===d)add(10,`market ${reg.name.toLowerCase()}`);else if(reg.dir===-d)add(-12,`market ${reg.name.toLowerCase()}`);
+  else if(/CHOPPY|DEAD/.test(reg.name))add(-12,`market is ${reg.name.toLowerCase()}: trends fail often here`);
+  else if(/VOLATILITY/.test(reg.name))add(-15,"volatility spike: candles are unpredictable");else add(-8,"market is ranging, not trending");}
+ if(tq.ok&&tq.dir===d)add(12,`clean straight-line ${d>0?"up":"down"}trend (${tq.quality}/100)`);else if(tq.jumpy)add(-8,"candles are jumpy");
+ if(TSA_LAST){const h=TSA_LAST.hma,sp=Number.isFinite(h[ce])?h[ce]:TSA_LAST.speed[ce];
+  if(Number.isFinite(sp)){if(sp*d>0)add(5,"trend speed positive in the trend direction");else add(-7,"trend speed has turned against the trend");}
+  if(Number.isFinite(h[ce])&&Number.isFinite(h[ce-2])&&h[ce-2]*d>0&&Math.abs(h[ce])<Math.abs(h[ce-2])*.7)add(-6,"trend speed is slowing");}
+ let flipDist=null,flipLv=null,ext=0;
+ if(q&&Number.isFinite(q.line)){flipLv=d>0?q.nextDn:q.nextUp;flipDist=d*(price-flipLv)/a;ext=d*(price-q.line)/a;
+  if(flipDist<.4)add(-15,`price is only ${Math.max(0,flipDist).toFixed(1)} ATR from the level that flips Q-Trend (${fx(flipLv)})`);else if(flipDist>1.5)add(4,"plenty of room before Q-Trend would flip");
+  if(ext>2.5)add(-8,`price is stretched ${ext.toFixed(1)} ATR from the trend line`);}
+ const R=RADAR;if(R&&R.ready&&R.trend===d){if(R.exh>=60)add(-15,`${R.exhWho} are exhausted (${R.exh}%)`);else if(R.exh>=35)add(-6,`${R.exhWho} tiring (${R.exh}%)`);}
+ if(R&&R.ready){const pr=(R.buy-.5)*2*d;if(pr>.15)add(5,`${d>0?"buying":"selling"} pressure ${Math.round((d>0?R.buy:R.sell)*100)}%`);else if(pr<-.15)add(-6,"buy/sell pressure is against the trend");}
+ const ml=momentumLoss(rows,ce,a);if(ml.side&&ml.trend===d)add(-12,`${ml.side} losing momentum: ${ml.reasons[0]}`);
+ const k=ind.stoch.k[ce],rsi=ind.rsi[ce],stochExt=Number.isFinite(k)&&(d>0?k>=88:k<=12),rsiExt=Number.isFinite(rsi)&&(d>0?rsi>=78:rsi<=22);
+ if(stochExt)add(-8,`Stochastic ${k.toFixed(0)}: ${d>0?"overbought":"oversold"}`);if(rsiExt)add(-8,`RSI 9 ${rsi.toFixed(0)}: ${d>0?"overbought":"oversold"}`);
+ detectPatterns(rows,ce).forEach(p=>{if(p.dir===-d&&p.str>=1)add(-10,`${p.name} on the last candle points the other way`);else if(p.dir===d)add(5,`${p.name} supports the trend`);});
+ try{const fm=fmCurrent();if(fm){if(fm.verdict.v===(d>0?"GOOD BUY":"GOOD SELL"))add(5,`candle memory: ${fm.verdict.why}`);else if(fm.verdict.v===(d>0?"GOOD SELL":"GOOD BUY"))add(-6,`candle memory leans the other way (${fm.verdict.why})`);}}catch(e){}
+ score=clamp(score+parts.reduce((x,p)=>x+p.pts,0),0,100);
+ let safe=score>=68?"SAFE":score>=45?"CAUTION":"NOT SAFE";
+ // SAFE needs a real trend underneath: a trending regime or a clean straight-line trend in the same direction.
+ if(safe==="SAFE"&&!((reg.ready&&reg.dir===d)||(tq.ok&&tq.dir===d))){safe="CAUTION";parts.push({pts:-1,txt:"no confirmed trending market yet, so capped at CAUTION"});}
+ if(against>=agree){safe="NOT SAFE";parts.push({pts:-1,txt:`trend readings disagree (${agree} with, ${against} against)`});}
+ // ---- entry timing ----
+ const left=tfLeft(Math.floor(now)),frac=left/tf,pull=colorOf(c)===-d,fcMove=fc?d*(fc.close-fc.open)/a:0,trig=d>0?c.high:c.low,early=frac>=.45;
+ const fin=`Expiry = ${TF[tf]} candle close.`;
+ let act,cls,when,now_=false;
+ if(safe==="NOT SAFE"){act="DON'T ENTER";cls="wait";when=flipDist!=null&&flipDist<.4?`The ${d>0?"up":"down"}trend is close to flipping at ${fx(flipLv)}. Stop adding ${side}s; wait for a fresh Q-Trend signal.`:`Too many warning signs against the ${d>0?"up":"down"}trend. Stop adding ${side}s until it is safe again.`;}
+ else if(ext>2.2||(stochExt&&rsiExt)||((stochExt||rsiExt)&&ext>1.5)){act="WAIT FOR PULLBACK";cls="ready";when=`Price is stretched. The better ${side} comes after a ${anti} pullback candle that stays ${d>0?"above":"below"} ${q?fx(q.line):"the trend line"}.`;}
+ else if(pull){
+  if(fc&&fcMove>=.15&&early){act=`ENTER ${side} NOW`;cls=d>0?"buy":"sell";now_=true;when=`Last candle was a ${anti} pullback and this candle is turning ${col}, ${fmtLeft(left)} left. ${fin}`;}
+  else if(!early||!fc){act=`${side} ON NEXT CANDLE`;cls="ready";when=`Pullback done. Enter ${side} if the next candle opens and turns ${col}, or breaks ${d>0?"above":"below"} ${fx(trig)}. Skip it if price closes ${d>0?"below":"above"} ${fx(flipLv)}.`;}
+  else{act=`GET READY · ${side}`;cls="ready";when=`Pullback candle closed. Enter when this candle pushes ${d>0?"above":"below"} ${fx(fc.open+d*.15*a)} (turns ${col}).`;}
+ }else{
+  if(fc&&fcMove>-.1&&frac>=.5&&safe==="SAFE"){act=`ENTER ${side} NOW`;cls=d>0?"buy":"sell";now_=true;when=`Trend is continuing and the candle is not fighting it, ${fmtLeft(left)} left. ${fin}`;}
+  else if(fc&&fcMove<=-.1){act="WAIT";cls="wait";when=`This candle is pulling back (${anti}). If it closes small and ${d>0?"above":"below"} ${fx(flipLv)}, the next candle is the ${side} entry.`;}
+  else{act=`${side} ON NEXT CANDLE`;cls="ready";when=`${frac<.5?"Too late in this candle. ":""}Take the ${side} at the next candle open if it moves ${d>0?"up":"down"} from the open.`;}
+ }
+ if(now_&&safe==="CAUTION"){now_=false;act=`${side} ON NEXT CANDLE`;cls="ready";when=`Trend is only CAUTION-grade. Wait for the next candle to open and turn ${col} before entering.`;}
+ return{ready:true,d,side,score,safe,act,cls,when,now:now_,parts,price,left,formT:fc?fc.time:null,agree,against,flipLv,regName:reg.ready?reg.name:null,age:q?q.age:null};
+}
+function gdSettle(){
+ const now=nowS();let ch=false;
+ GD.track.forEach(g=>{if(g.res||g.pair!==pair||g.tf!==tf||now<g.exp+1)return;const c=getSignalRows().find(x=>x.time===g.t);if(!c){if(now>g.exp+600){g.res="Void";ch=true;}return;}
+  const mv=(c.close-g.entry)*g.dir;g.exit=c.close;g.res=mv>0?"Win":mv<0?"Loss":"Tie";ch=true;});
+ if(ch)gdSave();
+}
+function renderGuide(){
+ if(!$("guideCard"))return;gdSettle();
+ const g=guideCompute(),set=(id,v,c)=>{const e=$(id);if(!e)return;e.textContent=v;if(c!==undefined)e.className=c;};
+ if(!g.ready){set("gdSub",g.why);set("gdAct","WAITING");set("gdWhen",g.why);set("spGd","—");set("spGdNote",g.why);return;}
+ set("gdSub",`${A[pair].n} · ${TF[tf]}${g.regName?` · ${g.regName.toLowerCase()}`:""}`);
+ set("gdTrend",!g.d?"NONE":g.d>0?"▲ UPTREND":"▼ DOWNTREND",!g.d?"wt":g.d>0?"up2":"dn2");
+ const sc=g.safe==="SAFE"?"up2":g.safe==="CAUTION"?"wt":"dn2";
+ set("gdSafe",!g.d?"—":g.safe==="SAFE"?`✓ SAFE · keep ${g.side}s`:g.safe==="CAUTION"?"⚠ CAUTION":`✕ NOT SAFE`,!g.d?"wt":sc);
+ $("gdBar").style.width=(g.score||0)+"%";set("gdScore",g.d?`${g.score}/100`:"—");
+ set("gdAct",g.act);set("gdWhen",g.when);$("gdEntry").className="gdentry "+g.cls;
+ $("gdWhy").innerHTML=(g.parts||[]).slice().sort((x,y)=>Math.abs(y.pts)-Math.abs(x.pts)).slice(0,6).map(p=>`<li class="${p.pts<0?"neg":""}">${p.pts>0?"+":""}${p.pts} ${escapeHtml(p.txt)}</li>`).join("");
+ set("spGd",g.act,g.cls==="buy"?"up2":g.cls==="sell"?"dn2":"wt");set("spGdS",g.d?`${g.safe} · ${g.score}`:"NO TREND");set("spGdNote",g.when);
+ // log every "enter now" call once per candle, settle at candle close
+ if(g.now&&g.formT){const key=`${pair}|${tf}|${g.formT}`;
+  if(!GD.track.some(x=>x.key===key)){GD.track.unshift({key,pair,tf,t:g.formT,exp:g.formT+tf,dir:g.d,entry:g.price,score:g.score,safe:g.safe,res:null});if(GD.track.length>400)GD.track.length=400;gdSave();
+   if(INST.sound){beep(g.d>0?988:523,.14);setTimeout(()=>beep(g.d>0?1319:392,.18),170);}
+   const card=$("guideCard");card.classList.remove("fire","buy","sell");void card.offsetWidth;card.classList.add("fire",g.d>0?"buy":"sell");}}
+ const mine=GD.track.filter(x=>x.pair===pair&&x.tf===tf&&(x.res==="Win"||x.res==="Loss")),w=mine.filter(x=>x.res==="Win").length,pend=GD.track.find(x=>x.pair===pair&&x.tf===tf&&!x.res);
+ set("gdTrack",`"Enter now" record on ${A[pair].n} ${TF[tf]}: ${mine.length?`${w}/${mine.length} won (${Math.round(w/mine.length*100)}%)`:"no finished calls yet"} · break-even ${(100/(1+PAYOUT)).toFixed(1)}%${pend?` · open: ${pend.dir>0?"CALL":"PUT"} from ${fx(pend.entry)}`:""}`);
 }
 
 // ---------- AI chart vision (UI) ----------
