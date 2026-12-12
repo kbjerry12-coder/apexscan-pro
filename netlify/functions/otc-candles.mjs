@@ -22,7 +22,10 @@ function normalizeCandle(x) {
 
   let time = Number(raw);
 
-  if (time > 1e12) time = Math.floor(time / 1000);
+  // Normalize seconds, milliseconds, microseconds and nanoseconds.
+  if (time >= 1e17) time = Math.floor(time / 1e9);
+  else if (time >= 1e14) time = Math.floor(time / 1e6);
+  else if (time >= 1e11) time = Math.floor(time / 1e3);
   else time = Math.floor(time);
 
   const c = {
@@ -49,6 +52,7 @@ function findCandleArray(payload) {
 
   const queue = [payload];
   const seen = new Set();
+
   const keys = [
     "data", "history", "results",
     "result", "items", "records"
@@ -75,6 +79,7 @@ function findCandleArray(payload) {
 
 function inspect(rows) {
   const seen = new Set();
+
   const diagnostics = {
     raw: rows.length,
     invalid: 0,
@@ -106,7 +111,9 @@ function inspect(rows) {
 
   const byTime = new Map();
 
-  for (const c of valid) byTime.set(c.time, c);
+  for (const c of valid) {
+    byTime.set(c.time, c);
+  }
 
   return {
     rows: [...byTime.values()].sort((a, b) => a.time - b.time),
