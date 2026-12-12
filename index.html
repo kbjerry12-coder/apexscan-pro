@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ApexScan Pro</title>
+<title>ApexScan Pro · Extreme Intelligence</title>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ApexScan"><meta name="theme-color" content="#03060f">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Orbitron:wght@800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.0.0/dist/lightweight-charts.standalone.production.js"></script>
@@ -209,7 +209,7 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
 .icd{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding:8px 12px;border:1px solid rgba(250,204,21,.5);border-radius:12px;background:rgba(250,204,21,.06)}
 .icd span{font-size:12px;font-weight:800;color:#fde68a;letter-spacing:.04em}.icd b{font:800 22px Orbitron,sans-serif;font-variant-numeric:tabular-nums}
 .istr{font-size:12px;color:#c4d0f0;margin-top:6px;font-weight:700}.istr i{font-style:normal;letter-spacing:1px}
-#alertOv{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:60;border-radius:16px;padding:12px 14px;background:#0a1328;border:2px solid var(--warn);box-shadow:0 0 40px rgba(0,0,0,.7);display:flex;align-items:center;gap:12px}
+#alertOv{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:95;border-radius:16px;padding:12px 14px;background:#0a1328;border:2px solid var(--warn);box-shadow:0 0 40px rgba(0,0,0,.7);display:flex;align-items:center;gap:12px}
 #alertOv[hidden]{display:none}
 #alertOv.buy{border-color:var(--up);box-shadow:0 0 36px rgba(34,230,107,.55)}#alertOv.sell{border-color:var(--dn);box-shadow:0 0 36px rgba(255,59,78,.55)}
 #alertOv .aol{min-width:0;flex:1}#aoDir{font-size:20px;font-weight:900}#alertOv.buy #aoDir{color:var(--up)}#alertOv.sell #aoDir{color:var(--dn)}
@@ -247,16 +247,89 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
 #chart{touch-action:pan-x pan-y}
 
 @media(max-width:420px){.tsa-controls label{min-width:72px}.tsa-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ===== v6 · Q-Trend, full-screen chart, side intelligence, formation memory, AI vision ===== */
+#fmCard{order:3}#visionCard{order:4}
+.chost{container-type:inline-size;min-width:0}
+.chartbox{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
+.fsbar{display:none}
+.cw .fsbtn{position:absolute;left:8px;top:8px;z-index:7;width:36px;height:36px;border-radius:10px;border:1px solid rgba(139,92,246,.7);background:rgba(6,12,28,.88);color:#fff;font-size:17px;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 12px rgba(139,92,246,.35)}
+.ohlc{position:absolute;left:52px;top:12px;z-index:6;font:700 11px Inter,system-ui,sans-serif;color:#9fb0d8;background:rgba(6,12,28,.72);border:1px solid rgba(90,120,255,.25);border-radius:8px;padding:5px 8px;pointer-events:none;white-space:nowrap}
+.ohlc b{color:#eaf0ff;font-weight:800}.ohlc b.up2{color:var(--up)}.ohlc b.dn2{color:var(--dn)}
+@media(max-width:480px){.ohlc .ox{display:none}}
+.side{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0;align-content:start}
+.sp-tiles{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sp-t{border:1px solid var(--ln);border-radius:10px;padding:7px 9px;background:#0b1224;min-width:0}
+.sp-t small{display:block;color:var(--mu);font-size:10.5px}.sp-t b{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.sp-box{border:1px solid var(--ln);border-radius:12px;padding:9px 10px;background:linear-gradient(180deg,#0a1328,#060b18);min-width:0}
+.sp-box>b{display:block;font-size:15px;font-weight:900;margin-top:3px}
+.sp-full{grid-column:1/-1}
+.sp-h{display:flex;justify-content:space-between;gap:6px;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--mu)}
+.sp-pw{display:flex;justify-content:space-between;font-size:24px;font-weight:900;margin-top:2px;font-variant-numeric:tabular-nums}
+.sp-split{display:flex;height:9px;border-radius:5px;overflow:hidden;background:#14203d;margin-top:5px}
+.sp-split i{display:block;height:100%;width:50%;transition:width .6s}
+#spBuyBar{background:linear-gradient(90deg,#15803d,#22e66b)}#spSellBar{background:linear-gradient(90deg,#ff3b4e,#b91c1c)}
+.sp-note{display:block;color:var(--mu);font-size:10.5px;margin-top:4px;line-height:1.35;font-weight:600}
+.sp-conf{display:flex;align-items:baseline;gap:8px}.sp-conf b{font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}
+.sp-rail{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,#ff3b4e,#5a2a3a 45%,#1f4a34 55%,#22e66b);margin:6px 0 8px}
+.sp-rail i{position:absolute;top:-5px;width:4px;height:16px;border-radius:2px;background:#fff;box-shadow:0 0 6px #fff;left:50%;transform:translateX(-50%);transition:left .6s}
+.sp-votes{display:flex;flex-wrap:wrap;gap:4px}
+.sp-votes span{font-size:10px;font-weight:800;border:1px solid rgba(90,120,255,.25);border-radius:999px;padding:2px 7px;color:#9fb0d8;white-space:nowrap}
+.sp-votes span.u{color:#9cffc4;border-color:rgba(34,230,107,.5)}.sp-votes span.d{color:#ffb0b9;border-color:rgba(255,59,78,.5)}
+.sp-sig.buy{border-color:rgba(34,230,107,.75);box-shadow:0 0 16px rgba(34,230,107,.25)}.sp-sig.sell{border-color:rgba(255,59,78,.75);box-shadow:0 0 16px rgba(255,59,78,.25)}
+@container (min-width:700px){.chartbox{grid-template-columns:minmax(0,1fr) 236px}.side{grid-template-columns:1fr;max-height:520px;overflow:auto}.sp-t b{font-size:15px}}
+html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
+.chartbox.fs{position:fixed;inset:0;z-index:80;margin:0;background:radial-gradient(900px 400px at 50% -10%,#0e1c44,#03060f 60%) #03060f;padding:calc(env(safe-area-inset-top,0px) + 6px) calc(env(safe-area-inset-right,0px) + 6px) calc(env(safe-area-inset-bottom,0px) + 6px) calc(env(safe-area-inset-left,0px) + 6px);display:flex;flex-direction:column;gap:6px}
+.chartbox.fs .fsbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fsbar select{width:auto;font-size:13px;padding:7px 9px}.fsbar .seg{gap:4px}.fsbar .seg button{padding:7px 12px;flex:none;font-size:12.5px}
+.fsbar .fscd{font:800 15px Orbitron,sans-serif;border:1px solid var(--vio);border-radius:10px;padding:6px 10px;font-variant-numeric:tabular-nums}
+.fsbar .fssig{font-weight:900;font-size:13px;border:1px solid var(--ln);border-radius:10px;padding:7px 10px}
+.fsbar .fsx{margin-left:auto}
+.chartbox.fs .cw{flex:1 1 auto;height:auto!important;min-height:0}
+.chartbox.fs .side{flex:none;max-height:34vh;overflow:auto}
+@media(min-width:900px){.chartbox.fs{display:grid;grid-template-columns:minmax(0,1fr) 270px;grid-template-rows:auto minmax(0,1fr)}.chartbox.fs .fsbar{grid-column:1/-1}.chartbox.fs .cw{height:100%!important}.chartbox.fs .side{max-height:none;grid-template-columns:1fr}}
+@media(orientation:landscape) and (max-height:560px){.chartbox.fs{display:grid;grid-template-columns:minmax(0,1fr) 220px;grid-template-rows:auto minmax(0,1fr)}.chartbox.fs .fsbar{grid-column:1/-1}.chartbox.fs .cw{height:100%!important}.chartbox.fs .side{max-height:none;grid-template-columns:1fr}}
+.qt-panel{margin:10px 0;border:1px solid rgba(34,197,94,.45);border-radius:13px;background:linear-gradient(135deg,rgba(6,24,14,.9),rgba(10,14,34,.92));padding:10px 12px}
+.qt-panel summary{cursor:pointer;font:800 11px Orbitron,Inter,sans-serif;letter-spacing:.08em;color:#d9ffe6}
+.qt-panel summary span{font:700 11px Inter,system-ui,sans-serif;color:var(--mu);letter-spacing:0;margin-left:4px}
+.qt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:10px}
+.qt-grid label{display:flex;flex-direction:column;gap:4px;color:#c4d0f0;font-size:11px;font-weight:800}
+.qt-grid input,.qt-grid select{padding:7px 8px;font-size:13px}
+.qt-h{grid-column:1/-1;font-size:10px;letter-spacing:.12em;color:var(--mu);font-weight:800;margin-top:4px;border-top:1px solid rgba(90,120,255,.15);padding-top:6px}
+.qt-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.fm{border-color:rgba(192,132,252,.6)}
+.fmnow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.fmnow small{display:block;color:var(--mu);font-size:11px}.fmnow b{font-size:13.5px}
+.fmv{font-weight:900;font-size:14px;border:1px solid var(--ln);border-radius:10px;padding:7px 10px;white-space:nowrap}
+.fmv.up2{border-color:rgba(34,230,107,.7)}.fmv.dn2{border-color:rgba(255,59,78,.7)}.fmv.wt{border-color:rgba(245,185,66,.7)}
+.vision{border-color:rgba(34,211,238,.6)}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:120px;border:1.5px dashed rgba(34,211,238,.55);border-radius:12px;padding:12px;text-align:center;color:#cfe9ff;font-weight:700;cursor:pointer;background:rgba(34,211,238,.04)}
+.drop.over{background:rgba(34,211,238,.12)}
+.drop img{max-width:100%;max-height:260px;border-radius:8px}
+#visQ{margin-top:10px;font-size:14px;font-weight:600}
+.vres{margin-top:12px;border:1px solid var(--ln);border-radius:12px;padding:12px}
+.vres.buy{border-color:rgba(34,230,107,.7)}.vres.sell{border-color:rgba(255,59,78,.7)}.vres.wait{border-color:rgba(245,185,66,.6)}
+.vhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.vbias{font-size:26px;font-weight:900}.vres.buy .vbias{color:var(--up)}.vres.sell .vbias{color:var(--dn)}.vres.wait .vbias{color:var(--warn)}
+.vsum{margin:8px 0 0;font-size:13.5px;color:#e6ecff;line-height:1.45}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}
+.vgrid>div{border:1px solid rgba(90,120,255,.22);border-radius:10px;padding:9px;background:rgba(4,10,24,.55);font-size:12.5px;color:#d7e0fa}
+.vgrid h4{margin:0 0 5px;font-size:10.5px;letter-spacing:.08em;color:var(--cy)}
+.vgrid ul{margin:0;padding-left:16px}.vgrid li{margin:3px 0}
+.vsrc{margin-top:10px;font-size:12px}.vsrc a{color:#a5f3fc;word-break:break-word}.vsrc ol{margin:4px 0 0;padding-left:18px}
+.vcfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.vcfg label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:800;color:#c4d0f0}.vcfg input,.vcfg select{font-size:13px;padding:7px 8px}
+.vbusy{margin-top:12px;display:flex;align-items:center;gap:10px;color:var(--cy);font-weight:800}
+.vbusy::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--cy);border-top-color:transparent;animation:sp .7s linear infinite}
 </style>
 </head>
 <body>
 <header>
   <div class="brand">
     <svg width="44" height="44" viewBox="0 0 46 46" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M23 5 6 41h8l9-19 9 19h8z" fill="none" stroke="url(#g)" stroke-width="4" stroke-linejoin="round"/><path d="M16 33h14" stroke="url(#g)" stroke-width="4"/></svg>
-    <div><b>APEXSCAN <i>PRO</i></b><small>OTC INTELLIGENCE TERMINAL</small></div>
+    <div><b>APEXSCAN <i>PRO</i></b><small>EXTREME INTELLIGENCE SIGNAL BOT</small></div>
   </div>
   <div class="hr"><span class="pill" id="feedBadge"><span class="dot"></span>OTC FEED: CONNECTING</span><span class="pill" id="clk">UTC --:--:--</span></div>
-  <nav id="nav"><button class="on" data-go="top">⌂ Dashboard</button><button data-go="instCard">⚡ Instant</button><button data-go="intelCard">🧠 Intel</button><button data-go="jrCard">Journal</button><button data-go="aiCard">AI Engine</button><button data-go="tlCard">Scan History</button><button data-go="pmCard">Pattern Memory</button><button data-go="slCard">Straight-Line</button><button data-go="radarCard">Momentum Radar</button><button data-go="dnaCard">Candle DNA</button><button data-go="plCard">Pattern Library</button><button data-go="fkCard">Fakeout Library</button><button data-go="perfCard">Paper Trade</button></nav>
+  <nav id="nav"><button class="on" data-go="top">⌂ Dashboard</button><button data-go="visionCard">📷 Vision</button><button data-go="fmCard">🧬 Memory</button><button data-go="instCard">⚡ Instant</button><button data-go="intelCard">🧠 Intel</button><button data-go="jrCard">Journal</button><button data-go="aiCard">AI Engine</button><button data-go="tlCard">Scan History</button><button data-go="pmCard">Pattern Memory</button><button data-go="slCard">Straight-Line</button><button data-go="radarCard">Momentum Radar</button><button data-go="dnaCard">Candle DNA</button><button data-go="plCard">Pattern Library</button><button data-go="fkCard">Fakeout Library</button><button data-go="perfCard">Paper Trade</button></nav>
 </header>
 
 <main class="app" id="top">
@@ -275,6 +348,8 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
     <section class="card autoc" id="cAuto">AUTO SCAN <button class="sw" id="auto" aria-pressed="true" aria-label="Auto scan each new candle"></button></section>
     <section class="card" id="cEng">
       <h3>BOT SCAN ENGINES</h3>
+      <div class="ck" id="en_qtrend">Q-Trend · close 2 · ATR 34 × 1 · Type A</div>
+      <div class="ck" id="en_fmem">Candle Formation Memory</div>
       <div class="ck" id="en_dna">Candle DNA Analyzer</div>
       <div class="ck" id="en_pat">Candle Pattern Recognizer</div>
       <div class="ck" id="en_mem">Pattern Memory Match</div>
@@ -311,17 +386,30 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
         <select id="ctype" aria-label="Chart type"><option value="candles">Candles</option><option value="ha">Heikin Ashi (view)</option></select>
         <span class="timer" id="timer">Candle: 00:00</span>
         <button class="mini" id="fitBtn" aria-label="Re-center chart on the latest candles">⤢ Fit</button>
+        <button class="mini" id="fsTool" type="button">⛶ Full screen</button>
         <span class="pill" id="next"><span class="dot"></span>Confirmed Scan: New Completed Bar</span>
       </div>
-      <div class="cw"><div id="chart"></div><canvas id="ov"></canvas><div id="fc">FORMING<br>CANDLE<br>(NEW)<br>↓</div></div>
-      <div class="legend"><span><i style="background:#22e66b;height:3px"></i>Single adaptive trend line · close-confirmed green / red</span><span><i style="background:#ff765e"></i>ZigZag swing path</span><span><i style="background:rgba(34,211,238,.5)"></i>Trend Speed histogram</span></div>
+      <div class="chost" id="chartHost"><div class="chartbox" id="chartBox">
+        <div class="fsbar" id="fsBar"><select id="pairF" aria-label="OTC pair"></select><div class="seg" id="fsTf"></div><span class="fscd" id="fsCd">00:00</span><span class="fssig" id="fsSig">WAIT</span><button class="mini" id="fsQt" type="button">Q-Trend</button><button class="mini fsx" id="fsExit" type="button">✕ Exit</button></div>
+        <div class="cw"><div id="chart"></div><canvas id="ov"></canvas><div id="fc">FORMING<br>CANDLE<br>(NEW)<br>↓</div><button class="fsbtn" id="fsBtn" type="button" aria-label="Full screen chart">⛶</button><div class="ohlc" id="ohlc">—</div></div>
+        <aside class="side" id="sidePanel" aria-label="Live buy and sell power">
+          <div class="sp-tiles"><div class="sp-t"><small>Closes in</small><b id="spCd">00:00</b></div><div class="sp-t"><small>Payout</small><b class="up2" id="spPay">92%</b></div><div class="sp-t"><small>Breakeven</small><b class="wt" id="spBe">52.1%</b></div></div>
+          <div class="sp-box sp-full"><div class="sp-h"><span>BUY POWER</span><span>SELL POWER</span></div><div class="sp-pw"><b class="up2" id="spBuy">—</b><b class="dn2" id="spSell">—</b></div><div class="sp-split"><i id="spBuyBar"></i><i id="spSellBar"></i></div><small class="sp-note" id="spPwNote">waiting for candles</small></div>
+          <div class="sp-box sp-full"><div class="sp-h"><span>CONFLUENCE</span><span id="spVoting">— voting</span></div><div class="sp-conf"><b id="spConf">—</b></div><div class="sp-rail"><i id="spKnob"></i></div><div class="sp-votes" id="spVotes"></div></div>
+          <div class="sp-box"><div class="sp-h"><span>Q-TREND</span><span id="spQtAge">—</span></div><b id="spQt">—</b><small class="sp-note" id="spQtNote">—</small></div>
+          <div class="sp-box"><div class="sp-h"><span>CANDLE MEMORY</span><span id="spFmN">—</span></div><b id="spFm">—</b><small class="sp-note" id="spFmNote">—</small></div>
+          <div class="sp-box sp-sig sp-full" id="spSigBox"><div class="sp-h"><span>BOT SIGNAL</span><span id="spSigT">—</span></div><b id="spSig">WAIT</b><small class="sp-note" id="spSigNote">—</small></div>
+        </aside>
+      </div></div>
+      <div class="legend"><span><i style="background:#22e66b;height:3px"></i>Single adaptive trend line · close-confirmed green / red</span><span><i style="background:#ff765e"></i>ZigZag swing path</span><span><i style="background:rgba(34,211,238,.5)"></i>Trend Speed histogram</span><span><i style="background:#22c55e"></i>Q-Trend line · BUY / SELL / STRONG labels · bar colours</span></div>
       <section class="indicator-dock" aria-label="Chart indicator visibility">
         <div class="indicator-dock-head"><b>ACTIVE CHART INDICATORS</b><span>MINIMAL CHART MODE</span></div>
         <div class="indicator-switches">
           <label><input type="checkbox" data-indicator="tsa" checked> <span>Trend Speed</span></label>
           <label><input type="checkbox" data-indicator="zigzag" checked> <span>ZigZag</span></label>
+          <label><input type="checkbox" data-indicator="qtrend" checked> <span>Q-Trend</span></label>
         </div>
-        <div class="indicator-actions"><button class="mini" id="indAllOn" type="button">BOTH ON</button><button class="mini" id="indAllOff" type="button">BOTH OFF</button><span id="indCount">2 / 2 visible</span></div>
+        <div class="indicator-actions"><button class="mini" id="indAllOn" type="button">ALL ON</button><button class="mini" id="indAllOff" type="button">ALL OFF</button><span id="indCount">3 / 3 visible</span></div>
       </section>
       <div class="tsa-controls" aria-label="Trend Speed Analyzer settings">
         <label>MAX LENGTH<input id="tsaMax" type="number" min="1" max="300" step="1" value="50"></label>
@@ -331,6 +419,31 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
         <button class="mini on" id="tsaCandles" type="button" aria-pressed="true">Trend candles ON</button>
         <button class="mini on" id="tsaTableToggle" type="button" aria-pressed="true">Wave table ON</button>
       </div>
+      <details class="qt-panel" id="qtPanel">
+        <summary>Q-TREND SETTINGS · <span id="qtSumm">close 2 34 1 Type A No 10 All Labels</span></summary>
+        <div class="qt-grid">
+          <div class="qt-h">MAIN SETTINGS</div>
+          <label>Source<select id="qtSrc"><option value="close">Close</option><option value="open">Open</option><option value="high">High</option><option value="low">Low</option><option value="hl2">(H + L)/2</option><option value="hlc3">(H + L + C)/3</option><option value="ohlc4">(O + H + L + C)/4</option><option value="hlcc4">(H + L + C + C)/4</option></select></label>
+          <label>Trend period<input id="qtP" type="number" min="1" step="1"></label>
+          <label>ATR Period<input id="qtAtr" type="number" min="1" step="1"></label>
+          <label>ATR Multiplier<input id="qtMult" type="number" min="0" step="0.1"></label>
+          <div class="qt-h">MODE</div>
+          <label>Signal mode<select id="qtMode"><option>Type A</option><option>Type B</option></select></label>
+          <div class="qt-h">SOURCE</div>
+          <label>Smooth source with EMA?<select id="qtSmooth"><option>No</option><option>Yes</option></select></label>
+          <label>EMA Smoother period<input id="qtEma" type="number" min="1" step="1"></label>
+          <div class="qt-h">ADDONS</div>
+          <label>Color bars?<select id="qtBars"><option>Yes</option><option>No</option></select></label>
+          <label>Show trend line?<select id="qtLine"><option>Yes</option><option>No</option></select></label>
+          <div class="qt-h">SIGNAL'S ADDON</div>
+          <label>Signals to show<select id="qtShow"><option>All</option><option>Buy/Sell</option><option>Strong</option><option>None</option></select></label>
+          <label>Signal's shape<select id="qtShape"><option>Labels</option><option>Arrows</option></select></label>
+          <div class="qt-h">BOT SIGNALS</div>
+          <label>Signal source<select id="sigSrc"><option value="qtrend">Q-Trend + candle memory</option><option value="both">Q-Trend or ZigZag</option><option value="zigzag">ZigZag only (old engine)</option></select></label>
+          <label>Fakeout memory filter<select id="qtFilt"><option>On</option><option>Off</option></select></label>
+        </div>
+        <div class="qt-actions"><button class="mini" id="qtDefaults" type="button">Reset to your chart settings</button><span class="note" style="margin:0">Port of Q-Trend © tarasenko_ (MPL-2.0). Signals use closed candles only; a label on the forming candle shows "?" and can still disappear, like on TradingView.</span></div>
+      </details>
       <div class="note">Main indicator · Trend Speed Analyzer (Zeiierman) · single adaptive trend line (color flips only on completed-candle close beyond the prior line) + trend-speed histogram. Adapted from © Zeiierman under CC BY-NC-SA 4.0; non-commercial use only, share-alike required.</div>
       <div class="tsa-stats" id="tsaStats" aria-live="polite">
         <div class="tsa-stat"><small>Trend direction</small><b>Waiting for candles</b></div>
@@ -345,6 +458,22 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
         <div class="eleft"><div class="etitle">LIVE EARLY-SIGNAL ENGINE</div><div class="edir wait" id="earlyDir">WAIT · MONITORING</div><div class="emeta" id="earlyMeta">Watching for a developing ZigZag swing high or low.</div></div>
         <div class="badge" id="earlyConf">CONFLUENCE 0/5</div>
       </div>
+    </section>
+    <section class="card vision" id="visionCard">
+      <h3>📷 AI CHART VISION <small>photo → pattern read + web context</small></h3>
+      <label class="drop" id="visDrop"><input type="file" id="visFile" accept="image/*" hidden><span id="visDropTxt">Tap to upload or take a photo of any chart<br><small class="note">TradingView, Pocket Option, OTCharts, a photo of your monitor…</small></span><img id="visPrev" alt="Chart to analyze" hidden></label>
+      <div class="irow"><button class="mini" id="visSnap" type="button">📸 Use this bot's chart</button><button class="mini on" id="visBot" type="button" aria-pressed="true">Include live bot data</button><button class="mini on" id="visWeb" type="button" aria-pressed="true">Search the web</button></div>
+      <input id="visQ" maxlength="300" placeholder="Optional question, e.g. is this breakout a fakeout?">
+      <div class="btnrow"><button class="scanbtn" id="visGo" type="button" disabled>ANALYZE CHART IMAGE</button></div>
+      <div id="visOut" aria-live="polite"></div>
+      <details><summary>Connection settings</summary>
+        <div class="vcfg">
+          <label>Mode<select id="visMode"><option value="server">My Netlify server (key stays on server)</option><option value="direct">Direct with my API key (this device)</option></select></label>
+          <label>Model<input id="visModel" value="claude-sonnet-5-5"></label>
+          <label id="visKeyL">Anthropic API key<input id="visKey" type="password" autocomplete="off" placeholder="sk-ant-…"></label>
+        </div>
+        <div class="note">Server mode calls <code>/api/chart-vision</code> (the edge function shipped with this update; set ANTHROPIC_API_KEY in Netlify). Direct mode sends the image straight from this device to Anthropic and keeps your key in this browser's storage only.</div>
+      </details>
     </section>
     <section class="card radar" id="radarCard">
       <h3>MOMENTUM RADAR <small id="radarSrc">waiting for data</small></h3>
@@ -425,12 +554,23 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
       <div class="irow"><button class="mini on" id="guardBtn">🛡 Edge guard ON</button></div>
       <div class="note">Regime changes how strict the instant engine is: in a trend, counter-trend turns need more proof; in a range, level bounces get a boost; in chop or a volatility spike, every bar goes up. Edge guard watches your last 20 results on this pair — if they are under break-even, it raises the bar by 12 points until results recover.</div>
     </section>
+    <section class="card fm" id="fmCard">
+      <h3>🧬 CANDLE FORMATION MEMORY <small id="fmSub">learning…</small></h3>
+      <div class="fmnow"><div><small>Last closed candle formation</small><b id="fmForm">—</b></div><div class="fmv wt" id="fmVerdict">LEARNING</div></div>
+      <div class="rm"><span>Next candle up</span><div class="rbar g"><i id="fmUpB"></i></div><b id="fmUp">—</b></div>
+      <div class="rm"><span>Next candle down</span><div class="rbar r"><i id="fmDnB"></i></div><b id="fmDn">—</b></div>
+      <div class="rm"><span>Breakout fakeouts</span><div class="rbar y"><i id="fmFkB"></i></div><b id="fmFk">—</b></div>
+      <div class="lbl" style="margin-top:10px">Q-TREND SIGNALS THE BOT REMEMBERS</div>
+      <table class="t"><thead><tr><th>Signal · candle</th><th class="r">Seen</th><th class="r">Won</th><th class="r">Fake</th></tr></thead><tbody id="fmQ"><tr><td colspan="4" class="note">Learning…</td></tr></tbody></table>
+      <div class="irow"><button class="mini" id="fmReset" type="button">Rebuild memory</button></div>
+      <div class="note">Every closed candle is filed by its shape and the shape before it (doji, wick rejection, strong body…) plus the Q-Trend side, then the bot records what the next candle did and whether a breakout was a fakeout (closed back inside). Q-Trend signals are filed the same way: won = next candle closed in the signal's direction, fake = Q-Trend flipped back within 3 candles. Memory is saved on this device per pair, timeframe and Q-Trend setting, and keeps growing.</div>
+    </section>
     <section class="card sigc" id="sig">
       <h3>SELECTED-TIMEFRAME CONFIRMED SIGNAL</h3>
       <div class="fdir" id="dir">— No scan yet</div>
       <div class="fsub" id="fsub">Press SCAN 4 CANDLES or wait for the next candle.</div>
       <div class="kv">
-        <span>ZigZag pivot</span><b id="k_st">—</b>
+        <span>Trigger</span><b id="k_st">—</b>
         <span>RSI / Stochastic context</span><b id="k_fr">—</b>
         <span>Smart hold</span><b id="k_hold">—</b>
         <span>ZigZag confidence</span><b id="k_conf">—</b>
@@ -535,7 +675,7 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
       <div class="note">Every instant and confirmed signal is recorded in the journal and settled from the live feed at expiry (ties refund). Totals survive reloads. Past results are not proof of future profit.</div>
     </section>
     <section class="card"><h3>Active Indicators <small>(scan candle 4)</small></h3>
-      <div class="inds"><span>ZigZag<i id="i_zz">–</i></span><span>RSI 9<i id="i_rsi">–</i></span><span>Stochastic<i id="i_stoch">–</i></span><span>Aroon<i id="i_aroon">–</i></span><span>S/R<i id="i_sr">–</i></span><span>Williams %R<i id="i_wr">–</i></span></div>
+      <div class="inds"><span>Q-Trend<i id="i_qt">–</i></span><span>ZigZag<i id="i_zz">–</i></span><span>RSI 9<i id="i_rsi">–</i></span><span>Stochastic<i id="i_stoch">–</i></span><span>Aroon<i id="i_aroon">–</i></span><span>S/R<i id="i_sr">–</i></span><span>Williams %R<i id="i_wr">–</i></span></div>
     </section>
   </div>
 </main>
@@ -587,7 +727,7 @@ const TF={30:"30s",60:"1m"};
 const DURS=[5,10,15,30,60,120,180,300,600,900,1800,3600,14400];
 const durTxt=s=>s<60?`${s} sec`:s<3600?`${s/60} min`:`${s/3600} h`;
 const MARKET_MODE="otc",DATA_PROVIDER="OTCharts";
-const ENDPOINTS={candles:"/.netlify/functions/otc-candles",stream:"/.netlify/functions/otc-stream",claude:"/.netlify/functions/claude-deep-scan"};
+const ENDPOINTS={candles:"/.netlify/functions/otc-candles",stream:"/.netlify/functions/otc-stream",claude:"/.netlify/functions/claude-deep-scan",vision:"/api/chart-vision"};
 
 // ==ENGINE== (pure functions; no DOM)
 const LOOK=8;            // candles used to define the "prior range" a trap must break
@@ -757,6 +897,88 @@ function calcStochastic(rows,kPeriod=STOCH_K,dPeriod=STOCH_D,smooth=STOCH_SMOOTH
  for(let i=kPeriod-1;i<rows.length;i++){const w=rows.slice(i-kPeriod+1,i+1),hh=Math.max(...w.map(x=>x.high)),ll=Math.min(...w.map(x=>x.low));raw[i]=hh===ll?50:100*(rows[i].close-ll)/(hh-ll);}
  for(let i=0;i<rows.length;i++){if(i>=kPeriod+smooth-2){const a=raw.slice(i-smooth+1,i+1);if(a.every(Number.isFinite))k[i]=a.reduce((x,y)=>x+y,0)/smooth;}if(i>=kPeriod+smooth+dPeriod-3){const a=k.slice(i-dPeriod+1,i+1);if(a.every(Number.isFinite))d[i]=a.reduce((x,y)=>x+y,0)/dPeriod;}}
  return{k,d,raw,kPeriod,dPeriod,smooth,movingAverage:"SMA"};
+}
+
+// ================= Q-TREND =================
+// Port of "Q-Trend" © tarasenko_ (Mozilla Public License 2.0, https://mozilla.org/MPL/2.0/), Pine v5 → JavaScript.
+// Bar-by-bar, same math as the Pine script:
+//   h/l = highest/lowest(src, p) · m starts at (h+l)/2 and, once bar_index > p, carries forward
+//   epsilon = mult × ATR(atr_p)[1] (Wilder RMA of true range, previous bar)
+//   change_up = src > m+eps (Type B also: crossunder of m+eps) · change_down = src < m-eps (Type B also: crossover of m-eps)
+//   m steps by ±eps on a change · BUY = change_up and last signal ≠ B · SELL = change_down and last signal ≠ S
+//   STRONG = open inside the bottom (buy) / top (sell) 1/8 of the h-l range on this or any of the 4 previous bars.
+function qtSource(c,s){switch(s){case"open":return c.open;case"high":return c.high;case"low":return c.low;case"hl2":return(c.high+c.low)/2;case"hlc3":return(c.high+c.low+c.close)/3;case"ohlc4":return(c.open+c.high+c.low+c.close)/4;case"hlcc4":return(c.high+c.low+2*c.close)/4;default:return c.close;}}
+function pineEma(a,n){const out=new Array(a.length).fill(NaN),k=2/(n+1);let sum=0,cnt=0,prev=NaN;for(let i=0;i<a.length;i++){const v=a[i];if(!Number.isFinite(v))continue;if(!Number.isFinite(prev)){sum+=v;cnt++;if(cnt===n){prev=sum/n;out[i]=prev;}continue;}prev=k*v+(1-k)*prev;out[i]=prev;}return out;}
+function calcQTrend(rows,o=QT){
+ const n=rows.length,p=Math.max(1,Math.floor(+o.p||1)),ap=Math.max(1,Math.floor(+o.atr||14)),mult=Number.isFinite(+o.mult)?+o.mult:1,typeB=o.mode==="Type B";
+ let src=rows.map(c=>qtSource(c,o.src));if(o.smooth==="Yes")src=pineEma(src,Math.max(1,Math.floor(+o.ema||3)));
+ const m=new Array(n).fill(NaN),ls=new Array(n).fill(""),atr=new Array(n).fill(NaN),up=new Array(n).fill(NaN),dn=new Array(n).fill(NaN),sb=new Array(n).fill(false),ss=new Array(n).fill(false),sig=new Array(n).fill(null),signals=[];
+ let trSum=0;
+ for(let i=0;i<n;i++){const c=rows[i],pc=i?rows[i-1].close:NaN,tr=i?Math.max(c.high-c.low,Math.abs(c.high-pc),Math.abs(c.low-pc)):c.high-c.low;
+  if(i<ap){trSum+=tr;if(i===ap-1)atr[i]=trSum/ap;}else atr[i]=(atr[i-1]*(ap-1)+tr)/ap;}
+ let pSrc=NaN,pUp=NaN,pDn=NaN;
+ for(let i=0;i<n;i++){
+  let h=NaN,l=NaN;
+  if(i>=p-1){h=-Infinity;l=Infinity;for(let j=i-p+1;j<=i;j++){const v=src[j];if(!Number.isFinite(v)){h=NaN;l=NaN;break;}if(v>h)h=v;if(v<l)l=v;}}
+  const d=h-l,mPrev=i?m[i-1]:NaN;
+  const mPre=i>p?mPrev:(h+l)/2;                       // m := bar_index > p ? m[1] : m
+  const e=i>=1?mult*atr[i-1]:NaN;                      // ta.atr(atr_p)[1]
+  const s=src[i],U=mPre+e,D=mPre-e;let cu=false,cd=false;
+  if(Number.isFinite(s)&&Number.isFinite(U)){
+   cu=s>U;cd=s<D;                                      // crossover/crossunder are included in these
+   if(typeB){if(Number.isFinite(pSrc)&&Number.isFinite(pUp)&&s<U&&pSrc>=pUp)cu=true;if(Number.isFinite(pSrc)&&Number.isFinite(pDn)&&s>D&&pSrc<=pDn)cd=true;}
+  }
+  let mf;
+  if((cu||cd)&&Number.isFinite(mPre)&&Number.isFinite(mPrev)&&mPre!==mPrev)mf=mPre;
+  else if(cu)mf=mPre+e;else if(cd)mf=mPre-e;else mf=Number.isFinite(mPrev)?mPrev:mPre; // nz(m[1], m)
+  m[i]=mf;up[i]=U;dn[i]=D;
+  const lsPrev=i?ls[i-1]:"";ls[i]=cu?"B":cd?"S":lsPrev;
+  const op=rows[i].open;sb[i]=Number.isFinite(d)&&op<l+d/8&&op>=l;ss[i]=Number.isFinite(d)&&op>h-d/8&&op<=h;
+  const strong=arr=>{for(let k=0;k<=4;k++)if(i-k>=0&&arr[i-k])return true;return false;};
+  const buy=cu&&lsPrev!=="B",sell=cd&&lsPrev!=="S";
+  if(buy){const x={i,time:rows[i].time,dir:1,strong:strong(sb),close:rows[i].close,line:mf};sig[i]=x;signals.push(x);}
+  if(sell){const x={i,time:rows[i].time,dir:-1,strong:strong(ss),close:rows[i].close,line:mf};if(!sig[i])sig[i]=x;signals.push(x);}
+  pSrc=s;pUp=U;pDn=D;
+ }
+ return{m,ls,atr,up,dn,sig,signals,src,mult,opts:{...o}};
+}
+function qtSummary(qt,k){
+ const ls=qt.ls[k],trend=ls==="B"?1:ls==="S"?-1:0;let age=0;for(let i=k;i>=0&&qt.ls[i]===ls;i--)age++;
+ const e=qt.mult*qt.atr[k],line=qt.m[k];let lastSig=null;for(let i=k;i>=0&&i>=k-1000;i--){if(qt.sig[i]){lastSig={dir:qt.sig[i].dir,strong:qt.sig[i].strong,ago:k-i,time:qt.sig[i].time};break;}}
+ return{trend,age,line,nextUp:line+e,nextDn:line-e,eps:e,lastSig};
+}
+// ---- Candle formation memory keys (filled by fmLearn at runtime) ----
+const FM_CODE={"Doji / indecision":"DJ","Lower-wick rejection":"LW","Upper-wick rejection":"UW","Strong bullish body":"B+","Strong bearish body":"S+","Bullish close near high":"BH","Bearish close near low":"SL","Mixed / spinning candle":"MX"};
+const FM_NAME=Object.fromEntries(Object.entries(FM_CODE).map(([k,v])=>[v,k]));
+const fmCode=c=>FM_CODE[formationClass(c)]||"MX";
+const fmFormation=(rows,i,qt)=>`${fmCode(rows[i-1])}>${fmCode(rows[i])}|${qt.ls[i]||"-"}`;
+const fmSigKey=(s,rows,i)=>`${s.dir>0?"BUY":"SELL"}|${s.strong?"STRONG":"NORMAL"}|${fmCode(rows[i])}`;
+function fmVerdict(r){
+ const be=100/(1+PAYOUT);if(!r||r.n<10)return{v:"LEARNING",cls:"wt",why:`${r?r.n:0}/10 examples`};
+ const up=r.up/r.n*100,dn=r.dn/r.n*100,fk=r.bo>=6?r.fk/r.bo*100:null;
+ if(fk!=null&&fk>=50)return{v:"FAKEOUT RISK",cls:"wt",why:`${fk.toFixed(0)}% of breakouts failed`};
+ if(up>=be+4)return{v:"GOOD BUY",cls:"up2",why:`${up.toFixed(0)}% next up`};
+ if(dn>=be+4)return{v:"GOOD SELL",cls:"dn2",why:`${dn.toFixed(0)}% next down`};
+ return{v:"NO EDGE",cls:"wt",why:`${up.toFixed(0)}% up / ${dn.toFixed(0)}% down`};
+}
+// Score a Q-Trend flip on the last closed candle with candle patterns, candle shape, pressure and memory.
+function qtScoreSignal(rows,k,s,x){
+ const parts=[],add=(pts,txt)=>{pts=Math.round(pts);if(pts)parts.push({pts,txt});},dir=s.dir,side=dir>0?"BUY":"SELL",be=100/(1+PAYOUT);
+ add(45,`Q-Trend ${side} flip — the close ${dir>0?"broke above":"broke below"} the trend line ± ${QT.mult} × ATR ${QT.atr}`);
+ if(s.strong)add(15,`STRONG: a candle opened in the ${dir>0?"bottom":"top"} 1/8 of the ${QT.p}-bar range within the last 5 candles`);
+ [...x.patNow.map(p=>[p,1]),...x.patPrev.map(p=>[p,.5])].forEach(([p,w])=>{if(p.dir===dir)add(8*w*Math.min(1.5,p.str),`${p.name} agrees`);else add(-10*w*Math.min(1.5,p.str),`${p.name} points the other way`);});
+ const d=x.dna;if(dir>0?d.closeLoc>=.65:d.closeLoc<=.35)add(6,`flip candle closed near its ${dir>0?"high":"low"}`);else if(dir>0?d.closeLoc<=.35:d.closeLoc>=.65)add(-8,`flip candle closed near its ${dir>0?"low":"high"} (weak break)`);
+ if(x.R&&x.R.ready){const pr=(x.R.buy-.5)*2*dir;if(pr>.12)add(6,`${dir>0?"buy":"sell"} pressure agrees (${Math.round((dir>0?x.R.buy:x.R.sell)*100)}%)`);else if(pr<-.12)add(-6,"buy/sell pressure is against it");if(x.R.exh>=60&&x.R.trend===dir)add(-8,`the move is already exhausted (${x.R.exh}%)`);}
+ if(Number.isFinite(x.rsi)){if(dir>0&&x.rsi>=80)add(-6,`RSI 9 at ${x.rsi.toFixed(0)}: chasing`);if(dir<0&&x.rsi<=20)add(-6,`RSI 9 at ${x.rsi.toFixed(0)}: chasing`);}
+ let blocked=null,mem=null;
+ try{const M=fmLoad(),r=M.q[fmSigKey(s,rows,k)],fr=M.f[fmFormation(rows,k,x.qt)];
+  if(r&&r.n){const dec=r.w+r.l,win=dec?r.w/dec*100:null,fk=r.fk/r.n*100;mem={n:r.n,win,fk};
+   if(r.n>=10&&win!=null)add((win-be)*.8,`memory: this signal on this candle won ${r.w}/${dec} (${win.toFixed(0)}%)`);
+   if(r.n>=10&&fk>=35)add(-10,`memory: ${fk.toFixed(0)}% of these flipped back within 3 candles (fakeout)`);
+   if(QT_FILTER&&r.n>=12){if(fk>=50)blocked=`fakeout memory: ${fk.toFixed(0)}% of ${r.n} identical signals flipped back within 3 candles`;else if(win!=null&&win<be-4)blocked=`memory: this exact signal won only ${win.toFixed(0)}% of ${dec} times here (break-even ${be.toFixed(1)}%)`;}}
+  if(fr&&fr.n>=15){const u=fr.up/fr.n*100,dd=fr.dn/fr.n*100,lean=dir>0?u-dd:dd-u;if(lean>=12)add(6,`candle formation memory favours ${side} (${(dir>0?u:dd).toFixed(0)}% of ${fr.n})`);else if(lean<=-12)add(-8,`candle formation memory leans against ${side}`);}
+ }catch(e){}
+ return{score:clamp(parts.reduce((a,p)=>a+p.pts,0),0,100),parts,blocked,mem};
 }
 // ---- ZigZag 9-12-5, non-repainting ----
 // A normal ZigZag repaints: its last leg keeps jumping to every new high/low, so on a finished chart it
@@ -1224,12 +1446,22 @@ function runEngine(rows,tf,nowSec,ext={}){
   waitWhy.push(`developing ZigZag ${zz.pending.type.toLowerCase()} at ${fx(zz.pending.price)} (${Math.min(zz.pending.rightBars,ZZ_CONFIRM_BARS)}/${ZZ_CONFIRM_BARS} candles holding); it confirms once ${ZZ_CONFIRM_BARS} closed candles fail to break it and a close is ${zz.pending.dir<0?"at or below":"at or above"} ${fx(need)}`);}
  else if(lastPivot)waitWhy.push(`last ZigZag ${lastPivot.type.toLowerCase()} is ${k-lastPivot.i} candles old; monitoring the next opposite swing`);
  else waitWhy.push("waiting for enough candles to identify a swing");
+ // ---- Q-Trend signal engine (trend flip + candle patterns + formation memory) ----
+ const qtAll=calcQTrend(hist,QT),qs=qtAll.sig[k]||null,qtSum=qtSummary(qtAll,k);
+ let trigger=dir&&sigNow?{src:"zigzag",time:sigNow.time,price:sigNow.price,dir,strong:false}:null,qtScore=null;
+ if(SIGSRC==="qtrend"){dir=0;trigger=null;waitWhy.length=0;mode="qtrend-wait";}
+ if(SIGSRC!=="zigzag"){
+  if(qs){qtScore=qtScoreSignal(hist,k,qs,{patNow,patPrev,dna:dnas[3],R,rsi,qt:qtAll});
+   if(qtScore.blocked)waitWhy.push(`Q-Trend ${qs.strong?"STRONG ":""}${qs.dir>0?"BUY":"SELL"} printed on the last closed candle but was blocked by ${qtScore.blocked}`);
+   else if(!trigger){dir=qs.dir;mode=qs.dir>0?"qtrend-call":"qtrend-put";trigger={src:"qtrend",time:hist[k].time,price:hist[k].close,dir:qs.dir,strong:qs.strong};waitWhy.length=0;}
+  }else if(SIGSRC==="qtrend")waitWhy.push(`no Q-Trend flip on the last closed candle; the trend is ${qtSum.trend>0?"BUY":qtSum.trend<0?"SELL":"not set yet"} (${qtSum.age} candles) and the next ${qtSum.trend>0?"SELL":"BUY"} prints when a candle closes ${qtSum.trend>0?`below ${fx(qtSum.nextDn)}`:`above ${fx(qtSum.nextUp)}`}`);
+ }
  const stochCross=osc.stochK>osc.stochD&&I.stoch.k[k-1]<=I.stoch.d[k-1]?1:osc.stochK<osc.stochD&&I.stoch.k[k-1]>=I.stoch.d[k-1]?-1:0;
- const newPivot=dir?sigNow:null;
+ const newPivot=dir&&trigger&&trigger.src==="zigzag"?sigNow:null;
  const entry=newPivot?{ok:true,d:dir,line:newPivot.price,close:price,frac:{confirmed:true,right:k-newPivot.i,price:newPivot.price,j:newPivot.i}}:null;
  const armed=zz.pending&&(!lastPivot||zz.pending.i>lastPivot.i)?{dir:zz.pending.dir,j:zz.pending.i,price:zz.pending.price,rightBars:zz.pending.rightBars}:null;
  const timing=null,fresh=!!newPivot;
- conf=zzScore?zzScore.score:0;
+ conf=trigger&&trigger.src==="qtrend"?qtScore.score:zzScore?zzScore.score:0;
  const grade=dir?(conf>=80?"A":"B"):"C";
  const hold=smartHold(hist,k,dir||lastPivot?.dir||1,a,R,ext.vol||null,tf,null);
  const fr=calcFractals(hist,FRACTAL_N,k);
@@ -1251,7 +1483,7 @@ function runEngine(rows,tf,nowSec,ext={}){
   const rU=sw.H.filter(v=>v>price).sort((x,y)=>x-y)[0]??hi30,sL=sw.L.filter(v=>v<price).sort((x,y)=>y-x)[0]??lo30;
   zones={up:zoneAround(rU,1,sw.H,a),dn:zoneAround(sL,-1,sw.L,a)};
  }
- return{s,k,tf,price,atr:a,swingBox,supertrend:{value:I.supertrend.line[k],direction:stDir,period:SUPER_ATR_PERIOD,multiplier:SUPER_MULTIPLIER},aroon:{up:I.aroon.up[k]??0,down:I.aroon.down[k]??0,direction:aroonDir,cross:I.aroon.cross[k]??0,period:AROON_PERIOD},win:win.map(c=>({...c})),scanTimes:win.map(c=>c.time),forecastTime:c4.time+tf,dnas,traps,pm,lib,votes,bullV,nV,osc,plib,ml,patWin,patNow,patPrev,radar:R||null,tq,sk,conf,grade,fr,timing,fresh,oppFrac,withFrac,pendingOppFrac,fractalWarning,entry,armed,zz,zzScore,zzTrack,adaptiveMin,sigNow,stochCross,hold,mode,straightMode:SM,net,hh,hl,parts,score,risk,riskWhy:rr,dir,waitWhy,magnet,zone,zones,
+ return{qt:qtSum,qtScore,qtSig:qs,trigger,sigSrc:SIGSRC,s,k,tf,price,atr:a,swingBox,supertrend:{value:I.supertrend.line[k],direction:stDir,period:SUPER_ATR_PERIOD,multiplier:SUPER_MULTIPLIER},aroon:{up:I.aroon.up[k]??0,down:I.aroon.down[k]??0,direction:aroonDir,cross:I.aroon.cross[k]??0,period:AROON_PERIOD},win:win.map(c=>({...c})),scanTimes:win.map(c=>c.time),forecastTime:c4.time+tf,dnas,traps,pm,lib,votes,bullV,nV,osc,plib,ml,patWin,patNow,patPrev,radar:R||null,tq,sk,conf,grade,fr,timing,fresh,oppFrac,withFrac,pendingOppFrac,fractalWarning,entry,armed,zz,zzScore,zzTrack,adaptiveMin,sigNow,stochCross,hold,mode,straightMode:SM,net,hh,hl,parts,score,risk,riskWhy:rr,dir,waitWhy,magnet,zone,zones,
   invalidation:dir>0?c4.low:dir<0?c4.high:null};
 }
 // ================= INSTANT TURN ENGINE (no confirmation wait) =================
@@ -1463,21 +1695,30 @@ const cs=chart.addSeries(LW.CandlestickSeries,{upColor:"#22e66b",downColor:"#ff3
  autoscaleInfoProvider:orig=>{const r=orig();const lv=fcLevels();if(!r||!r.priceRange||!lv.length)return r;r.priceRange.minValue=Math.min(r.priceRange.minValue,...lv);r.priceRange.maxValue=Math.max(r.priceRange.maxValue,...lv);return r;}});
 const ln=(c,p,w=1)=>chart.addSeries(LW.LineSeries,{color:c,lineWidth:w,priceLineVisible:false,lastValueVisible:false},p);
 const superUpS=ln("#9be04a",0,2),superDnS=ln("#ee3a26",0,2),zigzagS=ln("#ff765e",0,2),rsiS=ln("#ffffff",0,2),wrS=ln("#c084fc",0,2),aroonUpS=ln("#22e66b",0,2),aroonDownS=ln("#ff3b4e",0,2),stochKS=ln("#38bdf8",0,1),stochDS=ln("#f59e0b",0,1);
-const tsaLineS=ln("#22e66b",0,3); // one continuous line; each data point supplies its active trend color
+const tsaLineS=ln("#22e66b",0,3);
+const QT_BUY="#22c55e",QT_SELL="#ef4444",qtLineS=ln(QT_BUY,0,3);qtLineS.applyOptions({lastValueVisible:true,title:"Q-Trend",crosshairMarkerVisible:false}); // one continuous line; each data point supplies its active trend color
 const tsaHistS=chart.addSeries(LW.HistogramSeries,{priceLineVisible:false,lastValueVisible:true,base:0}, 1);
 [superUpS,superDnS,rsiS,wrS,aroonUpS,aroonDownS,stochKS,stochDS].forEach(s=>s.applyOptions({visible:false}));
 tsaHistS.applyOptions({title:"Trend Speed Analyzer · Zeiierman",priceFormat:{type:"volume",precision:2}});
 let TSA={maxLength:50,accel:5,collection:100,lookback:100,colorCandles:true,table:true};
-const IND_DEFAULT={tsa:true,zigzag:true};
+const IND_DEFAULT={tsa:true,zigzag:true,qtrend:true};
 let IND={...IND_DEFAULT};
 try{const savedInd=JSON.parse(localStorage.getItem("apex_indicators")||"null");if(savedInd)IND={...IND_DEFAULT,...savedInd};}catch(_){}
+// Q-Trend inputs = your TradingView settings: Source close · Trend period 2 · ATR 34 · Multiplier 1 · Type A · no EMA smoothing (period 10) · All · Labels
+const QT_DEFAULT={src:"close",p:2,atr:34,mult:1,mode:"Type A",smooth:"No",ema:10,bars:true,line:true,show:"All",shape:"Labels"};
+let QT={...QT_DEFAULT},SIGSRC="qtrend",QT_FILTER=true,QTR=null,ZZ_LAST=null,TSA_LAST=null,OHLC_HOVER=false,FMEM=null;
+try{const s=JSON.parse(localStorage.getItem("apex_qt")||"null");if(s)QT={...QT_DEFAULT,...s};const ss=localStorage.getItem("apex_sigsrc");if(["qtrend","both","zigzag"].includes(ss))SIGSRC=ss;QT_FILTER=localStorage.getItem("apex_qtfilt")!=="0";}catch(_){}
+const qtSummaryText=()=>`${QT.src} ${QT.p} ${QT.atr} ${QT.mult} ${QT.mode} ${QT.smooth} ${QT.ema} ${QT.show} ${QT.shape}`;
+const qtSig=()=>[QT.src,QT.p,QT.atr,QT.mult,QT.mode,QT.smooth,QT.ema].join("_").replace(/\s+/g,"");
+
 function applyIndicatorVisibility(){
  const pairs=[["tsa",[tsaLineS,tsaHistS]],["zigzag",[zigzagS]]];
  pairs.forEach(([key,series])=>series.forEach(s=>s.applyOptions({visible:!!IND[key]})));
+ qtLineS.applyOptions({visible:!!IND.qtrend&&QT.line});const fq=$("fsQt");if(fq)fq.classList.toggle("on",!!IND.qtrend);
  [superUpS,superDnS,rsiS,wrS,aroonUpS,aroonDownS,stochKS,stochDS].forEach(s=>s.applyOptions({visible:false}));
  document.querySelectorAll("[data-indicator]").forEach(el=>{el.checked=!!IND[el.dataset.indicator];});
  const count=Object.values(IND).filter(Boolean).length;
- const counter=$("indCount");if(counter)counter.textContent=`${count} / 2 visible`;
+ const counter=$("indCount");if(counter)counter.textContent=`${count} / ${Object.keys(IND_DEFAULT).length} visible`;
  try{localStorage.setItem("apex_indicators",JSON.stringify(IND));}catch(_){}
 }
 superUpS.applyOptions({lastValueVisible:true,title:"Supertrend ▲",crosshairMarkerVisible:false});
@@ -1550,7 +1791,7 @@ function calcTrendSpeed(rows){
 }
 function renderTrendSpeed(rows,full){
  const R=calcTrendSpeed(rows),last=rows.length-1;
- tsaLineS.setData(R.trendLine);tsaHistS.setData(R.hist);
+ TSA_LAST=R;tsaLineS.setData(R.trendLine);tsaHistS.setData(R.hist);
  const latest=R.speed[last]||0,positive=latest>=0,avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,max=a=>a.length?Math.max(...a):null;
  const ba=avg(R.bullW.slice(0,TSA.lookback)),be=avg(R.bearW.slice(0,TSA.lookback)),bm=max(R.bullW.slice(0,TSA.lookback)),bem=R.bearW.length?Math.min(...R.bearW.slice(0,TSA.lookback)):null;
  const ratio=(x,y)=>x!=null&&y!=null&&Math.abs(y)>1e-12?x/Math.abs(y):null;
@@ -1575,7 +1816,7 @@ function paint(full){if(!candles.length)return ind;const I=calc(candles),T=candl
   if(pd&&(!zp.length||pd.time>zp.at(-1).time))zp.push({time:pd.time,value:pd.price}); // live leg, like the broker chart
   // Like Pocket Option: the live leg snaps to the forming candle the moment it makes a new extreme.
   const lc=candles.at(-1);if(pd&&lc.time+tf>nowS()&&lc.time>pd.time&&(pd.dir>0?lc.low<pd.price:lc.high>pd.price)){if(zp.length&&zp.at(-1).time===pd.time)zp.pop();zp.push({time:lc.time,value:pd.dir>0?lc.low:lc.high});}
-  zigzagS.setData(zp);}
+  zigzagS.setData(zp);ZZ_LAST=zzForChart;}
  const sets=[[superUpS,upPts],[superDnS,dnPts],[rsiS,pts(I.rsi)],[wrS,pts(I.wr)],[aroonUpS,pts(I.aroon.up)],[aroonDownS,pts(I.aroon.down)],[stochKS,pts(I.stoch.k)],[stochDS,pts(I.stoch.d)]];
  sets.forEach(([series,data])=>{if(full)series.setData(data);else if(data.length)series.update(data[data.length-1]);});
  {const lastDir=I.supertrend.direction.at(-1);superUpS.applyOptions({lastValueVisible:lastDir>0});superDnS.applyOptions({lastValueVisible:lastDir<0});}
@@ -1593,7 +1834,7 @@ function paintFractals(){
  // ZigZag signals are drawn on the CONFIRMING candle (where the entry really happens), with their score.
  // Faded = confirmed but below the confidence bar (skipped).
  const zI={rsi:calcRSI(candles),stoch:calcStochastic(candles)};
- ZZ.signals.forEach((x,idx)=>{const c=candles[x.confirmedAt];if(!c)return;const sc=scoreZigZag(candles,x,ZZ.signals.slice(0,idx),zI).score,ok=ZZ_EVERY_REVERSAL||sc>=ZZ_MIN_SCORE;
+ if(IND.zigzag&&SIGSRC!=="qtrend")ZZ.signals.forEach((x,idx)=>{const c=candles[x.confirmedAt];if(!c)return;const sc=scoreZigZag(candles,x,ZZ.signals.slice(0,idx),zI).score,ok=ZZ_EVERY_REVERSAL||sc>=ZZ_MIN_SCORE;
   m.push({time:c.time,position:x.dir>0?"belowBar":"aboveBar",color:ok?(x.dir>0?"#9be04a":"#ee3a26"):(x.dir>0?"rgba(155,224,74,.4)":"rgba(238,58,38,.4)"),shape:x.dir>0?"arrowUp":"arrowDown",text:`${ok?(x.dir>0?"CALL":"PUT"):"skip"} ${sc}`});});
  // Journal signals (instant ⚡ and confirmed ✓) with their real result.
  const have=new Set(candles.map(c=>c.time));
@@ -1632,7 +1873,7 @@ function memMerge(p,rows){const base=memBase[p]||loadMem(p),m=new Map(base.map(c
 function aggregateCandles(src,seconds,base=baseRes){if(seconds<=base)return src.slice();const out=[];for(const c of src){const bucket=Math.floor(c.time/seconds)*seconds,last=out[out.length-1];if(!last||last.time!==bucket)out.push({time:bucket,open:c.open,high:c.high,low:c.low,close:c.close});else{last.high=Math.max(last.high,c.high);last.low=Math.min(last.low,c.low);last.close=c.close;}}return out;}
 function getSignalRows(){return aggregateCandles(memRows,tf,baseRes);}
 function contiguousTail(rows,step,max){let i=rows.length-1;while(i>0&&rows.length-i<max&&rows[i].time-rows[i-1].time<=step*3)i--;return rows.slice(i);}
-function renderCandles(){if(!candles.length)return;const dg=digits();cs.applyOptions({priceFormat:{type:"price",precision:dg,minMove:10**-dg}});const ts=chart.timeScale();let vr=null;try{vr=needFit?null:ts.getVisibleLogicalRange();}catch(e){}const displayRows=chartType==="ha"?heikinAshi(candles):candles;const trendPaint=calcTrendSpeed(candles);cs.setData(TSA.colorCandles?displayRows.map((c,i)=>{const col=trendPaint.trendState[i]>0?"#22e66b":"#ff3b4e";return {...c,color:col,wickColor:col,borderColor:col};}):displayRows);ind=paint(true);try{if(needFit){cs.priceScale().applyOptions({autoScale:true});const n=candles.length,span=$("chart").clientWidth<600?20:55;ts.setVisibleLogicalRange({from:n-span,to:n+10});needFit=false;}else if(vr)ts.setVisibleLogicalRange(vr);}catch(e){}}
+function renderCandles(){if(!candles.length)return;const dg=digits();cs.applyOptions({priceFormat:{type:"price",precision:dg,minMove:10**-dg}});const ts=chart.timeScale();let vr=null;try{vr=needFit?null:ts.getVisibleLogicalRange();}catch(e){}const displayRows=chartType==="ha"?heikinAshi(candles):candles;const trendPaint=calcTrendSpeed(candles);renderQTrend();const qtOn=IND.qtrend&&QT.bars&&QTR;cs.setData(displayRows.map((c,i)=>{let col=null;if(qtOn){const qi=QTR.byTime.get(candles[i].time);if(qi!=null)col=QTR.ls[qi]==="B"?QT_BUY:QT_SELL;}if(!col&&TSA.colorCandles)col=trendPaint.trendState[i]>0?"#22e66b":"#ff3b4e";return col?{...c,color:col,wickColor:col,borderColor:col}:c;}));ind=paint(true);try{if(needFit){cs.priceScale().applyOptions({autoScale:true});const n=candles.length,span=$("chart").clientWidth<600?20:55;ts.setVisibleLogicalRange({from:n-span,to:n+10});needFit=false;}else if(vr)ts.setVisibleLogicalRange(vr);}catch(e){}}
 // Heikin Ashi is a VIEW only. The engine always reads real OHLC candles.
 function heikinAshi(rows){const out=[];let po=null,pc=null;for(const c of rows){const hc=(c.open+c.high+c.low+c.close)/4,ho=po==null?(c.open+c.close)/2:(po+pc)/2;out.push({time:c.time,open:ho,high:Math.max(c.high,ho,hc),low:Math.min(c.low,ho,hc),close:hc});po=ho;pc=hc;}return out;}
 function spacingOf(rows){if(rows.length<3)return 0;const d=[];for(let i=1;i<rows.length;i++)d.push(rows[i].time-rows[i-1].time);d.sort((a,b)=>a-b);return d[Math.floor(d.length/2)];}
@@ -1986,7 +2227,7 @@ function drawStats(){
  addB(`${A[pair].n} · ${TF[tf]}`,done.filter(j=>j.pair===pair&&j.tf===tf));
  addB("⚡ Instant · score ≥ 70",done.filter(j=>j.src==="instant"&&j.score>=70));
  addB("⚡ Instant · AI ≥ 60%",done.filter(j=>j.src==="instant"&&j.aiP>=.6));
- addB("CALL signals",done.filter(j=>j.dir>0));addB("PUT signals",done.filter(j=>j.dir<0));
+ addB("Q-Trend signals",done.filter(j=>j.mode==="qtrend"));addB("Q-Trend STRONG",done.filter(j=>j.mode==="qtrend"&&/STRONG/.test(j.why||"")));addB("CALL signals",done.filter(j=>j.dir>0));addB("PUT signals",done.filter(j=>j.dir<0));
  const hrs={};done.forEach(j=>{const h=new Date(j.t*1000).getHours();(hrs[h]=hrs[h]||[]).push(j);});
  const bestH=Object.entries(hrs).filter(([,a])=>a.length>=5).map(([h,a])=>[h,jrPct(a)]).sort((x,y)=>y[1].p-x[1].p)[0];
  if(bestH)rowsB.push(`<tr><td>Best hour (${String(bestH[0]).padStart(2,"0")}:00 local)</td><td class="r">${bestH[1].n}</td><td class="r up2">${bestH[1].p}%</td></tr>`);
@@ -2221,7 +2462,7 @@ async function refreshFeed(){
 }
 
 // ---------- Scan orchestration ----------
-const ENG=["en_dna","en_pat","en_wick","en_fake","en_mem","en_radar","en_supertrend","en_sttime","en_fractal","en_hold","en_aroon","en_sr","en_osc","en_mom","en_sl","en_rp","en_mag"];
+const ENG=["en_qtrend","en_fmem","en_dna","en_pat","en_wick","en_fake","en_mem","en_radar","en_supertrend","en_sttime","en_fractal","en_hold","en_aroon","en_sr","en_osc","en_mom","en_sl","en_rp","en_mag"];
 function engines(state){ENG.concat("en_ai").forEach(id=>{$(id).className="ck"+(state?" "+state:"");});}
 function animateEngines(){return new Promise(res=>{ENG.forEach(id=>$(id).className="ck run");$("en_ai").className="ck run";ENG.forEach((id,j)=>setTimeout(()=>{$(id).className="ck ok";if(j===ENG.length-1)res();},140*(j+1)));});}
 function engineNotes(f){const n=(id,t)=>{const el=$(id);if(!el.querySelector("span")){el.innerHTML=`<span>${el.innerHTML}<small></small></span>`;}el.querySelector("small").textContent=t;};
@@ -2233,7 +2474,9 @@ function engineNotes(f){const n=(id,t)=>{const el=$(id);if(!el.querySelector("sp
  n("en_sttime",f.dir?`${f.dir>0?"CALL":"PUT"} · confirmed ZigZag ${f.dir>0?"low":"high"} · ${f.conf}/100`:f.sigNow?`swing confirmed but scored ${f.conf} · skipped`:f.armed?`${f.armed.dir>0?"possible low / CALL":"possible high / PUT"} · ${Math.min(f.armed.rightBars,ZZ_CONFIRM_BARS)}/${ZZ_CONFIRM_BARS}`:"waiting for pivot");
  n("en_fractal",f.fractalWarning?`${f.oppFrac.dir<0?"red ▲ sell fractal":"green ▼ buy fractal"} reversal caution`:f.pendingOppFrac?`${f.pendingOppFrac.dir<0?"faded red ▼":"faded green ▲"} early warning`:f.withFrac?`${f.withFrac.dir<0?"red ▲ sell fractal":"green ▼ buy fractal"} supports trend`:"no recent fractal");
  n("en_hold",`${f.hold.candles} candle${f.hold.candles>1?"s":""} · score ${f.hold.score} · ${f.hold.volSrc.split(" (")[0]}`);
- n("en_mem",`${f.pm.n} matches`);n("en_mom",`${f.net>=0?"+":""}${f.net.toFixed(2)} ATR`);n("en_mag",f.magnet?fx(f.magnet.target):"two-sided");}
+ n("en_mem",`${f.pm.n} matches`);
+ n("en_qtrend",f.qt?`${f.trigger&&f.trigger.src==="qtrend"?`${f.trigger.strong?"STRONG ":""}${f.dir>0?"BUY":"SELL"} SIGNAL · `:f.qtScore&&f.qtScore.blocked?"flip blocked · ":""}${f.qt.trend>0?"BUY":"SELL"} trend ${f.qt.age} candles · line ${fx(f.qt.line)}`:"waiting");
+ {const M=fmLoad();n("en_fmem",`${M.n.toLocaleString()} candles learned · ${Object.keys(M.q).length} Q-Trend signal types`);}n("en_mom",`${f.net>=0?"+":""}${f.net.toFixed(2)} ATR`);n("en_mag",f.magnet?fx(f.magnet.target):"two-sided");}
 async function doScan(kind,useLive=false){
  if(scanBusy)return;
  if(!feedOk||!memRows.length||Date.now()-lastFeedAt>45000){setStatus("Scan blocked — live feed is not fresh","bad");return;}
@@ -2242,9 +2485,9 @@ async function doScan(kind,useLive=false){
  const latchKey=`${pair}|${tf}|${f.forecastTime}`;
  if(signalLatch&&signalLatch.key===latchKey&&signalLatch.dir){
   f.dir=signalLatch.dir;f.mode=signalLatch.mode;f.conf=signalLatch.conf;f.grade=signalLatch.grade;
-  f.magnet=signalLatch.magnet;f.zone=signalLatch.zone;f.entry=signalLatch.entry;f.invalidation=signalLatch.invalidation;
+  f.magnet=signalLatch.magnet;f.zone=signalLatch.zone;f.entry=signalLatch.entry;f.invalidation=signalLatch.invalidation;f.trigger=signalLatch.trigger;
  }else if(f.dir){
-  signalLatch={key:latchKey,dir:f.dir,mode:f.mode,conf:f.conf,grade:f.grade,magnet:f.magnet,zone:f.zone,entry:f.entry,invalidation:f.invalidation};
+  signalLatch={key:latchKey,dir:f.dir,mode:f.mode,conf:f.conf,grade:f.grade,magnet:f.magnet,zone:f.zone,entry:f.entry,invalidation:f.invalidation,trigger:f.trigger};
  }
  scanBusy=true;$("scan4").disabled=true;f.pair=pair;f.kind=kind;f.at=Date.now();
  setStatus(`Scanning ${useLive?'forming':'completed'} ${TF[tf]} OTC candles with independent ZigZag engine ${hm(f.scanTimes[0])} → ${hm(f.scanTimes[3])}…`,"busy");
@@ -2256,10 +2499,11 @@ async function doScan(kind,useLive=false){
  if(f.hold)smartHoldS=f.hold.sec;
  if(FC===f){
   rec.dir=f.dir;saveTimeline();renderTimeline();showForecast();
-  if(f.dir&&f.sigNow&&f.forecastTime!==lastPaperEntryStamp&&candles.length){
+  if(f.dir&&f.trigger&&f.forecastTime!==lastPaperEntryStamp&&candles.length){
    lastPaperEntryStamp=f.forecastTime;if(f.hold)smartHoldS=f.hold.sec;
    // Same pivot already traded by the instant engine → no duplicate entry.
-   openSignal({src:"confirmed",dir:f.dir,price:candles.at(-1).close,score:f.conf,aiP:null,feats:null,key:`${pair}|${tf}|${f.sigNow.time}|${f.dir}`,why:`ZigZag ${f.dir>0?"low":"high"} ${fx(f.sigNow.price)} confirmed by ${ZZ_CONFIRM_BARS} closed candle${ZZ_CONFIRM_BARS>1?"s":""} · confidence ${f.conf}`});
+   const T=f.trigger,isQ=T.src==="qtrend",mm=f.qtScore&&f.qtScore.mem;
+   openSignal({src:"confirmed",mode:T.src,dir:f.dir,price:candles.at(-1).close,score:f.conf,aiP:null,feats:null,key:`${pair}|${tf}|${T.time}|${f.dir}${isQ?"|Q":""}`,why:isQ?`Q-Trend ${T.strong?"STRONG ":""}${f.dir>0?"BUY":"SELL"} flip · close ${fx(T.price)} · score ${f.conf}${mm&&mm.win!=null?` · memory ${mm.win.toFixed(0)}% won of ${mm.n}`:""}`:`ZigZag ${f.dir>0?"low":"high"} ${fx(T.price)} confirmed by ${ZZ_CONFIRM_BARS} closed candle${ZZ_CONFIRM_BARS>1?"s":""} · confidence ${f.conf}`});
   }
   setStatus(`Confirmed ${TF[tf]} ZigZag scan complete · 4 completed candles`,"ok");drawStats();
  }
@@ -2270,6 +2514,9 @@ function buildReasons(f,s){
  const out=[],d4=f.dnas[3],cols=f.win.map(c=>c.close>c.open?"▲":c.close<c.open?"▼":"•").join(""),pct=v=>Math.round(v*100)+"%";
  const lean=f.dir||Math.sign(f.score),dirTxt=f.dir>0?"UP":f.dir<0?"DOWN":"WAIT";
  out.push(`Scanned 4 closed candles ${hm(f.scanTimes[0])}–${hm(f.scanTimes[3])} UTC (${cols}).`);
+ if(f.qt){const q=f.qt;out.push(`<b>Signal source:</b> ${f.sigSrc==="qtrend"?"Q-Trend flips, checked against candle patterns and candle formation memory (ZigZag is chart context only)":f.sigSrc==="both"?"Q-Trend flips or confirmed ZigZag swings, whichever prints first":"confirmed ZigZag swings (Q-Trend is context only)"}.`);
+  out.push(`<b>Q-Trend</b> (${escapeHtml(qtSummaryText())}): <b class="${q.trend>0?"up2":"dn2"}">${q.trend>0?"BUY":"SELL"} trend</b> for ${q.age} candle${q.age===1?"":"s"}, trend line ${fx(q.line)}. The next ${q.trend>0?"SELL":"BUY"} prints when a candle closes ${q.trend>0?`below ${fx(q.nextDn)}`:`above ${fx(q.nextUp)}`} (line ± ${QT.mult} × ATR ${QT.atr}).${q.lastSig?` Last signal: ${q.lastSig.strong?"STRONG ":""}${q.lastSig.dir>0?"BUY":"SELL"} ${q.lastSig.ago} candle${q.lastSig.ago===1?"":"s"} ago.`:""}`);
+  if(f.qtScore)out.push(`<b>Q-Trend signal score ${f.qtScore.score}/100</b>: ${f.qtScore.parts.map(x=>`<span class="${x.pts>0?"up2":"dn2"}">${x.pts>0?"+":""}${x.pts}</span> ${escapeHtml(x.txt)}`).join(" · ")}${f.qtScore.blocked?` — <b class="dn2">blocked:</b> ${escapeHtml(f.qtScore.blocked)}`:""}.`);}
  out.push(`Signal source: ZigZag ${ZZ_DEVIATION}-${ZZ_DEPTH}-${ZZ_BACKSTEP} (deviation, depth, backstep), the same settings as your broker chart. A swing is confirmed only after ${ZZ_CONFIRM_BARS} closed candles fail to break it and price closes back by ${ZZ_DEVIATION} points, so the signal does not repaint. Supertrend is chart context only.`);
  if(f.swingBox)out.push(`Swing-box scan: inspected all ${f.swingBox.count} candles from the developing/last pivot zone. Box trend ${f.swingBox.trend}; higher-high steps ${f.swingBox.higherHighs}, lower-low steps ${f.swingBox.lowerLows}; upper rejection ${f.swingBox.highRejectionAtr} ATR, lower rejection ${f.swingBox.lowRejectionAtr} ATR. A high/low touch alone is only a watch; the callout needs a confirmed, scored ZigZag swing.`);
  if(f.timing)out.push(`Flip timing: <b>${f.timing.state}</b>. The next candle flips the Supertrend if it closes ${f.timing.dir>0?"below":"above"} ${fx(f.timing.trig)}; price is ${f.timing.gap.toFixed(2)} ATR ${f.timing.gap>=0?"away":"beyond it"}${Number.isFinite(f.timing.eta)?`, ≈${f.timing.eta.toFixed(1)} candles away at the current speed`:", and moving away from it"}.`);
@@ -2297,7 +2544,7 @@ function buildReasons(f,s){
  const pm=f.pm;out.push(pm.reliable?`Pattern memory: <b>${pm.n} close matches (${pm.quality} sample)</b> in ${pm.hours.toFixed(1)}h of ${TF[f.tf]} history — next candle closed up ${pm.up}× (${pm.upPct.toFixed(1)}%), down ${pm.down}× (${pm.downPct.toFixed(1)}%).`:`Pattern memory: ${pm.n} close matches only; minimum 5 required before memory influences scoring. No weak matches are padded in.`);
  const rsiZ=f.osc.rsi>50?"above 50":f.osc.rsi<50?"below 50":"at 50",wrZ=f.osc.wr>-20?"overbought":f.osc.wr<-80?"oversold":"neutral";
  out.push(`Context indicators at candle 4: RSI 9 ${f.osc.rsi.toFixed(1)} (${rsiZ}), Stochastic %K ${f.osc.stochK.toFixed(1)} / %D ${f.osc.stochD.toFixed(1)}, Aroon ${f.aroon.direction>0?"bullish":f.aroon.direction<0?"bearish":"neutral"}, S/R ${f.votes.sr?"support-side":"resistance-side"}, Williams %R ${f.osc.wr.toFixed(0)} (${wrZ}). Backups do not control the signal.`);
- if(f.dir){out.push(`<b>Signal: ${f.dir>0?"CALL":"PUT"}</b> — confirmed ZigZag ${f.dir>0?"swing low":"swing high"}, grade ${f.grade}.`);const pro=f.parts.filter(p=>Math.sign(p.val)===f.dir).sort((a,b)=>Math.abs(b.val)-Math.abs(a.val)),con=f.parts.filter(p=>Math.sign(p.val)===-f.dir).sort((a,b)=>Math.abs(b.val)-Math.abs(a.val));
+ if(f.dir){out.push(f.trigger&&f.trigger.src==="qtrend"?`<b>Signal: ${f.dir>0?"CALL":"PUT"}</b> — Q-Trend ${f.trigger.strong?"STRONG ":""}${f.dir>0?"BUY":"SELL"} flip on the last closed candle, score ${f.conf}/100, grade ${f.grade}.`:`<b>Signal: ${f.dir>0?"CALL":"PUT"}</b> — confirmed ZigZag ${f.dir>0?"swing low":"swing high"}, grade ${f.grade}.`);const pro=f.parts.filter(p=>Math.sign(p.val)===f.dir).sort((a,b)=>Math.abs(b.val)-Math.abs(a.val)),con=f.parts.filter(p=>Math.sign(p.val)===-f.dir).sort((a,b)=>Math.abs(b.val)-Math.abs(a.val));
   out.push(`Context evidence score is ${f.score>=0?"+":""}${f.score.toFixed(2)} (context only), led by ${pro.slice(0,2).map(p=>p.txt).join(" and ")}.${con.length?` Against it: ${con.slice(0,2).map(p=>p.txt).join(", ")}.`:""}`);
   out.push(`Magnet ${fx(f.magnet.target)} (${f.magnet.quality}) = ${f.magnet.src}; reaction zone ${fx(f.zone.lo)}–${fx(f.zone.hi)} is where the move could stall or reverse. Fakeout risk ${f.risk.toLowerCase()}${f.riskWhy.length?`: ${f.riskWhy.join("; ")}`:""}.`);
   out.push(`Invalidated if price trades ${f.dir>0?"below":"above"} candle 4's ${f.dir>0?"low":"high"} (${fx(f.invalidation)}).`);
@@ -2309,10 +2556,10 @@ function buildReasons(f,s){
 function showForecast(){const f=FC;if(!f)return;const s=sig||{dir:f.dir},d=s.dir,card=$("sig"),el=$("dir");
  card.className="card sigc "+(d>0?"up":d<0?"dn":"wait");el.className="fdir "+(d>0?"up":d<0?"dn":"wait");
  el.textContent=d>0?"↗ CALL / BULLISH BIAS":d<0?"↘ PUT / BEARISH BIAS":"⏸ WAIT / NO CLEAR EDGE";
- const MODE_TXT={"zigzag-call":["CALL · SWING LOW REVERSAL","#9cffc4"],"zigzag-put":["PUT · SWING HIGH REVERSAL","#ffb0b9"],flip:["FRESH SUPERTREND FLIP","#9cffc4"],continuation:["SUPERTREND CONTINUATION","#a5f3fc"],supertrend:["SUPERTREND ONLY · 1M ATR 10 × 3.0","#9cffc4"],reverse:["REVERSE-PSYCHOLOGY FADE","#d8b4fe"],straight:["STRAIGHT-LINE CONTINUATION","#9cffc4"],smooth:["SMOOTH-CANDLE SIGNAL","#a5f3fc"]};
- if(d&&MODE_TXT[f.mode])el.innerHTML+=`<small style="display:block;font-size:12px;letter-spacing:.06em;color:${MODE_TXT[f.mode][1]}">${MODE_TXT[f.mode][0]} · GRADE ${f.grade} · ${TF[f.tf]}</small>`;
- $("k_conf").innerHTML=f.zzScore?`<span class="${f.dir?"up2":"wt"}">${f.conf}/100</span> · bar ${f.adaptiveMin} · grade ${f.dir?f.grade:"—"}`:`— · bar ${f.adaptiveMin}`;
- $("k_st").innerHTML=f.dir?`<span class="${f.dir>0?"up2":"dn2"}">ZIGZAG ${f.dir>0?"LOW":"HIGH"} CONFIRMED ✓</span> · ${fx(f.sigNow.price)}`:f.sigNow?`<span class="wt">${f.sigNow.type} CONFIRMED · SKIPPED (${f.conf}/${f.adaptiveMin})</span>`:f.armed?`<span class="wt">DEVELOPING · ${f.armed.dir>0?"LOW":"HIGH"} · ${Math.min(f.armed.rightBars,ZZ_CONFIRM_BARS)}/${ZZ_CONFIRM_BARS}</span>`:"Waiting for next pivot";
+ const MODE_TXT={"qtrend-call":["Q-TREND BUY · TREND FLIP","#9cffc4"],"qtrend-put":["Q-TREND SELL · TREND FLIP","#ffb0b9"],"zigzag-call":["CALL · SWING LOW REVERSAL","#9cffc4"],"zigzag-put":["PUT · SWING HIGH REVERSAL","#ffb0b9"],flip:["FRESH SUPERTREND FLIP","#9cffc4"],continuation:["SUPERTREND CONTINUATION","#a5f3fc"],supertrend:["SUPERTREND ONLY · 1M ATR 10 × 3.0","#9cffc4"],reverse:["REVERSE-PSYCHOLOGY FADE","#d8b4fe"],straight:["STRAIGHT-LINE CONTINUATION","#9cffc4"],smooth:["SMOOTH-CANDLE SIGNAL","#a5f3fc"]};
+ if(d&&MODE_TXT[f.mode])el.innerHTML+=`<small style="display:block;font-size:12px;letter-spacing:.06em;color:${MODE_TXT[f.mode][1]}">${f.trigger&&f.trigger.strong?"STRONG · ":""}${MODE_TXT[f.mode][0]} · GRADE ${f.grade} · ${TF[f.tf]}</small>`;
+ $("k_conf").innerHTML=f.trigger&&f.trigger.src==="qtrend"?`<span class="up2">${f.conf}/100</span> · Q-Trend score · grade ${f.grade}`:f.qtScore&&f.sigSrc!=="zigzag"?`<span class="wt">${f.qtScore.score}/100</span> · Q-Trend flip blocked`:f.zzScore?`<span class="${f.dir?"up2":"wt"}">${f.conf}/100</span> · bar ${f.adaptiveMin} · grade ${f.dir?f.grade:"—"}`:`— · bar ${f.adaptiveMin}`;
+ $("k_st").innerHTML=(f.sigSrc==="qtrend"||(f.trigger&&f.trigger.src==="qtrend"))?qtKst(f):f.dir?`<span class="${f.dir>0?"up2":"dn2"}">ZIGZAG ${f.dir>0?"LOW":"HIGH"} CONFIRMED ✓</span> · ${fx(f.sigNow.price)}`:f.sigNow?`<span class="wt">${f.sigNow.type} CONFIRMED · SKIPPED (${f.conf}/${f.adaptiveMin})</span>`:f.armed?`<span class="wt">DEVELOPING · ${f.armed.dir>0?"LOW":"HIGH"} · ${Math.min(f.armed.rightBars,ZZ_CONFIRM_BARS)}/${ZZ_CONFIRM_BARS}</span>`:"Waiting for next pivot";
  $("k_fr").innerHTML=`RSI ${f.osc.rsi.toFixed(1)} · Stoch ${f.osc.stochK.toFixed(1)} / ${f.osc.stochD.toFixed(1)}${f.stochCross?` · ${f.stochCross>0?"K crossed up":"K crossed down"}`:""}`;
  $("k_hold").textContent=`${f.hold.candles} × ${TF[f.tf]} = ${durTxt(f.hold.sec)} · score ${f.hold.score}`;
  $("fsub").textContent=`Forecast for the ${TF[f.tf]} candle closing ${hm(f.forecastTime+f.tf)} · ${f.kind==="AUTO"?"auto":"manual"} scan`;
@@ -2325,6 +2572,7 @@ function showForecast(){const f=FC;if(!f)return;const s=sig||{dir:f.dir},d=s.dir
  $("why").innerHTML=buildReasons(f,s).map(x=>`<li>${x}</li>`).join("");
  $("rec").innerHTML=d?`Recommendation: <b class="${d>0?"up2":"dn2"}">${d>0?"CALL":"PUT"} – ${durTxt(holdSec())}</b>`:`Recommendation: <b class="wt">WAIT</b> — no entry`;
  const set=(id,v,pre="")=>{const e=$(id);if(!e)return;e.textContent=pre+(v?"▲":"▼");e.className=v?"ok":"no";};if($("i_zz")){$("i_zz").textContent=f.zz?.last?`${f.zz.last.type} · ${f.k-f.zz.last.i} bars ago`:"WAIT";$ ("i_zz").className="";}set("i_aroon",f.votes.aroon,`${f.aroon.direction>0?"UP":f.aroon.direction<0?"DOWN":"NEUTRAL"} · `);set("i_rsi",f.osc.rsi>=50,`${f.osc.rsi.toFixed(1)} · `);if($("i_stoch")){$("i_stoch").textContent=`${f.osc.stochK.toFixed(1)} / ${f.osc.stochD.toFixed(1)}`;$ ("i_stoch").className=f.osc.stochK>=80?"no":f.osc.stochK<=20?"ok":"";}set("i_wr",f.votes.wr,f.osc.wr.toFixed(0)+" ");set("i_sr",f.votes.sr);{const e=$("i_frac");if(e){const x=f.fractalWarning?f.oppFrac:(f.pendingOppFrac||f.withFrac);e.textContent=x?(x.dir>0?"▲ LOW":"▼ HIGH")+(f.pendingOppFrac===x?` · ${x.right}/${FRACTAL_N}`:""):"NONE";e.className=x?(x.dir>0?"ok":"no"):"";}}
+ {const e=$("i_qt");if(e&&f.qt){e.textContent=f.qt.trend>0?"BUY ▲":"SELL ▼";e.className=f.qt.trend>0?"ok":"no";}}
  renderTrack();
 }
 function cq(cols){return`<span class="cq">${cols.map(v=>`<i class="${v>0?"g":v<0?"r":""}"></i>`).join("")}</span>`;}
@@ -2414,6 +2662,7 @@ function drawOverlay(){requestAnimationFrame(drawOverlay);if(document.hidden)ret
  const ts=chart.timeScale(),X=t=>ts.timeToCoordinate(t),Y=p=>cs.priceToCoordinate(p),bs=ts.options().barSpacing||6,hw=Math.max(2.5,bs*.42);
  ox.save();ox.beginPath();ox.rect(0,0,plotW,paneH);ox.clip();placed=[];bounds={w:plotW,h:paneH};
  const f=FC&&FC.pair===pair&&FC.tf===tf?FC:null,scanSet=new Set(f?f.scanTimes:[]);
+ drawQT(X,Y,plotW);
  // all detected traps (small markers)
  chartTraps.forEach(t=>{if(scanSet.has(t.time))return;const x=X(t.time),y=Y(t.price);if(x==null||y==null)return;const col=t.dir<0?"#ff3b4e":"#22e66b",yy=t.dir<0?y-7:y+7;ox.fillStyle=col;ox.beginPath();if(t.dir<0){ox.moveTo(x,yy+4);ox.lineTo(x-4,yy-3);ox.lineTo(x+4,yy-3);}else{ox.moveTo(x,yy-4);ox.lineTo(x-4,yy+3);ox.lineTo(x+4,yy+3);}ox.fill();});
  if(!f){ox.restore();return;}
@@ -2467,26 +2716,28 @@ function summarizeFC(f){return{direction:f.dir>0?"UP":f.dir<0?"DOWN":"WAIT",evid
  momentumRadar:f.radar&&f.radar.ready?{state:f.radar.head,buyingPressure:+f.radar.buy.toFixed(2),acceleration:+f.radar.acc.toFixed(2),volatility:f.radar.volTxt,exhaustion:f.radar.exh,exhausted:f.radar.exhWho}:null,
  straightLine:{mode:f.straightMode?"on":"off",state:f.tq.state,quality:f.tq.quality,confidence:f.conf,grade:f.grade,signalType:f.mode,failedChecks:f.tq.checks.filter(c=>!c.pass).map(c=>c.n)},
  reversePsychology:f.sk?{candle:f.sk.q,why:f.sk.why,verdict:f.sk.verdict,read:f.sk.text}:null,
- patternMemory:{matches:f.pm.n,up:f.pm.up,down:f.pm.down},evidence:f.parts};}
+ patternMemory:{matches:f.pm.n,up:f.pm.up,down:f.pm.down},evidence:f.parts,signalSource:f.sigSrc,
+ qtrend:f.qt?{settings:qtSummaryText(),trend:f.qt.trend>0?"BUY":"SELL",ageCandles:f.qt.age,line:f.qt.line,buyIfCloseAbove:f.qt.nextUp,sellIfCloseBelow:f.qt.nextDn,lastSignal:f.qt.lastSig?{dir:f.qt.lastSig.dir>0?"BUY":"SELL",strong:f.qt.lastSig.strong,candlesAgo:f.qt.lastSig.ago}:null}:null,
+ qtrendSignalScore:f.qtScore?{score:f.qtScore.score,blocked:f.qtScore.blocked,memory:f.qtScore.mem}:null};}
 
 async function runDeepScan(){const signalRows=getSignalRows();if(deepBusy||signalRows.length<8)return;deepBusy=true;$("deep").disabled=true;$("deep").textContent="CLAUDE ANALYZING…";try{const recent=signalRows.slice(-40),formationBrain={direction:$("formationDir").textContent,summary:$("formationSummary").textContent,pattern:$("formationType").textContent,samples:Number($("formationSamples").textContent)||0,wickPressure:$("formationWicks").textContent,priorMovement:$("formationMomentum").textContent,method:"Nearest historical analogs of the last 3 completed candles; informational estimate, not calibrated probability."},body={symbol:A[pair].symbol,pair,market:"POCKET OPTION OTC",scanTimeframe:TF[tf],forecast:"next candle",price:recent.at(-1).close,formationBrain,fourCandleScan:FC?summarizeFC(FC):null,recentCandles:recent.map(({time,open,high,low,close})=>({time,open,high,low,close}))};const res=await fetch(ENDPOINTS.claude,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await res.json().catch(()=>({error:"Claude returned invalid JSON"}));if(!res.ok)throw new Error(j.error||`Claude endpoint HTTP ${res.status}`);const result=j.deepScan||j.analysis||j;const textOut=typeof result==="string"?result:JSON.stringify(result,null,2);$("aiDet").hidden=false;$("aiDet").open=true;$("aiDet").querySelector("summary").textContent="Claude deep scan";$("aiBody").innerHTML=`<div style="white-space:pre-wrap">${escapeHtml(textOut)}</div>`;}catch(e){$("aiDet").hidden=false;$("aiDet").open=true;$("aiBody").innerHTML=`<div class="dn2">${escapeHtml(e.message)}. Check the Claude Netlify function and API key.</div>`;}finally{deepBusy=false;$("deep").disabled=false;$("deep").textContent="◎ OPTIONAL CLAUDE DEEP SCAN";}}
-function tick(){updateDataAudit();try{renderRadar();}catch(e){}if(feedOk&&lastFeedAt&&Date.now()-lastFeedAt>45000){feedOk=false;setFeedState(false,"OTC DATA · STALE");setStatus("No fresh provider update received for 45 seconds; confirmed scans are blocked","bad");}const now=Math.floor(nowS()),r=tf-now%tf,mmss=fmtLeft(r);$("timer").textContent=`${TF[tf]} SIGNAL · ${mmss}`;$("cnt").textContent=mmss;$("instCd").textContent=mmss;$("instCdL").textContent=`${TF[tf].toUpperCase()} CANDLE CLOSES IN`;updateAlertOverlay();if(now%2===0){try{renderIntel();}catch(e){}}if(now%15===0)updateSyncNote();$("cbar").style.width=((tf-r)/tf*100)+"%";$("clk").textContent=tzTxt(tzMin)+" "+tzClock(nowS());try{evaluateEarlySignal();}catch(e){}
+function tick(){updateDataAudit();try{updateSide();}catch(e){console.error(e);}if(Math.floor(nowS())%5===0){try{renderFM();}catch(e){console.error(e);}}try{renderRadar();}catch(e){}if(feedOk&&lastFeedAt&&Date.now()-lastFeedAt>45000){feedOk=false;setFeedState(false,"OTC DATA · STALE");setStatus("No fresh provider update received for 45 seconds; confirmed scans are blocked","bad");}const now=Math.floor(nowS()),r=tf-now%tf,mmss=fmtLeft(r);$("timer").textContent=`${TF[tf]} SIGNAL · ${mmss}`;$("cnt").textContent=mmss;$("instCd").textContent=mmss;$("instCdL").textContent=`${TF[tf].toUpperCase()} CANDLE CLOSES IN`;updateAlertOverlay();if(now%2===0){try{renderIntel();}catch(e){}}if(now%15===0)updateSyncNote();$("cbar").style.width=((tf-r)/tf*100)+"%";$("clk").textContent=tzTxt(tzMin)+" "+tzClock(nowS());try{evaluateEarlySignal();}catch(e){}
  settleJournal();if(now%2===0)renderActive();$("hold").textContent=holdLabel();
  const lc=candles.at(-1),fc=$("fc"),wrap=$("chart").parentElement;
  // Do not force autoscale here: doing so overrides manual zoom/vertical scaling.
  // The user can restore a clean view with the explicit Fit button.
  if(lc&&wrap){const x=chart.timeScale().timeToCoordinate(lc.time),y=cs.priceToCoordinate(lc.close);if(x!=null&&y!=null&&Date.now()<formingMarkerUntil){fc.style.display="block";fc.style.left=Math.max(58,Math.min(wrap.clientWidth-58,x))+"px";fc.style.top=Math.max(8,y-66)+"px";}else fc.style.display="none";}else fc.style.display="none";}
-function buildTfUi(){$("tfs").innerHTML=Object.entries(TF).map(([v,n])=>`<button data-v="${v}"${+v===tf?' class="on"':""}>${n}</button>`).join("");$("tfT").innerHTML=Object.entries(TF).map(([v,n])=>`<option value="${v}">${n}</option>`).join("");$("tfT").value=String(tf);
+function buildTfUi(){$("tfs").innerHTML=$("fsTf").innerHTML=Object.entries(TF).map(([v,n])=>`<button data-v="${v}"${+v===tf?' class="on"':""}>${n}</button>`).join("");$("tfT").innerHTML=Object.entries(TF).map(([v,n])=>`<option value="${v}">${n}</option>`).join("");$("tfT").value=String(tf);
  $("tz").innerHTML=TZS.map(m=>`<option value="${m}">${tzTxt(m)}${m===525?" (broker chart)":""}</option>`).join("");$("tz").value=String(tzMin);
  $("dur").innerHTML=`<option value="smart">Smart hold (momentum + volume)</option><option value="auto">Match time frame (1 candle)</option>`+DURS.map(v=>`<option value="${v}">${durTxt(v)}</option>`).join("");$("dur").value=String(hold);$("ctype").value=chartType;}
 function updateSyncNote(){const el=$("syncNote");if(!el)return;
  el.innerHTML=`<b>OTC candle sync:</b> Chart <b>${TF[tf]}</b>${chartType==="ha"?" · Heikin Ashi view":" · Candles"}. Confirmed CALL/PUT/WAIT and early ZigZag monitoring use the selected <b>${TF[tf]} candles</b>; 30s and 1m each run their own independent swing scan. `+
   `Chart clock: <b>${tzTxt(tzMin)} ${tzClock(nowS())}</b> (UTC ${new Date(nowMs()).toISOString().slice(11,19)}). The engine runs on UTC; 30s/1m candle boundaries are identical in every time zone, so only the displayed time shifts. Live ticks correct this device's clock drift.`+(feedNote?` Data: ${feedNote}.`:"")+` Paper hold: ${durTxt(holdSec())}${hold==="auto"?" (1 candle)":hold==="smart"?" (smart)":""}.`;}
-function fill(sel){const opt=([k,v])=>`<option value="${k}">${v.n}</option>`;sel.innerHTML=`<optgroup label="POCKET OPTION OTC PAIRS">${Object.entries(A).map(opt).join("")}</optgroup>`;}fill($("pairL"));fill($("pairT"));
+function fill(sel){const opt=([k,v])=>`<option value="${k}">${v.n}</option>`;sel.innerHTML=`<optgroup label="POCKET OPTION OTC PAIRS">${Object.entries(A).map(opt).join("")}</optgroup>`;}fill($("pairL"));fill($("pairT"));fill($("pairF"));
 function clearChartForSelection(){
  // A finger-drag on the price axis turns autoscale OFF, and Lightweight Charts keeps it off across pairs — the
  // new pair's candles were then drawn off-screen (e.g. axis stuck at 1.09 while GBP/USD trades at 1.26). Reset it.
- try{cs.setData([]);[superUpS,superDnS,zigzagS,rsiS,wrS,aroonUpS,aroonDownS,stochKS,stochDS,tsaLineS,tsaHistS].forEach(series=>series.setData([]));cs.priceScale().applyOptions({autoScale:true});chart.timeScale().fitContent();}catch(e){}
+ try{cs.setData([]);[superUpS,superDnS,zigzagS,rsiS,wrS,aroonUpS,aroonDownS,stochKS,stochDS,tsaLineS,tsaHistS,qtLineS].forEach(series=>series.setData([]));cs.priceScale().applyOptions({autoScale:true});chart.timeScale().fitContent();}catch(e){}
 }
 function resetScan({reloadHistory=true,keepStream=false}={}){FC=null;sig=null;feedOk=false;lastFeedAt=0;historyLoaded=false;if(!keepStream){tickBuf=[];tickSec=new Map();clockSamples=[];clockOffset=0;}smartHoldS=null;if(feedAbortController){try{feedAbortController.abort();}catch(e){}}radarTrail=[];RADAR=null;$("rTrail").setAttribute("points","");$("rAlert").style.display="none";$("dnaT").innerHTML='<tbody><tr><td class="note">No scan yet</td></tr></tbody>';$("dnaSvg").innerHTML="";$("dnaSub").textContent="";$("dnaMom").textContent="Momentum read appears after the first scan.";$("dnaPats").innerHTML='<span class="note">No scan yet</span>';$("plBody").innerHTML='<tr><td colspan="4" class="note">No scan yet</td></tr>';$("slState").textContent="WAITING FOR SCAN";$("slState").className="slstate wt";$("slGrade").textContent="—";$("slGrade").className="slgrade C";$("slSvg").innerHTML="";$("slChecks").innerHTML="";$("slQ").style.width=$("slC").style.width="0%";$("slQv").textContent=$("slCv").textContent="—";$("slRP").innerHTML='<span class="tag">REVERSE PSYCHOLOGY</span>No sketchy candles yet.';lastFormationKey=0;earlyReset();chartTraps=[];candles=[];memRows=[];clearChartForSelection();applyPriceLines();lastAutoStamp=0;lastFormingTime=0;formingMarkerUntil=0;needFit=true;engines("");
  if(reloadHistory&&!keepStream)closeLiveStream();
@@ -2495,9 +2746,9 @@ function resetScan({reloadHistory=true,keepStream=false}={}){FC=null;sig=null;fe
  $("why").innerHTML="<li>Run a scan to see why the engine picks UP, DOWN or WAIT.</li>";$("rec").textContent="Recommendation: —";$("tfLbl").textContent="SELECTED TF SIGNAL";loadTimeline();renderTimeline();renderTrack();setStatus("Loading candles…","busy");
  refreshFeed();if(!keepStream)openLiveStream(pair);updateSyncNote();
  drawStats();}
-function setPair(k){pair=k;$("pairL").value=$("pairT").value=k;resetScan();}
-function setTf(v){tf=+v;baseRes=30;$("tfT").value=String(tf);[...$("tfs").children].forEach(b=>b.classList.toggle("on",b.dataset.v==v));savePrefs();resetScan({keepStream:true});}
-$("pairL").onchange=$("pairT").onchange=e=>setPair(e.target.value);$("tfs").onclick=e=>{const b=e.target.closest("button[data-v]");if(b)setTf(b.dataset.v);};$("tfT").onchange=e=>setTf(e.target.value);$("tz").onchange=e=>{tzMin=+e.target.value;savePrefs();applyChartTz();renderTimeline();if(FC)showForecast();updateSyncNote();};
+function setPair(k){fmSave();pair=k;$("pairL").value=$("pairT").value=$("pairF").value=k;resetScan();}
+function setTf(v){fmSave();tf=+v;baseRes=30;$("tfT").value=String(tf);[...$("tfs").children,...$("fsTf").children].forEach(b=>b.classList.toggle("on",b.dataset.v==v));savePrefs();resetScan({keepStream:true});}
+$("pairL").onchange=$("pairT").onchange=$("pairF").onchange=e=>setPair(e.target.value);$("fsTf").onclick=e=>{const b=e.target.closest("button[data-v]");if(b)setTf(b.dataset.v);};$("tfs").onclick=e=>{const b=e.target.closest("button[data-v]");if(b)setTf(b.dataset.v);};$("tfT").onchange=e=>setTf(e.target.value);$("tz").onchange=e=>{tzMin=+e.target.value;savePrefs();applyChartTz();renderTimeline();if(FC)showForecast();updateSyncNote();};
 $("dur").onchange=e=>{const v=e.target.value;hold=v==="auto"||v==="smart"?v:+v;savePrefs();drawStats();updateSyncNote();};
 $("ctype").onchange=e=>{chartType=e.target.value;savePrefs();renderCandles();updateSyncNote();};
 function applyTsaSettings(){
@@ -2556,10 +2807,10 @@ $("aoX").onclick=()=>{$("alertOv").hidden=true;};
 $("fitBtn").onclick=()=>{try{cs.priceScale().applyOptions({autoScale:true});}catch(e){}needFit=true;renderCandles();};
 document.querySelectorAll("[data-indicator]").forEach(el=>el.addEventListener("change",e=>{
  IND[e.currentTarget.dataset.indicator]=e.currentTarget.checked;
- applyIndicatorVisibility();
+ applyIndicatorVisibility();renderCandles();
 }));
-$("indAllOn").onclick=()=>{IND={...IND_DEFAULT};applyIndicatorVisibility();};
-$("indAllOff").onclick=()=>{IND=Object.fromEntries(Object.keys(IND_DEFAULT).map(k=>[k,false]));applyIndicatorVisibility();};
+$("indAllOn").onclick=()=>{IND={...IND_DEFAULT};applyIndicatorVisibility();renderCandles();};
+$("indAllOff").onclick=()=>{IND=Object.fromEntries(Object.keys(IND_DEFAULT).map(k=>[k,false]));applyIndicatorVisibility();renderCandles();};
 
 $("guardBtn").onclick=()=>{INTEL.guard=!INTEL.guard;try{localStorage.setItem("apex_intel",JSON.stringify({guard:INTEL.guard}));}catch(e){}renderIntel();try{runInstant();}catch(e){}};
 $("jrCsv").onclick=exportJournal;
@@ -2568,7 +2819,7 @@ let confirmClear=false;$("deep").onclick=runDeepScan;
 $("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;[...$("nav").children].forEach(x=>x.classList.toggle("on",x===b));const t=$(b.dataset.go);if(t)t.scrollIntoView({behavior:"smooth",block:"start"});};
 window.addEventListener("online",()=>{refreshFeed();});
 window.addEventListener("offline",()=>{setFeedState(false,"NETWORK OFFLINE");setStatus("Network offline · OTC history refresh will resume when internet returns","bad");updateDataAudit();});
-window.addEventListener("pagehide",()=>{const k=storeKey();if(memBase[k])saveMem(k,memBase[k].slice(0,-1));});
+window.addEventListener("pagehide",()=>{const k=storeKey();if(memBase[k])saveMem(k,memBase[k].slice(0,-1));fmSave();});
 // History fallback only when the single live tick stream is not delivering fresh ticks.
 // Avoid polling the candle endpoint while the live stream is healthy.
 setInterval(()=>{
@@ -2578,7 +2829,314 @@ setInterval(()=>{
 },15000);
 // Refresh OTC candle history when the page becomes visible again.
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshFeed();});
-buildTfUi();applyIndicatorVisibility();setFeedState(false,"OTC FEED: CONNECTING");renderPatternGuide();resetScan();renderAI();updateDataAudit();setInterval(tick,1000);tick();
+// ---------- AI chart vision: prompt + Anthropic call (same text as the edge function) ----------
+const VIS_SCHEMA=`{"bias":"BUY | SELL | WAIT","confidence":0,"instrument":"as shown","timeframe":"as shown","last_price":"as shown","summary":"2-3 plain sentences","trend":{"direction":"up | down | sideways","strength":"weak | moderate | strong","structure":"e.g. lower highs and lower lows since 14:30"},"candles":[{"name":"pattern or candle type","where":"e.g. last 3 candles","meaning":"what it says about buyers/sellers"}],"levels":{"support":["price or description"],"resistance":["price or description"]},"indicators":[{"name":"indicator seen","reading":"what it shows now"}],"qtrend":{"state":"BUY | SELL | not visible","last_signal":"e.g. STRONG BUY 3 candles ago","notes":""},"fakeout":{"risk":"low | moderate | high","why":""},"plan":{"entry":"condition that must happen before entering","invalidation":"what cancels the idea","expiry":"suggested expiry in candles"},"agrees_with_bot":"yes | no | partly | n/a","web_context":[{"point":"one useful fact from the web","url":"source url"}],"warnings":["anything that limits this read"]}`;
+const VIS_SYSTEM=`You are ApexScan Vision, a senior technical analyst. You receive a screenshot or phone photo of a price chart from a trader who takes short-expiry CALL/PUT trades, and sometimes live data from the trader's own signal bot.
+Read only what is actually visible: instrument, timeframe, latest price, the candle sequence at the right edge, trend structure (higher highs/lows or lower highs/lows), support and resistance, and any indicator overlays (for example a Q-Trend trend line with BUY / SELL / STRONG labels, ZigZag lines, a Trend Speed histogram, moving averages). Name the candle patterns near the right edge and say whether the latest break looks like a fakeout.
+If you have a web search tool, run a few targeted searches only where they change the read: scheduled news or the current trading session for the real instrument, or how an unfamiliar visible indicator works. Broker "OTC" pairs (for example Pocket Option OTC) are synthetic feeds that the broker generates, so real-market news does not drive them; say so when the chart is an OTC pair and keep web context to general points.
+Never invent prices or levels you cannot read. If the photo is blurry, cropped or not a chart, say so in "warnings" and lower the confidence. No chart read guarantees the next candle: confidence is the strength of the visible evidence, not a win probability, and should rarely exceed 75.
+Reply with ONLY one JSON object, with no markdown fences and no text before or after it, in exactly this shape:
+${VIS_SCHEMA}`;
+function visUserText(ctx,question,web){
+ return ["Analyze this chart image.",
+  question?`Trader's question: ${String(question).slice(0,500)}`:"",
+  ctx?`Live data from the trader's bot (it may be for a different chart than the image, so compare them and set agrees_with_bot): ${JSON.stringify(ctx).slice(0,20000)}`:`No bot data supplied; set agrees_with_bot to "n/a".`,
+  `Web search is ${web?"available":"not available"}.`].filter(Boolean).join("\n");
+}
+function visCollect(resps){
+ const src=new Map();let searches=0;
+ resps.forEach(r=>(r.content||[]).forEach(b=>{
+  if(b.type==="server_tool_use")searches++;
+  if(b.type==="web_search_tool_result"&&Array.isArray(b.content))b.content.forEach(x=>{if(x&&x.url&&!src.has(x.url))src.set(x.url,{url:x.url,title:x.title||x.url});});
+  if(b.type==="text"&&Array.isArray(b.citations))b.citations.forEach(c=>{if(c&&c.url&&!src.has(c.url))src.set(c.url,{url:c.url,title:c.title||c.url});});
+ }));
+ const last=resps[resps.length-1]||{},text=(last.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("").trim();
+ let analysis=null;const i=text.indexOf("{"),j=text.lastIndexOf("}");
+ if(i>=0&&j>i){try{analysis=JSON.parse(text.slice(i,j+1));}catch(e){}}
+ return{analysis,text,sources:[...src.values()].slice(0,12),searches,model:last.model||""};
+}
+async function anthropicVision({key,model,web,image,mime,ctx,question,browser}){
+ const tools=web?[{type:"web_search_20250305",name:"web_search",max_uses:4}]:null;
+ let useTools=tools,webFailed=false,messages=[{role:"user",content:[{type:"image",source:{type:"base64",media_type:mime,data:image}},{type:"text",text:visUserText(ctx,question,web)}]}];
+ const resps=[],headers={"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01"};
+ if(browser)headers["anthropic-dangerous-direct-browser-access"]="true";
+ for(let turn=0;turn<5;turn++){
+  const body={model,max_tokens:3000,system:VIS_SYSTEM,messages};if(useTools)body.tools=useTools;
+  const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers,body:JSON.stringify(body)});
+  const j=await res.json().catch(()=>({}));
+  if(!res.ok){
+   const msg=(j&&j.error&&j.error.message)||`Anthropic API HTTP ${res.status}`;
+   if(useTools&&res.status===400&&/tool|web_search/i.test(msg)){useTools=null;webFailed=true;messages=messages.slice(0,1);resps.length=0;continue;}
+   throw new Error(msg);
+  }
+  resps.push(j);
+  if(j.stop_reason==="pause_turn"){messages=[...messages,{role:"assistant",content:j.content}];continue;}
+  break;
+ }
+ return{...visCollect(resps),webFailed,web:!!useTools};
+}
+
+// ===================== v6 · Q-Trend runtime, formation memory, full screen, side intelligence, AI vision =====================
+// ---------- Q-Trend on the chart ----------
+function renderQTrend(){
+ if(!memRows.length){QTR=null;return;}
+ QTR=calcQTrend(memRows,QT);QTR.rows=memRows;QTR.byTime=new Map(memRows.map((c,i)=>[c.time,i]));
+ const pts=candles.map(c=>{const i=QTR.byTime.get(c.time);return i==null||!Number.isFinite(QTR.m[i])?{time:c.time}:{time:c.time,value:QTR.m[i],color:QTR.ls[i]==="B"?QT_BUY:QT_SELL};});
+ try{qtLineS.setData(pts);}catch(e){}
+ const closedEnd=memRows.at(-1).time+tf>nowS()?memRows.length-2:memRows.length-1;
+ try{fmLearn(memRows,QTR,closedEnd);}catch(e){console.error(e);}
+}
+// TradingView-style BUY / SELL / STRONG labels (or arrows) drawn on the overlay canvas.
+function drawQT(X,Y,plotW){
+ if(!IND.qtrend||!QTR||QT.show==="None"||!candles.length)return;
+ const first=candles[0].time,lc=candles.at(-1),formingT=lc.time+tf>nowS()?lc.time:null;
+ ox.font="800 11px Inter,system-ui,sans-serif";
+ for(let n=QTR.signals.length-1;n>=0;n--){
+  const s=QTR.signals[n];if(s.time<first)break;
+  if(QT.show==="Buy/Sell"&&s.strong)continue;if(QT.show==="Strong"&&!s.strong)continue;
+  const x=X(s.time);if(x==null||x<-40||x>plotW+40)continue;const c=QTR.rows[s.i];if(!c)continue;
+  const y=Y(s.dir>0?c.low:c.high);if(y==null)continue;
+  const live=s.time===formingT;ox.globalAlpha=live?.45:1;ox.fillStyle=s.dir>0?QT_BUY:QT_SELL;
+  if(QT.shape==="Arrows"){const z=5,yy=s.dir>0?y+5:y-5;ox.beginPath();if(s.dir>0){ox.moveTo(x,yy);ox.lineTo(x-z,yy+z*1.7);ox.lineTo(x+z,yy+z*1.7);}else{ox.moveTo(x,yy);ox.lineTo(x-z,yy-z*1.7);ox.lineTo(x+z,yy-z*1.7);}ox.closePath();ox.fill();}
+  else{
+   const txt=(s.strong?"STRONG":s.dir>0?"BUY":"SELL")+(live?" ?":""),w=ox.measureText(txt).width+14,h=19,tip=6,gap=3,bx=x-w/2,by=s.dir>0?y+gap+tip:y-gap-tip-h;
+   ox.beginPath();ox.roundRect(bx,by,w,h,3);ox.fill();
+   ox.beginPath();if(s.dir>0){ox.moveTo(x,y+gap);ox.lineTo(x-tip,by+.5);ox.lineTo(x+tip,by+.5);}else{ox.moveTo(x,y-gap);ox.lineTo(x-tip,by+h-.5);ox.lineTo(x+tip,by+h-.5);}ox.closePath();ox.fill();
+   ox.fillStyle="#fff";ox.textAlign="center";ox.textBaseline="middle";ox.fillText(txt,x,by+h/2+.5);ox.textAlign="left";
+   placed.push({x0:bx,y:by,w,h});
+  }
+  ox.globalAlpha=1;
+ }
+}
+function qtKst(f){
+ const q=f.qt;if(!q)return"—";
+ if(f.trigger&&f.trigger.src==="qtrend")return`<span class="${f.dir>0?"up2":"dn2"}">Q-TREND ${f.trigger.strong?"STRONG ":""}${f.dir>0?"BUY":"SELL"} ✓</span> · ${fx(f.trigger.price)}`;
+ if(f.qtSig&&f.qtScore&&f.qtScore.blocked)return`<span class="wt">Q-TREND ${f.qtSig.dir>0?"BUY":"SELL"} · BLOCKED BY MEMORY</span>`;
+ return`<span class="${q.trend>0?"up2":"dn2"}">Q-TREND ${q.trend>0?"BUY":"SELL"} TREND</span> · ${q.age} candles · flips at ${fx(q.trend>0?q.nextDn:q.nextUp)}`;
+}
+function qtUiFill(){
+ const s=(id,v)=>{const e=$(id);if(e)e.value=String(v);};
+ s("qtSrc",QT.src);s("qtP",QT.p);s("qtAtr",QT.atr);s("qtMult",QT.mult);s("qtMode",QT.mode);s("qtSmooth",QT.smooth);s("qtEma",QT.ema);
+ s("qtBars",QT.bars?"Yes":"No");s("qtLine",QT.line?"Yes":"No");s("qtShow",QT.show);s("qtShape",QT.shape);s("sigSrc",SIGSRC);s("qtFilt",QT_FILTER?"On":"Off");
+ $("qtSumm").textContent=qtSummaryText();
+ const en=$("en_qtrend");if(en&&!en.querySelector("small"))en.textContent=`Q-Trend · ${QT.src} ${QT.p} · ATR ${QT.atr} × ${QT.mult} · ${QT.mode}`;
+}
+function qtUiRead(){
+ const num=(id,min,max,fb,int)=>{let v=Number($(id).value);if(!Number.isFinite(v))v=fb;v=Math.min(max,Math.max(min,v));return int?Math.round(v):v;};
+ fmSave();
+ QT={src:$("qtSrc").value,p:num("qtP",1,5000,2,true),atr:num("qtAtr",1,5000,34,true),mult:num("qtMult",0,100,1),mode:$("qtMode").value,smooth:$("qtSmooth").value,ema:num("qtEma",1,5000,10,true),
+  bars:$("qtBars").value==="Yes",line:$("qtLine").value==="Yes",show:$("qtShow").value,shape:$("qtShape").value};
+ SIGSRC=$("sigSrc").value;QT_FILTER=$("qtFilt").value==="On";
+ try{localStorage.setItem("apex_qt",JSON.stringify(QT));localStorage.setItem("apex_sigsrc",SIGSRC);localStorage.setItem("apex_qtfilt",QT_FILTER?"1":"0");}catch(e){}
+ FMEM=null;qtUiFill();applyIndicatorVisibility();renderCandles();try{renderFM();}catch(e){}
+ if(feedOk&&!scanBusy)doScan("MANUAL");
+}
+function qtUiInit(){
+ qtUiFill();
+ ["qtSrc","qtP","qtAtr","qtMult","qtMode","qtSmooth","qtEma","qtBars","qtLine","qtShow","qtShape","sigSrc","qtFilt"].forEach(id=>$(id).addEventListener("change",qtUiRead));
+ $("qtDefaults").onclick=()=>{QT={...QT_DEFAULT};SIGSRC="qtrend";QT_FILTER=true;qtUiFill();qtUiRead();};
+ $("fsBtn").onclick=$("fsTool").onclick=()=>setFs(!FS);$("fsExit").onclick=()=>setFs(false);
+ $("fsQt").onclick=()=>{IND.qtrend=!IND.qtrend;applyIndicatorVisibility();renderCandles();};
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&FS)setFs(false);});
+ document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&FS&&FS_NATIVE)setFs(false);});
+ chart.subscribeCrosshairMove(p=>{const d=p&&p.seriesData?p.seriesData.get(cs):null;OHLC_HOVER=!!(d&&Number.isFinite(d.open));if(OHLC_HOVER)setOhlc(d);});
+ $("fmReset").onclick=e=>{const b=e.currentTarget;if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="Tap again to rebuild";setTimeout(()=>{b.dataset.arm="";b.textContent="Rebuild memory";},4000);return;}
+  b.dataset.arm="";b.textContent="Rebuild memory";try{localStorage.removeItem(fmStoreKey());}catch(_){}FMEM=null;renderCandles();renderFM();};
+}
+function setOhlc(c){const e=$("ohlc");if(!e||!c)return;e.innerHTML=`<span class="ox">O <b>${fx(c.open)}</b> H <b>${fx(c.high)}</b> L <b>${fx(c.low)}</b> </span>C <b class="${c.close>=c.open?"up2":"dn2"}">${fx(c.close)}</b>`;}
+
+// ---------- Full screen / regular box ----------
+let FS=false,FS_NATIVE=false;
+function setFs(on){
+ FS=!!on;$("chartBox").classList.toggle("fs",FS);document.documentElement.classList.toggle("fs-lock",FS);
+ $("fsBtn").textContent=FS?"✕":"⛶";$("fsBtn").setAttribute("aria-label",FS?"Exit full screen":"Full screen chart");$("fsTool").textContent=FS?"✕ Exit full screen":"⛶ Full screen";
+ try{const d=document.documentElement;
+  if(FS&&d.requestFullscreen&&!document.fullscreenElement){d.requestFullscreen({navigationUI:"hide"}).then(()=>{FS_NATIVE=true;}).catch(()=>{FS_NATIVE=false;});}
+  else if(!FS&&document.fullscreenElement){FS_NATIVE=false;document.exitFullscreen().catch(()=>{});}}catch(e){}
+ setTimeout(()=>{try{chart.timeScale().scrollToRealTime();}catch(e){}},120);
+ try{updateSide();}catch(e){}
+}
+
+// ---------- Candle formation memory (persistent, per pair · timeframe · Q-Trend settings) ----------
+const fmStoreKey=()=>`apex_fmem_${pair}_${tf}_${qtSig()}`;
+function fmLoad(){
+ const key=fmStoreKey();if(FMEM&&FMEM.key===key)return FMEM;
+ let d=null;try{d=JSON.parse(localStorage.getItem(key)||"null");}catch(e){}
+ if(!d||d.v!==1)d={};
+ FMEM={key,last:d.last||0,n:d.n||0,f:d.f||{},q:d.q||{},since:d.since||0,dirty:false,savedAt:Date.now()};return FMEM;
+}
+function fmSave(){if(!FMEM||!FMEM.dirty)return;try{localStorage.setItem(FMEM.key,JSON.stringify({v:1,last:FMEM.last,n:FMEM.n,f:FMEM.f,q:FMEM.q,since:FMEM.since}));FMEM.dirty=false;FMEM.savedAt=Date.now();}catch(e){}}
+// Learns candle i only once candle i+3 has closed, so every outcome (next candle + 3-candle fakeout check) is known.
+function fmLearn(rows,qt,closedEnd){
+ const M=fmLoad();let added=0;
+ for(let i=8;i+3<=closedEnd;i++){
+  const c=rows[i];if(c.time<=M.last)continue;const nx=rows[i+1];
+  if(nx.time-c.time<=tf*3){
+   const key=fmFormation(rows,i,qt),r=M.f[key]||(M.f[key]={n:0,up:0,dn:0,bo:0,fk:0});r.n++;
+   const mv=nx.close-c.close;if(mv>0)r.up++;else if(mv<0)r.dn++;
+   const ph=Math.max(rows[i-1].high,rows[i-2].high,rows[i-3].high),pl=Math.min(rows[i-1].low,rows[i-2].low,rows[i-3].low);
+   if(c.close>ph){r.bo++;if(nx.close<ph)r.fk++;}else if(c.close<pl){r.bo++;if(nx.close>pl)r.fk++;}
+   const s=qt.sig[i];
+   if(s){const qk=fmSigKey(s,rows,i),q=M.q[qk]||(M.q[qk]={n:0,w:0,l:0,fk:0});q.n++;const m2=(nx.close-c.close)*s.dir;if(m2>0)q.w++;else if(m2<0)q.l++;
+    for(let j=i+1;j<=i+3;j++){const o=qt.sig[j];if(o&&o.dir===-s.dir){q.fk++;break;}}}
+  }
+  if(!M.since)M.since=c.time;M.last=c.time;M.n++;added++;
+ }
+ if(added){M.dirty=true;if(Date.now()-M.savedAt>20000)fmSave();}
+ return added;
+}
+function fmCurrent(){
+ if(!QTR||!memRows.length||QTR.rows!==memRows)return null;
+ const ce=memRows.at(-1).time+tf>nowS()?memRows.length-2:memRows.length-1;if(ce<5)return null;
+ const M=fmLoad(),key=fmFormation(memRows,ce,QTR),r=M.f[key]||null;return{key,r,verdict:fmVerdict(r),M};
+}
+function fmLabel(key){const[a,rest]=key.split(">"),[b,q]=(rest||"").split("|");return`${(FM_NAME[a]||a).split(" (")[0]} → ${(FM_NAME[b]||b).split(" (")[0]} · Q ${q==="B"?"BUY":q==="S"?"SELL":"—"}`;}
+function renderFM(){
+ if(!$("fmCard"))return;const M=fmLoad(),fm=fmCurrent(),pc=(a,b)=>b?Math.round(a/b*100):0;
+ $("fmSub").textContent=M.n?`${M.n.toLocaleString()} candles learned · ${A[pair].n} ${TF[tf]}${M.since?` · since ${new Date(M.since*1000).toLocaleDateString()}`:""}`:"learning from the live feed…";
+ if(fm){const v=fm.verdict,r=fm.r||{n:0,up:0,dn:0,bo:0,fk:0};$("fmForm").textContent=fmLabel(fm.key);$("fmVerdict").textContent=v.v;$("fmVerdict").className="fmv "+v.cls;
+  const w=(id,p)=>{$(id).style.width=p+"%";};w("fmUpB",pc(r.up,r.n));w("fmDnB",pc(r.dn,r.n));w("fmFkB",pc(r.fk,r.bo));
+  $("fmUp").textContent=r.n?`${pc(r.up,r.n)}% of ${r.n}`:"—";$("fmDn").textContent=r.n?`${pc(r.dn,r.n)}%`:"—";$("fmFk").textContent=r.bo?`${pc(r.fk,r.bo)}% of ${r.bo}`:"no breakouts yet";}
+ const be=100/(1+PAYOUT),rows=Object.entries(M.q).sort((a,b)=>b[1].n-a[1].n).slice(0,10);
+ $("fmQ").innerHTML=rows.length?rows.map(([k,q])=>{const[d,st,cc]=k.split("|"),dec=q.w+q.l,win=dec?q.w/dec*100:null;
+  return`<tr><td><b class="${d==="BUY"?"up2":"dn2"}">${d}</b>${st==="STRONG"?' <span class="tag2">STRONG</span>':""}<br><small class="note">on ${escapeHtml((FM_NAME[cc]||cc).toLowerCase())}</small></td><td class="r">${q.n}</td><td class="r ${win==null||q.n<10?"":win>=be?"up2":"dn2"}">${win==null?"—":win.toFixed(0)+"%"}</td><td class="r ${q.fk/q.n>=.4?"wt":""}">${Math.round(q.fk/q.n*100)}%</td></tr>`;}).join("")
+  :`<tr><td colspan="4" class="note">No Q-Trend signals learned yet for these settings.</td></tr>`;
+}
+
+// ---------- Side intelligence: buy power, sell power, confluence ----------
+function computeConfluence(){
+ if(!candles.length||!ind)return null;
+ const n=candles.length,ce=candles.at(-1).time+tf>nowS()?n-2:n-1;if(ce<20)return null;
+ const c=candles[ce],votes=[],v=(name,val)=>votes.push({name,v:val||0});
+ const qi=QTR?QTR.byTime.get(c.time):null;
+ v("Q-Trend",qi==null?0:QTR.ls[qi]==="B"?1:QTR.ls[qi]==="S"?-1:0);
+ v("Price vs Q-line",qi==null||!Number.isFinite(QTR.m[qi])?0:Math.sign(c.close-QTR.m[qi]));
+ v("Trend Speed line",TSA_LAST&&TSA_LAST.trendState[ce]!=null?(TSA_LAST.trendState[ce]>0?1:-1):0);
+ {const sp=TSA_LAST?(Number.isFinite(TSA_LAST.hma[ce])?TSA_LAST.hma[ce]:TSA_LAST.speed[ce]):null;v("Trend speed",Number.isFinite(sp)&&sp!==0?Math.sign(sp):0);}
+ {const Z=ZZ_LAST;let leg=0;if(Z){if(Z.pending&&(!Z.last||Z.pending.i>Z.last.i))leg=-Z.pending.dir;else if(Z.last)leg=Z.last.type==="LOW"?1:-1;}v("ZigZag leg",leg);}
+ {const r=ind.rsi[ce];v("RSI 9",!Number.isFinite(r)?0:r>=55?1:r<=45?-1:0);}
+ {const k=ind.stoch.k[ce],d=ind.stoch.d[ce];v("Stochastic",!Number.isFinite(k)||!Number.isFinite(d)?0:k>d&&k<85?1:k<d&&k>15?-1:0);}
+ {const e=ce>=50?ema(candles.slice(0,ce+1).map(x=>x.close),50).at(-1):NaN;v("EMA 50",Number.isFinite(e)?Math.sign(c.close-e):0);}
+ v("Tick/candle pressure",RADAR&&RADAR.ready?(RADAR.buy>=.56?1:RADAR.buy<=.44?-1:0):0);
+ {const fm=fmCurrent();v("Candle memory",fm&&fm.verdict.v==="GOOD BUY"?1:fm&&fm.verdict.v==="GOOD SELL"?-1:0);}
+ {const ps=[...detectPatterns(candles,ce),...detectPatterns(candles,ce-1)].reduce((a,p)=>a+p.dir*p.str,0);v("Candle patterns",Math.abs(ps)>=.5?Math.sign(ps):0);}
+ const score=votes.reduce((a,x)=>a+x.v,0),voting=votes.filter(x=>x.v).length,rb=RADAR&&RADAR.ready?RADAR.buy:null,conf=score/votes.length;
+ const buy=clamp(rb==null?.5+conf/2:.55*rb+.45*(.5+conf/2),0,1);
+ return{votes,score,voting,total:votes.length,buy,radar:rb};
+}
+function updateSide(){
+ const now=Math.floor(nowS()),cd=fmtLeft(tf-now%tf),set=(id,v,c)=>{const e=$(id);if(!e)return;e.textContent=v;if(c!==undefined)e.className=c;};
+ set("spCd",cd);set("fsCd",cd);set("spPay",Math.round(PAYOUT*100)+"%");set("spBe",(100/(1+PAYOUT)).toFixed(1)+"%");
+ const C=computeConfluence();
+ if(C){const bp=Math.round(C.buy*100);set("spBuy",bp+"%");set("spSell",(100-bp)+"%");$("spBuyBar").style.width=bp+"%";$("spSellBar").style.width=(100-bp)+"%";
+  set("spPwNote",C.radar!=null?`${RADAR.src==="ticks"?"live tick":"candle"} pressure ${Math.round(C.radar*100)}% buy, blended with ${C.total} indicator votes`:`from ${C.total} indicator votes (pressure needs live data)`);
+  set("spConf",(C.score>0?"+":C.score<0?"−":"")+Math.abs(C.score),C.score>0?"up2":C.score<0?"dn2":"wt");set("spVoting",`${C.voting} of ${C.total} voting`);
+  $("spKnob").style.left=clamp(50+C.score/C.total*50,2,98)+"%";
+  $("spVotes").innerHTML=C.votes.map(x=>`<span class="${x.v>0?"u":x.v<0?"d":""}">${x.v>0?"▲":x.v<0?"▼":"•"} ${escapeHtml(x.name)}</span>`).join("");}
+ if(QTR&&memRows.length&&QTR.rows===memRows){const ce=memRows.at(-1).time+tf>nowS()?memRows.length-2:memRows.length-1;
+  if(ce>=1){const q=qtSummary(QTR,ce);set("spQt",q.trend>0?"▲ BUY TREND":q.trend<0?"▼ SELL TREND":"—",q.trend>0?"up2":q.trend<0?"dn2":"wt");set("spQtAge",`${q.age} candle${q.age===1?"":"s"}`);
+   set("spQtNote",Number.isFinite(q.line)?`line ${fx(q.line)} · ${q.trend>0?`SELL if a candle closes below ${fx(q.nextDn)}`:`BUY if a candle closes above ${fx(q.nextUp)}`}${q.lastSig?` · last ${q.lastSig.strong?"STRONG ":""}${q.lastSig.dir>0?"BUY":"SELL"} ${q.lastSig.ago} ago`:""}`:"needs 35+ candles for ATR 34");}}
+ const fm=fmCurrent();if(fm){set("spFm",fm.verdict.v,fm.verdict.cls);set("spFmN",fm.r?`${fm.r.n} seen`:"new");
+  set("spFmNote",fmLabel(fm.key)+(fm.r&&fm.r.n?` · next ↑${Math.round(fm.r.up/fm.r.n*100)}% ↓${Math.round(fm.r.dn/fm.r.n*100)}%${fm.r.bo>=4?` · fakeouts ${Math.round(fm.r.fk/fm.r.bo*100)}%`:""}`:""));}
+ const p=JOURNAL.find(j=>j.res==="Pending"&&j.pair===pair);let txt="WAIT",cls="",note="No active signal.";
+ if(p){txt=`${p.dir>0?"▲ CALL":"▼ PUT"} · ${Math.max(0,Math.round(p.exp-nowS()))}s`;cls=p.dir>0?"buy":"sell";note=`${p.mode==="qtrend"?"Q-Trend":p.src==="instant"?"⚡ instant":"ZigZag"} · entry ${fx(p.entry)} · expires ${tzClock(p.exp)}`;}
+ else if(FC&&FC.pair===pair&&FC.tf===tf){txt=FC.dir>0?"▲ CALL":FC.dir<0?"▼ PUT":"WAIT";cls=FC.dir>0?"buy":FC.dir<0?"sell":"";note=FC.dir?`last scan · grade ${FC.grade} · ${FC.conf}/100`:(FC.waitWhy[0]?FC.waitWhy[0].slice(0,160):"waiting for the next closed candle");}
+ set("spSig",txt,cls==="buy"?"up2":cls==="sell"?"dn2":"wt");set("spSigNote",note);set("spSigT",p?"ACTIVE":"LAST SCAN");
+ const box=$("spSigBox");if(box)box.className="sp-box sp-sig sp-full "+cls;set("fsSig",txt,"fssig "+(cls==="buy"?"up2":cls==="sell"?"dn2":"wt"));
+ if(!OHLC_HOVER&&candles.length)setOhlc(candles.at(-1));
+}
+
+// ---------- AI chart vision (UI) ----------
+const VIS={img:null,mime:"image/jpeg",bot:true,web:true,busy:false,mode:"server",model:"claude-sonnet-5-5",key:""};
+try{const p=JSON.parse(localStorage.getItem("apex_vis")||"{}");if(p.mode==="direct"||p.mode==="server")VIS.mode=p.mode;if(p.model)VIS.model=p.model;if(p.key)VIS.key=p.key;if(p.web===false)VIS.web=false;if(p.bot===false)VIS.bot=false;}catch(e){}
+function visSavePrefs(){try{localStorage.setItem("apex_vis",JSON.stringify({mode:VIS.mode,model:VIS.model,key:VIS.mode==="direct"?VIS.key:"",web:VIS.web,bot:VIS.bot}));}catch(e){}}
+function visSetImage(dataUrl){VIS.img=dataUrl.split(",")[1];VIS.mime="image/jpeg";const im=$("visPrev");im.src=dataUrl;im.hidden=false;$("visDropTxt").hidden=true;$("visGo").disabled=false;}
+function visDownscale(src,w,h){const s=Math.min(1,1568/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));const g=c.getContext("2d");g.fillStyle="#050a17";g.fillRect(0,0,c.width,c.height);g.drawImage(src,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.86);}
+function visLoadFile(file){
+ if(!file||!/^image\//.test(file.type||"image/")){visMsg("That file is not an image.","dn2");return;}
+ const url=URL.createObjectURL(file),img=new Image();
+ img.onload=()=>{try{visSetImage(visDownscale(img,img.naturalWidth,img.naturalHeight));$("visOut").innerHTML="";}catch(e){visMsg("Could not read that image: "+e.message,"dn2");}URL.revokeObjectURL(url);};
+ img.onerror=()=>{URL.revokeObjectURL(url);visMsg("This browser could not open that image format. Try a screenshot (PNG/JPG).","dn2");};img.src=url;
+}
+function visSnapshot(){
+ try{const sc=chart.takeScreenshot(),c=document.createElement("canvas");c.width=sc.width;c.height=sc.height;const g=c.getContext("2d");g.drawImage(sc,0,0);
+  try{g.drawImage(ov,0,0,ov.width,ov.height,0,0,sc.width,sc.width*ov.height/ov.width);}catch(e){}
+  visSetImage(visDownscale(c,c.width,c.height));$("visOut").innerHTML="";}
+ catch(e){visMsg("Could not capture the chart: "+e.message,"dn2");}
+}
+function visMsg(t,cls=""){$("visOut").innerHTML=`<div class="vres"><b class="${cls}">${escapeHtml(t)}</b></div>`;}
+function visContext(){
+ if(!VIS.bot||!memRows.length)return null;
+ const ce=memRows.at(-1).time+tf>nowS()?memRows.length-2:memRows.length-1,C=computeConfluence(),q=QTR&&QTR.rows===memRows&&ce>=1?qtSummary(QTR,ce):null,fm=fmCurrent();
+ return{pair:A[pair].n,timeframe:TF[tf],market:"Pocket Option OTC (broker synthetic feed)",lastPrice:memRows.at(-1).close,
+  qtrend:q?{settings:qtSummaryText(),trend:q.trend>0?"BUY":"SELL",ageCandles:q.age,line:q.line,buyIfCloseAbove:q.nextUp,sellIfCloseBelow:q.nextDn,lastSignal:q.lastSig?{dir:q.lastSig.dir>0?"BUY":"SELL",strong:q.lastSig.strong,candlesAgo:q.lastSig.ago}:null}:null,
+  confluence:C?{score:C.score,voting:C.voting,of:C.total,buyPowerPct:Math.round(C.buy*100),votes:C.votes.filter(x=>x.v).map(x=>`${x.name} ${x.v>0?"up":"down"}`)}:null,
+  candleMemory:fm?{formation:fmLabel(fm.key),verdict:fm.verdict.v,seen:fm.r?fm.r.n:0}:null,
+  botSignal:FC&&FC.pair===pair&&FC.tf===tf?{direction:FC.dir>0?"CALL":FC.dir<0?"PUT":"WAIT",grade:FC.grade,score:FC.conf,why:(FC.waitWhy||[]).slice(0,2)}:null,
+  last30Candles:memRows.slice(Math.max(0,ce-29),ce+1).map(c=>[c.time,c.open,c.high,c.low,c.close])};
+}
+async function visServer(payload){
+ const res=await fetch(ENDPOINTS.vision,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+ const raw=await res.text();let j=null;
+ try{j=JSON.parse(raw.trim().split("\n").filter(s=>s.trim()).at(-1)||"{}");}catch(e){throw new Error(res.status===404?"The vision endpoint is not deployed yet. Add netlify/edge-functions/chart-vision.js, or switch Connection settings to Direct mode.":`Vision endpoint returned non-JSON (HTTP ${res.status}).`);}
+ if(!res.ok||j.error)throw new Error(j.error||`Vision endpoint HTTP ${res.status}`);return j;
+}
+async function visRun(){
+ if(VIS.busy||!VIS.img)return;VIS.busy=true;$("visGo").disabled=true;
+ $("visOut").innerHTML=`<div class="vbusy">Reading the chart${VIS.web?" and searching the web":""}… this can take 20–60 s</div>`;
+ const ctx=visContext(),question=$("visQ").value.trim(),t0=Date.now();
+ try{
+  let out;
+  if(VIS.mode==="direct"){if(!VIS.key)throw new Error("Add your Anthropic API key under Connection settings, or switch to server mode.");out=await anthropicVision({key:VIS.key,model:VIS.model,web:VIS.web,image:VIS.img,mime:VIS.mime,ctx,question,browser:true});}
+  else out=await visServer({image:VIS.img,mediaType:VIS.mime,context:ctx,question,web:VIS.web});
+  out.secs=Math.round((Date.now()-t0)/1000);out.at=Date.now();
+  try{localStorage.setItem("apex_vis_last",JSON.stringify({...out,thumb:null}));}catch(e){}
+  visRender(out);
+ }catch(e){visMsg(e.message||String(e),"dn2");}
+ finally{VIS.busy=false;$("visGo").disabled=!VIS.img;}
+}
+function visRender(o){
+ const a=o.analysis,E=s=>escapeHtml(s==null?"":String(s)),li=arr=>(Array.isArray(arr)?arr:[]).filter(Boolean).map(x=>`<li>${E(typeof x==="string"?x:Object.values(x).filter(Boolean).join(" · "))}</li>`).join("");
+ const safeUrl=u=>/^https?:\/\//i.test(String(u||""))?String(u):null;
+ const srcs=(o.sources||[]).filter(s=>safeUrl(s.url));
+ const srcHtml=srcs.length?`<div class="vsrc"><b>Web sources</b><ol>${srcs.slice(0,8).map(s=>`<li><a href="${E(s.url)}" target="_blank" rel="noopener noreferrer">${E(s.title||s.url)}</a></li>`).join("")}</ol></div>`:"";
+ const foot=`<div class="note">${E(o.model||"Claude")} · ${o.searches||0} web search${o.searches===1?"":"es"}${o.webFailed?" (web search unavailable for this model, image-only read)":""}${o.secs?` · ${o.secs}s`:""}${o.at?` · ${new Date(o.at).toLocaleTimeString()}`:""}. A chart read is evidence, not a guarantee of the next candle.</div>`;
+ if(!a){$("visOut").innerHTML=`<div class="vres wait"><div class="vsum" style="white-space:pre-wrap">${E(o.text||"No answer returned.")}</div>${srcHtml}${foot}</div>`;return;}
+ const b=String(a.bias||"WAIT").toUpperCase(),cls=b.includes("BUY")?"buy":b.includes("SELL")?"sell":"wait",cf=Math.max(0,Math.min(100,Math.round(+a.confidence||0)));
+ const tr=a.trend||{},lv=a.levels||{},qt=a.qtrend||{},fk=a.fakeout||{},pl=a.plan||{};
+ const web=(Array.isArray(a.web_context)?a.web_context:[]).filter(x=>x&&x.point).map(x=>`<li>${E(x.point)}${safeUrl(x.url)?` <a href="${E(x.url)}" target="_blank" rel="noopener noreferrer">↗</a>`:""}</li>`).join("");
+ $("visOut").innerHTML=`<div class="vres ${cls}">
+  <div class="vhead"><div><div class="vbias">${cls==="buy"?"▲ BUY / CALL":cls==="sell"?"▼ SELL / PUT":"⏸ WAIT"}</div><small class="note">${E(a.instrument||"")} ${E(a.timeframe||"")} ${a.last_price?`· ${E(a.last_price)}`:""}</small></div>
+   <div style="min-width:150px"><div class="rm" style="grid-template-columns:70px 1fr auto"><span>Evidence</span><div class="rbar c"><i style="width:${cf}%"></i></div><b>${cf}%</b></div>${a.agrees_with_bot&&a.agrees_with_bot!=="n/a"?`<small class="note">Agrees with bot: <b>${E(a.agrees_with_bot)}</b></small>`:""}</div></div>
+  <p class="vsum">${E(a.summary)}</p>
+  <div class="vgrid">
+   <div><h4>TREND</h4><b class="${/up/i.test(tr.direction)?"up2":/down/i.test(tr.direction)?"dn2":"wt"}">${E(tr.direction||"—")}</b> · ${E(tr.strength||"")}<br>${E(tr.structure||"")}</div>
+   <div><h4>Q-TREND READ</h4><b>${E(qt.state||"not visible")}</b>${qt.last_signal?` · ${E(qt.last_signal)}`:""}<br>${E(qt.notes||"")}</div>
+   <div><h4>CANDLES &amp; PATTERNS</h4><ul>${li(a.candles)||"<li>none named</li>"}</ul></div>
+   <div><h4>LEVELS</h4><b class="dn2">Resistance</b><ul>${li(lv.resistance)||"<li>—</li>"}</ul><b class="up2">Support</b><ul>${li(lv.support)||"<li>—</li>"}</ul></div>
+   <div><h4>FAKEOUT RISK</h4><b class="${/high/i.test(fk.risk)?"dn2":/low/i.test(fk.risk)?"up2":"wt"}">${E(fk.risk||"—")}</b><br>${E(fk.why||"")}</div>
+   <div><h4>PLAN</h4><ul>${pl.entry?`<li><b>Entry:</b> ${E(pl.entry)}</li>`:""}${pl.invalidation?`<li><b>Invalidation:</b> ${E(pl.invalidation)}</li>`:""}${pl.expiry?`<li><b>Expiry:</b> ${E(pl.expiry)}</li>`:""}</ul></div>
+   ${(a.indicators||[]).length?`<div><h4>INDICATORS SEEN</h4><ul>${li(a.indicators)}</ul></div>`:""}
+   ${web?`<div><h4>WEB CONTEXT</h4><ul>${web}</ul></div>`:""}
+   ${(a.warnings||[]).length?`<div><h4>WARNINGS</h4><ul>${li(a.warnings)}</ul></div>`:""}
+  </div>${srcHtml}${foot}</div>`;
+}
+function visInit(){
+ const tg=(id,key)=>{const b=$(id);b.classList.toggle("on",VIS[key]);b.setAttribute("aria-pressed",VIS[key]);b.onclick=()=>{VIS[key]=!VIS[key];b.classList.toggle("on",VIS[key]);b.setAttribute("aria-pressed",VIS[key]);visSavePrefs();};};
+ tg("visBot","bot");tg("visWeb","web");
+ $("visMode").value=VIS.mode;$("visModel").value=VIS.model;$("visKey").value=VIS.key;$("visKeyL").hidden=VIS.mode!=="direct";
+ $("visMode").onchange=e=>{VIS.mode=e.target.value;$("visKeyL").hidden=VIS.mode!=="direct";visSavePrefs();};
+ $("visModel").onchange=e=>{VIS.model=e.target.value.trim()||"claude-sonnet-5-5";visSavePrefs();};
+ $("visKey").onchange=e=>{VIS.key=e.target.value.trim();visSavePrefs();};
+ $("visFile").onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)visLoadFile(f);e.target.value="";};
+ const d=$("visDrop");["dragenter","dragover"].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.add("over");}));["dragleave","drop"].forEach(t=>d.addEventListener(t,()=>d.classList.remove("over")));
+ d.addEventListener("drop",e=>{e.preventDefault();const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)visLoadFile(f);});
+ document.addEventListener("paste",e=>{const it=[...(e.clipboardData?.items||[])].find(x=>x.type.startsWith("image/"));if(it){visLoadFile(it.getAsFile());}});
+ $("visSnap").onclick=visSnapshot;$("visGo").onclick=visRun;
+ try{const last=JSON.parse(localStorage.getItem("apex_vis_last")||"null");if(last&&(last.analysis||last.text))visRender(last);}catch(e){}
+}
+
+buildTfUi();applyIndicatorVisibility();qtUiInit();visInit();setFeedState(false,"OTC FEED: CONNECTING");renderPatternGuide();resetScan();renderAI();updateDataAudit();setInterval(tick,1000);tick();
 </script>
 </body>
 </html>
