@@ -2005,10 +2005,25 @@ function buildTfRows(base){
  if(!nat||!nat.length){tfOffset=0;return aggregateCandles(base,tf,baseRes,0);}
  const o=((nat.at(-1).time%tf)+tf)%tf;tfOffset=o;
  const agg=aggregateCandles(base,tf,baseRes,o),exp=Math.max(1,Math.round(tf/baseRes)),m=new Map(nat.map(c=>[c.time,c]));
- // Keep provider-native bars wherever a locally aggregated bucket is incomplete.
- // Only replace an overlapping native candle when all expected base bars are present.
+ // Keep provider-native completed candles when local base history is incomplete.
+ // Exception: the active bucket must follow the live 30-second stream immediately.
  const counts=new Map();for(const b of base){const k=Math.floor((b.time-o)/tf)*tf+o;counts.set(k,(counts.get(k)||0)+1);}
- agg.forEach(c=>{const n=counts.get(c.time)||0;if(m.has(c.time)&&n<exp)return;m.set(c.time,c);});
+ const latestBase=base.at(-1);
+ const liveBucket=latestBase?Math.floor((latestBase.time-o)/tf)*tf+o:null;
+ const liveFresh=lastTickAt>0&&(Date.now()-lastTickAt)<45000;
+ agg.forEach(c=>{
+  const n=counts.get(c.time)||0,existing=m.get(c.time);
+  if(c.time===liveBucket&&liveFresh){
+   // Preserve the native candle's original open and any earlier extremes,
+   // while applying the newest live close and any new high/low from base bars.
+   if(existing){
+    m.set(c.time,{time:c.time,open:existing.open,high:Math.max(existing.high,c.high),low:Math.min(existing.low,c.low),close:c.close});
+   }else m.set(c.time,c);
+   return;
+  }
+  if(existing&&n<exp)return;
+  m.set(c.time,c);
+ });
  return[...m.values()].sort((a,b)=>a.time-b.time);
 }
 const tfLeft=now=>tf-((now-tfOffset)%tf+tf)%tf;
@@ -2024,7 +2039,7 @@ async function fetchLiveCandles(tfReq, pairKey=pair, signal){
  if(!Object.prototype.hasOwnProperty.call(TF,tfReq))throw new Error("Unsupported OTC candle timeframe.");
  // Request the largest supported history window. Some OTC pairs return fewer bars
  // than others; a short but valid response should still be drawn on the chart.
- const url=`${ENDPOINTS.candles}?symbol=${encodeURIComponent(symbol)}&tf=${tfReq}&limit=1500`;
+ const url=`${ENDPOINTS.candles}?symbol=${encodeURIComponent(symbol)}&tf=${tfReq}&limit=300`;
  try{AX.api.candles.push(Date.now());if(AX.api.candles.length>200)AX.api.candles.splice(0,100);}catch(e){}
  const res=await fetch(url,{cache:"no-store",signal,headers:{"Accept":"application/json"}});
  const raw=await res.text();
@@ -2583,8 +2598,9 @@ function renderRadar(){
 
 async function refreshFeed(){
  if(!navigator.onLine){setFeedState(false,"OTC FEED · OFFLINE");return;}
- // Keep one canonical base series (30s, or 5s/10s/15s for the sub-30s timeframes). The same incoming OTCharts ticks
- // update that series; the selected 30s or 1m chart is aggregated locally.
+ // One shared live stream updates the 30-second base candles. Every selected timeframe,
+ // including 1m/5m/15m, is built from that same live base series. No separate HTF
+ // history request or 120-candle warm-up is required just to display a live candle.
  const requestId=++feedRequestId;
  if(feedAbortController){try{feedAbortController.abort();}catch(e){}}
  const controller=new AbortController();
@@ -2593,17 +2609,13 @@ async function refreshFeed(){
  const reqPair=pair,selectedTf=tf,baseTf=baseFor(tf);
  baseRes=baseTf;
  try{
-  let htfNote="";
-  if(selectedTf>=60){
-   try{const h=await fetchLiveCandles(selectedTf,reqPair,controller.signal);
-    if(requestId!==feedRequestId||reqPair!==pair||selectedTf!==tf)return;
-    htfRows[`${reqPair}@${selectedTf}`]=h.rows;htfNote=` + ${h.rows.length} native ${TF[selectedTf]} bars`;}
-   catch(e){if(e?.name==="AbortError")throw e;htfNote=` (native ${TF[selectedTf]} history unavailable: building ${TF[selectedTf]} candles from ${TF[baseTf]} data only, so the chart fills up over time)`;}
-  }
+  // Do not pin the chart to stale provider-native higher-timeframe candles.
+  // The current 15m/5m/1m candle is aggregated from incoming live base candles.
+  if(selectedTf>=60)htfRows[`${reqPair}@${selectedTf}`]=[];
   const got=await fetchLiveCandles(baseTf,reqPair,controller.signal);
   if(requestId!==feedRequestId||reqPair!==pair||selectedTf!==tf)return;
   baseRes=baseTf;
-  feedNote=`${DATA_PROVIDER} · ${got.symbol} · ${TF[baseTf]} base candles${htfNote}`;
+  feedNote=`${DATA_PROVIDER} · ${got.symbol} · ${TF[baseTf]} history + live ticks → ${TF[selectedTf]}`;
   processFeedRows(memMerge(storeKey(),got.rows));
   updateSyncNote();
  }catch(e){
