@@ -836,7 +836,7 @@ const MARKET_MODE="otc",DATA_PROVIDER="OTCharts";
 const ENDPOINTS={candles:"/.netlify/functions/otc-candles",stream:"/.netlify/functions/otc-stream",claude:"/.netlify/functions/claude-deep-scan",vision:"/api/chart-vision"};
 
 // ==ENGINE== (pure functions; no DOM)
-const LOOK=8;            // candles used to define the "prior range" a trap must break
+const LOOK=8;            // preferred prior-range context; adaptive scans may run with fewer bars
 const NEUTRAL=0.9; // Slightly more responsive signal threshold; evidence and risk checks remain active.       // |evidence score| below this = WAIT
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const colorOf=c=>c.close>c.open?1:c.close<c.open?-1:0;
@@ -1422,7 +1422,7 @@ function sketchyRead(hist,k,a,tq,traps,s,lib,ml,R){
  return{q:x.q,i:x.i,why:x.why,crowd:x.crowd,verdict,dir,allowed,text,evidence,histPct};
 }
 function runEngine(rows,tf,nowSec,ext={}){
- if(rows.length<LOOK+12)throw new Error(`Need at least ${LOOK+12} candles to scan (have ${rows.length})`);
+ if(rows.length<4)throw new Error(`Need at least 4 completed candles for a preliminary scan (have ${rows.length})`);
  const formingIdx=rows.at(-1).time+tf>nowSec?rows.length-1:rows.length,k=formingIdx-1,s=k-3;
  const hist=rows.slice(0,formingIdx),win=hist.slice(s,k+1),c4=win[3],price=c4.close,a=atrAt(hist,k);
  // S/R levels from candles BEFORE the scan window, so a candle can't "reject" a level it created itself.
@@ -1789,7 +1789,7 @@ const tzClock=(t,sec=true)=>new Date((t+tzMin*60)*1000).toISOString().slice(11,s
 const nowMs=()=>Date.now()+clockOffset,nowS=()=>nowMs()/1000;
 function noteClock(tickMs){const off=tickMs-Date.now();if(!Number.isFinite(off)||Math.abs(off)>120000)return;clockSamples.push(off);if(clockSamples.length>60)clockSamples.shift();const so=[...clockSamples].sort((a,b)=>a-b);clockOffset=so[Math.floor(so.length/2)];}
 const holdSec=()=>hold==="smart"?(smartHoldS||tf):hold==="auto"?tf:hold;
-try{const st=JSON.parse(localStorage.getItem("apex_prefs")||"{}");if(st.chartType)chartType=st.chartType;if(TF[st.tf]){tf=+st.tf;baseRes=baseFor(tf);}tzMin=525;hold="auto";}catch(e){hold="auto";} // trade expiry always starts as 1 candle of the selected timeframe
+try{const st=JSON.parse(localStorage.getItem("apex_prefs")||"{}");if(st.chartType)chartType=st.chartType;if(TF[st.tf]&&+st.tf!==86400){tf=+st.tf;baseRes=baseFor(tf);}tzMin=525;hold="auto";}catch(e){hold="auto";} // trade expiry always starts as 1 candle of the selected timeframe
 function savePrefs(){try{localStorage.setItem("apex_prefs",JSON.stringify({tf,chartType,hold,tzMin}));}catch(e){}}
 const holdLabel=()=>{const p=typeof JOURNAL!=="undefined"?JOURNAL.find(j=>j.res==="Pending"&&j.pair===pair):null;return"Hold: "+durTxt(holdSec())+(hold==="smart"?" (smart)":"")+(p?` · ${Math.max(0,Math.round(p.exp-nowS()))}s · expires ${tzClock(p.exp)}`:"");};
 const $=id=>document.getElementById(id);
@@ -1966,19 +1966,17 @@ function saveMem(p,rows){const d=rows.map(c=>[c.time,c.open,c.high,c.low,c.close
  try{AXDB.put("mem|"+p,d);}catch(e){}}
 function memMerge(p,rows){const base=memBase[p]||loadMem(p),m=new Map(base.map(c=>[c.time,c]));rows.forEach(c=>m.set(c.time,c));const out=[...m.values()].sort((a,b)=>a.time-b.time).slice(-MEM_CAP);memBase[p]=out;if(Date.now()-lastMemSave>30000){lastMemSave=Date.now();saveMem(p,out.slice(0,-1));}return out;}
 function aggregateCandles(src,seconds,base=baseRes,off=0){if(seconds<=base)return src.slice();const out=[];for(const c of src){const bucket=Math.floor((c.time-off)/seconds)*seconds+off,last=out[out.length-1];if(!last||last.time!==bucket)out.push({time:bucket,open:c.open,high:c.high,low:c.low,close:c.close});else{last.high=Math.max(last.high,c.high);last.low=Math.min(last.low,c.low);last.close=c.close;}}return out;}
-function getSignalRows(){return aggregateCandles(memRows,tf,baseRes,tfOffset);}
+function getSignalRows(){return memRows.slice();}
 // Confirmed scans must never consume the currently-forming selected-timeframe candle.
 function selectedCandleHasCompleteBase(c,at=nowS()){
  if(tf<=baseRes)return true;
- const expected=Math.max(1,Math.round(tf/baseRes));
  const native=htfRows[`${pair}@${tf}`]||[];
  if(native.some(x=>x.time===c.time))return true;
- const base=memBase[storeKey()]||[],offset=tfOffset,bucket=Math.floor((c.time-offset)/tf)*tf+offset;
- const bars=base.filter(x=>Math.floor((x.time-offset)/tf)*tf+offset===bucket);
- if(bars.length!==expected)return false;
+ const base=memBase[storeKey()]||[],bucket=c.time;
+ const expected=Math.max(1,Math.round(tf/baseRes));
  for(let k=0;k<expected;k++){
   const wanted=bucket+k*baseRes;
-  if(!bars.some(x=>x.time===wanted&&x.time+baseRes<=at+0.001))return false;
+  if(!base.some(x=>x.time===wanted&&x.time+baseRes<=at+0.001))return false;
  }
  return true;
 }
@@ -2022,7 +2020,7 @@ async function fetchLiveCandles(tfReq, pairKey=pair, signal){
  if(!Object.prototype.hasOwnProperty.call(TF,tfReq))throw new Error("Unsupported OTC candle timeframe.");
  // Request the largest supported history window. Some OTC pairs return fewer bars
  // than others; a short but valid response should still be drawn on the chart.
- const url=`${ENDPOINTS.candles}?symbol=${encodeURIComponent(symbol)}&tf=${tfReq}&limit=500`;
+ const url=`${ENDPOINTS.candles}?symbol=${encodeURIComponent(symbol)}&tf=${tfReq}&limit=1500`;
  try{AX.api.candles.push(Date.now());if(AX.api.candles.length>200)AX.api.candles.splice(0,100);}catch(e){}
  const res=await fetch(url,{cache:"no-store",signal,headers:{"Accept":"application/json"}});
  const raw=await res.text();
@@ -2050,7 +2048,7 @@ async function fetchLiveCandles(tfReq, pairKey=pair, signal){
 function processFeedRows(base){
  if(!base?.length)return;
  const all=buildTfRows(base),view=contiguousTail(all,tf,300);
- const need=LOOK+12;
+ const need=4; // minimum feed warm-up; 8-bar context improves confidence but is not mandatory
  if(view.length<need){candles=view;memRows=all;renderCandles();historyLoaded=true;updateDataAudit();setStatus(`Loading ${TF[tf]} OTC history · ${view.length}/${need} candles needed before scanning`,"busy");return;}
  const last=view.at(-1),sourceAge=Math.max(0,nowS()-base.at(-1).time-baseRes),maxAge=Math.max(120,tf*1.5);
  if(last.time!==lastFormingTime){if(lastFormingTime)formingMarkerUntil=Date.now()+5000;lastFormingTime=last.time;}
@@ -2639,13 +2637,15 @@ async function doScan(kind,useLive=false){
  if(auditCurrent&&AX.dq.verdict==="UNRELIABLE"){setStatus("Scan blocked — data integrity check failed: "+AX.dq.why[0],"bad");return;}
  let signalRows,f;try{
   signalRows=getClosedSignalRows(scanNow);
-  if(signalRows.length<LOOK+12)throw new Error(`Need at least ${LOOK+12} completed ${TF[scanTf]} candles to scan (have ${signalRows.length})`);
+  if(signalRows.length<4)throw new Error(`Need at least 4 completed ${TF[scanTf]} candles for a preliminary scan (have ${signalRows.length})`);
   const tail=signalRows.slice(-4);
   for(let i=1;i<tail.length;i++)if(tail[i].time-tail[i-1].time!==scanTf)
    throw new Error(`Confirmed scan paused — the last four ${TF[scanTf]} candles are not continuous (missing ${TF[scanTf]} bar).`);
   RADAR=computeRadar();
   f=runEngine(signalRows,scanTf,scanNow,{radar:RADAR,straight:straightMode,vol:tickVol});
  }catch(e){setStatus(e.message,"bad");return;}
+ const scanStage=signalRows.length<6?"EARLY":signalRows.length<8?"PRELIMINARY":signalRows.length<12?"BUILDING CONTEXT":"FULL CONTEXT";
+ f.scanStage=scanStage;
  const latchKey=`${scanPair}|${scanTf}|${f.forecastTime}`;
  if(signalLatch&&signalLatch.key===latchKey&&signalLatch.dir){
   f.dir=signalLatch.dir;f.mode=signalLatch.mode;f.conf=signalLatch.conf;f.grade=signalLatch.grade;
@@ -2893,7 +2893,7 @@ function tick(){try{axTick();}catch(e){console.error(e);}updateDataAudit();try{r
  // Do not force autoscale here: doing so overrides manual zoom/vertical scaling.
  // The user can restore a clean view with the explicit Fit button.
  if(lc&&wrap){const x=chart.timeScale().timeToCoordinate(lc.time),y=cs.priceToCoordinate(lc.close);if(x!=null&&y!=null&&Date.now()<formingMarkerUntil){fc.style.display="block";fc.style.left=Math.max(58,Math.min(wrap.clientWidth-58,x))+"px";fc.style.top=Math.max(8,y-66)+"px";}else fc.style.display="none";}else fc.style.display="none";}
-function buildTfUi(){$("tfs").innerHTML=$("fsTf").innerHTML=Object.entries(TF).map(([v,n])=>`<button data-v="${v}"${+v===tf?' class="on"':""}>${n}</button>`).join("");$("tfT").innerHTML=Object.entries(TF).map(([v,n])=>`<option value="${v}">${n}</option>`).join("");$("tfT").value=String(tf);
+function buildTfUi(){$("tfs").innerHTML=$("fsTf").innerHTML=Object.entries(TF).map(([v,n])=>+v===86400?`<button data-v="${v}" disabled title="1d candles are not served by the OTCharts Pocket Option OTC feed">1d unavailable</button>`:`<button data-v="${v}"${+v===tf?' class="on"':""}>${n}</button>`).join("");$("tfT").innerHTML=Object.entries(TF).map(([v,n])=>+v===86400?`<option value="${v}" disabled>1d unavailable — OTC feed does not provide daily candles</option>`:`<option value="${v}">${n}</option>`).join("");$("tfT").value=String(tf);
  $("tz").innerHTML=TZS.map(m=>`<option value="${m}">${tzTxt(m)}${m===525?" (broker chart)":""}</option>`).join("");$("tz").value=String(tzMin);
  $("dur").innerHTML=`<option value="smart">Smart hold (momentum + volume)</option><option value="auto">Match time frame (1 candle)</option>`+DURS.map(v=>`<option value="${v}">${durTxt(v)}</option>`).join("");$("dur").value=String(hold);$("ctype").value=chartType;}
 function updateSyncNote(){const el=$("syncNote");if(!el)return;
