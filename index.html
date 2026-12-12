@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ApexScan Pro · Extreme Intelligence</title>
+<title>ApexScan Pro · Supreme Intelligence</title>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ApexScan"><meta name="theme-color" content="#03060f">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Orbitron:wght@800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.0.0/dist/lightweight-charts.standalone.production.js"></script>
@@ -336,6 +336,30 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
 .vcfg label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:800;color:#c4d0f0}.vcfg input,.vcfg select{font-size:13px;padding:7px 8px}
 .vbusy{margin-top:12px;display:flex;align-items:center;gap:10px;color:var(--cy);font-weight:800}
 .vbusy::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--cy);border-top-color:transparent;animation:sp .7s linear infinite}
+
+/* ===== v8 · Trend Radar + market intelligence ===== */
+#trCard{order:1}#patCard{order:2}#probCard{order:2}#dataCard{order:5}#piCard{order:6}
+.ax{border-color:rgba(34,211,238,.7);box-shadow:0 0 26px rgba(34,211,238,.16)}
+.ax h3 .sw{margin-left:auto}
+.axr{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+.axr>svg{flex:0 0 210px;width:210px;height:210px}
+.axside{flex:1 1 200px;min-width:0;display:flex;flex-direction:column;align-items:center}
+.axside svg{width:100%;max-width:250px;height:auto}
+.axlabel{font-size:21px;font-weight:900;margin-top:-2px;letter-spacing:.02em}
+.axcounts{display:flex;gap:4px;margin-top:6px;border:1px solid var(--ln);border-radius:10px;padding:6px 8px;background:#0b1224;font-size:12px;font-weight:700;width:100%;max-width:250px}
+.axcounts span{flex:1;text-align:center}.axcounts b{display:block;font-size:17px}
+.axsig{margin-top:10px;border:1px solid var(--ln);border-radius:12px;padding:12px}
+.axsig.buy{border-color:rgba(34,230,107,.75);background:rgba(34,230,107,.06)}.axsig.sell{border-color:rgba(255,59,78,.75);background:rgba(255,59,78,.06)}
+.axsig.ready{border-color:rgba(245,185,66,.7);background:rgba(245,185,66,.06)}.axsig.bad{border-color:rgba(255,59,78,.6);background:rgba(255,59,78,.05)}
+.axsighead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.axtag{font-size:10.5px;letter-spacing:.08em;color:var(--cy);font-weight:800}
+.axdir{font-size:24px;font-weight:900;line-height:1.15}
+.axconf{min-width:64px;text-align:center;font:800 18px Orbitron,sans-serif;border:1px solid var(--ln);border-radius:12px;padding:6px 8px}.axconf.ok{border-color:var(--up);color:var(--up)}
+.axsig .kv{grid-template-columns:104px 1fr}.axsig .kv b{text-align:left;font-weight:600;font-size:12.5px;line-height:1.4}
+.axpat{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid rgba(90,120,255,.15)}
+.axpat svg{background:#050a17;border:1px solid var(--ln);border-radius:8px;flex:none}
+#trTfs td,#trTfs th{padding:5px 4px}
+@media(max-width:420px){.axr>svg{flex-basis:190px;width:190px;height:190px}.axsig .kv{grid-template-columns:88px 1fr}}
 </style>
 </head>
 <body>
@@ -345,7 +369,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
     <div><b>APEXSCAN <i>PRO</i></b><small>EXTREME INTELLIGENCE SIGNAL BOT</small></div>
   </div>
   <div class="hr"><span class="pill" id="feedBadge"><span class="dot"></span>OTC FEED: CONNECTING</span><span class="pill" id="clk">UTC --:--:--</span></div>
-  <nav id="nav"><button class="on" data-go="top">⌂ Dashboard</button><button data-go="visionCard">📷 Vision</button><button data-go="fmCard">🧬 Memory</button><button data-go="guideCard">🎯 Entry</button><button data-go="instCard">⚡ Instant</button><button data-go="intelCard">🧠 Intel</button><button data-go="jrCard">Journal</button><button data-go="aiCard">AI Engine</button><button data-go="tlCard">Scan History</button><button data-go="pmCard">Pattern Memory</button><button data-go="slCard">Straight-Line</button><button data-go="radarCard">Momentum Radar</button><button data-go="dnaCard">Candle DNA</button><button data-go="plCard">Pattern Library</button><button data-go="fkCard">Fakeout Library</button><button data-go="perfCard">Paper Trade</button></nav>
+  <nav id="nav"><button class="on" data-go="top">⌂ Dashboard</button><button data-go="trCard">🛰 Radar</button><button data-go="patCard">🔺 Patterns</button><button data-go="probCard">🎲 Probability</button><button data-go="dataCard">🧪 Data</button><button data-go="piCard">📈 Performance</button><button data-go="visionCard">📷 Vision</button><button data-go="fmCard">🧬 Memory</button><button data-go="guideCard">🎯 Entry</button><button data-go="instCard">⚡ Instant</button><button data-go="intelCard">🧠 Intel</button><button data-go="jrCard">Journal</button><button data-go="aiCard">AI Engine</button><button data-go="tlCard">Scan History</button><button data-go="pmCard">Pattern Memory</button><button data-go="slCard">Straight-Line</button><button data-go="radarCard">Momentum Radar</button><button data-go="dnaCard">Candle DNA</button><button data-go="plCard">Pattern Library</button><button data-go="fkCard">Fakeout Library</button><button data-go="perfCard">Paper Trade</button></nav>
 </header>
 
 <main class="app" id="top">
@@ -364,6 +388,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
     <section class="card autoc" id="cAuto">AUTO SCAN <button class="sw" id="auto" aria-pressed="true" aria-label="Auto scan each new candle"></button></section>
     <section class="card" id="cEng">
       <h3>BOT SCAN ENGINES</h3>
+      <div class="ck" id="en_ax">🛰 Trend Radar · multi-timeframe intelligence</div>
       <div class="ck" id="en_qtrend">Q-Trend · close 2 · ATR 34 × 1 · Type A</div>
       <div class="ck" id="en_fmem">Candle Formation Memory</div>
       <div class="ck" id="en_dna">Candle DNA Analyzer</div>
@@ -433,6 +458,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
         <label>ACCELERATOR<input id="tsaAccel" type="number" min="0" max="20" step=".1" value="5"></label>
         <label>COLLECTION<input id="tsaCollect" type="number" min="5" max="1000" step="5" value="100"></label>
         <label>WAVE LOOKBACK<input id="tsaLookback" type="number" min="1" max="1000" step="1" value="100"></label>
+        <label>LENGTH MODE<select id="tsaLen"><option value="orig">Original (matches TradingView)</option><option value="range">Range-normalised (adapts)</option></select></label>
         <button class="mini on" id="tsaCandles" type="button" aria-pressed="true">Trend candles ON</button>
         <button class="mini on" id="tsaTableToggle" type="button" aria-pressed="true">Wave table ON</button>
       </div>
@@ -475,6 +501,48 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
         <div class="eleft"><div class="etitle">LIVE EARLY-SIGNAL ENGINE</div><div class="edir wait" id="earlyDir">WAIT · MONITORING</div><div class="emeta" id="earlyMeta">Watching for a developing ZigZag swing high or low.</div></div>
         <div class="badge" id="earlyConf">CONFLUENCE 0/5</div>
       </div>
+    </section>
+    <section class="card ax" id="trCard" aria-live="polite">
+      <h3>🛰 TREND RADAR <small id="trSub">multi-timeframe · Trend Speed</small><button class="sw" id="trPaper" aria-pressed="true" aria-label="Paper-trade Trend Radar signals"></button></h3>
+      <div class="axr">
+        <svg id="trRings" viewBox="0 0 220 220" aria-label="Trend rings: one ring per timeframe, green clockwise = up, red anticlockwise = down, longer arc = stronger"></svg>
+        <div class="axside"><svg id="trGauge" viewBox="0 0 220 130" aria-label="Overall trend gauge"></svg><div class="axlabel wt" id="trLabel">—</div><div class="axcounts" id="trCounts"></div></div>
+      </div>
+      <table class="t" id="trTfs" style="margin-top:8px"></table>
+      <div class="axsig wait" id="trSig">
+        <div class="axsighead"><div><div class="axtag" id="trTag">STARTING</div><div class="axdir wt" id="trDir">WAIT</div></div><div class="axconf" id="trConf" title="Estimated win probability at the recommended expiry">—</div></div>
+        <div class="kv" id="trKv"></div>
+        <ul class="ireasons" id="trWhy"></ul>
+      </div>
+      <div class="note">Each ring is one timeframe, built from completed candles only. Green arcs run clockwise for up and red anticlockwise for down; a longer arc means a stronger trend. Trend direction blends the Trend Speed line, ATR-normalised trend speed and Q-Trend. A BUY or SELL needs the timeframes aligned, at least two higher timeframes agreeing, and a speed trigger (pullback over, ignition or cruise) on a closed candle. EARLY readings use the forming candle and are never logged as trades. The switch paper-trades confirmed signals in the journal.</div>
+    </section>
+    <section class="card" id="patCard">
+      <h3>🔺 CHART PATTERN SCANNER <small id="patSub"></small></h3>
+      <div id="patNow"><div class="note">Scanning…</div></div>
+      <div class="lbl" style="margin-top:12px">PATTERN MEMORY · WHAT HAPPENED AFTER EACH BREAKOUT ON THIS PAIR</div>
+      <table class="t"><thead><tr><th>Pattern</th><th class="r">Broke out</th><th class="r">Followed (5)</th><th class="r">Low bound</th><th class="r">Target hit</th><th class="r">Failed</th></tr></thead><tbody id="patMem"></tbody></table>
+      <div class="irow"><button class="mini on" id="patShow" type="button">Chart drawing ON</button></div>
+      <div class="note">Swings are confirmed only after price closes 1.25 ATR back from the extreme, so they never repaint. Patterns are measured geometrically on every ring timeframe: peak equality for double tops and bottoms, shoulder symmetry and neckline for head and shoulders, converging fitted lines for wedges and triangles, pole steepness and retrace depth for flags, rim equality and a rounded base for cup and handle. Every breakout is saved on this device with its result after 1–10 candles and whether the measured target was reached before the opposite line. "Low bound" is the 95% one-sided Wilson lower bound on the follow-through rate.</div>
+    </section>
+    <section class="card" id="probCard">
+      <h3>🎲 PROBABILITY &amp; EXPIRY <small id="prSub">waiting</small></h3>
+      <div class="kv" id="prKv"></div>
+      <table class="t" style="margin-top:10px"><thead><tr><th>Expiry</th><th class="r">Model</th><th class="r">Analogs</th><th class="r">Test signals</th><th class="r">Test win</th><th class="r">Low bound</th></tr></thead><tbody id="prTab"></tbody></table>
+      <div class="lbl" style="margin-top:12px">CALIBRATION ON UNSEEN DATA · DOES "60%" REALLY WIN 60%?</div><table class="t" id="prCal"></table>
+      <div class="lbl" style="margin-top:12px">WHAT THE MODEL WEIGHS (3-CANDLE)</div><div id="prW"></div>
+      <div class="note">Walk-forward: the model trains on the oldest 70% of this pair's stored setups and is scored on the newest 30% it never saw. Model = logistic regression on 16 measured inputs, calibrated against its unseen-data hit rates. Analogs = the 40 most similar historical states. A signal is VALIDATED only when 30+ unseen-data signals at that expiry have a lower bound above break-even. It retrains every 10 closed candles.</div>
+    </section>
+    <section class="card" id="piCard">
+      <h3>📈 PERFORMANCE INTELLIGENCE <small id="piSub"></small></h3>
+      <div class="intelgrid" id="piTop"></div>
+      <div class="lbl" style="margin-top:12px">TREND RADAR SIGNALS · BY CONDITION</div>
+      <table class="t"><thead><tr><th>Group</th><th class="r">Signals</th><th class="r">Win %</th><th class="r">Low bound</th></tr></thead><tbody id="piBreak"></tbody></table>
+      <div class="lbl" style="margin-top:12px">ENGINE LEADERBOARD · EVERY ENGINE REPLAYED ON STORED HISTORY</div>
+      <table class="t"><thead><tr><th>Engine</th><th class="r">Expiry</th><th class="r">All</th><th class="r">Unseen</th><th class="r">Low bound</th><th>Best regime</th></tr></thead><tbody id="piLb"></tbody></table>
+      <div class="lbl" style="margin-top:12px">PARAMETER CHANGE LOG</div>
+      <table class="t"><tbody id="piLog"></tbody></table>
+      <div class="btnrow"><button class="mini" id="piCsv" type="button">⬇ Export radar ledger</button><button class="mini" id="piRetrain" type="button">↻ Retrain now</button></div>
+      <div class="note">Every confirmed radar signal goes into the ledger with its market conditions, even when paper trading is off or paused. Each one is settled from feed candles at 1, 2, 3, 5, 8 and 10 candles, and gaps or incomplete candles are voided instead of guessed. A CUSUM monitor pauses paper entries when results drift below break-even; shadow tracking continues so it can recover. Leaderboard expiry = the horizon with the best unseen-data lower bound; "Unseen" = the newest 30% of history.</div>
     </section>
     <section class="card vision" id="visionCard">
       <h3>📷 AI CHART VISION <small>photo → pattern read + web context</small></h3>
@@ -633,6 +701,14 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
       <div class="lbl" style="margin-top:12px">WHAT THE AI TRUSTS ON THIS PAIR</div>
       <div id="aiW"><div class="note">Weights appear after the first training run.</div></div>
       <div class="note" id="aiNote">The model replays every ZigZag turn in the stored history, learns which conditions won, then keeps learning from each of your live results. It is tested on the most recent 30% of setups it did not train on, and it only blocks signals if that test shows it helps.</div>
+    </section>
+    <section class="card" id="dataCard">
+      <h3>🧪 DATA INTEGRITY &amp; FEED FINGERPRINT</h3>
+      <div class="status" id="dqStatus">Checking…</div>
+      <div class="intelgrid" id="dqGrid" style="margin-top:10px"></div>
+      <div class="lbl" style="margin-top:12px">FEED FINGERPRINT · HOW THIS OTC FEED BEHAVES</div>
+      <div class="intelgrid" id="fpGrid"></div>
+      <div class="note">UNRELIABLE (stale feed, a missing or incomplete recent candle, impossible values, out-of-order data) makes the radar say it cannot assess, and blocks confirmed scans. Missing data is never filled with simulated data. The fingerprint runs Lo-MacKinlay variance-ratio tests and lag-1 autocorrelation on the last 600 returns. TRENDING means moves persist, MEAN-REVERTING means they snap back (trend-holding is then blocked), and RANDOM-WALK-LIKE means no structural edge was detected, so only measured results count.</div>
     </section>
     <section class="card transparency" id="transparencyCard">
       <h3>DATA TRANSPARENCY <small>LIVE SOURCE AUDIT</small></h3>
@@ -1730,7 +1806,7 @@ const QT_BUY="#22c55e",QT_SELL="#ef4444",qtLineS=ln(QT_BUY,0,3);qtLineS.applyOpt
 const tsaHistS=chart.addSeries(LW.HistogramSeries,{priceLineVisible:false,lastValueVisible:true,base:0}, 1);
 [superUpS,superDnS,rsiS,wrS,aroonUpS,aroonDownS,stochKS,stochDS].forEach(s=>s.applyOptions({visible:false}));
 tsaHistS.applyOptions({title:"Trend Speed Analyzer · Zeiierman",priceFormat:{type:"volume",precision:2}});
-let TSA={maxLength:50,accel:5,collection:100,lookback:100,colorCandles:true,table:true};
+let TSA={maxLength:50,accel:5,collection:100,lookback:100,colorCandles:true,table:true,lenMode:"orig"};
 const IND_DEFAULT={tsa:true,zigzag:true,qtrend:true};
 let IND={...IND_DEFAULT};
 try{const savedInd=JSON.parse(localStorage.getItem("apex_indicators")||"null");if(savedInd)IND={...IND_DEFAULT,...savedInd};}catch(_){}
@@ -1766,58 +1842,32 @@ level(stochKS,80,"#ff3b30",2);level(stochKS,20,"#7fffd4",2);stochDS.applyOptions
 try{const panes=chart.panes();panes[1]?.setHeight(88);}catch(e){}
 function fcLevels(){if(!FC||FC.pair!==pair||FC.tf!==tf)return[];const v=[];if(FC.magnet)v.push(FC.magnet.target);if(FC.zone)v.push(FC.zone.lo,FC.zone.hi);if(FC.zones)v.push(FC.zones.up.hi,FC.zones.dn.lo);return v.filter(Number.isFinite);}
 
+// Trend Speed Analyzer (Zeiierman adaptation). v8: O(n) rolling windows (monotonic deques) instead of O(n×200),
+// memoised so the two calls per redraw cost one, and an optional range-normalised adaptive length.
+let TSA_MEMO=null;
 function calcTrendSpeed(rows){
- const n=rows.length,close=rows.map(x=>x.close),open=rows.map(x=>x.open),maxLen=Math.max(1,Number(TSA.maxLength)||50),accel=Math.max(0,Number(TSA.accel)||0),coll=Math.max(5,Number(TSA.collection)||100);
- const dyn=[],speed=[],hist=[],trendLine=[],trendState=[],bullW=[],bearW=[];let ema=null,sp=0,segStart=0;
- let rc=null,ro=null;
- // Only completed candles may confirm a structure break. The live candle can
- // move the adaptive line, but it inherits the last confirmed trend direction.
- const last=rows.length-1;
- const completedEnd=last>=0&&rows[last].time+tf>nowS()?last-1:last;
- let trend=0;
+ const n=rows.length,last=n-1,completedEnd=last>=0&&rows[last].time+tf>nowS()?last-1:last;
+ let ck=0;for(let i=Math.max(0,n-80);i<n;i++)ck+=rows[i].close*(i+1)+rows[i].open*.5+rows[i].high*.25;
+ const key=`${n}|${n?rows[0].time:0}|${n?rows[last].time:0}|${ck}|${completedEnd}|${TSA.maxLength}|${TSA.accel}|${TSA.collection}|${TSA.lenMode}`;
+ if(TSA_MEMO&&TSA_MEMO.key===key)return TSA_MEMO.R;
+ const C=axTsaCore(rows,TSA,TSA.lenMode==="range"?"range":"orig"),dyn=C.dyn,speed=C.speed,hma=C.hma,close=rows.map(x=>x.close),open=rows.map(x=>x.open);
+ const coll=Math.max(5,Number(TSA.collection)||100),hist=[],trendLine=[],trendState=[],bullW=[],bearW=[];let segStart=0,trend=0;
  for(let i=0;i<n;i++){
-  const lo=Math.max(0,i-199),mx=Math.max(...close.slice(lo,i+1).map(Math.abs)),norm=mx? (close[i]+mx)/(2*mx):.5;
-  const dl=5+norm*(maxLen-5),delta=Math.abs(close[i]-(i?close[i-1]:close[i]));
-  const maxDelta=Math.max(...close.slice(Math.max(0,i-199),i+1).map((v,j,a)=>j?Math.abs(v-a[j-1]):0));
-  const af=maxDelta?delta/maxDelta:0,alpha=Math.min(1,(2/(dl+1))*(1+af*accel));
-  ema=ema==null?close[i]:alpha*close[i]+(1-alpha)*ema;dyn.push(ema);
-  rc=rc==null?close[i]:rc+(close[i]-rc)/10;ro=ro==null?open[i]:ro+(open[i]-ro)/10;
-  // Keep the original Trend Speed wave segmentation independent of trend confirmation.
-  const bullish=close[i]>ema&&(i===0||close[i-1]<=dyn[i-1]);
-  const bearish=close[i]<ema&&(i===0||close[i-1]>=dyn[i-1]);
-  if(i===0){segStart=0;sp=0;}
-  if(bullish&&i>0){const segment=speed.slice(segStart,i);if(segment.length)bearW.unshift(Math.min(...segment));segStart=i;}
-  else if(bearish&&i>0){const segment=speed.slice(segStart,i);if(segment.length)bullW.unshift(Math.max(...segment));segStart=i;}
-  if(i===0){
-   // Seed the initial direction from the first candle body; subsequent changes
-   // are exclusively close-confirmed against the prior adaptive-line value.
-   trend=close[i]>=open[i]?1:-1;
-  }else if(i<=completedEnd){
-   const priorLine=dyn[i-1];
-   if(close[i]>priorLine)trend=1;
-   else if(close[i]<priorLine)trend=-1;
-  }
-  trendState.push(trend||1);
-  // Preserve the original Trend Speed momentum calculation.
-  sp=rc-ro;speed.push(sp);
- }
- const wmaAt=(arr,i,p)=>{if(i<p-1)return null;let sum=0,weight=0;for(let j=0;j<p;j++){const v=arr[i-p+1+j];if(!Number.isFinite(v))return null;const wt=j+1;sum+=v*wt;weight+=wt;}return sum/weight;};
- const half=Math.max(1,Math.floor(5/2)),root=Math.max(1,Math.round(Math.sqrt(5))),raw=[];
- for(let i=0;i<n;i++){const a=wmaAt(speed,i,half),b=wmaAt(speed,i,5);raw.push(a==null||b==null?null:2*a-b);}
- const hma=raw.map((_,i)=>wmaAt(raw,i,root));
+  // Wave segmentation identical to the original: a wave ends when price crosses the adaptive line.
+  const bullish=i>0&&close[i]>dyn[i]&&close[i-1]<=dyn[i-1],bearish=i>0&&close[i]<dyn[i]&&close[i-1]>=dyn[i-1];
+  if(bullish){if(i>segStart){let m=Infinity;for(let j=segStart;j<i;j++)if(speed[j]<m)m=speed[j];bearW.unshift(m);}segStart=i;}
+  else if(bearish){if(i>segStart){let m=-Infinity;for(let j=segStart;j<i;j++)if(speed[j]>m)m=speed[j];bullW.unshift(m);}segStart=i;}
+  // Only completed candles may flip the trend colour (close beyond the prior adaptive-line value).
+  if(i===0)trend=close[0]>=open[0]?1:-1;else if(i<=completedEnd){if(close[i]>dyn[i-1])trend=1;else if(close[i]<dyn[i-1])trend=-1;}
+  trendState.push(trend||1);}
+ const mxS=axRollExt(speed,coll,true),mnS=axRollExt(speed,coll,false);
  for(let i=0;i<n;i++){
-  // Single plotted series. Color is metadata on each point, not a second
-  // green/red series. Trend flips only after a completed candle closes across
-  // the previous candle's adaptive line; wick-only breaks never change it.
   trendLine.push({time:rows[i].time,value:dyn[i],color:trendState[i]>0?"#22e66b":"#ff3b4e"});
-  const from=Math.max(0,i-coll+1),win=speed.slice(from,i+1),mn=Math.min(...win),mx=Math.max(...win),range=mx-mn;
-  const z=range?(speed[i]-mn)/range:.5;
-  let color;
+  const range=mxS[i]-mnS[i],z=range?(speed[i]-mnS[i])/range:.5;let color;
   if(speed[i]<0){const q=Math.min(1,Math.max(0,z*2));color=`rgb(${Math.round(239+(247-239)*q)},${Math.round(68+(140-68)*q)},${Math.round(68+(140-68)*q)})`;}
   else{const q=Math.min(1,Math.max(0,(z-.5)*2));color=`rgb(${Math.round(130+(34-130)*q)},${Math.round(255+(230-255)*q)},${Math.round(195+(107-195)*q)})`;}
-  if(Number.isFinite(hma[i]))hist.push({time:rows[i].time,value:hma[i],color});
- }
- return {dyn,speed,hma,hist,trendLine,trendState,bullW,bearW};
+  if(Number.isFinite(hma[i]))hist.push({time:rows[i].time,value:hma[i],color});}
+ const R={dyn,speed,hma,hist,trendLine,trendState,bullW,bearW};TSA_MEMO={key,R};return R;
 }
 function renderTrendSpeed(rows,full){
  const R=calcTrendSpeed(rows),last=rows.length-1;
@@ -1870,7 +1920,7 @@ function paintFractals(){
  const have=new Set(candles.map(c=>c.time));
  (typeof JOURNAL!=="undefined"?JOURNAL:[]).forEach(j=>{if(j.pair!==pair||j.tf!==tf)return;const t=Math.floor(j.t/tf)*tf;if(!have.has(t))return;
   const r=j.res==="Win"?" ✓":j.res==="Loss"?" ✕":j.res==="Pending"?" …":"";
-  m.push({time:t,position:j.dir>0?"belowBar":"aboveBar",color:j.res==="Loss"?"#f5b942":j.dir>0?"#22e66b":"#ff3b4e",shape:"circle",text:`${j.src==="instant"?"⚡":""}${j.dir>0?"CALL":"PUT"}${r}`});});
+  m.push({time:t,position:j.dir>0?"belowBar":"aboveBar",color:j.res==="Loss"?"#f5b942":j.dir>0?"#22e66b":"#ff3b4e",shape:"circle",text:`${j.src==="instant"?"⚡":j.src==="radar"?"R·":""}${j.dir>0?"CALL":"PUT"}${r}`});});
  m.sort((a,b)=>a.time-b.time);try{fracMarkers.setMarkers(m);}catch(e){}
 }
 function digits(){const d=A[pair].d;if(Number.isFinite(d))return d;const p=Math.abs(candles.at(-1)?.close||memRows.at(-1)?.close||0);if(!p)return 5;return p>=1000?2:p>=10?4:p>=1?5:Math.min(10,Math.max(5,Math.ceil(-Math.log10(p))+4));}
@@ -1898,7 +1948,8 @@ function normalizeCandleRows(payload){
 }
 const MEM_CAP=4000,memKey=p=>p.endsWith("@30")?"apex_mem_"+p.slice(0,-3):"apex_mem_"+p,tlKey=()=>`apex_tl_${pair}_${tf}`,storeKey=()=>`${pair}@${baseRes}`;
 function loadMem(p){try{const a=JSON.parse(localStorage.getItem(memKey(p))||"[]");return a.map(r=>({time:r[0],open:r[1],high:r[2],low:r[3],close:r[4]})).filter(x=>[x.time,x.open,x.high,x.low,x.close].every(Number.isFinite));}catch(e){return[];}}
-function saveMem(p,rows){try{localStorage.setItem(memKey(p),JSON.stringify(rows.map(c=>[c.time,c.open,c.high,c.low,c.close])));}catch(e){}}
+function saveMem(p,rows){const d=rows.map(c=>[c.time,c.open,c.high,c.low,c.close]);try{localStorage.setItem(memKey(p),JSON.stringify(d));}catch(e){} // localStorage fills up (~5 MB); IndexedDB keeps the full copy
+ try{AXDB.put("mem|"+p,d);}catch(e){}}
 function memMerge(p,rows){const base=memBase[p]||loadMem(p),m=new Map(base.map(c=>[c.time,c]));rows.forEach(c=>m.set(c.time,c));const out=[...m.values()].sort((a,b)=>a.time-b.time).slice(-MEM_CAP);memBase[p]=out;if(Date.now()-lastMemSave>30000){lastMemSave=Date.now();saveMem(p,out.slice(0,-1));}return out;}
 function aggregateCandles(src,seconds,base=baseRes,off=0){if(seconds<=base)return src.slice();const out=[];for(const c of src){const bucket=Math.floor((c.time-off)/seconds)*seconds+off,last=out[out.length-1];if(!last||last.time!==bucket)out.push({time:bucket,open:c.open,high:c.high,low:c.low,close:c.close});else{last.high=Math.max(last.high,c.high);last.low=Math.min(last.low,c.low);last.close=c.close;}}return out;}
 function getSignalRows(){return aggregateCandles(memRows,tf,baseRes,tfOffset);}
@@ -1928,6 +1979,7 @@ async function fetchLiveCandles(tfReq, pairKey=pair, signal){
  // Request the largest supported history window. Some OTC pairs return fewer bars
  // than others; a short but valid response should still be drawn on the chart.
  const url=`${ENDPOINTS.candles}?symbol=${encodeURIComponent(symbol)}&tf=${tfReq}&limit=500`;
+ try{AX.api.candles.push(Date.now());if(AX.api.candles.length>200)AX.api.candles.splice(0,100);}catch(e){}
  const res=await fetch(url,{cache:"no-store",signal,headers:{"Accept":"application/json"}});
  const raw=await res.text();
  let json={};
@@ -2270,7 +2322,7 @@ function drawStats(){
  addB(`${A[pair].n} · ${TF[tf]}`,done.filter(j=>j.pair===pair&&j.tf===tf));
  addB("⚡ Instant · score ≥ 70",done.filter(j=>j.src==="instant"&&j.score>=70));
  addB("⚡ Instant · AI ≥ 60%",done.filter(j=>j.src==="instant"&&j.aiP>=.6));
- addB("Q-Trend signals",done.filter(j=>j.mode==="qtrend"));addB("Q-Trend STRONG",done.filter(j=>j.mode==="qtrend"&&/STRONG/.test(j.why||"")));addB("CALL signals",done.filter(j=>j.dir>0));addB("PUT signals",done.filter(j=>j.dir<0));
+ addB("🛰 Trend Radar signals",done.filter(j=>j.src==="radar"));addB("Q-Trend signals",done.filter(j=>j.mode==="qtrend"));addB("Q-Trend STRONG",done.filter(j=>j.mode==="qtrend"&&/STRONG/.test(j.why||"")));addB("CALL signals",done.filter(j=>j.dir>0));addB("PUT signals",done.filter(j=>j.dir<0));
  const hrs={};done.forEach(j=>{const h=new Date(j.t*1000).getHours();(hrs[h]=hrs[h]||[]).push(j);});
  const bestH=Object.entries(hrs).filter(([,a])=>a.length>=5).map(([h,a])=>[h,jrPct(a)]).sort((x,y)=>y[1].p-x[1].p)[0];
  if(bestH)rowsB.push(`<tr><td>Best hour (${String(bestH[0]).padStart(2,"0")}:00 local)</td><td class="r">${bestH[1].n}</td><td class="r up2">${bestH[1].p}%</td></tr>`);
@@ -2530,6 +2582,7 @@ function engineNotes(f){const n=(id,t)=>{const el=$(id);if(!el.querySelector("sp
 async function doScan(kind,useLive=false){
  if(scanBusy)return;
  if(!feedOk||!memRows.length||Date.now()-lastFeedAt>45000){setStatus("Scan blocked — live feed is not fresh","bad");return;}
+ if(AX.dq&&AX.dq.verdict==="UNRELIABLE"){setStatus("Scan blocked — data integrity check failed: "+AX.dq.why[0],"bad");return;}
  const signalRows=getSignalRows();
   let f;try{if(signalRows.length<LOOK+12)throw new Error(`Need at least ${LOOK+12} ${TF[tf]} candles to scan (have ${signalRows.length})`);RADAR=computeRadar();f=runEngine(signalRows,tf,useLive?nowS()+tf:nowS(),{radar:RADAR,straight:straightMode,vol:tickVol});}catch(e){setStatus(e.message,"bad");return;}
  const latchKey=`${pair}|${tf}|${f.forecastTime}`;
@@ -2712,7 +2765,7 @@ function drawOverlay(){requestAnimationFrame(drawOverlay);if(document.hidden)ret
  const ts=chart.timeScale(),X=t=>ts.timeToCoordinate(t),Y=p=>cs.priceToCoordinate(p),bs=ts.options().barSpacing||6,hw=Math.max(2.5,bs*.42);
  ox.save();ox.beginPath();ox.rect(0,0,plotW,paneH);ox.clip();placed=[];bounds={w:plotW,h:paneH};
  const f=FC&&FC.pair===pair&&FC.tf===tf?FC:null,scanSet=new Set(f?f.scanTimes:[]);
- drawQT(X,Y,plotW);
+ drawQT(X,Y,plotW);try{axDrawPatterns(X,Y,plotW);}catch(e){}
  // all detected traps (small markers)
  chartTraps.forEach(t=>{if(scanSet.has(t.time))return;const x=X(t.time),y=Y(t.price);if(x==null||y==null)return;const col=t.dir<0?"#ff3b4e":"#22e66b",yy=t.dir<0?y-7:y+7;ox.fillStyle=col;ox.beginPath();if(t.dir<0){ox.moveTo(x,yy+4);ox.lineTo(x-4,yy-3);ox.lineTo(x+4,yy-3);}else{ox.moveTo(x,yy-4);ox.lineTo(x-4,yy+3);ox.lineTo(x+4,yy+3);}ox.fill();});
  if(!f){ox.restore();return;}
@@ -2771,7 +2824,7 @@ function summarizeFC(f){return{direction:f.dir>0?"UP":f.dir<0?"DOWN":"WAIT",evid
  qtrendSignalScore:f.qtScore?{score:f.qtScore.score,blocked:f.qtScore.blocked,memory:f.qtScore.mem}:null};}
 
 async function runDeepScan(){const signalRows=getSignalRows();if(deepBusy||signalRows.length<8)return;deepBusy=true;$("deep").disabled=true;$("deep").textContent="CLAUDE ANALYZING…";try{const recent=signalRows.slice(-40),formationBrain={direction:$("formationDir").textContent,summary:$("formationSummary").textContent,pattern:$("formationType").textContent,samples:Number($("formationSamples").textContent)||0,wickPressure:$("formationWicks").textContent,priorMovement:$("formationMomentum").textContent,method:"Nearest historical analogs of the last 3 completed candles; informational estimate, not calibrated probability."},body={symbol:A[pair].symbol,pair,market:"POCKET OPTION OTC",scanTimeframe:TF[tf],forecast:"next candle",price:recent.at(-1).close,formationBrain,fourCandleScan:FC?summarizeFC(FC):null,recentCandles:recent.map(({time,open,high,low,close})=>({time,open,high,low,close}))};const res=await fetch(ENDPOINTS.claude,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await res.json().catch(()=>({error:"Claude returned invalid JSON"}));if(!res.ok)throw new Error(j.error||`Claude endpoint HTTP ${res.status}`);const result=j.deepScan||j.analysis||j;const textOut=typeof result==="string"?result:JSON.stringify(result,null,2);$("aiDet").hidden=false;$("aiDet").open=true;$("aiDet").querySelector("summary").textContent="Claude deep scan";$("aiBody").innerHTML=`<div style="white-space:pre-wrap">${escapeHtml(textOut)}</div>`;}catch(e){$("aiDet").hidden=false;$("aiDet").open=true;$("aiBody").innerHTML=`<div class="dn2">${escapeHtml(e.message)}. Check the Claude Netlify function and API key.</div>`;}finally{deepBusy=false;$("deep").disabled=false;$("deep").textContent="◎ OPTIONAL CLAUDE DEEP SCAN";}}
-function tick(){updateDataAudit();try{renderGuide();}catch(e){console.error(e);}try{updateSide();}catch(e){console.error(e);}if(Math.floor(nowS())%5===0){try{renderFM();}catch(e){console.error(e);}}try{renderRadar();}catch(e){}if(feedOk&&lastFeedAt&&Date.now()-lastFeedAt>45000){feedOk=false;setFeedState(false,"OTC DATA · STALE");setStatus("No fresh provider update received for 45 seconds; confirmed scans are blocked","bad");}const now=Math.floor(nowS()),r=tfLeft(now),mmss=fmtLeft(r);$("timer").textContent=`${TF[tf]} SIGNAL · ${mmss}`;$("cnt").textContent=mmss;$("instCd").textContent=mmss;$("instCdL").textContent=`${TF[tf].toUpperCase()} CANDLE CLOSES IN`;updateAlertOverlay();if(now%2===0){try{renderIntel();}catch(e){}}if(now%15===0)updateSyncNote();$("cbar").style.width=((tf-r)/tf*100)+"%";$("clk").textContent=tzTxt(tzMin)+" "+tzClock(nowS());try{evaluateEarlySignal();}catch(e){}
+function tick(){try{axTick();}catch(e){console.error(e);}updateDataAudit();try{renderGuide();}catch(e){console.error(e);}try{updateSide();}catch(e){console.error(e);}if(Math.floor(nowS())%5===0){try{renderFM();}catch(e){console.error(e);}}try{renderRadar();}catch(e){}if(feedOk&&lastFeedAt&&Date.now()-lastFeedAt>45000){feedOk=false;setFeedState(false,"OTC DATA · STALE");setStatus("No fresh provider update received for 45 seconds; confirmed scans are blocked","bad");}const now=Math.floor(nowS()),r=tfLeft(now),mmss=fmtLeft(r);$("timer").textContent=`${TF[tf]} SIGNAL · ${mmss}`;$("cnt").textContent=mmss;$("instCd").textContent=mmss;$("instCdL").textContent=`${TF[tf].toUpperCase()} CANDLE CLOSES IN`;updateAlertOverlay();if(now%2===0){try{renderIntel();}catch(e){}}if(now%15===0)updateSyncNote();$("cbar").style.width=((tf-r)/tf*100)+"%";$("clk").textContent=tzTxt(tzMin)+" "+tzClock(nowS());try{evaluateEarlySignal();}catch(e){}
  settleJournal();if(now%2===0)renderActive();$("hold").textContent=holdLabel();
  const lc=candles.at(-1),fc=$("fc"),wrap=$("chart").parentElement;
  // Do not force autoscale here: doing so overrides manual zoom/vertical scaling.
@@ -2795,7 +2848,7 @@ function resetScan({reloadHistory=true,keepStream=false}={}){FC=null;sig=null;fe
  $("dir").className="fdir";$("dir").textContent="— No scan yet";$("sig").className="card sigc";["k_conf","k_st","k_fr","k_hold","k_score","k_mem","k_risk","k_mag","k_zone","k_ai"].forEach(id=>$(id).textContent="—");
  $("why").innerHTML="<li>Run a scan to see why the engine picks UP, DOWN or WAIT.</li>";$("rec").textContent="Recommendation: —";$("tfLbl").textContent="SELECTED TF SIGNAL";loadTimeline();renderTimeline();renderTrack();setStatus("Loading candles…","busy");
  refreshFeed();if(!keepStream)openLiveStream(pair);updateSyncNote();
- drawStats();}
+ drawStats();try{axReset();}catch(e){console.error(e);}}
 function setPair(k){fmSave();pair=k;$("pairL").value=$("pairT").value=$("pairF").value=k;resetScan();}
 function setTf(v){fmSave();tf=+v;baseRes=baseFor(tf);tfOffset=0;$("tfT").value=String(tf);[...$("tfs").children,...$("fsTf").children].forEach(b=>b.classList.toggle("on",b.dataset.v==v));savePrefs();resetScan({keepStream:true});}
 $("pairL").onchange=$("pairT").onchange=$("pairF").onchange=e=>setPair(e.target.value);$("fsTf").onclick=e=>{const b=e.target.closest("button[data-v]");if(b)setTf(b.dataset.v);};$("tfs").onclick=e=>{const b=e.target.closest("button[data-v]");if(b)setTf(b.dataset.v);};$("tfT").onchange=e=>setTf(e.target.value);$("tz").onchange=e=>{tzMin=+e.target.value;savePrefs();applyChartTz();renderTimeline();if(FC)showForecast();updateSyncNote();};
@@ -2803,29 +2856,13 @@ $("dur").onchange=e=>{const v=e.target.value;hold=v==="auto"||v==="smart"?v:+v;s
 $("ctype").onchange=e=>{chartType=e.target.value;savePrefs();renderCandles();updateSyncNote();};
 function applyTsaSettings(){
  const num=(id,min,max,fallback)=>Math.min(max,Math.max(min,Number($(id).value)||fallback));
- TSA.maxLength=num("tsaMax",1,300,50);TSA.accel=num("tsaAccel",0,20,5);TSA.collection=num("tsaCollect",5,1000,100);TSA.lookback=num("tsaLookback",1,1000,100);
+ TSA.maxLength=num("tsaMax",5,300,50);TSA.accel=num("tsaAccel",0,20,5);TSA.collection=num("tsaCollect",5,1000,100);TSA.lookback=num("tsaLookback",1,1000,100);TSA.lenMode=$("tsaLen").value==="range"?"range":"orig";
  try{localStorage.setItem("apex_tsa",JSON.stringify(TSA));}catch(e){}
  renderCandles();
 }
 try{const savedTsa=JSON.parse(localStorage.getItem("apex_tsa")||"null");if(savedTsa)TSA={...TSA,...savedTsa};}catch(e){}
-$("tsaMax").value=TSA.maxLength;$("tsaAccel").value=TSA.accel;$("tsaCollect").value=TSA.collection;$("tsaLookback").value=TSA.lookback;
-["tsaMax","tsaAccel","tsaCollect","tsaLookback"].forEach(id=>$(id).addEventListener("change",applyTsaSettings));
-$("tsaCandles").classList.toggle("on",TSA.colorCandles);$("tsaCandles").setAttribute("aria-pressed",TSA.colorCandles);
-$("tsaCandles").textContent=TSA.colorCandles?"Trend candles ON":"Trend candles OFF";
-$("tsaCandles").onclick=e=>{TSA.colorCandles=!TSA.colorCandles;e.currentTarget.classList.toggle("on",TSA.colorCandles);e.currentTarget.setAttribute("aria-pressed",TSA.colorCandles);e.currentTarget.textContent=TSA.colorCandles?"Trend candles ON":"Trend candles OFF";applyTsaSettings();};
-$("tsaTableToggle").classList.toggle("on",TSA.table);$("tsaTableToggle").setAttribute("aria-pressed",TSA.table);
-$("tsaTableToggle").textContent=TSA.table?"Wave table ON":"Wave table OFF";
-$("tsaTableToggle").onclick=e=>{TSA.table=!TSA.table;e.currentTarget.classList.toggle("on",TSA.table);e.currentTarget.setAttribute("aria-pressed",TSA.table);e.currentTarget.textContent=TSA.table?"Wave table ON":"Wave table OFF";try{localStorage.setItem("apex_tsa",JSON.stringify(TSA));}catch(_){}renderCandles();};
-
-function applyTsaSettings(){
- const num=(id,min,max,fallback)=>Math.min(max,Math.max(min,Number($(id).value)||fallback));
- TSA.maxLength=num("tsaMax",5,300,50);TSA.accel=num("tsaAccel",0,20,5);TSA.collection=num("tsaCollect",5,1000,100);TSA.lookback=num("tsaLookback",1,1000,100);
- try{localStorage.setItem("apex_tsa",JSON.stringify(TSA));}catch(e){}
- renderCandles();
-}
-try{const savedTsa=JSON.parse(localStorage.getItem("apex_tsa")||"null");if(savedTsa)TSA={...TSA,...savedTsa};}catch(e){}
-$("tsaMax").value=TSA.maxLength;$("tsaAccel").value=TSA.accel;$("tsaCollect").value=TSA.collection;$("tsaLookback").value=TSA.lookback;
-["tsaMax","tsaAccel","tsaCollect","tsaLookback"].forEach(id=>$(id).addEventListener("change",applyTsaSettings));
+$("tsaMax").value=TSA.maxLength;$("tsaAccel").value=TSA.accel;$("tsaCollect").value=TSA.collection;$("tsaLookback").value=TSA.lookback;$("tsaLen").value=TSA.lenMode==="range"?"range":"orig";
+["tsaMax","tsaAccel","tsaCollect","tsaLookback","tsaLen"].forEach(id=>$(id).addEventListener("change",applyTsaSettings));
 $("tsaCandles").classList.toggle("on",TSA.colorCandles);$("tsaCandles").setAttribute("aria-pressed",TSA.colorCandles);
 $("tsaCandles").textContent=TSA.colorCandles?"Trend candles ON":"Trend candles OFF";
 $("tsaCandles").onclick=e=>{TSA.colorCandles=!TSA.colorCandles;e.currentTarget.classList.toggle("on",TSA.colorCandles);e.currentTarget.setAttribute("aria-pressed",TSA.colorCandles);e.currentTarget.textContent=TSA.colorCandles?"Trend candles ON":"Trend candles OFF";applyTsaSettings();};
@@ -3089,7 +3126,7 @@ function updateSide(){
  const fm=fmCurrent();if(fm){set("spFm",fm.verdict.v,fm.verdict.cls);set("spFmN",fm.r?`${fm.r.n} seen`:"new");
   set("spFmNote",fmLabel(fm.key)+(fm.r&&fm.r.n?` · next ↑${Math.round(fm.r.up/fm.r.n*100)}% ↓${Math.round(fm.r.dn/fm.r.n*100)}%${fm.r.bo>=4?` · fakeouts ${Math.round(fm.r.fk/fm.r.bo*100)}%`:""}`:""));}
  const p=JOURNAL.find(j=>j.res==="Pending"&&j.pair===pair);let txt="WAIT",cls="",note="No active signal.";
- if(p){txt=`${p.dir>0?"▲ CALL":"▼ PUT"} · ${Math.max(0,Math.round(p.exp-nowS()))}s`;cls=p.dir>0?"buy":"sell";note=`${p.mode==="qtrend"?"Q-Trend":p.src==="instant"?"⚡ instant":"ZigZag"} · entry ${fx(p.entry)} · expires ${tzClock(p.exp)}`;}
+ if(p){txt=`${p.dir>0?"▲ CALL":"▼ PUT"} · ${Math.max(0,Math.round(p.exp-nowS()))}s`;cls=p.dir>0?"buy":"sell";note=`${p.mode==="qtrend"?"Q-Trend":p.src==="radar"?"🛰 Trend Radar":p.src==="instant"?"⚡ instant":"ZigZag"} · entry ${fx(p.entry)} · expires ${tzClock(p.exp)}`;}
  else if(FC&&FC.pair===pair&&FC.tf===tf){txt=FC.dir>0?"▲ CALL":FC.dir<0?"▼ PUT":"WAIT";cls=FC.dir>0?"buy":FC.dir<0?"sell":"";note=FC.dir?`last scan · grade ${FC.grade} · ${FC.conf}/100`:(FC.waitWhy[0]?FC.waitWhy[0].slice(0,160):"waiting for the next closed candle");}
  set("spSig",txt,cls==="buy"?"up2":cls==="sell"?"dn2":"wt");set("spSigNote",note);set("spSigT",p?"ACTIVE":"LAST SCAN");
  const box=$("spSigBox");if(box)box.className="sp-box sp-sig sp-full "+cls;set("fsSig",txt,"fssig "+(cls==="buy"?"up2":cls==="sell"?"dn2":"wt"));
@@ -3277,6 +3314,704 @@ function visInit(){
  $("visSnap").onclick=visSnapshot;$("visGo").onclick=visRun;
  try{const last=JSON.parse(localStorage.getItem("apex_vis_last")||"null");if(last&&(last.analysis||last.text))visRender(last);}catch(e){}
 }
+
+// ===================== v8 · APEX INTELLIGENCE CORE (pure maths, no DOM) =====================
+// Every series calculation here is causal: the value at bar i only uses bars 0..i.
+const AXC={HZ:[1,2,3,5,8,10],THRS:[.3,.4,.5,.6],THR0:.4,RING_CAND:[30,60,300,900,3600,14400,86400],
+ W:{5:.5,10:.55,15:.6,30:.7,60:1,120:1.1,180:1.15,300:1.3,600:1.4,900:1.5,1800:1.55,3600:1.6,14400:1.7,86400:1.8},
+ PIV_K:1.25,WARM:80,CUT:.7,Z:1.645,MIN_TF_BARS:40};
+const AXPH=["FLAT","TURNING","IGNITION","CRUISE","FADING","FATIGUE"];
+const axClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+// Wilson score lower bound (one-sided 95% when z=1.645): the win rate we can claim with confidence.
+function axWilson(w,n,z=1.645){if(!n)return null;const p=w/n,d=1+z*z/n,c=p+z*z/(2*n),r=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n));return(c-r)/d;}
+// Rolling max/min over the last `win` values (monotonic deque, O(n)). Non-finite values are skipped.
+function axRollExt(arr,win,isMax){
+ const n=arr.length,out=new Array(n),q=new Int32Array(Math.max(1,n));let h=0,t=0;
+ for(let i=0;i<n;i++){const v=arr[i];
+  if(Number.isFinite(v)){while(t>h&&(isMax?arr[q[t-1]]<=v:arr[q[t-1]]>=v))t--;q[t++]=i;}
+  while(t>h&&q[h]<=i-win)h++;
+  out[i]=t>h?arr[q[h]]:NaN;}
+ return out;}
+// Wilder ATR; early bars use the running mean of true range.
+function axAtr(rows,n=14){
+ const N=rows.length,a=new Array(N);let s=0;
+ for(let i=0;i<N;i++){const c=rows[i],p=rows[i-1],tr=p?Math.max(c.high-c.low,Math.abs(c.high-p.close),Math.abs(c.low-p.close)):c.high-c.low;
+  if(i<n){s+=tr;a[i]=s/(i+1);}else a[i]=(a[i-1]*(n-1)+tr)/n;}
+ for(let i=0;i<N;i++)if(!(a[i]>0))a[i]=i&&a[i-1]>0?a[i-1]:Math.max(Math.abs(rows[i].close)*1e-5,1e-9);
+ return a;}
+function axWma(arr,p){const n=arr.length,o=new Array(n).fill(NaN),den=p*(p+1)/2;
+ for(let i=p-1;i<n;i++){let s=0,ok=true;for(let j=0;j<p;j++){const v=arr[i-p+1+j];if(!Number.isFinite(v)){ok=false;break;}s+=v*(j+1);}o[i]=ok?s/den:NaN;}return o;}
+function axHma5(sp){const a=axWma(sp,2),b=axWma(sp,5),raw=a.map((v,i)=>Number.isFinite(v)&&Number.isFinite(b[i])?2*v-b[i]:NaN);return axWma(raw,2);}
+// Trend Speed Analyzer core (Zeiierman adaptation). mode "orig" = original normaliser (matches TradingView);
+// mode "range" = min-max normaliser over 200 bars, so the adaptive length really adapts on FX prices.
+function axTsaCore(rows,o,mode){
+ const n=rows.length,maxLen=Math.max(1,+o.maxLength||50),accel=Math.max(0,+o.accel||0);
+ const close=rows.map(r=>r.close),open=rows.map(r=>r.open);
+ const A=mode==="range"?axRollExt(close,200,true):axRollExt(close.map(Math.abs),200,true),B=mode==="range"?axRollExt(close,200,false):null;
+ const d=close.map((v,i)=>i?Math.abs(v-close[i-1]):NaN),MD=axRollExt(d,199,true);
+ const dyn=new Array(n),speed=new Array(n);let ema=null,rc=null,ro=null;
+ for(let i=0;i<n;i++){
+  let norm;if(mode==="range"){const r=A[i]-B[i];norm=r>0?(close[i]-B[i])/r:.5;}else{const mx=A[i];norm=mx?(close[i]+mx)/(2*mx):.5;}
+  const dl=5+norm*(maxLen-5),md=MD[i],af=md>0?(i?Math.abs(close[i]-close[i-1]):0)/md:0,alpha=Math.min(1,(2/(dl+1))*(1+af*accel));
+  ema=ema==null?close[i]:alpha*close[i]+(1-alpha)*ema;dyn[i]=ema;
+  rc=rc==null?close[i]:rc+(close[i]-rc)/10;ro=ro==null?open[i]:ro+(open[i]-ro)/10;speed[i]=rc-ro;}
+ return{dyn,speed,hma:axHma5(speed)};}
+// Speed phase from the ATR-normalised, HMA-smoothed trend speed.
+// FLAT: no speed · TURNING: speed just changed sign (≤2 bars) · IGNITION: young wave, accelerating, line agrees ·
+// CRUISE: holding near its recent peak · FADING: mild decay · FATIGUE: well below its peak of the last 12 bars, or an outsized wave decelerating.
+function axPhaseOf(hn,i,age,pk,avg,st,pkFull=pk){
+ const s=hn[i];if(!Number.isFinite(s)||Math.abs(s)<.04)return 0;
+ const s1=hn[i-1],s3=hn[i-3],a=Math.abs(s),dir=Math.sign(s);
+ if(age<=2)return 1;
+ const rising=Number.isFinite(s1)&&a>Math.abs(s1);
+ if(age<=6&&rising&&st===dir)return 2;
+ const wr=avg>0?pkFull/avg:1;
+ if(a<.65*pk||(wr>1.8&&!rising))return 5;
+ if(a>=.8*pk||(Number.isFinite(s3)&&a>=.85*Math.abs(s3)))return 3;
+ return 4;}
+// Full per-bar intelligence state for one timeframe. qtFn = Q-Trend calculator (injected so this stays pure).
+function axTfState(rows,o,qtOpts,qtFn){
+ const n=rows.length,C=axTsaCore(rows,o,"range"),atr=axAtr(rows),h=C.hma;
+ const hn=new Array(n),st=new Array(n),dir=new Array(n),phase=new Array(n),runAge=new Array(n),peak=new Array(n),avgW=new Array(n),er=new Array(n),qd=new Array(n).fill(0);
+ let qt=null;try{qt=qtFn?qtFn(rows,qtOpts):null;}catch(e){qt=null;}
+ const waves={"1":[],"-1":[]};let rs=0,age=0,pk=0,prev=0,path=0;const recent=[];
+ for(let i=0;i<n;i++){
+  hn[i]=Number.isFinite(h[i])?h[i]/atr[i]:NaN;
+  const c=rows[i].close;let s;
+  if(!i)s=rows[0].close>=rows[0].open?1:-1;else{const pl=C.dyn[i-1];s=c>pl?1:c<pl?-1:prev;}
+  st[i]=s||1;prev=st[i];
+  const v=hn[i],sg=Number.isFinite(v)&&Math.abs(v)>1e-12?Math.sign(v):0;
+  if(sg&&sg!==rs){if(rs&&age>=3){const w=waves[String(rs)];w.push(pk);if(w.length>30)w.shift();}rs=sg;age=0;pk=0;recent.length=0;}
+  if(sg){age++;pk=Math.max(pk,Math.abs(v));recent.push(Math.abs(v));if(recent.length>12)recent.shift();}
+  const pkR=recent.length?Math.max(...recent):0;
+  runAge[i]=age;peak[i]=pk;
+  const same=rs?waves[String(rs)]:[],other=rs?waves[String(-rs)]:[],pool=same.length>=3?same:same.concat(other);
+  avgW[i]=pool.length?pool.reduce((a,b)=>a+b,0)/pool.length:NaN;
+  if(i)path+=Math.abs(c-rows[i-1].close);if(i>20)path-=Math.abs(rows[i-20].close-rows[i-21].close);
+  er[i]=i>=20&&path>0?Math.abs(c-rows[i-20].close)/path:NaN;
+  qd[i]=qt&&qt.ls?(qt.ls[i]==="B"?1:qt.ls[i]==="S"?-1:0):0;
+  dir[i]=Number.isFinite(v)?axClamp(.4*st[i]+.4*axClamp(v/.25,-1,1)+.2*qd[i],-1,1):NaN;
+  phase[i]=axPhaseOf(hn,i,age,pkR,avgW[i],st[i],pk);
+ }
+ return{rows,dyn:C.dyn,speed:C.speed,hma:h,hn,st,dir,phase,runAge,peak,avgW,er,atr,qd,qt};}
+// Rolling lag-1 autocorrelation of log returns (window W). >0 = moves persist, <0 = moves snap back.
+function axRollAC(rows,W=100){
+ const n=rows.length,r=new Float64Array(n),o=new Array(n).fill(0);
+ for(let i=1;i<n;i++)r[i]=rows[i-1].close>0&&rows[i].close>0?Math.log(rows[i].close/rows[i-1].close):0;
+ let sxy=0,sxx=0;
+ for(let i=2;i<n;i++){sxy+=r[i]*r[i-1];sxx+=r[i]*r[i];if(i-W>=2){sxy-=r[i-W]*r[i-W-1];sxx-=r[i-W]*r[i-W];}o[i]=sxx>1e-30?axClamp(sxy/sxx,-1,1):0;}
+ return o;}
+// Aggregate a base series into T-second candles and count how many base bars filled each one.
+function axAgg(base,T,step,off=0){
+ if(T<=step)return{rows:base,nb:base.map(()=>1),exp:1};
+ const rows=[],nb=[];
+ for(const c of base){const b=Math.floor((c.time-off)/T)*T+off,l=rows[rows.length-1];
+  if(!l||l.time!==b){rows.push({time:b,open:c.open,high:c.high,low:c.low,close:c.close});nb.push(1);}
+  else{if(c.high>l.high)l.high=c.high;if(c.low<l.low)l.low=c.low;l.close=c.close;nb[nb.length-1]++;}}
+ return{rows,nb,exp:Math.round(T/step)};}
+// Native provider history + live buckets built from the base series (nb = -1 marks a native, complete bar).
+function axMergeNative(nat,agg){
+ if(!nat||!nat.length)return{rows:agg.rows,nb:agg.nb,native:0};
+ const m=new Map(nat.map(c=>[c.time,{c,nb:-1}]));
+ agg.rows.forEach((c,i)=>{if(i===0&&m.has(c.time))return;m.set(c.time,{c,nb:agg.nb[i]});});
+ const arr=[...m.values()].sort((a,b)=>a.c.time-b.c.time);
+ return{rows:arr.map(x=>x.c),nb:arr.map(x=>x.nb),native:nat.length};}
+// Data integrity for a series: duplicates, disorder, impossible OHLC, gaps (overall and in the recent window).
+function axIntegrity(rows,step,recentN=120){
+ const n=rows.length,r={n,step,dupes:0,disorder:0,bad:0,gapsAll:0,missingAll:0,gapsRecent:0,missingRecent:0};
+ for(let i=0;i<n;i++){const c=rows[i];
+  if(!(c.high>=Math.max(c.open,c.close)&&c.low<=Math.min(c.open,c.close)&&[c.open,c.high,c.low,c.close].every(Number.isFinite)))r.bad++;
+  if(!i)continue;const dt=c.time-rows[i-1].time;
+  if(dt===0)r.dupes++;else if(dt<0)r.disorder++;
+  else if(dt>step){const miss=Math.round(dt/step)-1;r.gapsAll++;r.missingAll+=miss;if(i>=n-recentN){r.gapsRecent++;r.missingRecent+=Math.min(miss,recentN);}}}
+ return r;}
+// Contiguous segment id per bar (a new segment starts after any missing candle).
+function axSegments(rows,T){const s=new Int32Array(rows.length);for(let i=1;i<rows.length;i++)s[i]=s[i-1]+(rows[i].time-rows[i-1].time!==T?1:0);return s;}
+// Feed fingerprint: Lo-MacKinlay variance ratio (q = 2, 4, 8) and lag-1 autocorrelation on log returns.
+// VR > 1 with z > 2 = trending/persistent feed; VR < 1 with z < -2 = mean-reverting; otherwise random-walk-like.
+function axFingerprint(rows,ce,T,seg,N=600){
+ const r=[];for(let i=Math.max(1,ce-N+1);i<=ce;i++){if(seg&&seg[i]!==seg[i-1])continue;const a=rows[i-1].close,b=rows[i].close;if(a>0&&b>0)r.push(Math.log(b/a));}
+ const n=r.length;if(n<80)return{ready:false,n};
+ const mu=r.reduce((a,b)=>a+b,0)/n;let v1=0;r.forEach(x=>v1+=(x-mu)**2);v1/=(n-1);
+ const zeros=r.filter(x=>x===0).length/n;
+ if(!(v1>0))return{ready:true,n,flat:true,zeros,cls:"FLAT FEED",vr:{},ac1:0,zAc:0,zc:0};
+ const vr={};[2,4,8].forEach(q=>{let m=0;for(let t=q-1;t<n;t++){let s=0;for(let j=0;j<q;j++)s+=r[t-j];m+=(s-q*mu)**2;}m/=q*(n-q+1)*(1-q/n);const VR=m/v1,z=(VR-1)/Math.sqrt(2*(2*q-1)*(q-1)/(3*q*n));vr[q]={VR,z};});
+ let num=0,den=0;for(let t=0;t<n;t++){den+=(r[t]-mu)**2;if(t)num+=(r[t]-mu)*(r[t-1]-mu);}
+ const ac1=den>0?num/den:0,zAc=ac1*Math.sqrt(n),zc=(vr[2].z+vr[4].z+vr[8].z)/3;
+ const cls=zc>2?"TRENDING":zc<-2?"MEAN-REVERTING":"RANDOM-WALK-LIKE";
+ return{ready:true,n,mu,vr,ac1,zAc,zc,cls,zeros};}
+// Robust anomaly check on one closed bar: range/ATR and |return|/ATR versus the last 200 bars (median + MAD).
+function axAnomaly(rows,ce,atr,N=200){
+ if(ce<40)return{ready:false};
+ const R=[],M=[];for(let i=Math.max(1,ce-N);i<ce;i++){R.push((rows[i].high-rows[i].low)/atr[i-1]);M.push(Math.abs(rows[i].close-rows[i-1].close)/atr[i-1]);}
+ const med=a=>{const s=[...a].sort((x,y)=>x-y);return s[Math.floor(s.length/2)];},z=(a,x)=>{const m=med(a),mad=med(a.map(v=>Math.abs(v-m)))*1.4826||1e-9;return(x-m)/mad;};
+ const zr=z(R,(rows[ce].high-rows[ce].low)/atr[ce-1]),zm=z(M,Math.abs(rows[ce].close-rows[ce-1].close)/atr[ce-1]);
+ return{ready:true,zRange:zr,zMove:zm,anomalous:zr>6||zm>6};}
+// ATR-scaled ZigZag pivots, confirmed only after price closes k×ATR back from the extreme (never repaints).
+function axPivots(rows,atr,k,from,to){
+ const P=[];if(to-from<3)return{piv:P,pending:null};
+ let mode=0,hi=from,lo=from,ext=from;
+ const pv=(j,t,ci)=>({i:j,time:rows[j].time,price:t==="H"?rows[j].high:rows[j].low,type:t,conf:ci});
+ for(let i=from+1;i<=to;i++){const c=rows[i],a=atr[i]*k;
+  if(mode===0){if(c.high>rows[hi].high)hi=i;if(c.low<rows[lo].low)lo=i;
+   if(hi<i&&rows[hi].high-c.close>=a){P.push(pv(hi,"H",i));mode=-1;let m=hi+1;for(let j=hi+1;j<=i;j++)if(rows[j].low<rows[m].low)m=j;ext=m;}
+   else if(lo<i&&c.close-rows[lo].low>=a){P.push(pv(lo,"L",i));mode=1;let m=lo+1;for(let j=lo+1;j<=i;j++)if(rows[j].high>rows[m].high)m=j;ext=m;}
+   continue;}
+  if(mode===1){if(c.high>=rows[ext].high)ext=i;
+   else if(rows[ext].high-c.close>=a){P.push(pv(ext,"H",i));mode=-1;let m=ext+1;for(let j=ext+1;j<=i;j++)if(rows[j].low<rows[m].low)m=j;ext=m;}}
+  else{if(c.low<=rows[ext].low)ext=i;
+   else if(c.close-rows[ext].low>=a){P.push(pv(ext,"L",i));mode=1;let m=ext+1;for(let j=ext+1;j<=i;j++)if(rows[j].high>rows[m].high)m=j;ext=m;}}}
+ return{piv:P,pending:mode?{i:ext,type:mode===1?"H":"L",price:mode===1?rows[ext].high:rows[ext].low,time:rows[ext].time}:null};}
+const axLn=(p,q)=>({i0:p.i,v0:p.price,s:(q.price-p.price)/((q.i-p.i)||1)});
+const axHz=(i,v)=>({i0:i,v0:v,s:0});
+const axAt=(L,i)=>L.v0+L.s*(i-L.i0);
+function axFit(pts){const n=pts.length;if(n<2)return null;if(n===2)return axLn(pts[0],pts[1]);
+ const mx=pts.reduce((a,p)=>a+p.i,0)/n,my=pts.reduce((a,p)=>a+p.price,0)/n;let sxy=0,sxx=0;pts.forEach(p=>{sxy+=(p.i-mx)*(p.price-my);sxx+=(p.i-mx)**2;});
+ const s=sxx?sxy/sxx:0;return{i0:pts[0].i,v0:my+s*(pts[0].i-mx),s};}
+const AX_PAT={dtop:{n:"Double top",d:-1},dbot:{n:"Double bottom",d:1},hs:{n:"Head and shoulders",d:-1},ihs:{n:"Inverse head and shoulders",d:1},
+ rwedge:{n:"Rising wedge",d:-1},fwedge:{n:"Falling wedge",d:1},atri:{n:"Ascending triangle",d:1},dtri:{n:"Descending triangle",d:-1},stri:{n:"Symmetrical triangle",d:0},
+ bflag:{n:"Bull flag",d:1},sflag:{n:"Bear flag",d:-1},cup:{n:"Cup and handle",d:1}};
+// Geometric chart-pattern detection on confirmed pivots. j = the bar at which the newest pivot was confirmed.
+// upL / dnL: a close beyond upL (+0.1 ATR) confirms a bullish break (or fails a bearish pattern) and vice-versa.
+function axDetect(P,rows,atr,j){
+ const out=[],L=P.length,a=atr[j],c=rows[j].close,p=k=>P[L-k];if(L<3)return out;
+ let late=0;
+ const mk=(type,pts,upL,dnL,height,q)=>{const D=AX_PAT[type];out.push({late,type,name:D.n,dir:D.d,pts:pts.map(x=>({i:x.i,time:x.time,price:x.price,type:x.type})),upL,dnL,height,quality:axClamp(q,0,1),start:pts[0].i,formed:j,expire:j+Math.max(10,Math.round((pts.at(-1).i-pts[0].i)*1.2)),key:`${type}|${pts[0].time}|${pts.at(-1).time}`});};
+ // inside the pattern = forming; already beyond the break line in the pattern's own direction = late break
+ // (confirmed now at today's close: an honest, late entry); beyond in the failing direction = rejected.
+ const inside=(u,d,type)=>{const dir=AX_PAT[type].d,ev=c>axAt(u,j)+.1*a?1:c<axAt(d,j)-.1*a?-1:0;late=0;if(!ev)return true;if(dir===0||dir===ev){late=ev;return true;}return false;};
+ // double top / bottom
+ {const x=p(3),m=p(2),y=p(1);
+  if(x.type==="H"&&m.type==="L"&&y.type==="H"){const hgt=Math.min(x.price,y.price)-m.price,tol=Math.max(.35*a,.15*hgt);
+   if(hgt>=1.5*a&&Math.abs(x.price-y.price)<=tol&&y.i-x.i>=4){const u=axHz(x.i,Math.max(x.price,y.price)+.2*a),d=axHz(m.i,m.price);if(inside(u,d,"dtop"))mk("dtop",[x,m,y],u,d,hgt,1-Math.abs(x.price-y.price)/tol*.5);}}
+  if(x.type==="L"&&m.type==="H"&&y.type==="L"){const hgt=m.price-Math.max(x.price,y.price),tol=Math.max(.35*a,.15*hgt);
+   if(hgt>=1.5*a&&Math.abs(x.price-y.price)<=tol&&y.i-x.i>=4){const d=axHz(x.i,Math.min(x.price,y.price)-.2*a),u=axHz(m.i,m.price);if(inside(u,d,"dbot"))mk("dbot",[x,m,y],u,d,hgt,1-Math.abs(x.price-y.price)/tol*.5);}}}
+ // head and shoulders / inverse
+ if(L>=5){const ls=p(5),t1=p(4),hd=p(3),t2=p(2),rs=p(1);
+  if(ls.type==="H"){const nk=axLn(t1,t2),hgt=hd.price-axAt(nk,hd.i),sh=Math.max(ls.price,rs.price),ratio=(rs.i-hd.i)/((hd.i-ls.i)||1);
+   if(hgt>=1.5*a&&hd.price>sh+Math.max(.3*a,.1*hgt)&&Math.abs(ls.price-rs.price)<=.35*(hd.price-Math.min(t1.price,t2.price))&&ls.price-axAt(nk,ls.i)>=.3*hgt&&rs.price-axAt(nk,rs.i)>=.3*hgt&&Math.abs(t2.price-t1.price)<=.6*hgt&&ratio>=.4&&ratio<=2.5){
+    const u=axHz(rs.i,rs.price+.5*(hd.price-rs.price));if(inside(u,nk,"hs"))mk("hs",[ls,t1,hd,t2,rs],u,nk,hgt,1-Math.abs(ls.price-rs.price)/(.35*hgt+1e-12)*.5);}}
+  else{const nk=axLn(t1,t2),hgt=axAt(nk,hd.i)-hd.price,sh=Math.min(ls.price,rs.price),ratio=(rs.i-hd.i)/((hd.i-ls.i)||1);
+   if(hgt>=1.5*a&&hd.price<sh-Math.max(.3*a,.1*hgt)&&Math.abs(ls.price-rs.price)<=.35*(Math.max(t1.price,t2.price)-hd.price)&&axAt(nk,ls.i)-ls.price>=.3*hgt&&axAt(nk,rs.i)-rs.price>=.3*hgt&&Math.abs(t2.price-t1.price)<=.6*hgt&&ratio>=.4&&ratio<=2.5){
+    const d=axHz(rs.i,rs.price-.5*(rs.price-hd.price));if(inside(nk,d,"ihs"))mk("ihs",[ls,t1,hd,t2,rs],nk,d,hgt,1-Math.abs(ls.price-rs.price)/(.35*hgt+1e-12)*.5);}}}
+ // triangles and wedges (last 5 pivots, or 4)
+ if(L>=4){const set=P.slice(-Math.min(5,L)),H=set.filter(x=>x.type==="H"),Lo=set.filter(x=>x.type==="L");
+  if(H.length>=2&&Lo.length>=2){const U=axFit(H),D=axFit(Lo),i0=set[0].i,i1=set.at(-1).i,span=i1-i0;
+   const res=Math.max(...H.map(x=>Math.abs(x.price-axAt(U,x.i))),...Lo.map(x=>Math.abs(x.price-axAt(D,x.i))));
+   const w0=axAt(U,i0)-axAt(D,i0),w1=axAt(U,i1)-axAt(D,i1);
+   if(span>=8&&res<=.45*a&&w0>0&&w1>0&&w0>=1.5*a){
+    const dU=U.s*span/a,dL=D.s*span/a,flat=v=>Math.abs(v)<.6,up=v=>v>=.6,dn=v=>v<=-.6,conv=w1<.8*w0,q=1-res/(.4*a)*.5;
+    const t=flat(dU)&&up(dL)&&conv?"atri":flat(dL)&&dn(dU)&&conv?"dtri":dn(dU)&&up(dL)?"stri":up(dU)&&up(dL)&&conv&&dL>dU?"rwedge":dn(dU)&&dn(dL)&&conv&&dU<dL?"fwedge":null;
+    if(t&&inside(U,D,t))mk(t,set,U,D,w0,q);}}}
+ // flags: a steep pole, then a shallow counter-trend drift of at most 50% of the pole
+ for(const bull of [true,false]){
+  for(let k=2;k<=Math.min(4,L-1);k++){const B=p(k),A0=P[L-k-1];if(!A0||B.type!==(bull?"H":"L"))continue;
+   const pole=bull?B.price-A0.price:A0.price-B.price,bars=B.i-A0.i,aB=atr[B.i];
+   if(pole<3*aB||bars>20||pole/(bars||1)<.3*aB)continue;
+   const after=P.slice(L-k+1),ext=after.filter(x=>x.type===(bull?"L":"H")),same=after.filter(x=>x.type===(bull?"H":"L"));if(!ext.length)continue;
+   const worst=bull?Math.min(...ext.map(x=>x.price)):Math.max(...ext.map(x=>x.price));
+   if(bull?worst<B.price-.5*pole:worst>B.price+.5*pole)continue;
+   if(same.some(x=>bull?x.price>B.price+.15*a:x.price<B.price-.15*a))continue;
+   const dur=j-B.i;if(dur<2||dur>Math.max(15,2*bars))continue;
+   let line=same.length?axLn(B,same.at(-1)):axHz(B.i,B.price);if(bull?line.s>.05*a:line.s<-.05*a)line=axHz(B.i,B.price);
+   const stop=axHz(B.i,bull?worst-.2*a:worst+.2*a),u=bull?line:stop,d=bull?stop:line;
+   if(inside(u,d,bull?"bflag":"sflag"))mk(bull?"bflag":"sflag",[A0,B,...after],u,d,pole,1-(bull?B.price-worst:worst-B.price)/pole);
+   break;}}
+ // cup and handle: two similar rims, a rounded (not V) base, then a shallow handle low
+ {const hl=p(1),r2=p(2);
+  if(hl.type==="L"&&r2.type==="H"){for(let k=4;k<=Math.min(10,L);k+=2){const r1=p(k);if(r1.type!=="H")continue;
+   const mids=P.slice(L-k+1,L-2).filter(x=>x.type==="H");if(mids.some(x=>x.price>Math.min(r1.price,r2.price)+.1*a))continue;
+   let bi=r1.i;for(let x=r1.i;x<=r2.i;x++)if(rows[x].low<rows[bi].low)bi=x;
+   const bot=rows[bi].low,depth=Math.min(r1.price,r2.price)-bot,width=r2.i-r1.i;
+   if(depth<2.5*a||width<12||Math.abs(r1.price-r2.price)>Math.max(.5*a,.15*depth))continue;
+   const pos=(bi-r1.i)/width;if(pos<.25||pos>.75)continue;
+   let nearB=0;for(let x=r1.i;x<=r2.i;x++)if(rows[x].low<=bot+.35*depth)nearB++;if(nearB<.2*width)continue;
+   const hd=r2.price-hl.price;if(hd<.08*depth||hd>.5*depth||hl.i-r2.i>.5*width)continue;
+   const u=axHz(r2.i,Math.max(r1.price,r2.price)),d=axHz(hl.i,hl.price-.2*a);
+   if(inside(u,d,"cup"))mk("cup",[r1,{i:bi,time:rows[bi].time,price:bot,type:"L"},r2,hl],u,d,depth,nearB/width);break;}}}
+ return out;}
+// Replays pattern detection bar by bar on each contiguous segment (no look-ahead), tracks each pattern's
+// break / failure / expiry, and measures what happened after every confirmed breakout.
+function axPatternScan(rows,atr,ce,seg,HZ,k=AXC.PIV_K){
+ const pats=[],allPiv=[];let s=0;
+ while(s<=ce){let e=s;while(e<ce&&seg[e+1]===seg[s])e++;
+  if(e-s>=30){const{piv,pending}=axPivots(rows,atr,k,s,e);allPiv.push(...piv);const P=[],active=[],keys=new Set();let pi=0;
+   for(let j=s+1;j<=e;j++){
+    while(pi<piv.length&&piv[pi].conf===j){P.push(piv[pi++]);axDetect(P,rows,atr,j).forEach(p=>{if(keys.has(p.key))return;keys.add(p.key);
+     for(let x=active.length-1;x>=0;x--){const o=active[x];if(o.type===p.type&&o.pts.at(-1).i>=p.pts[0].i){o.status="REPLACED";o.end=j;active.splice(x,1);}}
+     pats.push(p);
+     if(p.late){p.status="CONFIRMED";p.bdir=p.late;p.brk=j;p.entry=rows[j].close;p.tgt=p.entry+p.late*p.height;}else{p.status="FORMING";active.push(p);}});}
+    for(let x=active.length-1;x>=0;x--){const p=active[x];if(j<=p.formed)continue;const c=rows[j].close,A=atr[j]*.1,ev=c>axAt(p.upL,j)+A?1:c<axAt(p.dnL,j)-A?-1:0;
+     if(ev){if(p.dir===0||p.dir===ev){p.status="CONFIRMED";p.bdir=ev;p.brk=j;p.entry=c;p.tgt=c+ev*p.height;}else{p.status="FAILED";p.end=j;}active.splice(x,1);continue;}
+     if(j>p.expire){p.status="EXPIRED";p.end=j;active.splice(x,1);}}}
+   if(e===ce&&pending)allPiv.pending=pending;}
+  s=e+1;}
+ pats.forEach(p=>{if(p.status!=="CONFIRMED")return;p.out={};
+  HZ.forEach(h=>{const x=p.brk+h;if(x<=ce&&seg[x]===seg[p.brk]){const m=(rows[x].close-p.entry)*p.bdir;p.out[h]=m>0?1:m<0?0:null;}});
+  const lim=p.brk+Math.max(10,2*(p.formed-p.start));let hit=null;
+  for(let x=p.brk+1;x<=Math.min(ce,lim);x++){if(seg[x]!==seg[p.brk])break;const r=rows[x];
+   if(p.bdir>0?r.high>=p.tgt:r.low<=p.tgt){hit=1;break;}
+   if(p.bdir>0?r.close<axAt(p.dnL,x):r.close>axAt(p.upL,x)){hit=0;break;}}
+  if(hit==null&&lim<=ce)hit=0;p.hit=hit;});
+ return{piv:allPiv,patterns:pats};}
+// Pattern bias per bar: recent confirmed breakouts fade out over 8 bars.
+function axPatBias(n,pats){const b=new Float64Array(n);pats.forEach(p=>{if(p.status!=="CONFIRMED")return;for(let k=0;k<=8;k++){const x=p.brk+k;if(x<n)b[x]+=p.bdir*(1-k/9);}});return b;}
+// Logistic regression by full-batch gradient descent on standardised features (x[0] = bias).
+function axFitLR(X,y,iters=180,lr=.35,l2=.01){
+ const D=X[0].length,n=X.length,w=new Float64Array(D),g=new Float64Array(D);
+ for(let it=0;it<iters;it++){g.fill(0);
+  for(let r=0;r<n;r++){const x=X[r];let z=0;for(let k=0;k<D;k++)z+=w[k]*x[k];const e=1/(1+Math.exp(-Math.max(-30,Math.min(30,z))))-y[r];for(let k=0;k<D;k++)g[k]+=e*x[k];}
+  for(let k=0;k<D;k++)w[k]-=lr*(g[k]/n+(k?l2*w[k]:0));}
+ return Array.from(w);}
+// Walk-forward training + validation for every expiry horizon. Runs in a Web Worker when available.
+// D = {X, Y[h][row] (1 win / 0 loss / null unknown), meta[{i,absA,ok}], thrs, BE, cut, HZ}
+function axTrain(D){
+ const X=D.X,n=X.length,dim=n?X[0].length:0,cut=Math.floor(n*D.cut),sig=z=>1/(1+Math.exp(-Math.max(-30,Math.min(30,z))));
+ const dot=(w,x)=>{let s=0;for(let k=0;k<w.length;k++)s+=w[k]*x[k];return s;};
+ const wil=(w,m)=>{if(!m)return null;const z=1.645,p=w/m,d=1+z*z/m,c=p+z*z/(2*m),r=z*Math.sqrt(p*(1-p)/m+z*z/(4*m*m));return(c-r)/d;};
+ const stats=idx=>{const m=new Array(dim).fill(0),s=new Array(dim).fill(1);for(let k=1;k<dim;k++){let a=0;for(const r of idx)a+=X[r][k];a/=idx.length||1;let v=0;for(const r of idx)v+=(X[r][k]-a)**2;v=Math.sqrt(v/Math.max(1,idx.length-1));m[k]=a;s[k]=v>1e-9?v:1;}return{m,s};};
+ const Z=(x,st)=>x.map((v,k)=>k?(v-st.m[k])/st.s[k]:1);
+ const out={n,cut,h:[]};if(!n)return out;
+ const g=stats([...Array(n).keys()]);out.gm=g.m;out.gs=g.s;
+ D.HZ.forEach((h,k)=>{const Y=D.Y[k],tr=[],te=[];for(let r=0;r<n;r++){if(Y[r]==null)continue;(r<cut?tr:te).push(r);}
+  const res={h,nTr:tr.length,nTe:te.length,ok:false};
+  if(tr.length<80||te.length<30){out.h.push(res);return;}
+  const st=stats(tr),w=axFitLR(tr.map(r=>Z(X[r],st)),tr.map(r=>Y[r])),base=tr.reduce((a,r)=>a+Y[r],0)/tr.length;
+  const bins=[[0,.45],[.45,.5],[.5,.55],[.55,.6],[.6,1.01]].map(([lo,hi])=>({lo,hi,n:0,w:0,ps:0})),pte=new Map();let brier=0,brierB=0,acc=0,tw=0;
+  te.forEach(r=>{const p=sig(dot(w,Z(X[r],st)));pte.set(r,p);brier+=(p-Y[r])**2;brierB+=(base-Y[r])**2;if((p>=.5)===(Y[r]===1))acc++;tw+=Y[r];const b=bins.find(b=>p>=b.lo&&p<b.hi);b.n++;b.w+=Y[r];b.ps+=p;});
+  Object.assign(res,{base,brier:brier/te.length,brierBase:brierB/te.length,acc:acc/te.length,teWin:tw/te.length,cal:bins});
+  res.ev={};D.thrs.forEach(th=>{const run=(from,useModel)=>{let last=-1e9,m=0,wn=0;for(let r=from;r<n;r++){const M=D.meta[r];if(!M.ok||M.absA<th||Y[r]==null)continue;if(M.i-last<h)continue;if(useModel){const p=pte.get(r);if(p==null||p<D.BE+.02)continue;}last=M.i;m++;wn+=Y[r];}return{n:m,w:wn,p:m?wn/m:null,lb:wil(wn,m)};};
+   res.ev[th]={oos:run(cut,false),all:run(0,false),oosModel:run(cut,true)};});
+  const lab=[];for(let r=0;r<n;r++)if(Y[r]!=null)lab.push(r);
+  res.w=axFitLR(lab.map(r=>Z(X[r],g)),lab.map(r=>Y[r]));res.ok=true;out.h.push(res);});
+ return out;}
+
+// ===================== v8 · APEX INTELLIGENCE RUNTIME (data, learning, signals, UI) =====================
+const AXBE=1/(1+PAYOUT);
+const axSig=z=>1/(1+Math.exp(-Math.max(-30,Math.min(30,z))));
+const axDot=(w,x)=>{let s=0;for(let k=0;k<w.length;k++)s+=w[k]*x[k];return s;};
+const axPct=v=>v==null||!Number.isFinite(v)?"—":Math.round(v*100)+"%";
+const axPct1=v=>v==null||!Number.isFinite(v)?"—":(v*100).toFixed(1)+"%";
+// ---------- IndexedDB store (localStorage is ~5 MB; candle memory for 26 pairs already overflows it) ----------
+const AXDB={db:null,ready:null,timers:{},
+ open(){if(this.ready)return this.ready;this.ready=new Promise(res=>{try{if(!("indexedDB"in window))return res(false);const r=indexedDB.open("apexscan_intel",1);r.onupgradeneeded=()=>{try{r.result.createObjectStore("kv");}catch(e){}};r.onsuccess=()=>{this.db=r.result;res(true);};r.onerror=()=>res(false);r.onblocked=()=>res(false);}catch(e){res(false);}});return this.ready;},
+ async get(k){await this.open();if(!this.db)return null;return new Promise(res=>{try{const q=this.db.transaction("kv","readonly").objectStore("kv").get(k);q.onsuccess=()=>res(q.result??null);q.onerror=()=>res(null);}catch(e){res(null);}});},
+ put(k,v,now=false){clearTimeout(this.timers[k]);const go=async()=>{await this.open();if(!this.db)return;try{this.db.transaction("kv","readwrite").objectStore("kv").put(v,k);}catch(e){}};if(now)go();else this.timers[k]=setTimeout(go,1500);}};
+const AX={loaded:false,loading:false,ctx:null,ctxKey:"",train:null,trainBusy:false,trainedCe:-1,trainKey:"",params:{},paramLog:[],paramEval:null,ledger:[],pm:{},pmLoaded:{},native:{},nativeBusy:false,
+ dq:null,fp:null,fpBase:null,lb:null,live:null,probCache:null,patCache:{},paper:true,showPat:true,api:{candles:[],native:0},lastSigKey:null,sigNote:"",lastRender:0,workerMode:"Web Worker",ledgerKeyMap:null};
+try{const p=JSON.parse(localStorage.getItem("apex_ax")||"{}");if(p.paper===false)AX.paper=false;if(p.showPat===false)AX.showPat=false;}catch(e){}
+function axSavePrefs(){try{localStorage.setItem("apex_ax",JSON.stringify({paper:AX.paper,showPat:AX.showPat}));}catch(e){}}
+async function axLoad(){if(AX.loading)return;AX.loading=true;
+ const[params,log,ledger]=await Promise.all([AXDB.get("params"),AXDB.get("paramlog"),AXDB.get("ledger")]);
+ AX.params=params&&typeof params==="object"?params:{};AX.paramLog=Array.isArray(log)?log:[];AX.ledger=Array.isArray(ledger)?ledger:[];AX.loaded=true;}
+const axThr=()=>AX.params[`${pair}|${tf}`]?.thr??AXC.THR0;
+// Candle memory restore: IndexedDB copy of each pair's base candles (written by saveMem) merged back on load.
+async function axRestoreMem(key){const d=await AXDB.get("mem|"+key);if(!Array.isArray(d)||!d.length||storeKey()!==key)return;
+ const cur=memBase[key]||loadMem(key),m=new Map(cur.map(c=>[c.time,c]));let added=0;
+ d.forEach(r=>{if(!m.has(r[0])&&[r[0],r[1],r[2],r[3],r[4]].every(Number.isFinite)){m.set(r[0],{time:r[0],open:r[1],high:r[2],low:r[3],close:r[4]});added++;}});
+ if(!added)return;memBase[key]=[...m.values()].sort((a,b)=>a.time-b.time).slice(-MEM_CAP);if(historyLoaded&&!feedBusy)processFeedRows(memBase[key]);}
+// ---------- Pattern memory (persistent per pair × timeframe) ----------
+function axPmMerge(key,pats,rows){
+ let m=AX.pm[key];if(!m){m=AX.pm[key]=new Map();}
+ if(!AX.pmLoaded[key]){AX.pmLoaded[key]=true;AXDB.get("pm|"+key).then(d=>{if(Array.isArray(d))d.forEach(r=>{if(!m.has(r.k))m.set(r.k,r);});});}
+ let ch=false;pats.forEach(p=>{if(p.status==="FORMING"||p.status==="REPLACED")return;const r={k:p.key,type:p.type,t:rows[p.formed]?.time,status:p.status,bdir:p.bdir??null,brkT:p.brk!=null?rows[p.brk]?.time:null,out:p.out||null,hit:p.hit??null,h:p.height};
+  const o=m.get(p.key);if(!o||JSON.stringify(o)!==JSON.stringify(r)){m.set(p.key,r);ch=true;}});
+ if(ch){const arr=[...m.values()].slice(-3000);AXDB.put("pm|"+key,arr);}}
+function axPmStats(){const agg={};Object.keys(AX_PAT).forEach(t=>agg[t]={n:0,conf:0,fail:0,w5:0,n5:0,w3:0,n3:0,hit:0,nh:0,tfs:new Set()});
+ Object.entries(AX.pm).forEach(([k,m])=>{if(!k.startsWith(pair+"@"))return;const T=+k.split("@")[1];m.forEach(r=>{const a=agg[r.type];if(!a)return;a.n++;a.tfs.add(T);
+  if(r.status==="CONFIRMED"){a.conf++;const y5=r.out?.[5],y3=r.out?.[3];if(y5===0||y5===1){a.n5++;a.w5+=y5;}if(y3===0||y3===1){a.n3++;a.w3+=y3;}if(r.hit===0||r.hit===1){a.nh++;a.hit+=r.hit;}}
+  else if(r.status==="FAILED")a.fail++;});});return agg;}
+// ---------- Native higher-timeframe history (5m / 15m / 1h …), refreshed every 5 minutes ----------
+const axRingTfs=t=>[t,...AXC.RING_CAND.filter(x=>x>t&&TF[x])].slice(0,5);
+async function axFetchNative(){
+ if(AX.nativeBusy||!feedOk||document.hidden||!navigator.onLine)return;
+ const now=Date.now(),due=axRingTfs(tf).filter(T=>(T>=300&&T!==tf)||(T===tf&&T>=60&&T<HTF_MIN)).filter(T=>{const x=AX.native[`${pair}@${T}`];return!x||now-x.at>(x.err?600000:300000);});
+ if(!due.length)return;AX.nativeBusy=true;const p=pair;
+ try{for(const T of due){if(p!==pair)break;const k=`${p}@${T}`;
+  try{const r=await fetchLiveCandles(T,p);AX.native[k]={rows:r.rows,at:Date.now()};AX.api.native++;}
+  catch(e){AX.native[k]={rows:AX.native[k]?.rows||null,at:Date.now(),err:String(e&&e.message||e).slice(0,140)};}
+  await new Promise(r=>setTimeout(r,1200));}}
+ finally{AX.nativeBusy=false;AX.ctxKey="";}}
+// ---------- Multi-timeframe context: every ring timeframe's full per-bar state + causal HTF mapping ----------
+function axBuildCtx(now){
+ const t0=performance.now(),T0=tf,S=getSignalRows();
+ if(S.length<AXC.WARM+20)return{ok:false,why:`collecting ${TF[T0]} candles (${S.length}/${AXC.WARM+20})`};
+ const base=memBase[storeKey()]||[],rings=axRingTfs(T0),series={},st={},map={},pat={};
+ for(const T of rings){let rows,nb,exp=1,native=0;
+  if(T===T0){const ag=axAgg(base,T,baseRes,tfOffset),m=new Map();ag.rows.forEach((c,k)=>m.set(c.time,ag.nb[k]));const nbS=S.map(c=>m.has(c.time)?m.get(c.time):-1);exp=ag.exp;
+   // 1m: add native provider history so learning does not start from ~250 candles (2m+ already merge native history).
+   const nat=T>=60&&T<HTF_MIN?AX.native[`${pair}@${T}`]?.rows:null;
+   if(nat&&nat.length){const mm=axMergeNative(nat,{rows:S,nb:nbS});rows=mm.rows;nb=mm.nb;native=mm.native;}else{rows=S;nb=nbS;}}
+  else{const nat=AX.native[`${pair}@${T}`]?.rows,off=nat&&nat.length?((nat.at(-1).time%T)+T)%T:0,ag=axAgg(base,T,baseRes,off),m=axMergeNative(nat,ag);rows=m.rows;nb=m.nb;exp=ag.exp;native=m.native;}
+  let ce=rows.length-1;while(ce>=0&&rows[ce].time+T>now)ce--;
+  series[T]={rows,nb,exp,native,ce};
+  if(rows.length>=AXC.MIN_TF_BARS&&ce>=AXC.MIN_TF_BARS-1){
+   const s=axTfState(rows,TSA,QT,calcQTrend);s.seg=axSegments(rows,T);st[T]=s;
+   const pk=`${pair}|${T}|${rows.length}|${rows[0].time}|${rows[ce].time}`;let P=AX.patCache[T];
+   if(!P||P.key!==pk){P={key:pk,res:axPatternScan(rows,s.atr,ce,s.seg,AXC.HZ)};AX.patCache[T]=P;try{axPmMerge(`${pair}@${T}`,P.res.patterns,rows);}catch(e){}}
+   pat[T]=P.res;s.pb=axPatBias(rows.length,P.res.patterns);}}
+ const Ss=st[T0];if(!Ss)return{ok:false,why:`not enough ${TF[T0]} candles yet`};
+ const S2=series[T0].rows,n=S2.length;
+ rings.forEach(T=>{if(T===T0||!st[T])return;const H=series[T].rows,m=new Int32Array(n).fill(-1);let j=-1;
+  for(let i=0;i<n;i++){const lim=Math.min(S2[i].time+T0,now);while(j+1<H.length&&H[j+1].time+T<=lim)j++;m[i]=j>=0&&lim-(H[j].time+T)<=T?j:-1;}map[T]=m;});
+ const align=new Float64Array(n).fill(NaN),pbAll=new Float64Array(n);
+ for(let i=0;i<n;i++){let s=0,w=0,ps=0,pw=0;for(const T of rings){const x=st[T];if(!x)continue;const j=T===T0?i:map[T][i];if(j<0)continue;const ww=AXC.W[T]||1,v=x.dir[j];if(Number.isFinite(v)){s+=ww*v;w+=ww;}ps+=ww*(x.pb[j]||0);pw+=ww;}
+  align[i]=w?s/w:NaN;pbAll[i]=pw?ps/pw:0;}
+ const tops=rings.filter(T=>T!==T0&&map[T]),topT=tops.length?tops.at(-1):null;
+ const C={ok:true,pair,T:T0,rings,series,st,map,pat,align,pbAll,atr5:axAtr(S2,5),atr50:axAtr(S2,50),rsi:calcRSI(S2),ac:axRollAC(S2),seg:Ss.seg,ce:series[T0].ce,n,topT,now};
+ C.ms=Math.round(performance.now()-t0);return C;}
+// ---------- Features (identical for history replay and live use) ----------
+const AX_FEATS=["Bias","Multi-timeframe alignment","Selected-TF trend","Trend speed (ATR)","Speed change, 3 bars","Wave size vs average","Fatigue phase","Ignition / turning phase","Highest-TF trend","Trend efficiency","Volatility ratio 5/50","Stretch from trend line","Q-Trend agrees","Return autocorrelation","Chart-pattern bias","RSI 9"];
+function axFeat(C,i,d){const S=C.st[C.T],r=C.series[C.T].rows,h=S.hn[i],h3=S.hn[i-3],tj=C.topT?C.map[C.topT][i]:-1,tv=tj>=0?C.st[C.topT].dir[tj]:0,rs=C.rsi[i];
+ return[1,C.align[i]*d,S.dir[i]*d,axClamp(h,-2,2)*d,axClamp(h-h3,-2,2)*d,axClamp(S.avgW[i]>0?S.peak[i]/S.avgW[i]:1,0,4),S.phase[i]===5?1:0,S.phase[i]===1||S.phase[i]===2?1:0,(Number.isFinite(tv)?tv:0)*d,
+  Number.isFinite(S.er[i])?S.er[i]:0,axClamp(C.atr5[i]/C.atr50[i],0,4),axClamp((r[i].close-S.dyn[i])/S.atr[i],-4,4)*d,S.qd[i]*d,C.ac[i],axClamp(C.pbAll[i],-1.5,1.5)*d,Number.isFinite(rs)?(rs-50)/50*d:0];}
+// ---------- Trend-hold rule: alignment + higher-TF agreement + a speed-based entry trigger ----------
+function axRule(C,i,thr){
+ const S=C.st[C.T],A=C.align[i],why=[];if(!Number.isFinite(A))return{ok:false,d:0,why:["multi-timeframe alignment not available yet"]};
+ const d=Math.sign(A)||1,sd=S.dir[i]*d,ph=S.phase[i],h=S.hn[i],h1=S.hn[i-1],side=d>0?"BUY":"SELL";
+ if(Math.abs(A)<thr)why.push(`timeframes only ${Math.round(Math.abs(A)*100)}% aligned (needs ${Math.round(thr*100)}%)`);
+ if(!(sd>=.2))why.push(`the ${TF[C.T]} trend does not agree with the ${side} side yet`);
+ let agree=0,against=0,htfN=0;const tops=C.rings.filter(T=>T!==C.T&&C.map[T]).slice(-2);
+ C.rings.forEach(T=>{if(T===C.T||!C.map[T])return;const j=C.map[T][i];if(j<0)return;const v=C.st[T].dir[j];if(!Number.isFinite(v))return;htfN++;if(v*d>.15)agree++;if(v*d<-.4&&tops.includes(T))against++;});
+ if(!htfN)why.push("no higher-timeframe data yet");
+ else if(agree<Math.min(2,htfN))why.push(`only ${agree} of ${htfN} higher timeframes agree`);
+ if(against)why.push(`a top timeframe is trending against the ${side}`);
+ if(ph===5&&Math.sign(h)===d)why.push("trend speed is fatiguing (well below its recent peak)");
+ const stretch=(S.rows[i].close-S.dyn[i])/S.atr[i]*d;if(stretch>2.5)why.push(`price is stretched ${stretch.toFixed(1)} ATR from the trend line — wait for a pullback`);
+ let type=null;
+ if(Number.isFinite(h)&&h*d>0){if(Number.isFinite(h1)&&h1*d<=0)type="Pullback over: speed turned back with the trend";else if(ph===1||ph===2)type="Ignition: a new speed wave is starting";else if(ph===3)type="Cruise: trend speed is holding";}
+ if(!type)why.push(Number.isFinite(h)&&h*d<0?"trend speed is pointing against the trend (pullback in progress)":"no entry trigger: trend speed is fading");
+ return{ok:!why.length,d,type,why,agree,htfN,against,stretch,sd,A};}
+// ---------- Historical dataset (walk-forward ready, no look-ahead, skips gaps and partial candles) ----------
+function axDataset(C){
+ const S=C.series[C.T],rows=S.rows,ce=C.ce,seg=C.seg,X=[],Y=AXC.HZ.map(()=>[]),meta=[],part=i=>S.nb[i]>=0&&S.nb[i]<S.exp;
+ for(let i=AXC.WARM;i<=ce;i++){
+  if(i<60||seg[i]!==seg[i-60]||part(i))continue;
+  const A=C.align[i];if(!Number.isFinite(A)||Math.abs(A)<.15)continue;
+  const d=Math.sign(A),x=axFeat(C,i,d);if(x.some(v=>!Number.isFinite(v)))continue;
+  const r=axRule(C,i,0);
+  AXC.HZ.forEach((h,k)=>{const j=i+h;let y=null;if(j<=ce&&seg[j]===seg[i]&&!part(j)){const m=(rows[j].close-rows[i].close)*d;y=m>0?1:m<0?0:null;}Y[k].push(y);});
+  X.push(x);meta.push({i,t:rows[i].time,d,absA:Math.abs(A),ok:r.ok,type:r.type});}
+ return{X,Y,meta};}
+// ---------- Web Worker for training (built from the same functions, so there is one implementation) ----------
+let AXW=null,AXWid=0;const AXWq=new Map();
+function axWorker(){if(AXW!==null)return AXW;
+ try{const src=[axFitLR,axTrain].map(f=>f.toString()).join("\n")+"\nself.onmessage=e=>{let r;try{r={id:e.data.id,ok:true,res:axTrain(e.data.D)};}catch(err){r={id:e.data.id,ok:false,err:String(err&&err.message||err)};}self.postMessage(r);};";
+  AXW=new Worker(URL.createObjectURL(new Blob([src],{type:"text/javascript"})));
+  AXW.onmessage=e=>{const q=AXWq.get(e.data.id);if(!q)return;AXWq.delete(e.data.id);e.data.ok?q.res(e.data.res):q.rej(new Error(e.data.err));};
+  AXW.onerror=()=>{AXW=false;AX.workerMode="main thread (worker blocked)";AXWq.forEach(q=>q.rej(new Error("worker failed")));AXWq.clear();};}
+ catch(e){AXW=false;AX.workerMode="main thread (worker blocked)";}
+ return AXW;}
+function axRunTrain(D){const main=()=>new Promise(r=>setTimeout(()=>r(axTrain(D)),0)),w=axWorker();
+ if(!w)return main();return new Promise((res,rej)=>{const id=++AXWid;AXWq.set(id,{res,rej});w.postMessage({id,D});}).catch(main);}
+async function axRetrain(C){
+ AX.trainBusy=true;const key=`${C.pair}|${C.T}`,t0=performance.now();
+ try{
+  AX.fp=axFingerprint(C.series[C.T].rows,C.ce,C.T,C.seg);
+  const B=memBase[storeKey()]||[];AX.fpBase=baseRes!==C.T&&B.length>200?axFingerprint(B,B.length-2,baseRes,axSegments(B,baseRes)):null;
+  const ds=axDataset(C);
+  if(ds.X.length<150){AX.train={ready:false,key,n:ds.X.length,why:`${ds.X.length} usable historical setups so far (needs 150)`};}
+  else{const res=await axRunTrain({X:ds.X,Y:ds.Y,meta:ds.meta.map(m=>({i:m.i,absA:m.absA,ok:m.ok})),thrs:AXC.THRS,BE:AXBE,cut:AXC.CUT,HZ:AXC.HZ});
+   if(`${pair}|${tf}`!==key)return;
+   const Zs=ds.X.map(x=>x.map((v,k)=>k?(v-res.gm[k])/res.gs[k]:1));
+   AX.train={ready:true,key,res,ds,Zs,ce:C.ce,at:Date.now(),ms:Math.round(performance.now()-t0)};AX.probCache=null;axAdaptParams(res,key);}
+  try{AX.lb=axLeaderboard(C,ds);}catch(e){console.error(e);}
+ }catch(e){console.error(e);AX.train={ready:false,key,why:"training error: "+e.message};}
+ finally{AX.trainKey=key;AX.trainedCe=C.ce;AX.trainBusy=false;}}
+// Parameter evolution: the alignment threshold only changes when unseen-data evidence clearly favours another value.
+function axAdaptParams(res,key){
+ const score=th=>{let best=-1,bh=null,bn=0;res.h.forEach(H=>{if(!H.ok)return;const e=H.ev[th].oos;if(e.n>=30&&e.lb>best){best=e.lb;bh=H.h;bn=e.n;}});return{th,best,bh,bn};};
+ const sc=AXC.THRS.map(score),cur=AX.params[key]?.thr??AXC.THR0,c=sc.find(s=>s.th===cur)||{best:-1},b=sc.reduce((a,s)=>s.best>a.best?s:a,{best:-1});AX.paramEval=sc;
+ if(b.th!=null&&b.th!==cur&&b.best>-1&&b.best>=c.best+.03){
+  AX.params[key]={thr:b.th,at:Date.now()};
+  AX.paramLog.unshift({t:Date.now(),key,param:"alignment threshold",from:cur,to:b.th,evidence:`unseen-data lower bound ${c.best>-1?axPct1(c.best):"n/a"} → ${axPct1(b.best)} at ${b.bh}-candle expiry, ${b.bn} test signals`});
+  AX.paramLog=AX.paramLog.slice(0,200);AXDB.put("params",AX.params);AXDB.put("paramlog",AX.paramLog);}}
+// ---------- Live probability: calibrated logistic model + nearest historical analogs ----------
+function axProb(C,i,d){
+ const T=AX.train;if(!T||!T.ready||T.key!==`${C.pair}|${C.T}`)return null;
+ const x=axFeat(C,i,d);if(x.some(v=>!Number.isFinite(v)))return null;
+ const r=T.res,z=x.map((v,k)=>k?(v-r.gm[k])/r.gs[k]:1),ti=C.series[C.T].rows[i].time,dist=[];
+ for(let q=0;q<T.Zs.length;q++){const zq=T.Zs[q];let s=0;for(let k=1;k<z.length;k++){const e=zq[k]-z[k];s+=e*e;}dist.push([s,q]);}
+ dist.sort((a,b)=>a[0]-b[0]);const thr=axThr();
+ return{x,list:AXC.HZ.map((h,k)=>{const H=r.h[k];let pm=null,pc=null;
+  const skill=!!(H&&H.ok&&H.brier<H.brierBase);
+  if(H&&H.ok){pm=axSig(axDot(H.w,z));const b=H.cal.find(b=>pm>=b.lo&&pm<b.hi);pc=skill?(b?(b.w+25*pm)/(b.n+25):pm):H.teWin;}
+  let kn=0,kw=0;for(const[,q]of dist){const y=T.ds.Y[k][q];if(y==null||T.ds.meta[q].t>ti-(h+1)*C.T)continue;kn++;kw+=y;if(kn>=40)break;}
+  // Analogs only count when the model itself has proven skill; otherwise the measured base rate stands alone.
+  const pk=kn>=25?kw/kn:null,p=skill&&pk!=null?(pc+pk)/2:pc!=null?pc:pk;
+  return{h,pm,pc,pk,kn,p,skill,ev:H&&H.ok?H.ev[thr]:null,ok:!!(H&&H.ok)};})};}
+// Expiry optimiser: the horizon with the largest estimated edge over break-even (slight preference for longer holds).
+function axExpiry(list){if(!list)return null;let best=null;
+ list.forEach(o=>{if(o.p==null)return;const e=o.p-AXBE,sc=e+.002*o.h;if(!best||sc>best.sc)best={...o,e,sc};});
+ if(!best)return null;const v=best.ev?.oos;best.validated=!!(v&&v.n>=30&&v.lb>AXBE);best.positive=best.e>.005;return best;}
+// ---------- Data integrity verdict ----------
+function axDQ(C,now){
+ const base=memBase[storeKey()]||[],iq=axIntegrity(base,baseRes,120),feedAge=lastFeedAt?(Date.now()-lastFeedAt)/1000:Infinity,tickAge=lastTickAt?(Date.now()-lastTickAt)/1000:null;
+ const sel=C.series[C.T],S=sel.rows,ce=C.ce,why=[],warn=[];let partial=0,lastPartial=false,gapsSel=0,gap10=false;
+ for(let i=Math.max(1,ce-50);i<=ce;i++){const nb=sel.nb[i];if(nb>=0&&nb<sel.exp){partial++;if(i===ce)lastPartial=true;}if(S[i].time-S[i-1].time!==C.T){gapsSel++;if(i>ce-10)gap10=true;}}
+ if(!feedOk||feedAge>45)why.push(`no fresh provider update for ${feedAge===Infinity?"a while":Math.round(feedAge)+"s"}`);
+ if(lastPartial)why.push(`the last closed ${TF[C.T]} candle is missing ${sel.exp-sel.nb[ce]} of its ${sel.exp} base bars`);
+ if(gap10)why.push(`a ${TF[C.T]} candle is missing in the last 10`);
+ if(iq.disorder)why.push(`${iq.disorder} out-of-order candles in the base series`);
+ if(iq.bad)why.push(`${iq.bad} candles with impossible OHLC values`);
+ if(baseRes>=30&&iq.missingRecent>12)why.push(`${iq.missingRecent} of the last 120 base candles are missing`);
+ if(partial)warn.push(`${partial} incomplete ${TF[C.T]} candles in the last 50 (excluded from learning)`);
+ if(gapsSel&&!gap10)warn.push(`${gapsSel} missing ${TF[C.T]} candles in the last 50`);
+ if(iq.gapsRecent&&baseRes<30)warn.push(`${iq.missingRecent} empty ${TF[baseRes]} buckets recently (no ticks)`);
+ if(iq.gapsAll)warn.push(`${iq.gapsAll} older gaps in stored history (learning never crosses them)`);
+ if(iq.dupes)warn.push(`${iq.dupes} duplicate timestamps`);
+ if(Math.abs(clockOffset)>2000)warn.push(`device clock is ${(clockOffset/1000).toFixed(1)}s off the feed (corrected)`);
+ return{verdict:why.length?"UNRELIABLE":warn.length?"DEGRADED":"RELIABLE",why,warn,iq,feedAge,tickAge,partial,gapsSel};}
+// ---------- Leaderboard: every engine replayed on stored history (shadow mode) ----------
+function axLeaderboard(C,ds){
+ const S=C.st[C.T],rows=S.rows,ce=C.ce,seg=C.seg,cutI=Math.floor(AXC.WARM+(ce-AXC.WARM)*AXC.CUT),HS=[1,3,5],E={},last={};
+ const add=(name,i,d)=>{if(!d||i<AXC.WARM||i>ce)return;const k=name+d;if(last[k]!=null&&i-last[k]<3)return;last[k]=i;(E[name]=E[name]||[]).push({i,d});};
+ try{calcQTrend(rows.slice(0,ce+1),QT).signals.forEach(s=>add("Q-Trend flip",s.i,s.dir));}catch(e){}
+ try{calcZigZag(rows,ce).signals.forEach(s=>add("ZigZag swing (1-1-1)",s.confirmedAt,s.dir));}catch(e){}
+ for(let i=1;i<=ce;i++)if(S.st[i]!==S.st[i-1])add("Trend Speed line flip",i,S.st[i]);
+ for(let i=10;i<=ce;i++){const ps=detectPatterns(rows,i);if(ps.length){const v=ps.reduce((a,p)=>a+p.dir*p.str,0);if(Math.abs(v)>=.8)add("Candlestick patterns",i,Math.sign(v));}}
+ (C.pat[C.T]?.patterns||[]).forEach(p=>{if(p.status==="CONFIRMED")add("Chart-pattern breakout",p.brk,p.bdir);});
+ const thr=axThr();ds.meta.forEach(m=>{if(m.ok&&m.absA>=thr)add("🛰 Trend Radar",m.i,m.d);});
+ const res=Object.entries(E).map(([name,ev])=>{const per=HS.map(h=>{const all={n:0,w:0},oos={n:0,w:0},reg={};
+   ev.forEach(e=>{const j=e.i+h;if(j>ce||seg[j]!==seg[e.i])return;const m=(rows[j].close-rows[e.i].close)*e.d;if(!m)return;const y=m>0?1:0;all.n++;all.w+=y;
+    if(e.i>=cutI){oos.n++;oos.w+=y;let rn="—";try{const R=marketRegime(rows,e.i);rn=R.ready?R.name:"—";}catch(_){}(reg[rn]=reg[rn]||{n:0,w:0}).n++;reg[rn].w+=y;}});
+   return{h,all,oos,lb:axWilson(oos.w,oos.n),reg};});
+  const best=per.reduce((a,b)=>(b.lb??-1)>(a.lb??-1)?b:a,per[0]);
+  const br=Object.entries(best.reg).filter(([,v])=>v.n>=8).sort((a,b)=>b[1].w/b[1].n-a[1].w/a[1].n)[0];
+  return{name,n:ev.length,best,bestReg:br?`${br[0].toLowerCase()} ${axPct(br[1].w/br[1].n)} of ${br[1].n}`:"—"};});
+ res.sort((a,b)=>(b.best.lb??-1)-(a.best.lb??-1));return{rows:res,at:Date.now(),bars:ce+1,cut:cutI};}
+// ---------- Shadow ledger: every confirmed Trend Radar signal, resolved from feed candles at every horizon ----------
+function axLedgerResolve(C,now){
+ const S=C.series[C.T],rows=S.rows,idx=new Map(rows.map((c,i)=>[c.time,i]));let ch=false;
+ AX.ledger.forEach(e=>{if(e.pair!==C.pair||e.tf!==C.T)return;const i0=idx.get(e.t);
+  AXC.HZ.forEach(h=>{if(e.out[h]!==undefined)return;const tt=e.t+h*C.T;if(tt+C.T>now)return;const j=idx.get(tt);
+   if(j==null||i0==null||C.seg[j]!==C.seg[i0]||(S.nb[j]>=0&&S.nb[j]<S.exp)){if(now>tt+C.T+300){e.out[h]="void";ch=true;}return;}
+   const m=(rows[j].close-e.entry)*e.d;e.out[h]=m>0?1:m<0?0:"tie";ch=true;});});
+ if(ch)AXDB.put("ledger",AX.ledger);}
+// Bernoulli CUSUM: in-control win rate p0 (break-even + 4 pts) vs out-of-control p1 (break-even − 10 pts); alarm at 2.5.
+// ≈9 straight losses, or ~25 signals at a 30% win rate, trips it; wins pull it back towards 0 so it can recover.
+function axCusum(seq){const p0=Math.max(AXBE+.04,.56),p1=Math.max(.3,AXBE-.1),lw=Math.log(p1/p0),ll=Math.log((1-p1)/(1-p0));let S=0;seq.forEach(y=>{S=Math.max(0,S+(y?lw:ll));});return{S,alarm:S>=2.5,p0,p1};}
+function axLedgerSeq(key){return AX.ledger.filter(e=>`${e.pair}|${e.tf}`===key&&(e.out[e.h]===0||e.out[e.h]===1)).sort((a,b)=>a.t-b.t).map(e=>e.out[e.h]);}
+// ---------- Live read ----------
+function axInvalidation(C,i,d){const S=C.st[C.T],price=S.rows[i].close,c=[];
+ if(Number.isFinite(S.dyn[i]))c.push({v:S.dyn[i],src:"Trend Speed line"});
+ try{if(S.qt){const q=qtSummary(S.qt,i);if(Number.isFinite(q.nextDn)&&d>0)c.push({v:q.nextDn,src:"Q-Trend flip level"});if(Number.isFinite(q.nextUp)&&d<0)c.push({v:q.nextUp,src:"Q-Trend flip level"});}}catch(e){}
+ const piv=C.pat[C.T]?.piv||[],lp=piv.filter(p=>p.type===(d>0?"L":"H")).at(-1);if(lp)c.push({v:lp.price,src:`last swing ${d>0?"low":"high"}`});
+ const ok=c.filter(x=>d>0?x.v<price:x.v>price).sort((a,b)=>d>0?b.v-a.v:a.v-b.v);return ok[0]||null;}
+function axStructure(piv){const H=piv.filter(p=>p.type==="H").slice(-2),Lw=piv.filter(p=>p.type==="L").slice(-2);
+ if(H.length<2||Lw.length<2)return{d:0,txt:"not enough confirmed swings yet"};const hh=H[1].price>H[0].price,hl=Lw[1].price>Lw[0].price;
+ return hh&&hl?{d:1,txt:"higher highs + higher lows (up-structure)"}:!hh&&!hl?{d:-1,txt:"lower highs + lower lows (down-structure)"}:{d:0,txt:`${hh?"higher high":"lower high"} + ${hl?"higher low":"lower low"} (mixed)`};}
+function axLive(C,now){
+ const T=C.T,S=C.st[T],rows=S.rows,ce=C.ce,n=C.n,forming=n-1>ce?n-1:null,thr=axThr(),key=`${C.pair}|${T}`;
+ const rings=C.rings.map(Tq=>{const x=C.st[Tq],sr=C.series[Tq];if(!x)return{T:Tq,ready:false,bars:sr.rows.length,native:sr.native};const j=sr.ce;
+  const pats=(C.pat[Tq]?.patterns||[]).filter(p=>p.status==="FORMING"||(p.status==="CONFIRMED"&&j-p.brk<=8));
+  return{T:Tq,ready:true,dir:x.dir[j],phase:x.phase[j],hn:x.hn[j],wr:x.avgW[j]>0?x.peak[j]/x.avgW[j]:null,qd:x.qd[j],er:x.er[j],native:sr.native,bars:sr.rows.length,closedAt:sr.rows[j].time+Tq,pat:pats.at(-1)||null};});
+ const A=C.align[ce],cnt={buy:0,sell:0,neutral:0};rings.forEach(r=>{if(!r.ready||!Number.isFinite(r.dir))return;r.dir>=.2?cnt.buy++:r.dir<=-.2?cnt.sell++:cnt.neutral++;});
+ const label=!Number.isFinite(A)?"—":A>=.6?"STRONG BUY":A>=.2?"BUY":A<=-.6?"STRONG SELL":A<=-.2?"SELL":"NEUTRAL";
+ const rC=axRule(C,ce,thr),rE=forming!=null?axRule(C,forming,thr):null;
+ let regime=null;try{regime=marketRegime(rows,ce);}catch(e){}
+ const an=axAnomaly(rows,ce,S.atr),gates=[];
+ if(AX.dq&&AX.dq.verdict==="UNRELIABLE")gates.push(`data integrity: ${AX.dq.why[0]}`);
+ if(AX.fp&&AX.fp.ready&&AX.fp.cls==="MEAN-REVERTING")gates.push(`this feed mean-reverts on ${TF[T]} (variance-ratio z ${AX.fp.zc.toFixed(1)}), so holding with the trend has no statistical basis here`);
+ if(an.ready&&an.anomalous)gates.push(`anomalous candle (${Math.max(an.zRange,an.zMove).toFixed(1)} robust σ) — waiting for normal conditions`);
+ const cache=AX.probCache,pk=`${AX.train?.at}|${ce}|${rC.d}`;let P;
+ if(cache&&cache.k===pk)P=cache.P;else{P=axProb(C,ce,rC.d);AX.probCache={k:pk,P};}
+ const rec=axExpiry(P?.list),cus=axCusum(axLedgerSeq(key));
+ let sig={kind:"wait",d:0};
+ if(AX.dq&&AX.dq.verdict==="UNRELIABLE")sig={kind:"cannot",d:0};
+ else if(rC.ok&&!gates.length){
+  if(P&&rec&&!rec.positive)sig={kind:"wait",d:0,model:`the model gives this setup at best ${axPct(rec.p)} at ${rec.h} candles — below the ${axPct1(AXBE)} break-even`};
+  else if(P&&!rec)sig={kind:"wait",d:0,model:"no expiry has a usable probability estimate"};
+  else sig={kind:"confirmed",d:rC.d};}
+ else if(rE&&rE.ok&&!gates.length)sig={kind:"early",d:rE.d};
+ return{T,ce,forming,A,label,cnt,rings,rule:rC,early:rE,regime,an,gates,P,rec,thr,sig,cus,susp:cus.alarm,
+  inv:rC.d?axInvalidation(C,ce,rC.d):null,structure:axStructure(C.pat[T]?.piv||[]),phase:S.phase[ce],hn:S.hn[ce],hn1:S.hn[ce-1],wr:S.avgW[ce]>0?S.peak[ce]/S.avgW[ce]:null,vr:C.atr5[ce]/C.atr50[ce]};}
+function axEmit(C,L,now){
+ if(!AX.loaded||L.sig.kind!=="confirmed")return;const S=C.series[C.T].rows,ce=C.ce,bt=S[ce].time,key=`${C.pair}|${C.T}|${bt}|R`;
+ if(AX.lastSigKey===key||AX.ledger.some(e=>e.key===key))return;AX.lastSigKey=key;
+ const lat=now-(bt+C.T);if(lat>Math.max(4,.35*C.T)){AX.sigNote=`${L.sig.d>0?"BUY":"SELL"} at ${tzClock(bt+C.T)} not logged: noticed ${lat.toFixed(0)}s after the candle closed (stale)`;return;}
+ const active=AX.ledger.find(e=>e.pair===C.pair&&e.tf===C.T&&e.t+e.h*C.T>bt);if(active){AX.sigNote=`signal on ${tzClock(bt+C.T)} not logged: the previous ${active.d>0?"BUY":"SELL"} is still running`;return;}
+ const h=L.rec?L.rec.h:3,e={key,pair:C.pair,tf:C.T,t:bt,ts:+now.toFixed(1),lat:+lat.toFixed(2),d:L.sig.d,A:+L.A.toFixed(3),phase:AXPH[L.phase],type:L.rule.type,regime:L.regime&&L.regime.ready?L.regime.name:"—",
+  h,p:L.rec?+L.rec.p.toFixed(3):null,validated:!!L.rec?.validated,thr:L.thr,entry:S[ce].close,feats:L.P?L.P.x.map(v=>+v.toFixed(4)):null,out:{},susp:L.susp,paper:false};
+ AX.sigNote="";
+ if(AX.paper&&!L.susp&&!JOURNAL.some(j=>j.pair===C.pair&&j.res==="Pending"&&j.src==="radar")){
+  const cur=candles.at(-1)?.close??e.entry,exp=bt+C.T+h*C.T;
+  const j={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),key,pair:C.pair,tf:C.T,src:"radar",mode:"radar",next:false,dir:e.d,entry:cur,t:+now.toFixed(1),exp,hold:Math.round(exp-now),
+   stake:+$("amt").value||5,score:e.p!=null?Math.round(e.p*100):null,aiP:e.p,feats:null,why:`Trend Radar ${L.label} · ${e.type} · ${h}-candle expiry${e.validated?" · validated":" · unvalidated"}`.slice(0,240),res:"Pending",exit:null};
+  JOURNAL.unshift(j);if(JOURNAL.length>1500)JOURNAL.length=1500;saveJournal();signalAlert(j);drawStats();try{paintFractals();}catch(_){}e.paper=true;}
+ AX.ledger.unshift(e);if(AX.ledger.length>3000)AX.ledger.length=3000;AXDB.put("ledger",AX.ledger,true);}
+// ---------- Main loop (called every second from tick) ----------
+function axTick(){
+ if(!AX.loaded&&!AX.loading)axLoad();
+ const now=nowS();
+ if(!feedOk||!memRows.length){axRenderWait(feedOk?"waiting for candles":"waiting for a fresh feed");return;}
+ axFetchNative();
+ const base=memBase[storeKey()]||[],lb=base.at(-1),key=`${pair}|${tf}|${base.length}|${lb?lb.time:0}|${memRows.length}|${Math.floor(now/2)}|${Object.values(AX.native).reduce((a,x)=>a+(x.at||0),0)}`;
+ if(key!==AX.ctxKey||!AX.ctx){try{AX.ctx=axBuildCtx(now);}catch(e){console.error(e);AX.ctx={ok:false,why:"engine error: "+e.message};}AX.ctxKey=key;}
+ const C=AX.ctx;if(!C||!C.ok||C.pair!==pair||C.T!==tf){axRenderWait(C?.why||"building…");return;}
+ AX.dq=axDQ(C,now);
+ if(!AX.trainBusy&&(AX.trainKey!==`${pair}|${tf}`||C.ce-AX.trainedCe>=10))axRetrain(C);
+ try{axLedgerResolve(C,now);}catch(e){console.error(e);}
+ AX.live=axLive(C,now);axEmit(C,AX.live,now);
+ axRenderRadar(AX.live,C,now);
+ if(Date.now()-AX.lastRender>2500){AX.lastRender=Date.now();try{axRenderProb();axRenderPatterns(C);axRenderData(C);axRenderPerf();}catch(e){console.error(e);}}}
+function axReset(){AX.ctx=null;AX.ctxKey="";AX.patCache={};AX.probCache=null;AX.live=null;AX.sigNote="";AX.lastRender=0;
+ if(AX.train&&AX.train.key!==`${pair}|${tf}`){AX.train=null;AX.lb=null;AX.fp=null;AX.fpBase=null;}
+ try{axRestoreMem(storeKey());}catch(e){}axRenderWait("loading…");}
+// ===================== UI =====================
+function axRenderWait(msg){const e=$("trSub");if(e)e.textContent=msg;const d=$("trDir");if(d&&!AX.live){d.textContent="WAIT";d.className="axdir wt";}const t=$("trTag");if(t&&!AX.live)t.textContent=msg.toUpperCase();}
+const AX_PHC=["wt","cyt","up2","up2","wt","dn2"];
+function axRingsSvg(L){
+ let s=`<circle cx="110" cy="110" r="106" fill="#040a16" stroke="rgba(34,211,238,.35)"/>`;
+ const rs=L.rings.slice().reverse();
+ rs.forEach((R,k)=>{const r=97-k*17,C=2*Math.PI*r;s+=`<circle cx="110" cy="110" r="${r}" fill="none" stroke="#14203d" stroke-width="11"/>`;
+  if(R.ready&&Number.isFinite(R.dir)){const f=Math.max(.04,Math.min(1,Math.abs(R.dir))),col=R.dir>=.2?"#22e66b":R.dir<=-.2?"#ff3b4e":"#f5b942";
+   s+=`<circle cx="110" cy="110" r="${r}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${(f*C).toFixed(1)} ${C.toFixed(1)}" transform="${R.dir<0?"matrix(-1 0 0 1 220 0) ":""}rotate(-90 110 110)" opacity="${(.5+.5*f).toFixed(2)}"/>`;}
+  s+=`<text x="110" y="${110-r+3}" text-anchor="middle" font-size="8.5" font-weight="900" fill="#fff" stroke="#040a16" stroke-width="3" paint-order="stroke">${TF[R.T]}</text>`;});
+ const A=L.A,col=!Number.isFinite(A)?"#9fb0d8":A>=.2?"#22e66b":A<=-.2?"#ff3b4e":"#f5b942",ag=L.rings.filter(r=>r.ready&&Number.isFinite(r.dir)&&Math.sign(r.dir)===Math.sign(A)&&Math.abs(r.dir)>=.2).length,rd=L.rings.filter(r=>r.ready).length;
+ s+=`<text x="110" y="106" text-anchor="middle" font-size="22" font-weight="900" fill="${col}">${!Number.isFinite(A)?"–":A>=.2?"▲":A<=-.2?"▼":"◆"}</text><text x="110" y="122" text-anchor="middle" font-size="9" font-weight="800" fill="#cfe9ff">${ag}/${rd} AGREE</text>`;
+ return s;}
+function axGaugeSvg(A){
+ const seg=[[-1,-.6,"#ff3b4e"],[-.6,-.2,"#ff8f9b"],[-.2,.2,"#e6ecff"],[.2,.6,"#7dffb0"],[.6,1,"#22e66b"]],pt=(v,r)=>{const t=Math.PI*(1-(v+1)/2);return[110+r*Math.cos(t),108-r*Math.sin(t)];};
+ let s="";seg.forEach(([a,b,c])=>{const[x1,y1]=pt(a+.03,86),[x2,y2]=pt(b-.03,86);s+=`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} A86 86 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/>`;});
+ if(Number.isFinite(A)){const[x,y]=pt(axClamp(A,-1,1),70);s+=`<line x1="110" y1="108" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="110" cy="108" r="6" fill="#fff"/>`;}
+ s+=`<text x="12" y="124" font-size="8" fill="#ff8f9b" font-weight="800">STRONG SELL</text><text x="208" y="124" font-size="8" fill="#7dffb0" font-weight="800" text-anchor="end">STRONG BUY</text>`;
+ return s;}
+function axRenderRadar(L,C,now){
+ const set=(id,v,c)=>{const e=$(id);if(!e)return;e.textContent=v;if(c!==undefined)e.className=c;};
+ $("trRings").innerHTML=axRingsSvg(L);$("trGauge").innerHTML=axGaugeSvg(L.A);
+ set("trLabel",L.label,"axlabel "+(L.A>=.2?"up2":L.A<=-.2?"dn2":"wt"));
+ $("trCounts").innerHTML=`<span class="dn2">Sell <b>${L.cnt.sell}</b></span><span>Neutral <b>${L.cnt.neutral}</b></span><span class="up2">Buy <b>${L.cnt.buy}</b></span>`;
+ set("trSub",`${A[pair].n} · alignment ${Number.isFinite(L.A)?(L.A>=0?"+":"")+L.A.toFixed(2):"—"} · completed candles`);
+ $("trTfs").innerHTML=`<thead><tr><th>TF</th><th>Trend</th><th>Speed phase</th><th class="r">Speed</th><th class="r">Q-T</th></tr></thead><tbody>`+L.rings.map(R=>{
+  if(!R.ready)return`<tr><td><b>${TF[R.T]}</b></td><td colspan="4" class="note">building (${R.bars} candles${R.T>=300?R.native?" · native history":" · native history unavailable":""})</td></tr>`;
+  const d=R.dir,c=d>=.2?"up2":d<=-.2?"dn2":"wt";
+  return`<tr${R.T===L.T?' class="sel"':""}><td><b>${TF[R.T]}</b>${R.T===L.T?' <small class="note">sel</small>':""}</td><td class="${c}"><b>${d>=.2?"▲":d<=-.2?"▼":"◆"} ${Math.round(Math.abs(d)*100)}%</b>${R.pat?`<br><small class="${R.pat.dir>0||R.pat.bdir>0?"up2":R.pat.dir<0||R.pat.bdir<0?"dn2":"wt"}">${escapeHtml(R.pat.name)}${R.pat.status==="FORMING"?" ·":" ✓"}</small>`:""}</td><td class="${AX_PHC[R.phase]}">${AXPH[R.phase]}${R.wr?` <small class="note">${R.wr.toFixed(1)}× wave</small>`:""}</td><td class="r">${Number.isFinite(R.hn)?(R.hn>=0?"+":"")+R.hn.toFixed(2):"—"}</td><td class="r ${R.qd>0?"up2":R.qd<0?"dn2":""}">${R.qd>0?"▲":R.qd<0?"▼":"–"}</td></tr>`;}).join("")+"</tbody>";
+ // signal box
+ const sg=L.sig,box=$("trSig"),d=sg.d,side=d>0?"BUY":"SELL",rec=L.rec,left=tfLeft(Math.floor(now)),el=L.T-left;
+ box.className="axsig "+(sg.kind==="confirmed"?(d>0?"buy":"sell"):sg.kind==="early"?"ready":sg.kind==="cannot"?"bad":"wait");
+ set("trTag",sg.kind==="confirmed"?`CONFIRMED · ${TF[L.T]} candle closed ${tzClock(C.series[L.T].rows[L.ce].time+L.T)}`:sg.kind==="early"?"EARLY · FORMING CANDLE · NOT CONFIRMED":sg.kind==="cannot"?"CANNOT MAKE A VALID ASSESSMENT":"NO TRADE");
+ set("trDir",sg.kind==="confirmed"?`${d>0?"▲":"▼"} ${side}${L.susp?" · PAPER PAUSED":""}`:sg.kind==="early"?`⚠ GET READY · ${side}`:sg.kind==="cannot"?"DATA UNRELIABLE":"WAIT","axdir "+(sg.kind==="confirmed"?(d>0?"up2":"dn2"):sg.kind==="cannot"?"dn2":"wt"));
+ const vv=rec?.ev?.oos;
+ const live=sg.kind==="confirmed"||sg.kind==="early";set("trConf",live&&rec?`${axPct(rec.p)}`:"—","axconf "+(live&&rec&&rec.validated?"ok":""));
+ const kv=[];
+ const dTxt=Number.isFinite(L.A)?`${L.label} · ${L.cnt.buy} buy / ${L.cnt.neutral} neutral / ${L.cnt.sell} sell timeframes`:"—";
+ kv.push(["Market direction",dTxt]);
+ kv.push(["Momentum",`${AXPH[L.phase]} · speed ${Number.isFinite(L.hn)?(L.hn>=0?"+":"")+L.hn.toFixed(2):"—"} ATR · ${Number.isFinite(L.hn1)&&Number.isFinite(L.hn)?(Math.abs(L.hn)>Math.abs(L.hn1)?"speeding up":"slowing"):""}${L.wr?` · wave ${L.wr.toFixed(1)}× average`:""}`]);
+ kv.push(["Volatility",`${L.regime&&L.regime.ready?L.regime.name.toLowerCase():"—"} · ATR 5/50 ${Number.isFinite(L.vr)?L.vr.toFixed(2)+"×":"—"}${L.an.ready?` · last candle ${Math.max(L.an.zRange,L.an.zMove).toFixed(1)}σ`:""}`]);
+ kv.push(["Structure",L.structure.txt+(L.structure.d&&d&&L.structure.d===d?" ✓ confirms":L.structure.d&&d&&L.structure.d!==d?" ✕ against":"")]);
+ if(sg.kind==="confirmed"){kv.push(["Entry timing",el<=.35*L.T?`Enter now: the new candle opened ${el}s ago (${fmtLeft(left)} left in it)`:`Late: ${Math.round(el/L.T*100)}% of the candle has passed. Skip unless price is still near ${fx(C.series[L.T].rows[L.ce].close)}`]);
+  kv.push(["Expiry",rec?`${rec.h} candle${rec.h>1?"s":""} = ${durTxt(rec.h*L.T)} (best estimated edge)`:"3 candles (default — no model yet)"]);
+  kv.push(["Invalidation",L.inv?`a ${TF[L.T]} close ${d>0?"below":"above"} ${fx(L.inv.v)} (${L.inv.src}), or the top timeframe flipping`:"top timeframe flipping"]);}
+ else if(sg.kind==="early")kv.push(["Entry timing",`Not yet. Confirms only if this ${TF[L.T]} candle closes with the same reading (${fmtLeft(left)} left).`]);
+ kv.push([live?"Confidence":"If taken now",rec?`${axPct1(rec.p)} estimated win at ${rec.h} candles · ${rec.validated?`<b class="up2">VALIDATED</b>`:`<b class="wt">UNVALIDATED</b>`} · unseen-data test: ${vv&&vv.n?`${vv.w}/${vv.n} won, lower bound ${axPct1(vv.lb)}`:"too few signals"} · break-even ${axPct1(AXBE)}`:AX.train&&!AX.train.ready?`not available: ${escapeHtml(AX.train.why||"training")}`:"model training…"]);
+ $("trKv").innerHTML=kv.map(([k,v])=>`<span>${k}</span><b>${v}</b>`).join("");
+ const ev=[];
+ if(sg.kind==="confirmed"||sg.kind==="early"){const r=sg.kind==="early"?L.early:L.rule;ev.push(`<li>${escapeHtml(r.type)}</li>`,`<li>${r.agree}/${r.htfN} higher timeframes agree · alignment ${Math.round(Math.abs(r.A)*100)}% (bar ${Math.round(L.thr*100)}%)</li>`,`<li>${TF[L.T]} trend score ${Math.round(r.sd*100)}% with the ${side} · stretch ${r.stretch.toFixed(1)} ATR from the trend line</li>`);
+  if(rec)ev.push(rec.skill?`<li>Model ${axPct(rec.pc)} · ${rec.kn} closest historical states won ${axPct(rec.pk)} at ${rec.h} candles</li>`:`<li>The model did not beat the base rate on unseen data at ${rec.h} candles, so the estimate is the measured unseen win rate (${axPct(rec.pc)}), not a model prediction</li>`);
+  if(L.susp)ev.push(`<li class="neg">Performance alarm (CUSUM ${L.cus.S.toFixed(1)}): recent Trend Radar results dropped below break-even, so paper entries are paused. Signals are still tracked in shadow mode.</li>`);}
+ else{L.gates.forEach(g=>ev.push(`<li class="neg">${escapeHtml(g)}</li>`));if(sg.model)ev.push(`<li class="neg">${escapeHtml(sg.model)}</li>`);(L.rule.why||[]).slice(0,4).forEach(w=>ev.push(`<li class="neg">${escapeHtml(w)}</li>`));
+  if(sg.kind==="cannot")(AX.dq?.why||[]).forEach(w=>ev.push(`<li class="neg">${escapeHtml(w)}</li>`));}
+ if(AX.sigNote)ev.push(`<li>${escapeHtml(AX.sigNote)}</li>`);
+ $("trWhy").innerHTML=ev.join("");
+ const en=$("en_ax");if(en)en.className="ck "+(sg.kind==="confirmed"?"ok":sg.kind==="early"?"run":"");}
+function axRenderProb(){
+ const L=AX.live,T=AX.train,set=(id,h)=>{const e=$(id);if(e)e.innerHTML=h;};
+ $("prSub").textContent=T&&T.ready?`trained ${new Date(T.at).toLocaleTimeString()} · ${T.ds.X.length} setups · ${AX.workerMode}`:T?.why||"waiting";
+ if(!T||!T.ready){set("prKv",`<span>Status</span><b>${escapeHtml(T?.why||"collecting history")}</b>`);set("prTab","");set("prCal","");set("prW","");return;}
+ const r=T.res,list=L&&L.P?L.P.list:null,rec=L?.rec,thr=axThr(),h3=r.h.find(x=>x.h===3&&x.ok)||r.h.find(x=>x.ok);
+ set("prKv",`<span>Recommended expiry</span><b class="${rec&&rec.positive?"up2":"wt"}">${rec?`${rec.h} candles (${durTxt(rec.h*tf)}) · ${axPct1(rec.p)}${rec.validated?" · validated":" · unvalidated"}`:"—"}</b>
+ <span>Current setup</span><b>${L?.rule?.d?(L.rule.d>0?"BUY side":"SELL side"):"—"} · ${L?.sig?.kind==="confirmed"?"rule passes":"rule not passing"}</b>
+ <span>Alignment threshold</span><b>${Math.round(thr*100)}%${AX.params[`${pair}|${tf}`]?" (learned)":" (default)"}</b>
+ <span>Walk-forward split</span><b>${r.cut} oldest setups train · ${r.n-r.cut} newest test (never seen)</b>
+ ${h3?`<span>Test accuracy (${h3.h}-candle)</span><b>${axPct(h3.acc)} vs ${axPct(h3.teWin)} base · Brier ${h3.brier.toFixed(3)} vs ${h3.brierBase.toFixed(3)} ${h3.brier<h3.brierBase?'<span class="up2">(better than base rate)</span>':'<span class="dn2">(no better than base rate)</span>'}</b>`:""}`);
+ set("prTab",AXC.HZ.map((h,k)=>{const H=r.h[k],o=list?list[k]:null,e=H&&H.ok?H.ev[thr].oos:null,isRec=rec&&rec.h===h;
+  return`<tr${isRec?' class="sel"':""}><td>${h} · ${durTxt(h*tf)}</td><td class="r ${o&&o.pc!=null?(o.pc>AXBE?"up2":"dn2"):""}">${o?axPct(o.pc):"—"}${o&&!o.skill&&o.ok?'<small class="note"> base</small>':""}</td><td class="r">${o&&o.pk!=null?`${axPct(o.pk)}<small class="note"> /${o.kn}</small>`:"—"}</td><td class="r">${e?e.n:"—"}</td><td class="r">${e&&e.n?axPct(e.p):"—"}</td><td class="r ${e&&e.lb>AXBE&&e.n>=30?"up2":""}">${e&&e.n?axPct1(e.lb):"—"}</td></tr>`;}).join(""));
+ if(h3)set("prCal",`<thead><tr><th>Model said</th><th class="r">Cases</th><th class="r">Avg said</th><th class="r">Actually won</th></tr></thead><tbody>`+h3.cal.filter(b=>b.n).map(b=>`<tr><td>${Math.round(b.lo*100)}–${Math.min(100,Math.round(b.hi*100))}%</td><td class="r">${b.n}</td><td class="r">${axPct(b.ps/b.n)}</td><td class="r ${Math.abs(b.w/b.n-b.ps/b.n)<.05?"up2":"wt"}">${axPct(b.w/b.n)}</td></tr>`).join("")+"</tbody>");
+ if(h3&&h3.w){const top=h3.w.map((v,i)=>({v,i})).slice(1).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v)).slice(0,7),mx=Math.max(...top.map(t=>Math.abs(t.v)),.01);
+  set("prW",top.map(t=>{const w=Math.abs(t.v)/mx*50;return`<div class="aiw"><span>${escapeHtml(AX_FEATS[t.i])}</span><div class="bar2"><i style="left:${t.v>=0?50:50-w}%;width:${w}%;background:${t.v>=0?"var(--up)":"var(--dn)"}"></i></div><b class="${t.v>=0?"up2":"dn2"}">${t.v>=0?"helps":"hurts"}</b></div>`;}).join(""));}}
+function axSketch(p,rows){
+ const pts=p.pts,i0=pts[0].i,i1=Math.max(pts.at(-1).i,p.brk??p.formed),ys=[...pts.map(v=>v.price),axAt(p.upL,i0),axAt(p.upL,i1),axAt(p.dnL,i0),axAt(p.dnL,i1)];if(p.brk!=null)ys.push(rows[p.brk].close);
+ const hi=Math.max(...ys),lo=Math.min(...ys),W=112,H=46,X=i=>4+(i-i0)/((i1-i0)||1)*(W-8),Y=v=>4+(hi-v)/((hi-lo)||1)*(H-8),col=(p.bdir??p.dir)>0?"#22e66b":(p.bdir??p.dir)<0?"#ff3b4e":"#7dd3fc";
+ let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">`;
+ [p.upL,p.dnL].forEach(Ln=>{s+=`<line x1="${X(i0).toFixed(1)}" y1="${Y(axAt(Ln,i0)).toFixed(1)}" x2="${X(i1).toFixed(1)}" y2="${Y(axAt(Ln,i1)).toFixed(1)}" stroke="#9fb0d8" stroke-width="1" stroke-dasharray="3 2"/>`;});
+ const path=pts.map(v=>`${X(v.i).toFixed(1)},${Y(v.price).toFixed(1)}`);if(p.brk!=null)path.push(`${X(p.brk).toFixed(1)},${Y(rows[p.brk].close).toFixed(1)}`);
+ s+=`<polyline points="${path.join(" ")}" fill="none" stroke="${col}" stroke-width="2"/></svg>`;return s;}
+function axRenderPatterns(C){
+ const items=[];C.rings.forEach(T=>{const P=C.pat[T],rows=C.series[T].rows,ce=C.series[T].ce;if(!P)return;
+  const seen=new Set();P.patterns.filter(p=>p.status==="FORMING"||(p.status==="CONFIRMED"&&ce-p.brk<=15)).reverse().filter(p=>!seen.has(p.type)&&seen.add(p.type)).slice(0,3).reverse().forEach(p=>items.push({T,p,rows,ce}));});
+ const st=axPmStats();
+ $("patSub").textContent=`${A[pair].n} · ${C.rings.map(T=>TF[T]).join(" / ")}`;
+ $("patNow").innerHTML=items.length?items.reverse().map(({T,p,rows,ce})=>{const s=st[p.type],dir=p.status==="CONFIRMED"?p.bdir:p.dir,c=dir>0?"up2":dir<0?"dn2":"wt";
+  const brkLv=dir>0?axAt(p.upL,ce):dir<0?axAt(p.dnL,ce):null,mem=s&&s.n5?`${s.w5}/${s.n5} followed through (5 candles) · lower bound ${axPct(axWilson(s.w5,s.n5))}`:"no breakouts remembered yet";
+  return`<div class="axpat"><div>${axSketch(p,rows)}</div><div><b class="${c}">${escapeHtml(p.name)}</b> <span class="tag2 ${p.status==="CONFIRMED"?"c":""}">${TF[T]} · ${p.status==="CONFIRMED"?`BROKE ${p.bdir>0?"UP":"DOWN"} ${ce-p.brk} candle${ce-p.brk===1?"":"s"} ago`:"FORMING"}</span>
+   <small class="note" style="display:block">${p.status==="CONFIRMED"?`entry ${fx(p.entry)} → measured target ${fx(p.tgt)}`:dir?`confirms on a close ${dir>0?"above":"below"} ${fx(brkLv)} · fails ${dir>0?"below":"above"} ${fx(dir>0?axAt(p.dnL,ce):axAt(p.upL,ce))}`:`breaks either way: above ${fx(axAt(p.upL,ce))} or below ${fx(axAt(p.dnL,ce))}`}</small>
+   <small class="note" style="display:block">Memory: ${mem}</small></div></div>`;}).join(""):`<div class="note">No chart pattern is forming or freshly broken on ${C.rings.map(T=>TF[T]).join(", ")} right now.</div>`;
+ $("patMem").innerHTML=Object.entries(AX_PAT).map(([k,D])=>{const s=st[k];const lb=s.n5?axWilson(s.w5,s.n5):null;
+  return`<tr><td><b class="${D.d>0?"up2":D.d<0?"dn2":"cyt"}">${D.d>0?"▲":D.d<0?"▼":"◆"}</b> ${escapeHtml(D.n)}</td><td class="r">${s.conf}<small class="note">/${s.n}</small></td><td class="r">${s.n5?axPct(s.w5/s.n5):"—"}</td><td class="r ${lb!=null&&lb>AXBE&&s.n5>=20?"up2":""}">${lb!=null?axPct(lb):"—"}</td><td class="r">${s.nh?axPct(s.hit/s.nh):"—"}</td><td class="r">${s.n?axPct(s.fail/s.n):"—"}</td></tr>`;}).join("");
+ const b=$("patShow");if(b){b.textContent=AX.showPat?"Chart drawing ON":"Chart drawing OFF";b.classList.toggle("on",AX.showPat);}}
+function axRenderData(C){
+ const q=AX.dq;if(!q)return;const st=$("dqStatus");st.className="status "+(q.verdict==="RELIABLE"?"ok":q.verdict==="DEGRADED"?"busy":"bad");
+ st.textContent=q.verdict==="RELIABLE"?"✓ DATA RELIABLE · the engine can assess":q.verdict==="DEGRADED"?"⚠ DATA DEGRADED · assessing with care":`✕ DATA UNRELIABLE · ${q.why[0]}`;
+ const ib=(k,v,s,c="")=>`<div class="ib"><small>${k}</small><b class="${c}">${v}</b><span>${s}</span></div>`,iq=q.iq,api=AX.api.candles.filter(t=>Date.now()-t<600000).length;
+ const nat=C.rings.filter(T=>T>=300&&T!==C.T).map(T=>{const x=AX.native[`${pair}@${T}`];return`${TF[T]} ${x?x.err?"✕":`✓ ${x.rows?.length||0}`:"…"}`;}).join(" · ");
+ $("dqGrid").innerHTML=[
+  ib("Feed age",q.feedAge===Infinity?"—":`${Math.round(q.feedAge)}s`,q.tickAge!=null?`last tick ${q.tickAge.toFixed(1)}s ago`:"no live ticks yet",q.feedAge>45?"dn2":"up2"),
+  ib("Base candles",`${iq.n} × ${TF[baseRes]}`,`${iq.gapsRecent} gaps in last 120 · ${iq.gapsAll} older`,iq.missingRecent?"wt":""),
+  ib(`${TF[C.T]} candles`,`${C.n}`,`${q.partial} incomplete · ${q.gapsSel} missing (last 50)`,q.partial||q.gapsSel?"wt":""),
+  ib("Duplicates / disorder",`${iq.dupes} / ${iq.disorder}`,`${iq.bad} impossible OHLC`,iq.dupes||iq.disorder||iq.bad?"dn2":"up2"),
+  ib("Clock sync",`${clockOffset>=0?"+":""}${(clockOffset/1000).toFixed(2)}s`,`median of ${clockSamples.length} tick timestamps`,Math.abs(clockOffset)>2000?"wt":""),
+  ib("Stream",liveSource&&liveSource.readyState===1?"OPEN":"NOT OPEN",`reconnect attempt ${streamRetryAttempt}`,liveSource&&liveSource.readyState===1?"up2":"wt"),
+  ib("API use",`${api} candle calls / 10 min`,`native HTF: ${nat||"none needed"}`),
+  ib("Engine time",`${C.ms} ms build`,`training ${AX.train?.ms!=null?AX.train.ms+" ms":"—"} · ${AX.workerMode}`)].join("")+
+  (q.warn.length?`<div class="ib" style="grid-column:1/-1"><small>Warnings</small><span>${q.warn.map(escapeHtml).join(" · ")}</span></div>`:"");
+ const fp=AX.fp,fb=AX.fpBase,cls=c=>c==="TRENDING"?"up2":c==="MEAN-REVERTING"?"dn2":"wt",vr=f=>f.vr&&f.vr[2]?`VR(2) ${f.vr[2].VR.toFixed(2)} · VR(4) ${f.vr[4].VR.toFixed(2)} · VR(8) ${f.vr[8].VR.toFixed(2)} · z ${f.zc.toFixed(1)}`:"";
+ $("fpGrid").innerHTML=fp&&fp.ready?[
+  ib(`${TF[C.T]} behaviour`,fp.cls,vr(fp),cls(fp.cls)),
+  ib("Lag-1 autocorrelation",`${fp.ac1>=0?"+":""}${fp.ac1.toFixed(3)}`,`z ${fp.zAc.toFixed(1)} · ${Math.abs(fp.zAc)<2?"not significant":fp.ac1>0?"moves tend to continue":"moves tend to snap back"} · ${fp.n} returns`,Math.abs(fp.zAc)<2?"":fp.ac1>0?"up2":"dn2"),
+  fb&&fb.ready?ib(`${TF[baseRes]} base behaviour`,fb.cls,vr(fb),cls(fb.cls)):"",
+  ib("Flat returns",axPct(fp.zeros),"share of candles with no price change",fp.zeros>.2?"wt":"")].join(""):`<div class="note">Needs 80+ contiguous ${TF[C.T]} candles (${fp?fp.n:0} so far).</div>`;}
+function axRenderPerf(){
+ const key=`${pair}|${tf}`,mine=AX.ledger.filter(e=>e.pair===pair),res=e=>e.out[e.h],done=mine.filter(e=>res(e)===0||res(e)===1);
+ const wl=a=>{const w=a.filter(e=>res(e)===1).length,n=a.length;return{w,n,p:n?w/n:null,lb:axWilson(w,n)};};
+ const cur=done.filter(e=>`${e.pair}|${e.tf}`===key),c=wl(cur),cus=axCusum(axLedgerSeq(key));
+ $("piSub").textContent=`${mine.length} radar signals on ${A[pair].n} · shadow + paper`;
+ const ib=(k,v,s,cl="")=>`<div class="ib"><small>${k}</small><b class="${cl}">${v}</b><span>${s}</span></div>`;
+ const jr=JOURNAL.filter(j=>j.src==="radar"&&j.pair===pair&&(j.res==="Win"||j.res==="Loss")),jw=jr.filter(j=>j.res==="Win").length;
+ $("piTop").innerHTML=[ib(`${TF[tf]} radar record`,c.n?`${c.w}/${c.n} · ${axPct(c.p)}`:"no results yet",c.n?`lower bound ${axPct1(c.lb)} · break-even ${axPct1(AXBE)}`:"resolved from feed candles at each signal's expiry",c.n>=20?(c.lb>AXBE?"up2":c.p<AXBE?"dn2":"wt"):""),
+  ib("Performance monitor",cus.alarm?"DETERIORATING":c.n?"STABLE":"WAITING",cus.alarm?`CUSUM ${cus.S.toFixed(1)} ≥ 2.5 · paper entries paused, shadow tracking continues`:`CUSUM ${cus.S.toFixed(1)} (alarm at 2.5)`,cus.alarm?"dn2":c.n?"up2":""),
+  ib("Paper trades (tick-settled)",jr.length?`${jw}/${jr.length} · ${axPct(jw/jr.length)}`:"—","radar entries in the journal"),
+  ib("Signal latency",mine.length?`${(mine.slice(0,20).reduce((a,e)=>a+(e.lat||0),0)/Math.min(20,mine.length)).toFixed(1)}s`:"—","bar close → signal logged (avg of last 20)")].join("");
+ const groups=[["Timeframe",e=>TF[e.tf]],["Regime",e=>e.regime],["Speed phase",e=>e.phase],["Entry type",e=>(e.type||"").split(":")[0]],["Expiry",e=>`${e.h} candles`],["Validated",e=>e.validated?"validated":"unvalidated"]];
+ const rows=[];groups.forEach(([g,f])=>{const m={};done.forEach(e=>{const k=f(e);(m[k]=m[k]||[]).push(e);});Object.entries(m).sort((a,b)=>b[1].length-a[1].length).slice(0,4).forEach(([k,a])=>{const s=wl(a);rows.push(`<tr><td><small class="note">${g}</small> ${escapeHtml(String(k))}</td><td class="r">${s.n}</td><td class="r ${s.n>=10?(s.p>=AXBE?"up2":"dn2"):""}">${axPct(s.p)}</td><td class="r">${axPct(s.lb)}</td></tr>`);});});
+ $("piBreak").innerHTML=rows.join("")||`<tr><td colspan="4" class="note">Results appear as radar signals reach expiry. Each signal records the market conditions when it fired.</td></tr>`;
+ const LB=AX.lb;$("piLb").innerHTML=LB&&LB.rows.length?LB.rows.map(r=>{const b=r.best;return`<tr><td>${escapeHtml(r.name)}<br><small class="note">${r.n} signals</small></td><td class="r">${b.h}</td><td class="r">${b.all.n?axPct(b.all.w/b.all.n):"—"}<small class="note"> /${b.all.n}</small></td><td class="r">${b.oos.n?axPct(b.oos.w/b.oos.n):"—"}<small class="note"> /${b.oos.n}</small></td><td class="r ${b.lb!=null&&b.lb>AXBE&&b.oos.n>=30?"up2":""}">${axPct1(b.lb)}</td><td><small>${escapeHtml(r.bestReg)}</small></td></tr>`;}).join(""):`<tr><td colspan="6" class="note">Runs after the first training pass.</td></tr>`;
+ const log=AX.paramLog.filter(x=>x.key.startsWith(pair+"|")).slice(0,8);
+ $("piLog").innerHTML=log.length?log.map(x=>`<tr><td>${new Date(x.t).toLocaleString()}<br><small class="note">${escapeHtml(x.key.replace("|"," · "))}</small></td><td>${escapeHtml(x.param)}: <b>${Math.round(x.from*100)}% → ${Math.round(x.to*100)}%</b><br><small class="note">${escapeHtml(x.evidence)}</small></td></tr>`).join(""):`<tr><td class="note">No parameter changes yet. The alignment threshold only moves when unseen-data results beat the current value by 3+ points with 30+ test signals.</td></tr>`;}
+function axExportLedger(){
+ const head=["bar_time_utc","pair","timeframe","direction","alignment","phase","entry_type","regime","expiry_candles","est_prob","validated","threshold","entry_close","latency_s","result_at_expiry",...AXC.HZ.map(h=>`h${h}`),"paper_traded","paper_paused"];
+ const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+ const lines=[head.join(",")].concat(AX.ledger.map(e=>[new Date(e.t*1000).toISOString(),A[e.pair]?.n||e.pair,TF[e.tf],e.d>0?"BUY":"SELL",e.A,e.phase,e.type,e.regime,e.h,e.p,e.validated,e.thr,e.entry,e.lat,e.out[e.h]===1?"win":e.out[e.h]===0?"loss":e.out[e.h]??"pending",...AXC.HZ.map(h=>e.out[h]??""),e.paper,e.susp].map(q).join(",")));
+ const blob=new Blob([lines.join("\n")],{type:"text/csv"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`apexscan-radar-ledger-${new Date().toISOString().slice(0,10)}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
+// Chart overlay: patterns on the selected timeframe (forming, or broken in the last 30 candles).
+function axDrawPatterns(X,Y,plotW){
+ const C=AX.ctx;if(!AX.showPat||!C||!C.ok||C.T!==tf||C.pair!==pair)return;const P=C.pat[tf];if(!P)return;
+ const rows=C.series[tf].rows,ce=C.series[tf].ce;
+ P.patterns.filter(p=>p.status==="FORMING"||(p.status==="CONFIRMED"&&ce-p.brk<=30)).slice(-3).forEach(p=>{
+  const dir=p.status==="CONFIRMED"?p.bdir:p.dir,col=dir>0?"#22e66b":dir<0?"#ff3b4e":"#7dd3fc";
+  ox.strokeStyle=col;ox.lineWidth=1.8;ox.setLineDash([]);ox.beginPath();let started=false;
+  p.pts.forEach(v=>{const x=X(v.time),y=Y(v.price);if(x==null||y==null)return;started?ox.lineTo(x,y):ox.moveTo(x,y);started=true;});ox.stroke();
+  const i0=p.pts[0].i,i1=Math.min(ce,(p.brk??ce)+2);
+  ox.strokeStyle="rgba(200,215,255,.75)";ox.lineWidth=1;ox.setLineDash([5,4]);
+  [p.upL,p.dnL].forEach(Ln=>{const xa=X(rows[i0].time),xb=X(rows[i1].time),ya=Y(axAt(Ln,i0)),yb=Y(axAt(Ln,i1));if([xa,xb,ya,yb].some(v=>v==null))return;ox.beginPath();ox.moveTo(xa,ya);ox.lineTo(xb,yb);ox.stroke();});
+  ox.setLineDash([]);const lp=p.pts.at(-1),x=X(lp.time),y=Y(lp.price);
+  if(x!=null&&y!=null)placePill([[x,y+(lp.type==="L"?10:-34),"center"],[x,y-34,"center"],[x+10,y,"left"]],`${p.name}\n${p.status==="CONFIRMED"?`broke ${p.bdir>0?"up":"down"}`:"forming"}`,col,"rgba(8,12,28,.92)","#fff",false);});}
+function axUiInit(){
+ const sw=$("trPaper");if(sw){sw.setAttribute("aria-pressed",AX.paper);sw.onclick=()=>{AX.paper=!AX.paper;sw.setAttribute("aria-pressed",AX.paper);axSavePrefs();};}
+ const b=$("patShow");if(b)b.onclick=()=>{AX.showPat=!AX.showPat;axSavePrefs();b.textContent=AX.showPat?"Chart drawing ON":"Chart drawing OFF";b.classList.toggle("on",AX.showPat);};
+ const x=$("piCsv");if(x)x.onclick=axExportLedger;
+ const r=$("piRetrain");if(r)r.onclick=()=>{AX.trainedCe=-1e9;AX.native={};AX.ctxKey="";r.textContent="↻ Retraining…";setTimeout(()=>{r.textContent="↻ Retrain now";},4000);};}
+axUiInit();
 
 buildTfUi();applyIndicatorVisibility();qtUiInit();visInit();setFeedState(false,"OTC FEED: CONNECTING");renderPatternGuide();resetScan();renderAI();updateDataAudit();setInterval(tick,1000);tick();
 </script>
