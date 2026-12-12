@@ -1940,7 +1940,11 @@ function parseFeedTimestamp(value){
  let n=Number(value);
  if(!Number.isFinite(n))n=Date.parse(String(value));
  if(!Number.isFinite(n))return NaN;
- if(n>1e12)n/=1000;
+ // OTCharts may serialize epoch values at different precisions.
+ // Normalize to Unix seconds before any candle-spacing/integrity checks.
+ if(n>=1e17)n/=1e9;       // nanoseconds → seconds
+ else if(n>=1e14)n/=1e6;  // microseconds → seconds
+ else if(n>=1e11)n/=1e3;  // milliseconds → seconds
  return Math.floor(n);
 }
 function normalizeCandleRows(payload,integrityKey="unknown"){
