@@ -845,13 +845,13 @@ function ema(a,n){if(!a.length)return[];const k=2/(n+1);let prev=a[0];return a.m
 const RSI_PERIOD=9,WR_N=14,AROON_PERIOD=5,SUPER_ATR_PERIOD=10,SUPER_MULTIPLIER=3.0;
 // ZigZag 1-1-1 (deviation-depth-backstep, same order as the broker chart). CONFIRM_BARS = closed candles after
 // the extreme that must fail to break it before a signal fires. 1 = the very next closed candle.
-const ZZ_DEVIATION=1,ZZ_DEPTH=1,ZZ_BACKSTEP=1,ZZ_CONFIRM_BARS=1;
+const ZZ_DEVIATION=1,ZZ_DEPTH=9,ZZ_BACKSTEP=1,ZZ_CONFIRM_BARS=1;
 // ===== SIGNAL SETTINGS =====
 // Every confirmed ZigZag reversal is a signal, on the selected timeframe (every timeframe runs its own ZigZag):
 //   line turns at a candle HIGH (line ABOVE the candle) → SELL / PUT
 //   line turns at a candle LOW  (line BELOW the candle) → BUY / CALL
 const ZZ_EVERY_REVERSAL=true;  // true = no trend filter and no score bar; the confidence score is still shown for info
-const EARLY_SIGNALS=false;     // false = the ⚡ instant / level-bounce engine only shows "get ready", it never opens a trade
+const EARLY_SIGNALS=true;      // early reversal alerts are enabled; confirmed signals remain separate and closed-candle only
 const ZZ_MIN_REVERSAL_ATR=0;   // 0 = only the 1-point deviation is needed (no ATR pullback filter)
 const ZZ_MIN_LEG_ATR=0;        // 0 = every swing counts, however small
 const ZZ_REQUIRE_TREND=false;  // ignored while ZZ_EVERY_REVERSAL is true
@@ -1086,7 +1086,7 @@ function qtScoreSignal(rows,k,s,x){
  }catch(e){}
  return{score:clamp(parts.reduce((a,p)=>a+p.pts,0),0,100),parts,blocked,mem};
 }
-// ---- ZigZag 9-12-5, non-repainting ----
+// ---- ZigZag 9-1-1 (Depth-Deviation-Backstep), non-repainting confirmation engine ----
 // A normal ZigZag repaints: its last leg keeps jumping to every new high/low, so on a finished chart it
 // always looks perfect. Here a swing HIGH (→ PUT) or LOW (→ CALL) is only CONFIRMED when:
 //  1) it is the highest high / lowest low of the last DEPTH (12) candles,
@@ -1099,7 +1099,7 @@ function qtScoreSignal(rows,k,s,x){
 function zzPointSize(rows,end){let d=0;for(let i=Math.max(0,end-60);i<=end;i++){const n=(String(rows[i].close).split(".")[1]||"").length;if(n>d)d=n;}return Math.pow(10,-Math.min(d,10));}
 function calcZigZag(rows,through=rows.length-1){
  const pivots=[],signals=[],end=Math.min(through,rows.length-1);
- const base={depth:ZZ_DEPTH,deviation:ZZ_DEVIATION,backstep:ZZ_BACKSTEP,confirmBars:ZZ_CONFIRM_BARS,method:`ZigZag ${ZZ_DEVIATION}-${ZZ_DEPTH}-${ZZ_BACKSTEP} · confirmed, non-repainting`};
+ const base={depth:ZZ_DEPTH,deviation:ZZ_DEVIATION,backstep:ZZ_BACKSTEP,confirmBars:ZZ_CONFIRM_BARS,method:`ZigZag ${ZZ_DEPTH}-${ZZ_DEVIATION}-${ZZ_BACKSTEP} · depth-deviation-backstep · confirmed, non-repainting`};
  if(!rows.length||end<ZZ_DEPTH+1)return{...base,pivots,signals,last:null,pending:null,pointSize:0,devAbs:0};
  const pointSize=zzPointSize(rows,end),dev=ZZ_DEVIATION*pointSize,start=Math.max(0,end-ZZ_HISTORY);
  let look=null,ext=-1;
@@ -1527,7 +1527,7 @@ function runEngine(rows,tf,nowSec,ext={}){
    trend:boxUpSteps>boxDownSteps?"UP":boxDownSteps>boxUpSteps?"DOWN":"MIXED",
    highRejectionAtr:+boxHighReject.toFixed(2),lowRejectionAtr:+boxLowReject.toFixed(2),
    upperWick:boxLast.upper,lowerWick:boxLast.lower};
- // A signal fires only on the candle that CONFIRMS a swing (never on the pivot candle itself).
+ // A CONFIRMED signal fires only on the candle that confirms a swing, and requires Trend Speed agreement.
  const sigNow=zz.signals.length&&zz.signals.at(-1).confirmedAt===k?zz.signals.at(-1):null;
  const zzI={rsi:I.rsi,stoch:I.stoch},zzTrack=zigzagTrack(hist,zz,zzI,k);
  // Self-check: if signals that passed the bar have lost money on this pair's history, raise the bar.
@@ -1543,7 +1543,9 @@ function runEngine(rows,tf,nowSec,ext={}){
   else if(regime.dir&&sigNow.dir===-regime.dir)trendBlock=`a ${side} would fight the ${regime.name.toLowerCase()} market`;
   else if(ZZ_REQUIRE_TREND&&!regime.dir)trendBlock=`the market is ${regime.name.toLowerCase()}, not trending — trend-only mode is on`;
  }else if(sigNow&&!ZZ_EVERY_REVERSAL&&ZZ_REQUIRE_TREND)trendBlock="not enough candles yet to judge the trend";
+ const tsConfirm=calcTrendSpeed(hist),tsValue=tsConfirm.speed[k]??0,tsPrior=tsConfirm.speed[k-1]??tsValue,tsAgrees=Number.isFinite(tsValue)&&tsValue*sigNow?.dir>0;
  if(sigNow&&trendBlock){waitWhy.push(`ZigZag ${sigNow.type.toLowerCase()} confirmed at ${fx(sigNow.price)} but skipped: ${trendBlock}`);}
+ else if(sigNow&&!tsAgrees){waitWhy.push(`ZigZag ${sigNow.type.toLowerCase()} confirmed, but Trend Speed (${tsValue.toFixed(3)}) does not agree with ${sigNow.dir>0?"CALL":"PUT"}; waiting for momentum alignment.`);}
  else if(sigNow&&zzScore.score>=adaptiveMin){dir=sigNow.dir;mode=dir>0?"zigzag-call":"zigzag-put";
   waitWhy.push(`ZigZag line turned at a candle ${sigNow.dir<0?"HIGH (above the candle) → SELL":"LOW (below the candle) → BUY"}: swing ${sigNow.type.toLowerCase()} (${sigNow.structure}) at ${fx(sigNow.price)} confirmed after ${k-sigNow.i} candles failed to break it; confidence ${zzScore.score}/100`);}
  else if(sigNow){const weak=zzScore.parts.filter(x=>x.pts<0).map(x=>x.txt);
@@ -1619,6 +1621,8 @@ function instantCore(rows,n,live,livePrice,I,ctx={}){
  const zz=calcZigZag(rows,ce),last=zz.last,pend=zz.pending;
  if(!pend||(last&&pend.i<=last.i))return{state:"none",why:"no developing swing",zz};
  const dir=pend.dir,side=dir>0?"CALL":"PUT",lowHigh=dir>0?"low":"high";
+ const tsEarly=calcTrendSpeed(rows),tsNow=tsEarly.speed[ce]??0,tsPrev=tsEarly.speed[Math.max(0,ce-1)]??tsNow;
+ const tsEarlyAgrees=Number.isFinite(tsNow)&&(tsNow*dir>0||(tsNow-tsPrev)*dir>0);
  let e=pend.i,P=pend.price;
  if(live&&rows[n]&&(dir>0?rows[n].low<P:rows[n].high>P)){e=n;P=dir>0?rows[n].low:rows[n].high;}
  const a=atrAt(rows,Math.max(1,ce)),dev=Math.max(zz.devAbs,a*INST_MIN_BOUNCE_ATR);
@@ -1627,7 +1631,8 @@ function instantCore(rows,n,live,livePrice,I,ctx={}){
  const prevW=rows.slice(Math.max(0,e-ZZ_DEPTH),e),from=last?last.price:(dir>0?Math.max(...prevW.map(x=>x.high)):Math.min(...prevW.map(x=>x.low)));
  const legA=dir*(from-P)/a,bounce=dir*(livePrice-P),bounceA=bounce/a,turned=bounce>=dev,late=bounceA>INST_LATE_ATR;
  const parts=[],add=(pts,txt)=>{if(pts)parts.push({pts:Math.round(pts),txt});};
- add(25,`ZigZag turned off a new swing ${lowHigh} at ${fx(P)}`);
+ add(25,`ZigZag developing ${lowHigh} at ${fx(P)} · Depth ${ZZ_DEPTH}, Deviation ${ZZ_DEVIATION}, Backstep ${ZZ_BACKSTEP}`);
+ if(tsEarlyAgrees)add(18,`Trend Speed supports ${side} · speed ${tsNow.toFixed(3)}${tsNow*dir>0?"":" · momentum turning"}`);else add(-18,`Trend Speed has not turned toward ${side} yet · speed ${tsNow.toFixed(3)}`);
  // Support / resistance at the extreme
  const lv=srLevelsFor(rows,e,dir,zz);let best=null;lv.forEach(L=>{const d=Math.abs(L.v-P)/a;const sc=(1-d/.5)*L.w;if(d<=.5&&(!best||sc>best.sc))best={...L,d,sc};});
  const srProx=best?clamp(best.sc,0,1):0,touches=lv.filter(L=>Math.abs(L.v-P)<=.35*a).length;
@@ -1665,8 +1670,8 @@ function instantCore(rows,n,live,livePrice,I,ctx={}){
  const score=clamp(parts.reduce((s,x)=>s+x.pts,0),0,100);
  const feats=[1,srProx,Math.min(touches,3)/3,round,rsiExt,stochExt,div,clamp(wick/.6,0,1),shrink,clamp(legA/5,0,1.5),radarExh,tickTurn,liveCol,trendAgainst,hl,clamp(bounceA,0,1.5),st.cross,0];
  const base={mode:"zigzag",st,dir,side,e,time:rows[e].time,P,price:livePrice,a,score,parts,feats,legA,bounceA,dev,sr:best?{level:best.v,src:best.src,touches,prox:srProx}:null,rsiX,kX,zz,need:P+dir*dev};
- if(!turned){const near=legA>=1&&(srProx>=.5||div||(rsiExt>.25&&stochExt>.25));return{...base,state:near?"watch":"track"};}
- return{...base,state:late?"late":"turn"};
+ if(!turned){const near=legA>=1&&(srProx>=.5||div||(rsiExt>.25&&stochExt>.25));return{...base,state:near&&tsEarlyAgrees?"watch":"track",tsEarlyAgrees,tsNow};}
+ return{...base,state:late?"late":tsEarlyAgrees?"turn":"watch",tsEarlyAgrees,tsNow,why:tsEarlyAgrees?"ZigZag reversal developing with Trend Speed alignment":"ZigZag reversal developing; waiting for Trend Speed to turn"};
 }
 // ---- Stochastic 4,3,3 (SMA) read: over high (≥80) / over low (≤20), and %K crossing %D out of the zone ----
 function stochRead(I,n,e,dir){
