@@ -1932,19 +1932,33 @@ function setFeedState(ok,msg){feedOk=ok;const b=$("feedBadge");b.innerHTML=`<spa
 function setStatus(text,state=""){const s=$("status");s.className="status "+state;s.textContent=(state==="ok"?"✓ ":"")+text;}
 
 // ---------- Feed + on-device memory ----------
-function normalizeCandleRows(payload){
+// Preserve raw-provider diagnostics BEFORE sorting/deduplication. Lightweight Charts needs
+// sorted unique timestamps, but the integrity panel must never hide provider defects.
+const providerIntegrity=Object.create(null);
+function parseFeedTimestamp(value){
+ if(value==null||value==="")return NaN;
+ let n=Number(value);
+ if(!Number.isFinite(n))n=Date.parse(String(value));
+ if(!Number.isFinite(n))return NaN;
+ if(n>1e12)n/=1000;
+ return Math.floor(n);
+}
+function normalizeCandleRows(payload,integrityKey="unknown"){
  let rows=Array.isArray(payload)?payload:
   (payload?.candles??payload?.data?.candles??payload?.data??payload?.results??payload?.result?.candles??payload?.result??payload?.items??payload?.history??[]);
  if(!Array.isArray(rows)&&rows&&typeof rows==="object")rows=rows.candles??rows.items??rows.history??[];
  if(!Array.isArray(rows))return[];
- return rows.map(x=>{
-  if(!x||typeof x!=="object")return null;
-  let rawT=x.time??x.timestamp??x.ts??x.t??x.date??x.startTime??x.from;
-  let t=typeof rawT==="string"&&!Number.isFinite(Number(rawT))?Date.parse(rawT):Number(rawT);
-  if(t>1e12)t/=1000;
-  const c={time:Math.floor(t),open:Number(x.open??x.o),high:Number(x.high??x.h),low:Number(x.low??x.l),close:Number(x.close??x.c)};
-  return Number.isFinite(c.time)&&[c.open,c.high,c.low,c.close].every(Number.isFinite)&&c.high>=Math.max(c.open,c.close,c.low)&&c.low<=Math.min(c.open,c.close,c.high)?c:null;
- }).filter(Boolean).sort((a,b)=>a.time-b.time).filter((x,i,a)=>i===0||x.time!==a[i-1].time);
+ const seen=new Set(),diag={raw:rows.length,duplicates:0,disorder:0,bad:0};let previous=null;
+ const parsed=rows.map(x=>{
+  if(!x||typeof x!=="object"){diag.bad++;return null;}
+  const t=parseFeedTimestamp(x.time??x.timestamp??x.ts??x.t??x.date??x.startTime??x.from);
+  if(Number.isFinite(t)){if(seen.has(t))diag.duplicates++;seen.add(t);if(previous!=null&&t<previous)diag.disorder++;previous=t;}
+  const c={time:t,open:Number(x.open??x.o),high:Number(x.high??x.h),low:Number(x.low??x.l),close:Number(x.close??x.c)};
+  const ok=Number.isFinite(c.time)&&[c.open,c.high,c.low,c.close].every(Number.isFinite)&&c.high>=Math.max(c.open,c.close,c.low)&&c.low<=Math.min(c.open,c.close,c.high);
+  if(!ok){diag.bad++;return null;}return c;
+ }).filter(Boolean);
+ providerIntegrity[integrityKey]=diag;
+ return parsed.sort((a,b)=>a.time-b.time).filter((x,i,a)=>i===0||x.time!==a[i-1].time);
 }
 const MEM_CAP=4000,memKey=p=>p.endsWith("@30")?"apex_mem_"+p.slice(0,-3):"apex_mem_"+p,tlKey=()=>`apex_tl_${pair}_${tf}`,storeKey=()=>`${pair}@${baseRes}`;
 function loadMem(p){try{const a=JSON.parse(localStorage.getItem(memKey(p))||"[]");return a.map(r=>({time:r[0],open:r[1],high:r[2],low:r[3],close:r[4]})).filter(x=>[x.time,x.open,x.high,x.low,x.close].every(Number.isFinite));}catch(e){return[];}}
@@ -1953,16 +1967,46 @@ function saveMem(p,rows){const d=rows.map(c=>[c.time,c.open,c.high,c.low,c.close
 function memMerge(p,rows){const base=memBase[p]||loadMem(p),m=new Map(base.map(c=>[c.time,c]));rows.forEach(c=>m.set(c.time,c));const out=[...m.values()].sort((a,b)=>a.time-b.time).slice(-MEM_CAP);memBase[p]=out;if(Date.now()-lastMemSave>30000){lastMemSave=Date.now();saveMem(p,out.slice(0,-1));}return out;}
 function aggregateCandles(src,seconds,base=baseRes,off=0){if(seconds<=base)return src.slice();const out=[];for(const c of src){const bucket=Math.floor((c.time-off)/seconds)*seconds+off,last=out[out.length-1];if(!last||last.time!==bucket)out.push({time:bucket,open:c.open,high:c.high,low:c.low,close:c.close});else{last.high=Math.max(last.high,c.high);last.low=Math.min(last.low,c.low);last.close=c.close;}}return out;}
 function getSignalRows(){return aggregateCandles(memRows,tf,baseRes,tfOffset);}
+// Confirmed scans must never consume the currently-forming selected-timeframe candle.
+function selectedCandleHasCompleteBase(c,at=nowS()){
+ if(tf<=baseRes)return true;
+ const expected=Math.max(1,Math.round(tf/baseRes));
+ const native=htfRows[`${pair}@${tf}`]||[];
+ if(native.some(x=>x.time===c.time))return true;
+ const base=memBase[storeKey()]||[],offset=tfOffset,bucket=Math.floor((c.time-offset)/tf)*tf+offset;
+ const bars=base.filter(x=>Math.floor((x.time-offset)/tf)*tf+offset===bucket);
+ if(bars.length!==expected)return false;
+ for(let k=0;k<expected;k++){
+  const wanted=bucket+k*baseRes;
+  if(!bars.some(x=>x.time===wanted&&x.time+baseRes<=at+0.001))return false;
+ }
+ return true;
+}
+function getClosedSignalRows(at=nowS()){
+ const rows=getSignalRows(),closed=rows.filter(c=>Number.isFinite(c.time)&&c.time+tf<=at+0.001),out=[];
+ for(const c of closed){
+  if(![c.open,c.high,c.low,c.close].every(Number.isFinite)||c.high<Math.max(c.open,c.close,c.low)||c.low>Math.min(c.open,c.close,c.high))
+   throw new Error(`Invalid ${TF[tf]} OHLC candle at ${hm(c.time)} — confirmed scan blocked.`);
+  if(!selectedCandleHasCompleteBase(c,at))continue;
+  if(out.length&&c.time===out.at(-1).time){out[out.length-1]=c;continue;}
+  if(out.length&&c.time<out.at(-1).time)throw new Error(`Out-of-order ${TF[tf]} candle timestamps — confirmed scan blocked.`);
+  out.push(c);
+ }
+ return out;
+}
 // Native higher-timeframe history (from the endpoint) + live buckets built from the base series.
 // The first aggregated bucket is skipped when native history covers it, because the base series may start mid-bucket.
 let htfRows={},tfOffset=0;
 const htfKey=()=>`${pair}@${tf}`;
 function buildTfRows(base){
- const nat=tf>=HTF_MIN?htfRows[htfKey()]:null;
+ const nat=tf>=60?htfRows[htfKey()]:null;
  if(!nat||!nat.length){tfOffset=0;return aggregateCandles(base,tf,baseRes,0);}
  const o=((nat.at(-1).time%tf)+tf)%tf;tfOffset=o;
- const agg=aggregateCandles(base,tf,baseRes,o),m=new Map(nat.map(c=>[c.time,c]));
- agg.forEach((c,i)=>{if(i===0&&m.has(c.time))return;m.set(c.time,c);});
+ const agg=aggregateCandles(base,tf,baseRes,o),exp=Math.max(1,Math.round(tf/baseRes)),m=new Map(nat.map(c=>[c.time,c]));
+ // Keep provider-native bars wherever a locally aggregated bucket is incomplete.
+ // Only replace an overlapping native candle when all expected base bars are present.
+ const counts=new Map();for(const b of base){const k=Math.floor((b.time-o)/tf)*tf+o;counts.set(k,(counts.get(k)||0)+1);}
+ agg.forEach(c=>{const n=counts.get(c.time)||0;if(m.has(c.time)&&n<exp)return;m.set(c.time,c);});
  return[...m.values()].sort((a,b)=>a.time-b.time);
 }
 const tfLeft=now=>tf-((now-tfOffset)%tf+tf)%tf;
@@ -1990,7 +2034,7 @@ async function fetchLiveCandles(tfReq, pairKey=pair, signal){
    json.details||json.responsePreview||""].filter(Boolean).join(" · ");
   throw new Error(detail);
  }
- const parsed=normalizeCandleRows(json);
+ const parsed=normalizeCandleRows(json,`${pairKey}@${tfReq}`);
  // Guard against malformed/out-of-order provider data before passing it to Lightweight Charts.
  const valid=parsed.filter(c=>
   Number.isFinite(c.time)&&
@@ -2011,11 +2055,13 @@ function processFeedRows(base){
  const last=view.at(-1),sourceAge=Math.max(0,nowS()-base.at(-1).time-baseRes),maxAge=Math.max(120,tf*1.5);
  if(last.time!==lastFormingTime){if(lastFormingTime)formingMarkerUntil=Date.now()+5000;lastFormingTime=last.time;}
  memRows=all;candles=view;renderCandles();historyLoaded=true;updateDataAudit();updateFormationForecast();
+ const tickAge=lastTickAt?(Date.now()-lastTickAt)/1000:Infinity;
  if(sourceAge>maxAge){setFeedState(false,"OTC DATA · STALE");setStatus(`OTCharts data is stale (${Math.round(sourceAge)}s since the latest ${TF[tf]} bar). Confirmed scans are blocked.`,"bad");return;}
- lastFeedAt=Date.now();setFeedState(true,"OTCHARTS · "+(sourceAge<tf?"CURRENT BAR":"HISTORY"));
+ if(tickAge>45){setFeedState(false,"OTCHARTS · WAITING FOR LIVE TICKS");setStatus("Historical candles loaded, but no recent live OTCharts tick has verified the feed. Confirmed scans are blocked until ticks resume.","busy");return;}
+ lastFeedAt=Date.now();setFeedState(true,"OTCHARTS · LIVE");
  try{RADAR=computeRadar();}catch(e){RADAR=null;}
  resolveTimeline();settleJournal();evaluateEarlySignal();if(!AI.busy)setTimeout(()=>aiRebuild().catch(e=>console.error(e)),50); // Early callouts use the forming bar; confirmed scans still use closed bars only.
- const sr=getSignalRows(),sl=sr.at(-1),si=sl?(sl.time+tf>nowS()?sr.at(-2):sl):null; if(auto&&!scanBusy&&si&&si.time!==lastAutoStamp){lastAutoStamp=si.time;doScan("AUTO");}
+ const sr=getClosedSignalRows(),si=sr.at(-1); if(auto&&!scanBusy&&si&&si.time!==lastAutoStamp){lastAutoStamp=si.time;doScan("AUTO");}
 }
 // ---------- Live ticks → candles ----------
 // Tick payload parsing retained for compatibility; OTC edition uses candle polling: {price,time}, {p,t}, {bid,ask}, candle-like {close,time}, arrays, {ticks:[...]}, {data:{...}}.
@@ -2029,7 +2075,8 @@ function applyLiveTick(payload){
   if(!x||typeof x!=="object")continue;
   const sym=String(x.symbol??x.s??x.asset??x.instrument??"").toLowerCase();if(sym&&sym!==want)continue; // tick for another pair
   const p=tickPrice(x);if(!Number.isFinite(p))continue;
-  const rawT=Number(x.time??x.t??x.ts??x.timestamp??x.date),hasT=Number.isFinite(rawT)&&rawT>0,ms=hasT?(rawT>1e12?rawT:rawT*1000):nowMs();
+  lastTickAt=Date.now();
+  const parsedT=parseFeedTimestamp(x.time??x.t??x.ts??x.timestamp??x.date),hasT=Number.isFinite(parsedT)&&parsedT>0,ms=hasT?parsedT*1000:nowMs();
   if(hasT)noteClock(ms);
   tickBuf.push({t:Date.now(),p});
   {const s=Math.floor(ms/1000);tickSec.set(s,(tickSec.get(s)||0)+1);if(tickSec.size>1200){const cut=s-900;for(const key of tickSec.keys()){if(key<cut)tickSec.delete(key);else break;}}}
@@ -2079,14 +2126,18 @@ function connectLiveStream(forPair,generation){
  source.addEventListener("connected",event=>{
   if(liveSource!==source||generation!==streamGeneration)return;
   let data={};try{data=JSON.parse(event.data);}catch{}
-  setFeedState(true,"OTCHARTS · STREAM CONNECTED");
-  setStatus(`Live stream connected · ${data.symbol||symbol}`,"ok");updateDataAudit();
+  // TCP/SSE connection is not proof that market ticks are flowing.
+  setFeedState(false,"OTCHARTS · WAITING FOR LIVE TICKS");
+  setStatus(`Stream transport connected · waiting for first live tick · ${data.symbol||symbol}`,"busy");updateDataAudit();
  });
- source.addEventListener("tick",event=>{
+ const receiveTick=event=>{
   if(liveSource!==source||generation!==streamGeneration)return;
   streamRetryAttempt=0;
   try{applyLiveTick(JSON.parse(event.data));}catch(e){setStatus("Could not read live tick: "+e.message,"bad");}
- });
+ };
+ source.addEventListener("tick",receiveTick);
+ source.onmessage=receiveTick;
+ ["quote","price","update","market_tick"].forEach(name=>source.addEventListener(name,receiveTick));
  ["closed","dropped"].forEach(type=>source.addEventListener(type,event=>{
   if(liveSource!==source||generation!==streamGeneration)return;
   try{const data=JSON.parse(event.data);setStatus(`OTCharts ${type}: ${(data.closed||data.dropped||[]).join(", ")||"instrument status update"}`,"bad");}
@@ -2541,7 +2592,7 @@ async function refreshFeed(){
  baseRes=baseTf;
  try{
   let htfNote="";
-  if(selectedTf>=HTF_MIN){
+  if(selectedTf>=60){
    try{const h=await fetchLiveCandles(selectedTf,reqPair,controller.signal);
     if(requestId!==feedRequestId||reqPair!==pair||selectedTf!==tf)return;
     htfRows[`${reqPair}@${selectedTf}`]=h.rows;htfNote=` + ${h.rows.length} native ${TF[selectedTf]} bars`;}
@@ -2581,23 +2632,35 @@ function engineNotes(f){const n=(id,t)=>{const el=$(id);if(!el.querySelector("sp
  {const M=fmLoad();n("en_fmem",`${M.n.toLocaleString()} candles learned · ${Object.keys(M.q).length} Q-Trend signal types`);}n("en_mom",`${f.net>=0?"+":""}${f.net.toFixed(2)} ATR`);n("en_mag",f.magnet?fx(f.magnet.target):"two-sided");}
 async function doScan(kind,useLive=false){
  if(scanBusy)return;
+ const scanPair=pair,scanTf=tf,scanNow=nowS();
  if(!feedOk||!memRows.length||Date.now()-lastFeedAt>45000){setStatus("Scan blocked — live feed is not fresh","bad");return;}
- if(AX.dq&&AX.dq.verdict==="UNRELIABLE"){setStatus("Scan blocked — data integrity check failed: "+AX.dq.why[0],"bad");return;}
- const signalRows=getSignalRows();
-  let f;try{if(signalRows.length<LOOK+12)throw new Error(`Need at least ${LOOK+12} ${TF[tf]} candles to scan (have ${signalRows.length})`);RADAR=computeRadar();f=runEngine(signalRows,tf,useLive?nowS()+tf:nowS(),{radar:RADAR,straight:straightMode,vol:tickVol});}catch(e){setStatus(e.message,"bad");return;}
- const latchKey=`${pair}|${tf}|${f.forecastTime}`;
+ // Only trust the integrity verdict when it belongs to this exact pair and selected timeframe.
+ const auditCurrent=!!(AX.ctx&&AX.ctx.pair===scanPair&&AX.ctx.T===scanTf&&AX.dq);
+ if(auditCurrent&&AX.dq.verdict==="UNRELIABLE"){setStatus("Scan blocked — data integrity check failed: "+AX.dq.why[0],"bad");return;}
+ let signalRows,f;try{
+  signalRows=getClosedSignalRows(scanNow);
+  if(signalRows.length<LOOK+12)throw new Error(`Need at least ${LOOK+12} completed ${TF[scanTf]} candles to scan (have ${signalRows.length})`);
+  const tail=signalRows.slice(-4);
+  for(let i=1;i<tail.length;i++)if(tail[i].time-tail[i-1].time!==scanTf)
+   throw new Error(`Confirmed scan paused — the last four ${TF[scanTf]} candles are not continuous (missing ${TF[scanTf]} bar).`);
+  RADAR=computeRadar();
+  f=runEngine(signalRows,scanTf,scanNow,{radar:RADAR,straight:straightMode,vol:tickVol});
+ }catch(e){setStatus(e.message,"bad");return;}
+ const latchKey=`${scanPair}|${scanTf}|${f.forecastTime}`;
  if(signalLatch&&signalLatch.key===latchKey&&signalLatch.dir){
   f.dir=signalLatch.dir;f.mode=signalLatch.mode;f.conf=signalLatch.conf;f.grade=signalLatch.grade;
   f.magnet=signalLatch.magnet;f.zone=signalLatch.zone;f.entry=signalLatch.entry;f.invalidation=signalLatch.invalidation;f.trigger=signalLatch.trigger;
  }else if(f.dir){
   signalLatch={key:latchKey,dir:f.dir,mode:f.mode,conf:f.conf,grade:f.grade,magnet:f.magnet,zone:f.zone,entry:f.entry,invalidation:f.invalidation,trigger:f.trigger};
  }
- scanBusy=true;$("scan4").disabled=true;f.pair=pair;f.kind=kind;f.at=Date.now();
+ scanBusy=true;$("scan4").disabled=true;f.pair=scanPair;f.tf=scanTf;f.kind=kind;f.at=Date.now();
  setStatus(`Scanning ${useLive?'forming':'completed'} ${TF[tf]} OTC candles with independent ZigZag engine ${hm(f.scanTimes[0])} → ${hm(f.scanTimes[3])}…`,"busy");
  FC=f;chartTraps=[];for(let i=LOOK+1;i<candles.length;i++){if(candles[i].time>=f.forecastTime)break;chartTraps.push(...trapsAt(candles,i));}
- await animateEngines();engineNotes(f);applyPriceLines();try{cs.applyOptions({});}catch(e){}
+ await animateEngines();
+ if(scanPair!==pair||scanTf!==tf){scanBusy=false;$("scan4").disabled=false;setStatus("Scan cancelled — pair or timeframe changed during analysis","busy");return;}
+ engineNotes(f);applyPriceLines();try{cs.applyOptions({});}catch(e){}
  sig={dir:f.dir,engineOnly:true};showForecast();renderPanels();
- const rec={stamp:f.forecastTime,time:f.scanTimes[3],colors:f.win.map(colorOf),dir:f.dir,engineDir:f.dir,ref:f.price,res:null,mode:f.mode,conf:f.conf,tf:tf};
+ const rec={stamp:f.forecastTime,time:f.scanTimes[3],colors:f.win.map(colorOf),dir:f.dir,engineDir:f.dir,ref:f.price,res:null,mode:f.mode,conf:f.conf,tf:scanTf};
  timeline=timeline.filter(x=>x.stamp!==rec.stamp);timeline.unshift(rec);timeline=timeline.slice(0,50);saveTimeline();renderTimeline();
  if(f.hold)smartHoldS=f.hold.sec;
  if(FC===f){
@@ -2842,7 +2905,7 @@ function clearChartForSelection(){
  // new pair's candles were then drawn off-screen (e.g. axis stuck at 1.09 while GBP/USD trades at 1.26). Reset it.
  try{cs.setData([]);[superUpS,superDnS,zigzagS,rsiS,wrS,aroonUpS,aroonDownS,stochKS,stochDS,tsaLineS,tsaHistS,qtLineS].forEach(series=>series.setData([]));cs.priceScale().applyOptions({autoScale:true});chart.timeScale().fitContent();}catch(e){}
 }
-function resetScan({reloadHistory=true,keepStream=false}={}){FC=null;sig=null;feedOk=false;lastFeedAt=0;historyLoaded=false;if(!keepStream){tickBuf=[];tickSec=new Map();clockSamples=[];clockOffset=0;}smartHoldS=null;if(feedAbortController){try{feedAbortController.abort();}catch(e){}}radarTrail=[];RADAR=null;$("rTrail").setAttribute("points","");$("rAlert").style.display="none";$("dnaT").innerHTML='<tbody><tr><td class="note">No scan yet</td></tr></tbody>';$("dnaSvg").innerHTML="";$("dnaSub").textContent="";$("dnaMom").textContent="Momentum read appears after the first scan.";$("dnaPats").innerHTML='<span class="note">No scan yet</span>';$("plBody").innerHTML='<tr><td colspan="4" class="note">No scan yet</td></tr>';$("slState").textContent="WAITING FOR SCAN";$("slState").className="slstate wt";$("slGrade").textContent="—";$("slGrade").className="slgrade C";$("slSvg").innerHTML="";$("slChecks").innerHTML="";$("slQ").style.width=$("slC").style.width="0%";$("slQv").textContent=$("slCv").textContent="—";$("slRP").innerHTML='<span class="tag">REVERSE PSYCHOLOGY</span>No sketchy candles yet.';lastFormationKey=0;earlyReset();chartTraps=[];candles=[];memRows=[];clearChartForSelection();applyPriceLines();lastAutoStamp=0;lastFormingTime=0;formingMarkerUntil=0;needFit=true;engines("");
+function resetScan({reloadHistory=true,keepStream=false}={}){FC=null;sig=null;feedOk=false;lastFeedAt=0;historyLoaded=false;if(!keepStream){tickBuf=[];tickSec=new Map();clockSamples=[];clockOffset=0;lastTickAt=0;}smartHoldS=null;if(feedAbortController){try{feedAbortController.abort();}catch(e){}}radarTrail=[];RADAR=null;$("rTrail").setAttribute("points","");$("rAlert").style.display="none";$("dnaT").innerHTML='<tbody><tr><td class="note">No scan yet</td></tr></tbody>';$("dnaSvg").innerHTML="";$("dnaSub").textContent="";$("dnaMom").textContent="Momentum read appears after the first scan.";$("dnaPats").innerHTML='<span class="note">No scan yet</span>';$("plBody").innerHTML='<tr><td colspan="4" class="note">No scan yet</td></tr>';$("slState").textContent="WAITING FOR SCAN";$("slState").className="slstate wt";$("slGrade").textContent="—";$("slGrade").className="slgrade C";$("slSvg").innerHTML="";$("slChecks").innerHTML="";$("slQ").style.width=$("slC").style.width="0%";$("slQv").textContent=$("slCv").textContent="—";$("slRP").innerHTML='<span class="tag">REVERSE PSYCHOLOGY</span>No sketchy candles yet.';lastFormationKey=0;earlyReset();chartTraps=[];candles=[];memRows=[];clearChartForSelection();applyPriceLines();lastAutoStamp=0;lastFormingTime=0;formingMarkerUntil=0;needFit=true;engines("");
  if(reloadHistory&&!keepStream)closeLiveStream();
  ENG.concat("en_ai").forEach(id=>{const sp=$(id).querySelector("span");if(sp){sp.querySelector("small")?.remove();$(id).innerHTML=sp.innerHTML;}});
  $("dir").className="fdir";$("dir").textContent="— No scan yet";$("sig").className="card sigc";["k_conf","k_st","k_fr","k_hold","k_score","k_mem","k_risk","k_mag","k_zone","k_ai"].forEach(id=>$(id).textContent="—");
@@ -3413,7 +3476,11 @@ function axAgg(base,T,step,off=0){
 function axMergeNative(nat,agg){
  if(!nat||!nat.length)return{rows:agg.rows,nb:agg.nb,native:0};
  const m=new Map(nat.map(c=>[c.time,{c,nb:-1}]));
- agg.rows.forEach((c,i)=>{if(i===0&&m.has(c.time))return;m.set(c.time,{c,nb:agg.nb[i]});});
+ agg.rows.forEach((c,i)=>{
+  const expected=Math.max(1,agg.exp||1),present=agg.nb[i]??0,existing=m.get(c.time);
+  if(existing&&present<expected)return;
+  m.set(c.time,{c,nb:present});
+ });
  const arr=[...m.values()].sort((a,b)=>a.c.time-b.c.time);
  return{rows:arr.map(x=>x.c),nb:arr.map(x=>x.nb),native:nat.length};}
 // Data integrity for a series: duplicates, disorder, impossible OHLC, gaps (overall and in the recent window).
@@ -3625,7 +3692,7 @@ function axPmStats(){const agg={};Object.keys(AX_PAT).forEach(t=>agg[t]={n:0,con
 const axRingTfs=t=>[t,...AXC.RING_CAND.filter(x=>x>t&&TF[x])].slice(0,5);
 async function axFetchNative(){
  if(AX.nativeBusy||!feedOk||document.hidden||!navigator.onLine)return;
- const now=Date.now(),due=axRingTfs(tf).filter(T=>(T>=300&&T!==tf)||(T===tf&&T>=60&&T<HTF_MIN)).filter(T=>{const x=AX.native[`${pair}@${T}`];return!x||now-x.at>(x.err?600000:300000);});
+ const now=Date.now(),due=axRingTfs(tf).filter(T=>T>=60).filter(T=>{const x=AX.native[`${pair}@${T}`];return!x||now-x.at>(x.err?600000:300000);});
  if(!due.length)return;AX.nativeBusy=true;const p=pair;
  try{for(const T of due){if(p!==pair)break;const k=`${p}@${T}`;
   try{const r=await fetchLiveCandles(T,p);AX.native[k]={rows:r.rows,at:Date.now()};AX.api.native++;}
@@ -3641,7 +3708,7 @@ function axBuildCtx(now){
   if(T===T0){const ag=axAgg(base,T,baseRes,tfOffset),m=new Map();ag.rows.forEach((c,k)=>m.set(c.time,ag.nb[k]));const nbS=S.map(c=>m.has(c.time)?m.get(c.time):-1);exp=ag.exp;
    // 1m: add native provider history so learning does not start from ~250 candles (2m+ already merge native history).
    const nat=T>=60&&T<HTF_MIN?AX.native[`${pair}@${T}`]?.rows:null;
-   if(nat&&nat.length){const mm=axMergeNative(nat,{rows:S,nb:nbS});rows=mm.rows;nb=mm.nb;native=mm.native;}else{rows=S;nb=nbS;}}
+   if(nat&&nat.length){const mm=axMergeNative(nat,{rows:S,nb:nbS,exp});rows=mm.rows;nb=mm.nb;native=mm.native;}else{rows=S;nb=nbS;}}
   else{const nat=AX.native[`${pair}@${T}`]?.rows,off=nat&&nat.length?((nat.at(-1).time%T)+T)%T:0,ag=axAgg(base,T,baseRes,off),m=axMergeNative(nat,ag);rows=m.rows;nb=m.nb;exp=ag.exp;native=m.native;}
   let ce=rows.length-1;while(ce>=0&&rows[ce].time+T>now)ce--;
   series[T]={rows,nb,exp,native,ce};
@@ -3746,10 +3813,12 @@ function axExpiry(list){if(!list)return null;let best=null;
  if(!best)return null;const v=best.ev?.oos;best.validated=!!(v&&v.n>=30&&v.lb>AXBE);best.positive=best.e>.005;return best;}
 // ---------- Data integrity verdict ----------
 function axDQ(C,now){
- const base=memBase[storeKey()]||[],iq=axIntegrity(base,baseRes,120),feedAge=lastFeedAt?(Date.now()-lastFeedAt)/1000:Infinity,tickAge=lastTickAt?(Date.now()-lastTickAt)/1000:null;
+ const base=memBase[storeKey()]||[],iq=axIntegrity(base,baseRes,120),rawDiag=providerIntegrity[`${pair}@${baseRes}`]||{duplicates:0,disorder:0,bad:0},feedAge=lastFeedAt?(Date.now()-lastFeedAt)/1000:Infinity,tickAge=lastTickAt?(Date.now()-lastTickAt)/1000:null;
+ iq.dupes+=rawDiag.duplicates||0;iq.disorder+=rawDiag.disorder||0;iq.bad+=rawDiag.bad||0;
  const sel=C.series[C.T],S=sel.rows,ce=C.ce,why=[],warn=[];let partial=0,lastPartial=false,gapsSel=0,gap10=false;
  for(let i=Math.max(1,ce-50);i<=ce;i++){const nb=sel.nb[i];if(nb>=0&&nb<sel.exp){partial++;if(i===ce)lastPartial=true;}if(S[i].time-S[i-1].time!==C.T){gapsSel++;if(i>ce-10)gap10=true;}}
  if(!feedOk||feedAge>45)why.push(`no fresh provider update for ${feedAge===Infinity?"a while":Math.round(feedAge)+"s"}`);
+ if(liveSource&&liveSource.readyState===1&&(!lastTickAt||Date.now()-lastTickAt>45000))why.push(`stream transport is open but no live tick has arrived for ${lastTickAt?Math.round((Date.now()-lastTickAt)/1000)+"s":"this session"}`);
  if(lastPartial)why.push(`the last closed ${TF[C.T]} candle is missing ${sel.exp-sel.nb[ce]} of its ${sel.exp} base bars`);
  if(gap10)why.push(`a ${TF[C.T]} candle is missing in the last 10`);
  if(iq.disorder)why.push(`${iq.disorder} out-of-order candles in the base series`);
@@ -3835,7 +3904,7 @@ function axEmit(C,L,now){
   h,p:L.rec?+L.rec.p.toFixed(3):null,validated:!!L.rec?.validated,thr:L.thr,entry:S[ce].close,feats:L.P?L.P.x.map(v=>+v.toFixed(4)):null,out:{},susp:L.susp,paper:false};
  AX.sigNote="";
  if(AX.paper&&!L.susp&&!JOURNAL.some(j=>j.pair===C.pair&&j.res==="Pending"&&j.src==="radar")){
-  const cur=candles.at(-1)?.close??e.entry,exp=bt+C.T+h*C.T;
+  const cur=e.entry,exp=bt+C.T+h*C.T;
   const j={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),key,pair:C.pair,tf:C.T,src:"radar",mode:"radar",next:false,dir:e.d,entry:cur,t:+now.toFixed(1),exp,hold:Math.round(exp-now),
    stake:+$("amt").value||5,score:e.p!=null?Math.round(e.p*100):null,aiP:e.p,feats:null,why:`Trend Radar ${L.label} · ${e.type} · ${h}-candle expiry${e.validated?" · validated":" · unvalidated"}`.slice(0,240),res:"Pending",exit:null};
   JOURNAL.unshift(j);if(JOURNAL.length>1500)JOURNAL.length=1500;saveJournal();signalAlert(j);drawStats();try{paintFractals();}catch(_){}e.paper=true;}
@@ -3855,7 +3924,7 @@ function axTick(){
  AX.live=axLive(C,now);axEmit(C,AX.live,now);
  axRenderRadar(AX.live,C,now);
  if(Date.now()-AX.lastRender>2500){AX.lastRender=Date.now();try{axRenderProb();axRenderPatterns(C);axRenderData(C);axRenderPerf();}catch(e){console.error(e);}}}
-function axReset(){AX.ctx=null;AX.ctxKey="";AX.patCache={};AX.probCache=null;AX.live=null;AX.sigNote="";AX.lastRender=0;
+function axReset(){AX.ctx=null;AX.ctxKey="";AX.dq=null;AX.patCache={};AX.probCache=null;AX.live=null;AX.sigNote="";AX.lastRender=0;
  if(AX.train&&AX.train.key!==`${pair}|${tf}`){AX.train=null;AX.lb=null;AX.fp=null;AX.fpBase=null;}
  try{axRestoreMem(storeKey());}catch(e){}axRenderWait("loading…");}
 // ===================== UI =====================
@@ -3961,7 +4030,7 @@ function axRenderData(C){
   ib(`${TF[C.T]} candles`,`${C.n}`,`${q.partial} incomplete · ${q.gapsSel} missing (last 50)`,q.partial||q.gapsSel?"wt":""),
   ib("Duplicates / disorder",`${iq.dupes} / ${iq.disorder}`,`${iq.bad} impossible OHLC`,iq.dupes||iq.disorder||iq.bad?"dn2":"up2"),
   ib("Clock sync",`${clockOffset>=0?"+":""}${(clockOffset/1000).toFixed(2)}s`,`median of ${clockSamples.length} tick timestamps`,Math.abs(clockOffset)>2000?"wt":""),
-  ib("Stream",liveSource&&liveSource.readyState===1?"OPEN":"NOT OPEN",`reconnect attempt ${streamRetryAttempt}`,liveSource&&liveSource.readyState===1?"up2":"wt"),
+  ib("Stream",liveSource&&liveSource.readyState===1?"OPEN":"NOT OPEN",lastTickAt?`last tick ${((Date.now()-lastTickAt)/1000).toFixed(1)}s ago · reconnect ${streamRetryAttempt}`:"connected transport is not yet a verified live feed",liveSource&&liveSource.readyState===1&&lastTickAt&&Date.now()-lastTickAt<45000?"up2":"wt"),
   ib("API use",`${api} candle calls / 10 min`,`native HTF: ${nat||"none needed"}`),
   ib("Engine time",`${C.ms} ms build`,`training ${AX.train?.ms!=null?AX.train.ms+" ms":"—"} · ${AX.workerMode}`)].join("")+
   (q.warn.length?`<div class="ib" style="grid-column:1/-1"><small>Warnings</small><span>${q.warn.map(escapeHtml).join(" · ")}</span></div>`:"");
