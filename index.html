@@ -490,7 +490,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
 .ix-segs i.y{background:linear-gradient(180deg,#fcd34d,#b45309)}
 .ix-str small{display:block;font-size:10.5px;color:var(--mu)}
 .ix-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
-@container (min-width:420px){.ix-tiles{grid-template-columns:repeat(4,1fr)}}
+@container (min-width:420px){.ix-tiles{grid-template-columns:repeat(3,1fr)}}
 .ix-tile{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;font-size:10.5px;font-weight:900;letter-spacing:.03em;padding:8px 4px;border-radius:11px;border:1px solid rgba(90,120,255,.25);background:#080a1d;color:#5d6890;transition:all .3s}
 .ix-tile i{font-style:normal;font-size:17px}
 .ix-tile.live{color:#c4d0f0;border-style:dashed}
@@ -519,6 +519,9 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
 .ix.fire{animation:fire .55s ease-in-out 8}.ix.fire.buy{--fc:rgba(34,230,107,.95)}.ix.fire.sell{--fc:rgba(255,59,78,.95)}
 @media(max-width:420px){.ix-dir{font-size:40px}.ix-ring{width:100px;height:100px}.ix-ring b{font-size:18px}.ix-logo{width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){.ix.fire,.ix-live i,.ix-hero.confirming{animation:none}}
+.ix-tile.t-qstrong.on,.ix-tile.t-qstrong.live{border-color:#4ade80;box-shadow:0 0 16px rgba(74,222,128,.55)}
+.ix-tile.t-qstrong.on{background:linear-gradient(180deg,#0f3d22,#06170d)}
+.ix-tile.t-fade.on,.ix-tile.t-fade.live{border-color:#94a3b8;box-shadow:0 0 14px rgba(148,163,184,.45)}
 </style>
 </head>
 <body>
@@ -606,6 +609,8 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
           </div>
           <div class="ix-str"><div class="ix-strh"><span>⌖ SIGNAL STRENGTH</span><b class="ix-strv" id="ixStrV">—</b></div><div class="ix-segs" id="ixSegs"></div><small id="ixStrS">confluence of the 8 engines · not a win probability</small></div>
           <div class="ix-tiles" id="ixTiles">
+            <div class="ix-tile t-qstrong" data-t="QSTRONG"><i>💪</i>Q-TREND STRONG</div>
+            <div class="ix-tile t-fade" data-t="FADE"><i>〰</i>STRONG FADED</div>
             <div class="ix-tile t-early" data-t="EARLY"><i>📡</i>EARLY SIGNAL</div>
             <div class="ix-tile t-confirmed" data-t="CONFIRMED"><i>✓</i>CONFIRMED SIGNAL</div>
             <div class="ix-tile t-reversal" data-t="REVERSAL"><i>⟲</i>REVERSAL ALERT</div>
@@ -628,7 +633,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
       <div class="irow"><button class="mini" id="ngConfirm" type="button" aria-pressed="false">3s confirmation OFF</button><button class="mini" id="ixGuard" type="button" aria-pressed="true">🛡 History guard ON</button><button class="mini" id="instNotify">🔔 Turn on alerts</button></div>
       <div class="note" id="alertHint" hidden></div>
       <div class="ix-ticker"><span class="ix-live"><i></i>LIVE SCAN ACTIVE</span><span>SUPERTREND LEAD</span><span>TREND SPEED ENGINE</span><span>REAL-TIME OTC</span><span id="ixTick">—</span></div>
-      <div class="note">One signal per candle, decided at the candle open from closed candles. <b>Supertrend and Trend Speed must agree</b> before anything fires (Early signals are the one exception: Trend Speed has already turned and price is within 0.6 ATR of the Supertrend flip). ZigZag, Fractal, RSI, DeMarker, Williams %R and S/R only add or remove strength. <b>Standard</b> trades Confirmed, Continuation and Early; <b>Reversal</b> also trades Reversal setups; <b>Smart Hold</b> stretches expiry to 2–3 candles when Trend Speed is strong. Each signal type is replayed on this pair's history: its minimum score is chosen on older candles and tested on newer ones, and the <b>history guard</b> pauses a type that lost there. Signal strength is confluence, not a win chance — the test table shows real hit rates. Signals only; no orders are placed and past results do not guarantee future ones.</div>
+      <div class="note">One signal per candle, decided at the candle open from closed candles. <b>Supertrend and Trend Speed must agree</b> before anything fires (Early signals are the one exception: Trend Speed has already turned and price is within 0.6 ATR of the Supertrend flip). ZigZag, Fractal, RSI, DeMarker, Williams %R and S/R only add or remove strength. <b>Q-Trend STRONG</b> labels on the chart are checked against Supertrend + Trend Speed: a validated STRONG shows at full colour and fires a signal the next candle; a STRONG the leaders do not back is drawn faded from the start; and when a validated STRONG loses strength it fades away, a grey WEAK tag marks the candle, and a STRONG FADED signal goes the other way. <b>Standard</b> trades Q-Trend Strong, Strong Faded, Confirmed, Continuation and Early; <b>Reversal</b> also trades Reversal setups; <b>Smart Hold</b> stretches expiry to 2–3 candles when Trend Speed is strong. Each signal type is replayed on this pair's history: its minimum score is chosen on older candles and tested on newer ones, and the <b>history guard</b> pauses a type that lost there. Signal strength is confluence, not a win chance — the test table shows real hit rates. Signals only; no orders are placed and past results do not guarantee future ones.</div>
     </section>
     <section class="card" id="cChart">
       <div class="tb">
@@ -2489,16 +2494,19 @@ function renderActive(){
 //                  Shown as an alert in every mode; traded only in Reversal mode.
 // Every rule is replayed on this pair/timeframe's stored candles: thresholds are picked on the oldest 70%
 // and tested on the newest 30% the engine never saw. Results are shown as they are, good or bad.
-const IX_TIERS=["CONFIRMED","CONTINUATION","EARLY","REVERSAL"];
+const IX_TIERS=["QSTRONG","CONFIRMED","CONTINUATION","EARLY","FADE","REVERSAL"];
+// Q-Trend STRONG validator: a STRONG label is VALID only when Supertrend + Trend Speed back it and the confluence score is ≥ valid.
+// Its strength is re-read on every closed candle; below `fade` (or Q-Trend flips / Trend Speed turns against) the label FADES.
+const QS_CFG={valid:60,fade:45,full:65,low:40};
 const IX_CFG={histMax:1500,warm:30,confirmSec:3,cut:.7,minN:12,grid:[30,35,40,45,50,55,60,65,70,75,80,85],
- def:{CONFIRMED:55,CONTINUATION:60,EARLY:45,REVERSAL:35},sens:{aggressive:-5,balanced:0,strict:6}};
-const IX_TXT={CONFIRMED:"CONFIRMED SIGNAL",CONTINUATION:"CONTINUATION",EARLY:"EARLY SIGNAL",REVERSAL:"REVERSAL ALERT"};
+ def:{QSTRONG:55,CONFIRMED:55,CONTINUATION:60,EARLY:45,FADE:40,REVERSAL:35},sens:{aggressive:-5,balanced:0,strict:6}};
+const IX_TXT={QSTRONG:"Q-TREND STRONG",FADE:"STRONG FADED",CONFIRMED:"CONFIRMED SIGNAL",CONTINUATION:"CONTINUATION",EARLY:"EARLY SIGNAL",REVERSAL:"REVERSAL ALERT"};
 const NG={confirm:false,mode:"standard",guard:true,cache:{},calib:null,calibSig:"",cur:null,preview:null,previewAt:0,live:null,lastRenderKey:""};
 try{const p=JSON.parse(localStorage.getItem("apex_ix_prefs")||"{}");if(p.confirm===true)NG.confirm=true;if(["standard","reversal","smart"].includes(p.mode))NG.mode=p.mode;if(p.guard===false)NG.guard=false;}catch(e){}
 function ngSavePrefs(){try{localStorage.setItem("apex_ix_prefs",JSON.stringify({confirm:NG.confirm,mode:NG.mode,guard:NG.guard}));}catch(e){}}
 const ngWilson=(w,n,z=1.0)=>{if(!n)return null;const p=w/n,d=1+z*z/n,c=p+z*z/(2*n),r=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n));return(c-r)/d;};
 function ngContiguous(rows,k,span,step){for(let j=Math.max(1,k-span+1);j<=k;j++)if(rows[j].time-rows[j-1].time!==step)return false;return true;}
-function brainTierName(t,short){return({CONFIRMED:short?"CONFIRMED":"✅ CONFIRMED · SUPERTREND FLIP",CONTINUATION:short?"CONTINUATION":"⏩ TREND CONTINUATION",EARLY:short?"EARLY":"📡 EARLY · TREND SPEED LEADS",REVERSAL:short?"REVERSAL":"🔄 REVERSAL",BRAIN:"BRAIN",ASSIST:"BRAIN+IND",BACKUP:"BACKUP"})[t]||"";}
+function brainTierName(t,short){return({QSTRONG:short?"STRONG":"💪 Q-TREND STRONG · VALIDATED",FADE:short?"FADED":"〰 STRONG FADED",CONFIRMED:short?"CONFIRMED":"✅ CONFIRMED · SUPERTREND FLIP",CONTINUATION:short?"CONTINUATION":"⏩ TREND CONTINUATION",EARLY:short?"EARLY":"📡 EARLY · TREND SPEED LEADS",REVERSAL:short?"REVERSAL":"🔄 REVERSAL",BRAIN:"BRAIN",ASSIST:"BRAIN+IND",BACKUP:"BACKUP"})[t]||"";}
 
 // ---------- pure maths (no DOM, no clock) ----------
 function ixIndicators(rows){
@@ -2522,7 +2530,8 @@ function ixIndicators(rows){
   for(let j=1;j<=N;j++){if(!(rows[i].high>rows[i-j].high)||rows[i+j].high>rows[i].high)hi=false;if(!(rows[i].low<rows[i-j].low)||rows[i+j].low<rows[i].low)lo=false;}
   if(hi||lo)ev[i+N]={hi:hi?{i,price:rows[i].high}:null,lo:lo?{i,price:rows[i].low}:null};}
  let lb=null,lh=null;for(let k=0;k<n;k++){if(ev[k]){if(ev[k].lo)lb={...ev[k].lo,at:k};if(ev[k].hi)lh={...ev[k].hi,at:k};}bullFr[k]=lb;bearFr[k]=lh;}
- return{atr,st,ts,rsi,wr,dem,tState,hn,age,peak,avgPk,bullFr,bearFr};
+ let qt=null;try{qt=calcQTrend(rows,QT);}catch(e){qt=null;}
+ return{atr,st,ts,rsi,wr,dem,tState,hn,age,peak,avgPk,bullFr,bearFr,qt};
 }
 // Full read of completed candle k (used to trade candle k+1). Only rows[0..k] are used.
 function ixRead(rows,k,X,step){
@@ -2570,9 +2579,10 @@ function ixRead(rows,k,X,step){
  const rejDir=upW>=.5&&bodyF<=.35?-1:loW>=.5&&bodyF<=.35?1:0;
  let path=0;for(let j=Math.max(1,k-13);j<=k;j++)path+=Math.abs(rows[j].close-rows[j-1].close);
  const er=path>0?Math.abs(c.close-rows[Math.max(0,k-14)].close)/path:0;
+ const q=X.qt,qtSide=q?(q.ls[k]==="B"?1:q.ls[k]==="S"?-1:0):0,qtSig=q&&q.sig[k]?{dir:q.sig[k].dir,strong:!!q.sig[k].strong}:null;
  return{t:c.time,close:c.close,atr:a,cdir,bodyF,upW,loW,stDir,stFresh,stBars,stLine,stGap,tsDir,tsSlope,tsRising,tsLine,tsLineFresh,tsAge,tsA,tsRatio,tsStrong,tsPhase,
   zzVote,zzLbl,zzFresh,zzLast:zl?{dir:zl.dir,type:zl.type,price:zl.price}:null,struct,frVote,frFresh,frLbl,rsi,dem,wr,rsiVote,demVote,wrVote,oscHot,
-  sup,res,dSup,dRes,atSup,atRes,srVote,srLbl,streak,m3,pullResume,rejDir,er,ok:ngContiguous(rows,k,22,step)};
+  sup,res,dSup,dRes,atSup,atRes,srVote,srLbl,streak,m3,pullResume,rejDir,er,qtSide,qtSig,ok:ngContiguous(rows,k,22,step)};
 }
 // Confluence score 0-100 for direction d. Supertrend + Trend Speed carry 60 of the 100 points.
 function ixScore(R,d){
@@ -2588,6 +2598,7 @@ function ixScore(R,d){
  add("sr","S/R Zones",R.srVote===d?10:R.srVote===0?(room>=1?7:4):0,10,R.srVote===d?1:R.srVote===-d?-1:0,R.srVote===d?R.srLbl.toLowerCase():R.srVote===-d?`price is at ${d>0?"resistance":"support"}`:`${Number.isFinite(room)?room.toFixed(1)+" ATR":"open"} room to the next ${d>0?"resistance":"support"}`);
  add("dem","DeMarker",R.demVote===d?4:R.demVote===0?2:0,4,R.demVote===d?1:R.demVote===-d?-1:0,Number.isFinite(R.dem)?`DeMarker ${R.dem.toFixed(2)}`:"DeMarker —");
  add("wr","Williams %R",R.wrVote===d?4:R.wrVote===0?2:0,4,R.wrVote===d?1:R.wrVote===-d?-1:0,Number.isFinite(R.wr)?`Williams %R ${R.wr.toFixed(0)}`:"Williams %R —");
+ add("qt","Q-Trend",R.qtSide===d?8:0,8,R.qtSide===d?1:R.qtSide===-d?-1:0,`Q-Trend on the ${R.qtSide>0?"buy":R.qtSide<0?"sell":"—"} side`);
  add("candle","Signal candle",R.cdir===d&&R.bodyF>=.4?6:R.cdir===d?3:0,6,R.cdir===d?1:R.cdir===-d?-1:0,R.cdir===d?`${d>0?"green":"red"} candle closed ${R.bodyF>=.4?"with a strong body":"in favour"}`:"last candle closed against");
  let pen=0;const warn=[];
  if(R.stDir===d&&R.stGap>3.8){pen+=8;warn.push(`price ${R.stGap.toFixed(1)} ATR from the Supertrend line — stretched`);}
@@ -2600,7 +2611,9 @@ function ixScore(R,d){
 // Signal rule — shared by live decisions AND history replay, so measured accuracy is this exact rule.
 function ixClassify(R){
  const d=R.stDir;let tier=null,dir=0;
- if(d&&R.stFresh&&(R.tsDir===d||(R.tsLine===d&&Math.sign(R.tsSlope)===d))&&R.cdir===d){tier="CONFIRMED";dir=d;}
+ if(R.qsEv==="BIRTH"&&R.qsAct){tier="QSTRONG";dir=R.qsAct.dir;}
+ else if(R.qsEv==="FADE"&&R.qsAct){tier="FADE";dir=-R.qsAct.dir;}
+ else if(d&&R.stFresh&&(R.tsDir===d||(R.tsLine===d&&Math.sign(R.tsSlope)===d))&&R.cdir===d){tier="CONFIRMED";dir=d;}
  else if(d&&R.tsDir===-d&&R.tsLine===-d&&R.tsAge<=4&&R.stGap>=0&&R.stGap<=.6&&R.cdir===-d&&R.bodyF>=.35){tier="EARLY";dir=-d;}
  else if(d&&!R.stFresh&&R.stBars>=2&&R.tsDir===d&&R.tsLine===d&&["IGNITION","RISING","CRUISE"].includes(R.tsPhase)&&R.cdir===d&&(R.pullResume||R.tsPhase==="IGNITION"||(R.tsRising&&R.tsStrong&&R.bodyF>=.5))&&R.stGap<=4.5){tier="CONTINUATION";dir=d;}
  else if(d&&(R.tsPhase==="FADING"||R.tsDir===-d)&&((R.zzFresh&&R.zzLast&&R.zzLast.dir===-d)||(R.frFresh&&R.frVote===-d)||R.rejDir===-d)&&(R.oscHot===d||R.srVote===-d)){tier="REVERSAL";dir=-d;}
@@ -2610,6 +2623,37 @@ function ixClassify(R){
  return{tier,dir,score:S.score,parts:S.parts,warn:S.warn,hold};
 }
 function ixLean(R){const u=ixScore(R,1),d=ixScore(R,-1);return{dir:u.score>d.score+4?1:d.score>u.score+4?-1:0,up:u.score,dn:d.score,S:u.score>=d.score?u:d};}
+// ---- Q-Trend STRONG validator (causal: candle k only uses rows ≤ k) ----
+function qsSnap(a){return a?{t:a.t,dir:a.dir,valid:a.valid,alpha:+a.alpha.toFixed(3),score:a.score,faded:a.faded,fadeT:a.fadeT,fadeWhy:a.fadeWhy||null,res:a.res,lead:a.lead}:null;}
+function qsStep(st,R){
+ let ev=null;
+ if(R.qtSig&&R.qtSig.strong){
+  const d=R.qtSig.dir,S=ixScore(R,d),lead=R.stDir===d&&(R.tsDir===d||R.tsLine===d),valid=lead&&S.score>=QS_CFG.valid;
+  st.act={t:R.t,dir:d,valid,score:S.score,lead,alpha:valid?1:clamp((S.score-QS_CFG.low)/(QS_CFG.full-QS_CFG.low)*.45,.15,.45),faded:!valid,fadeT:valid?null:R.t,
+   fadeWhy:valid?null:!lead?`${R.stDir!==d?"Supertrend":"Trend Speed"} disagrees`:`score ${S.score} < ${QS_CFG.valid}`,res:null};
+  if(st.sigs)st.sigs.set(R.t,st.act);ev=valid?"BIRTH":"WEAK";
+ }else if(st.act&&!st.act.faded){
+  const a=st.act,d=a.dir,S=ixScore(R,d),flip=R.qtSide===-d,tsAg=R.tsDir===-d&&R.cdir===-d,weak=S.score<QS_CFG.fade;
+  a.score=S.score;a.alpha=flip?.15:clamp((S.score-QS_CFG.low)/(QS_CFG.full-QS_CFG.low),.15,1);
+  if(flip||weak||tsAg){a.faded=true;a.fadeT=R.t;a.alpha=Math.min(a.alpha,.25);a.fadeWhy=flip?"Q-Trend flipped":tsAg?"Trend Speed turned against":`strength fell to ${S.score}`;ev="FADE";}
+ }
+ R.qsEv=ev;R.qsAct=qsSnap(st.act);return ev;
+}
+function qsPass(rows,reads,step){
+ const st={act:null,sigs:new Map()},stat={valid:{n:0,w:0},weak:{n:0,w:0}};
+ for(let k=IX_CFG.warm;k<rows.length;k++){
+  const R=reads.get(rows[k].time);if(!R)continue;
+  const pv=st.sigs.get(rows[k-1].time);
+  if(pv&&pv.res==null&&rows[k].time-rows[k-1].time===step){const y=Math.sign(rows[k].close-rows[k].open);pv.res=!y?"tie":y===pv.dir?"win":"loss";if(y){const g=pv.valid?stat.valid:stat.weak;g.n++;if(y===pv.dir)g.w++;}}
+  qsStep(st,R);
+ }
+ return{act:st.act,sigs:st.sigs,stat,pair,tf};
+}
+function qsRecFor(s,live){
+ if(live)return NG.qsLive&&NG.qsLive.t===s.time&&NG.qsLive.dir===s.dir?NG.qsLive:null;
+ if(!NG.qs||NG.qs.pair!==pair||NG.qs.tf!==tf)return null;const r=NG.qs.sigs.get(s.time);if(!r||r.dir!==s.dir)return null;
+ const L=NG.qsLiveAct;if(!r.faded&&L&&L.t===r.t)return{...r,alpha:L.alpha,liveFade:L.faded,fadeWhy:L.fadeWhy};return r;
+}
 // Walk-forward calibration: choose each tier's minimum score on the oldest 70%, test it on the newest 30%.
 function ixCalibrate(rows,reads,mode,off,guard,step){
  const samples=[];
@@ -2647,6 +2691,7 @@ function ngModel(closed){
  const X=ixIndicators(rows);
  for(let k=IX_CFG.warm;k<rows.length;k++){const t=rows[k].time;if(!C.reads.has(t))C.reads.set(t,ixRead(rows,k,X,tf));}
  if(C.reads.size>IX_CFG.histMax+200){const keep=new Set(rows.map(r=>r.time));for(const t of C.reads.keys())if(!keep.has(t))C.reads.delete(t);}
+ NG.qs=qsPass(rows,C.reads,tf);
  const last=rows.at(-1),eg=edgeGuard().active,off=(IX_CFG.sens[INST.sens]||0)+(eg?5:0),calSig=`${key}|${last.time}|${INST.sens}|${eg}|${NG.mode}|${NG.guard}`;
  if(NG.calibSig!==calSig){NG.calib={...ixCalibrate(rows,C.reads,NG.mode,off,NG.guard,tf),off,eg};NG.calibSig=calSig;}
  return{ready:true,rows,X,R:C.reads.get(last.time),cal:NG.calib};
@@ -2710,7 +2755,9 @@ function ngMidCandle(now,into,closed,fresh){
  if(Date.now()-NG.previewAt<1500||closed.length<IX_CFG.warm+2)return;
  NG.previewAt=Date.now();
  const Rr=[...closed.slice(-400),rows[n]];if(Rr.at(-2).time!==rows[n].time-tf){NG.live=null;return;}
- const X=ixIndicators(Rr),k=Rr.length-1,R=ixRead(Rr,k,X,tf),S=ixClassify(R),L=ixLean(R);
+ const X=ixIndicators(Rr),k=Rr.length-1,R=ixRead(Rr,k,X,tf);
+ qsStep({act:NG.qs&&NG.qs.act?{...NG.qs.act}:null,sigs:null},R);NG.qsLive=R.qtSig&&R.qtSig.strong?R.qsAct:null;NG.qsLiveAct=R.qsAct;
+ const S=ixClassify(R),L=ixLean(R);
  NG.live={stamp:rows[n].time,R,S,L};
  const T=S&&NG.calib?NG.calib.tiers[S.tier]:null;
  NG.preview=into>=tf*.5&&S?{stamp:rows[n].time+tf,S,ok:!!T&&!T.paused&&S.score>=T.g&&(S.tier!=="REVERSAL"||NG.mode==="reversal"),thr:T}:null;
@@ -2772,7 +2819,7 @@ function ngRender(now,into){
  if(R){const up="up",dn="dn",cl=v=>v>0?up:v<0?dn:"mu";
   const tsTxt=!R.tsDir?"FLAT":(R.tsPhase==="FADING"?"FADING":R.tsPhase==="TURNING"?(R.tsDir>0?"TURNING UP":"TURNING DOWN"):R.tsRising&&R.tsStrong?"RISING STRONG":R.tsRising?"RISING":R.tsPhase==="IGNITION"?"IGNITION":"CRUISING")+(R.tsDir>0?" ▲":" ▼");
   const rsiTxt=!Number.isFinite(R.rsi)?"—":R.rsi>=75?`OVERBOUGHT ${R.rsi.toFixed(0)}`:R.rsi<=25?`OVERSOLD ${R.rsi.toFixed(0)}`:`${R.rsi>=50?"ABOVE":"BELOW"} 50 · ${R.rsi.toFixed(0)}`;
-  ngHtml("ixLive",ixRow("⛨","Supertrend",(R.stDir>0?"BULLISH":R.stDir<0?"BEARISH":"—")+(R.stFresh?" · FLIP":""),cl(R.stDir))+ixRow("⚡","Trend Speed",tsTxt,R.tsPhase==="FADING"?"wt":cl(R.tsDir))+ixRow("〽","ZigZag",R.zzLbl,cl(R.zzVote))+ixRow("⁂","Fractal",R.frLbl,cl(R.frVote))+ixRow("∿","RSI (9)",rsiTxt,R.oscHot?"wt":cl(R.rsiVote))+ixRow("≋","S/R Zone",R.srLbl,cl(R.srVote)));
+  ngHtml("ixLive",ixRow("⛨","Supertrend",(R.stDir>0?"BULLISH":R.stDir<0?"BEARISH":"—")+(R.stFresh?" · FLIP":""),cl(R.stDir))+ixRow("⚡","Trend Speed",tsTxt,R.tsPhase==="FADING"?"wt":cl(R.tsDir))+ixRow("〽","ZigZag",R.zzLbl,cl(R.zzVote))+ixRow("⁂","Fractal",R.frLbl,cl(R.frVote))+ixRow("∿","RSI (9)",rsiTxt,R.oscHot?"wt":cl(R.rsiVote))+ixRow("≋","S/R Zone",R.srLbl,cl(R.srVote))+(()=>{const q=R.qsAct;if(!q)return ixRow("◆","Q-Trend",R.qtSide>0?"BUY SIDE":R.qtSide<0?"SELL SIDE":"—",cl(R.qtSide));const dd=q.dir>0?"▲":"▼";return ixRow("◆","Q-Trend STRONG",q.faded?(q.valid?`FADED ${dd}`:`WEAK ${dd}`):`${dd} ${Math.round(q.alpha*100)}% · HOLDING`,q.faded?"wt":cl(q.dir));})());
   const d=sdir||ixLean(R).dir||R.stDir||1,S=fired&&Aa&&Aa.parts?{parts:Aa.parts}:ixScore(R,d);
   ngHtml("ixBrain",S.parts.map(p=>`<div class="ix-ck ${p.state>0?"ok":p.state<0?"no":""}" title="${escapeHtml(p.txt)}"><span>${p.lbl}</span><i></i></div>`).join("")+`<small class="ix-ckn">${fired?"checks that fired this":"live check for the"} ${d>0?"CALL":"PUT"}${fired?" signal":" side"}</small>`);
   const L=ixLean(R),structTxt=R.struct>0?"UPTREND":R.struct<0?"DOWNTREND":R.er<.18?"CHOPPY":R.stDir&&R.stDir===R.tsDir?(R.stDir>0?"TRENDING UP":"TRENDING DOWN"):"RANGE";
@@ -2828,12 +2875,20 @@ function ngRenderPerf(){
  ngHtml("ngPerf",`<div><small>Signals</small><b>${P.total}</b><span>${P.pending} pending</span></div><div><small>Win rate</small><b class="${P.all.n?(P.all.p>=be?"up2":"dn2"):""}">${P.all.n?ngPct(P.all.p):"—"}</b><span>${P.all.w}W · ${P.all.l}L · break-even ${ngPct(be)}</span></div><div><small>${escapeHtml(A_n())} ${TF[tf]}</small><b>${f(P.here)}</b><span>this pair · timeframe</span></div><div><small>Streak</small><b>${P.streak}</b><span>latest results</span></div>`);
  const C=NG.calib,row=T=>{const o=C?.tiers[T],lv=P.by[T];if(!o)return"";
   return`<tr><td>${IX_TXT[T]}${o.paused?' <span class="ng-tag e">PAUSED</span>':""}</td><td class="r">${o.raw.n?ngPct(o.raw.p)+" · "+o.raw.n:"—"}</td><td class="r">${Math.round(o.g)}${o.fallback?"*":""}</td><td class="r ${o.oos.n?(o.oos.p>=be?"up2":"dn2"):""}">${o.oos.n?ngPct(o.oos.p)+" · "+o.oos.n:"—"}</td><td class="r ${lv.n?(lv.p>=be?"up2":"dn2"):""}">${lv.n?ngPct(lv.p)+" · "+lv.n:"—"}</td></tr>`;};
- ngHtml("ngBreak",C?`<table class="t"><thead><tr><th>Signal type</th><th class="r">All history</th><th class="r">Min score</th><th class="r">Unseen test</th><th class="r">Live</th></tr></thead><tbody>${IX_TIERS.map(row).join("")}</tbody></table><div class="note">${escapeHtml(A_n())} ${TF[tf]} · ${C.n} replayed setups${NG.mode==="smart"?" (smart-hold expiry)":" (1-candle expiry)"}. Min score is picked on the oldest 70%; "Unseen test" is how that exact rule did on the newest 30%. * = default, not enough history. Break-even at ${Math.round(PAYOUT*100)}% payout is ${ngPct(be)}.${C.eg?" Edge guard active: +5 on every threshold.":""}</div>`:`<div class="note">Calibrating on history…</div>`);
- const H=JOURNAL.filter(j=>j.src==="instant"&&String(j.mode||"").startsWith("ix-")).slice(0,10).map(j=>`<tr><td>${tzClock(j.stamp??j.t)}<br><small class="note">${escapeHtml(A[j.pair]?.n||j.pair)} ${TF[j.tf]||""}</small></td><td><b class="${j.dir>0?"up2":"dn2"}">${j.dir>0?"CALL":"PUT"}</b> <span class="ng-tag ${j.tier==="EARLY"||j.tier==="REVERSAL"?"e":"c"}">${brainTierName(j.tier,true)}</span><br><small class="note">score ${j.score??"—"} · ${durTxt(j.hold)}</small></td><td class="r">${fx(j.entry)}<br><small class="note">→ ${Number.isFinite(j.exit)?fx(j.exit):"…"}</small></td><td class="r"><b class="${j.res==="Win"?"W":j.res==="Loss"?"Lo":"P"}">${j.res}</b></td></tr>`).join("")||`<tr><td colspan="4" class="note">No v10 signals yet.</td></tr>`;
+ ngHtml("ngBreak",C?`<table class="t"><thead><tr><th>Signal type</th><th class="r">All history</th><th class="r">Min score</th><th class="r">Unseen test</th><th class="r">Live</th></tr></thead><tbody>${IX_TIERS.map(row).join("")}</tbody></table><div class="note">${escapeHtml(A_n())} ${TF[tf]} · ${C.n} replayed setups${NG.mode==="smart"?" (smart-hold expiry)":" (1-candle expiry)"}. Min score is picked on the oldest 70%; "Unseen test" is how that exact rule did on the newest 30%. * = default, not enough history. Break-even at ${Math.round(PAYOUT*100)}% payout is ${ngPct(be)}.${NG.qs?` Q-Trend STRONG labels here, next candle: validated ${NG.qs.stat.valid.n?ngPct(NG.qs.stat.valid.w/NG.qs.stat.valid.n)+" of "+NG.qs.stat.valid.n:"—"} · faded at birth ${NG.qs.stat.weak.n?ngPct(NG.qs.stat.weak.w/NG.qs.stat.weak.n)+" of "+NG.qs.stat.weak.n:"—"}.`:""}${C.eg?" Edge guard active: +5 on every threshold.":""}</div>`:`<div class="note">Calibrating on history…</div>`);
+ const H=JOURNAL.filter(j=>j.src==="instant"&&String(j.mode||"").startsWith("ix-")).slice(0,10).map(j=>`<tr><td>${tzClock(j.stamp??j.t)}<br><small class="note">${escapeHtml(A[j.pair]?.n||j.pair)} ${TF[j.tf]||""}</small></td><td><b class="${j.dir>0?"up2":"dn2"}">${j.dir>0?"CALL":"PUT"}</b> <span class="ng-tag ${j.tier==="EARLY"||j.tier==="REVERSAL"||j.tier==="FADE"?"e":"c"}">${brainTierName(j.tier,true)}</span><br><small class="note">score ${j.score??"—"} · ${durTxt(j.hold)}</small></td><td class="r">${fx(j.entry)}<br><small class="note">→ ${Number.isFinite(j.exit)?fx(j.exit):"…"}</small></td><td class="r"><b class="${j.res==="Win"?"W":j.res==="Loss"?"Lo":"P"}">${j.res}</b></td></tr>`).join("")||`<tr><td colspan="4" class="note">No v10 signals yet.</td></tr>`;
  ngHtml("ngHist",H);
 }
-function ngResetUI(){NG.cur=null;NG.preview=null;NG.live=null;NG.calibSig="";NG.calib=null;ngSet("ngDir","WAIT");ngSet("ngTier","STARTING","ix-status");}
+function ngResetUI(){NG.qs=null;NG.qsLive=null;NG.cur=null;NG.preview=null;NG.live=null;NG.calibSig="";NG.calib=null;ngSet("ngDir","WAIT");ngSet("ngTier","STARTING","ix-status");}
 try{ixInitUI();}catch(e){console.error(e);}
+// Chart: a small "WEAK" tag on the candle where a validated STRONG faded.
+function qsDrawFades(X,Y,plotW){
+ if(!NG.qs||NG.qs.pair!==pair||NG.qs.tf!==tf||!QTR)return;
+ ox.font="800 10px Inter,system-ui,sans-serif";
+ for(const r of NG.qs.sigs.values()){if(!r.valid||!r.fadeT)continue;const x=X(r.fadeT);if(x==null||x<-30||x>plotW+30)continue;const i=QTR.byTime.get(r.fadeT),c=i!=null?QTR.rows[i]:null;if(!c)continue;
+  const y=Y(r.dir>0?c.high:c.low);if(y==null)continue;const txt="WEAK",w=ox.measureText(txt).width+10,h=15,by=r.dir>0?y-h-6:y+6;
+  ox.globalAlpha=.85;ox.fillStyle="#475569";ox.beginPath();ox.roundRect(x-w/2,by,w,h,3);ox.fill();ox.fillStyle="#e2e8f0";ox.textAlign="center";ox.textBaseline="middle";ox.fillText(txt,x,by+h/2+.5);ox.textAlign="left";ox.globalAlpha=1;}
+}
 // ===================== /v10 =====================
 
 // ---------- Signal journal: every signal, win and loss, saved on this device ----------
@@ -3342,7 +3397,7 @@ function drawOverlay(){requestAnimationFrame(drawOverlay);if(document.hidden)ret
  const ts=chart.timeScale(),X=t=>ts.timeToCoordinate(t),Y=p=>cs.priceToCoordinate(p),bs=ts.options().barSpacing||6,hw=Math.max(2.5,bs*.42);
  ox.save();ox.beginPath();ox.rect(0,0,plotW,paneH);ox.clip();placed=[];bounds={w:plotW,h:paneH};
  const f=FC&&FC.pair===pair&&FC.tf===tf?FC:null,scanSet=new Set(f?f.scanTimes:[]);
- drawQT(X,Y,plotW);try{axDrawPatterns(X,Y,plotW);}catch(e){}
+ drawQT(X,Y,plotW);try{qsDrawFades(X,Y,plotW);}catch(e){}try{axDrawPatterns(X,Y,plotW);}catch(e){}
  // all detected traps (small markers)
  chartTraps.forEach(t=>{if(scanSet.has(t.time))return;const x=X(t.time),y=Y(t.price);if(x==null||y==null)return;const col=t.dir<0?"#ff3b4e":"#22e66b",yy=t.dir<0?y-7:y+7;ox.fillStyle=col;ox.beginPath();if(t.dir<0){ox.moveTo(x,yy+4);ox.lineTo(x-4,yy-3);ox.lineTo(x+4,yy-3);}else{ox.moveTo(x,yy-4);ox.lineTo(x-4,yy+3);ox.lineTo(x+4,yy+3);}ox.fill();});
  if(!f){ox.restore();return;}
@@ -3563,10 +3618,10 @@ function drawQT(X,Y,plotW){
   if(QT.show==="Buy/Sell"&&s.strong)continue;if(QT.show==="Strong"&&!s.strong)continue;
   const x=X(s.time);if(x==null||x<-40||x>plotW+40)continue;const c=QTR.rows[s.i];if(!c)continue;
   const y=Y(s.dir>0?c.low:c.high);if(y==null)continue;
-  const live=s.time===formingT;ox.globalAlpha=live?.45:1;ox.fillStyle=s.dir>0?QT_BUY:QT_SELL;
+  const live=s.time===formingT,qr=s.strong?qsRecFor(s,live):null;ox.globalAlpha=qr?Math.max(.12,qr.alpha)*(live?.85:1):live?.45:1;ox.fillStyle=s.dir>0?QT_BUY:QT_SELL;
   if(QT.shape==="Arrows"){const z=5,yy=s.dir>0?y+5:y-5;ox.beginPath();if(s.dir>0){ox.moveTo(x,yy);ox.lineTo(x-z,yy+z*1.7);ox.lineTo(x+z,yy+z*1.7);}else{ox.moveTo(x,yy);ox.lineTo(x-z,yy-z*1.7);ox.lineTo(x+z,yy-z*1.7);}ox.closePath();ox.fill();}
   else{
-   const txt=(s.strong?"STRONG":s.dir>0?"BUY":"SELL")+(live?" ?":""),w=ox.measureText(txt).width+14,h=19,tip=6,gap=3,bx=x-w/2,by=s.dir>0?y+gap+tip:y-gap-tip-h;
+   const txt=(s.strong?(qr&&qr.faded&&qr.valid?"STRONG · FADED":"STRONG"):s.dir>0?"BUY":"SELL")+(qr&&qr.res==="win"?" ✓":qr&&qr.res==="loss"?" ✕":"")+(live?" ?":""),w=ox.measureText(txt).width+14,h=19,tip=6,gap=3,bx=x-w/2,by=s.dir>0?y+gap+tip:y-gap-tip-h;
    ox.beginPath();ox.roundRect(bx,by,w,h,3);ox.fill();
    ox.beginPath();if(s.dir>0){ox.moveTo(x,y+gap);ox.lineTo(x-tip,by+.5);ox.lineTo(x+tip,by+.5);}else{ox.moveTo(x,y-gap);ox.lineTo(x-tip,by+h-.5);ox.lineTo(x+tip,by+h-.5);}ox.closePath();ox.fill();
    ox.fillStyle="#fff";ox.textAlign="center";ox.textBaseline="middle";ox.fillText(txt,x,by+h/2+.5);ox.textAlign="left";
