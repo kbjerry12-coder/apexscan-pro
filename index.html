@@ -409,7 +409,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
       <div class="ck" id="en_rp">Reverse-Psychology Check</div>
       <div class="ck" id="en_mag">Magnet &amp; Reaction Zone</div>
       <div class="ck" id="en_ai">Internal Direction Engine</div>
-      <div class="ck" id="en_inst">⚡ Instant Turn Engine (no wait)</div>
+      <div class="ck" id="en_inst">⚡ Instant Turn Engine · price action + 3s open buffer</div>
       <div class="ck" id="en_learn">AI Learning Engine</div>
     </section>
     <section class="card wr" id="cWr">
@@ -2320,7 +2320,7 @@ function renderInstant(r){
  else if(r.state==="skip"){head=lvl?`LEVEL BOUNCE · SKIPPED`:`TURN · SKIPPED`;dcls="wait";meta=`${lvl?`Bounce off ${lvTxt}`:`ZigZag turned at ${fx(r.P)}`} but ${r.skipWhy}.`;}
  else if(r.state==="fired"){const e=r.entry,left=Math.max(0,Math.round(e.exp-nowS()));
   head=e.res==="Pending"?`⚡ ${r.side} NOW${lvl?" · LEVEL BOUNCE":""}`:`${r.side} ${e.res.toUpperCase()}`;dcls=cls;
-  meta=e.res==="Pending"?`Entered ${fx(e.entry)} as price ${lvl?`bounced off ${lvTxt}`:`turned at ${fx(r.P)}`} · expires at ${e.next?"the next ":""}candle close ${tzClock(e.exp)} (${fmtLeft(left)})`:`Closed ${fx(e.exit)} vs entry ${fx(e.entry)}`;}
+  meta=e.res==="Pending"?`Entered ${fx(e.entry)} from the new candle's overall price action · expires at ${e.next?"the next ":""}candle close ${tzClock(e.exp)} (${fmtLeft(left)})`:`Closed ${fx(e.exit)} vs entry ${fx(e.entry)}`;}
  D.textContent=head;D.className="idir "+dcls;
  Sc.textContent=Number.isFinite(r.score)?r.score:"—";Sc.className="iscore "+(r.state==="fired"?cls:"");
  $("instMeta").textContent=meta;
@@ -2918,7 +2918,7 @@ function buildTfUi(){$("tfs").innerHTML=$("fsTf").innerHTML=Object.entries(TF).m
  $("tz").innerHTML=TZS.map(m=>`<option value="${m}">${tzTxt(m)}${m===525?" (broker chart)":""}</option>`).join("");$("tz").value=String(tzMin);
  $("dur").innerHTML=`<option value="smart">Smart hold (momentum + volume)</option><option value="auto">Match time frame (1 candle)</option>`+DURS.map(v=>`<option value="${v}">${durTxt(v)}</option>`).join("");$("dur").value=String(hold);$("ctype").value=chartType;}
 function updateSyncNote(){const el=$("syncNote");if(!el)return;
- el.innerHTML=`<b>OTC candle sync:</b> Chart <b>${TF[tf]}</b>${chartType==="ha"?" · Heikin Ashi view":" · Candles"}. Confirmed CALL/PUT/WAIT and early ZigZag monitoring use the selected <b>${TF[tf]} candles</b>; every timeframe runs its own independent swing scan. `+
+ el.innerHTML=`<b>OTC candle sync:</b> Chart <b>${TF[tf]}</b>${chartType==="ha"?" · Heikin Ashi view":" · Candles"}. Instant price-action signals and confirmed scans use the selected <b>${TF[tf]} candles</b>; the Instant engine checks 3 seconds after each new candle opens. `+
   `Chart clock: <b>${tzTxt(tzMin)} ${tzClock(nowS())}</b> (UTC ${new Date(nowMs()).toISOString().slice(11,19)}). The engine runs on UTC; candle boundaries up to 4h are identical in every time zone, so only the displayed time shifts (1d candles follow the feed day boundary). Live ticks correct this device's clock drift.`+(feedNote?` Data: ${feedNote}.`:"")+` Paper hold: ${durTxt(holdSec())}${hold==="auto"?" (1 candle)":hold==="smart"?" (smart)":""}.`;}
 function fill(sel){const opt=([k,v])=>`<option value="${k}">${v.n}</option>`;sel.innerHTML=`<optgroup label="POCKET OPTION OTC PAIRS">${Object.entries(A).map(opt).join("")}</optgroup>`;}fill($("pairL"));fill($("pairT"));fill($("pairF"));
 function clearChartForSelection(){
