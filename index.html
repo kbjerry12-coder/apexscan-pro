@@ -718,9 +718,9 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
       <details class="ng-det"><summary>Recent signals</summary><table class="t"><thead><tr><th>Candle</th><th>Signal</th><th class="r">Entry → Exit</th><th class="r">Result</th></tr></thead><tbody id="ngHist"></tbody></table></details>
       <details class="ng-det"><summary>Breakdown by timeframe, pair and condition</summary><div id="ngBreak"></div></details>
       <div class="irow">Sensitivity <select id="instSens" aria-label="Instant signal sensitivity"><option value="aggressive">Aggressive · lower thresholds</option><option value="balanced">Balanced</option><option value="strict">Strict · higher thresholds</option></select></div>
-      <div class="irow"><button class="mini" id="ngConfirm" type="button" aria-pressed="false">3s confirmation OFF</button><button class="mini" id="ngBackup" type="button" aria-pressed="true">🧩 Indicator backup ON</button><button class="mini" id="instNotify">🔔 Turn on alerts</button></div>
+      <div class="irow"><button class="mini" id="ngConfirm" type="button" aria-pressed="false">3s confirmation OFF</button><button class="mini" id="ngBackup" type="button" aria-pressed="true">🧩 Indicator context ON</button><button class="mini" id="instNotify">🔔 Turn on alerts</button></div>
       <div class="note" id="alertHint" hidden></div>
-      <div class="note">One signal per candle. <b>🧠 BRAIN</b> decides from price action only — pin bars, engulfing, stars, stop-hunt sweeps, swing breaks, level rejections, buying/selling pressure, velocity — plus a pattern memory that looks up the 25 most similar candle shapes in this pair's own history. Indicators (Supertrend, Trend Speed, ZigZag, Fractal, RSI, S/R) run in the background: they never block the brain. <b>BRAIN + INDICATORS</b> means a near-threshold brain call that the indicators pushed over the line. <b>BACKUP</b> means the brain saw nothing and the old indicator rule fired on its own (turn it off with 🧩). Thresholds are chosen on older history and tested on newer history they never saw; a setting that lost on history is paused. Wins and losses are counted only after expiry from the live feed. Signals only — no orders are placed, and past results do not guarantee future ones.</div>
+      <div class="note">One signal per candle. <b>🧠 BRAIN</b> is the only signal authority. It reads completed-candle price action: candle bodies and wicks, engulfing patterns, liquidity sweeps, swing breaks, rejection levels, buying/selling pressure, momentum and historical candle-pattern memory. Supertrend, Trend Speed, ZigZag, Fractal, RSI and support/resistance remain visible as trend/high-low context only; they cannot create, upgrade, delay or veto a signal. Historical calibration improves as more candles arrive but does not block the brain from starting. Signals are estimates, not guarantees; no orders are placed.</div>
     </section>
     <section class="card intel" id="intelCard">
       <h3>🧠 INTEL CORE <small>regime · edge guard · AI honesty</small></h3>
@@ -2372,7 +2372,7 @@ function renderActive(){
 //  • Probabilities are calibrated on this pair/timeframe's own stored history (closed, contiguous candles only).
 //  • Thresholds adapt to what actually worked in that history (Wilson lower bound), never to invented numbers.
 //  • Signal = entry at candle open (or +3 s when the confirmation window is on) → expiry at that candle's close.
-const NG_CFG={warm:60,histMax:1200,shrink:20,minCal:150,minN:30,confirmSec:3,
+const NG_CFG={warm:22,histMax:1200,shrink:20,minCal:30,minN:10,confirmSec:3,
  grid:[.10,.14,.18,.22,.26,.30,.34,.38,.42,.46,.50,.55,.60],defConf:.30,defEarly:.40,
  sens:{aggressive:-.04,balanced:0,strict:.06},syncFallback:1.0};
 const NG_LATE=t=>Math.max(2,Math.min(10,t*.1));   // join a candle later than this → wait for the next one
@@ -2605,12 +2605,11 @@ function brainMix(B){
  return+clamp(s,-1,1).toFixed(4);}
 // Decision rule — brain first, indicators only as assist or fallback. Used live AND in history replay.
 function brainTier(B,F,thrB,thrC,backupOn){
- const dir=Math.sign(B.s),a=Math.abs(B.s),src=Object.values(F.votes);
- const agree=src.filter(x=>x===dir).length,against=src.filter(x=>x===-dir).length;
- if(dir&&a>=thrB)return{tier:"BRAIN",dir,agree,against,backed:agree>=3&&agree>against};
- if(dir&&a>=thrB*BRAIN_CFG.assist&&agree>=3&&against===0)return{tier:"ASSIST",dir,agree,against,backed:true};
- if(backupOn){const T=ngTier(F,thrC,9);if(T.tier==="CONFIRMED"&&!(T.dir===-dir&&a>=thrB*.5))return{tier:"BACKUP",dir:T.dir,agree:T.agree,against:T.against,backed:true};}
- return{tier:"WAIT",dir:0,agree,against};
+  // Price-action brain is the sole signal authority. Indicator votes are display-only context.
+  const dir=Math.sign(B.s),a=Math.abs(B.s),src=Object.values(F.votes);
+  const agree=src.filter(x=>x===dir).length,against=src.filter(x=>x===-dir).length;
+  if(dir&&a>=thrB)return{tier:"BRAIN",dir,agree,against,backed:false};
+  return{tier:"WAIT",dir:0,agree,against};
 }
 function brainCalibrate(samples,offset){
  const bins=Array.from({length:10},()=>({n:0,up:0})),binOf=s=>clamp(Math.floor((s+1)/2*10),0,9),tagS={};
@@ -2619,7 +2618,7 @@ function brainCalibrate(samples,offset){
  const score=(set,thr)=>{let n=0,w=0;set.forEach(x=>{const d=Math.sign(x.B.s);if(!d||Math.abs(x.B.s)<thr)return;n++;if(d===x.y)w++;});return{n,w};};
  let best=null;BRAIN_CFG.grid.forEach(g=>{const t=+(g+offset).toFixed(3),{n,w}=score(train,t);if(n<NG_CFG.minN)return;const lb=ngWilson(w,n);if(!best||lb>best.lb)best={t,n,w,lb,p:w/n};});
  const o=best||{t:+(BRAIN_CFG.defThr+offset).toFixed(3),n:0,w:0,lb:null,p:null,fallback:true};
- if(best&&best.p<.5)o.paused=true;o.eff=o.paused?9:o.t;
+ if(best&&best.p<.5){o.caution=true;o.t=+(BRAIN_CFG.defThr+offset).toFixed(3);o.fallback=true;}o.eff=o.t;
  const v=score(test,o.t);o.oos={n:v.n,w:v.w,p:v.n?v.w/v.n:null};
  // How the brain did on history when the background indicators agreed vs. when they did not.
  const bk={n:0,w:0},nb={n:0,w:0};samples.forEach(x=>{const d=Math.sign(x.B.s);if(!d||Math.abs(x.B.s)<o.t)return;const ag=Object.values(x.F.votes).filter(v=>v===d).length,ad=Object.values(x.F.votes).filter(v=>v===-d).length,g=ag>=3&&ag>ad?bk:nb;g.n++;if(d===x.y)g.w++;});
@@ -2661,14 +2660,14 @@ function ngModel(closed){
   for(let k=NG_CFG.warm;k<rows.length-1;k++){const F=C.feat.get(rows[k].time),B=C.brain.get(rows[k].time),nx=rows[k+1];
    if(!F||!B||!F.ok||nx.time-rows[k].time!==tf)continue;const y=Math.sign(nx.close-nx.open);if(!y)continue;samples.push({F,B,y,t:nx.time});}
   const off=(NG_CFG.sens[INST.sens]||0)+(edgeGuard().active?.06:0);
-  NG.calib=samples.length>=NG_CFG.minCal?{...ngCalibrate(samples,off),...brainCalibrate(samples,off)}:{n:samples.length,notReady:true};NG.calibSig=calSig;
+  NG.calib={...ngCalibrate(samples,off),...brainCalibrate(samples,off)};NG.calibSig=calSig;
  }
  return{ready:!NG.calib.notReady,why:NG.calib.notReady?`calibrating on history (${NG.calib.n}/${NG_CFG.minCal} usable candles)`:"",rows,X,F:C.feat.get(last.time),B:C.brain.get(last.time),cal:NG.calib};
 }
 function ngAnalyze(M){
  const F=M.F,B=M.B,cal=M.cal;if(!F||!B)return{tier:"WAIT",dir:0,why:"no read for the last candle"};
  const T=brainTier(B,F,cal.thrB.eff,cal.thrC.eff,NG.backup),bp=brainProb(cal,B.s),ip=ngProb(cal,F.s),rv=ngRevProb(cal,F);
- const pr=T.tier==="BACKUP"?ip:bp,lean=Math.sign(bp.p-.5)||Math.sign(B.s);
+ const pr=bp,lean=Math.sign(bp.p-.5)||Math.sign(B.s);
  const out={...T,F,B,pUp:pr.p,pN:pr.n,brainP:bp.p,brainN:bp.n,indP:ip.p,rev:rv,lean,thrB:cal.thrB,thrC:cal.thrC,thrE:cal.thrE,backedStat:cal.backedStat,soloStat:cal.soloStat};
  if(out.tier==="WAIT")out.why=Math.abs(B.s)>=cal.thrB.eff*.5?`brain leaning ${B.s>0?"CALL":"PUT"} (${Math.round(Math.abs(B.s)*100)}) but below its threshold ${Math.round(cal.thrB.eff*100)}${cal.thrB.paused?" (brain paused on this pair — lost on history)":""}`:"price action is mixed — the brain sees no edge on this candle";
  // Calibration veto: if this score bucket historically went the other way, do not trade it.
@@ -2706,9 +2705,8 @@ function ngRun(){
    if(!cur.a){const M=ngModel(closed);cur.model=M.ready;if(!M.ready){cur.a={tier:"WAIT",dir:0,why:M.why};}else cur.a=ngAnalyze(M);
     cur.decAt=now;
     if(cur.a.F&&M.ready)ngLedgerAdd({pair,tf,stamp,lean:cur.a.lean,tier:cur.a.tier,dir:cur.a.dir,pUp:+cur.a.brainP.toFixed(4),s:cur.a.F.s,bs:cur.a.B.s,tags:[...new Set(cur.a.B.tags.map(t=>"b:"+t.key+(t.dir>0?"+":"-")))]});}
-   const A=cur.a,lateCut=NG_LATE(tf)+(NG.confirm?NG_CFG.confirmSec:0);
+   const A=cur.a;
    if(A.tier==="WAIT"){cur.decided=true;cur.phase="wait";cur.tier="WAIT";cur.why=A.why||"evidence is mixed or below the confirmation threshold";}
-   else if(into>lateCut){cur.decided=true;cur.phase="late";cur.tier="WAIT";cur.why=`joined this candle ${into.toFixed(1)}s after it opened (limit ${lateCut.toFixed(0)}s) — waiting for the next candle so the signal keeps its full ${TF[tf]} validity`;}
    else if(NG.confirm&&into<NG_CFG.confirmSec){cur.phase="confirm";cur.why=`${NG_CFG.confirmSec}s confirmation window`;}
    else{
     let tier=A.tier,dir=A.dir;
@@ -2716,7 +2714,7 @@ function ngRun(){
     cur.decided=true;
     if(tier==="WAIT"){cur.phase="wait";cur.tier="WAIT";}
     else{
-     const srcTags=tier==="BACKUP"?A.F.tags:A.B.tags,why=(tier==="BACKUP"?"[indicator backup] ":"[brain] ")+srcTags.filter(t=>t.dir===dir).sort((x,y)=>y.w-x.w).slice(0,4).map(t=>t.txt).join("; ")+(tier!=="BACKUP"?` · indicators ${A.agree}/6 agree`:"");
+     const srcTags=tier==="BACKUP"?A.F.tags:A.B.tags,why=(tier==="BACKUP"?"[indicator context] ":"[brain] ")+srcTags.filter(t=>t.dir===dir).sort((x,y)=>y.w-x.w).slice(0,4).map(t=>t.txt).join("; ")+(tier!=="BACKUP"?` · indicators ${A.agree}/6 agree`:"");
      const e=openSignal({src:"instant",tier,mode:"ng-"+tier.toLowerCase(),dir,price:ngLivePrice(),score:Math.round(Math.abs(tier==="BACKUP"?A.F.s:A.B.s)*100),aiP:null,prob:dir>0?A.pUp:1-A.pUp,feats:null,key,stamp,why});
      cur.tier=tier;cur.dir=dir;cur.why=null;if(e){cur.entry=e;cur.phase="fired";cur.fresh=true;}else{cur.phase="fired";cur.entry=JOURNAL.find(j=>j.key===key)||null;}
     }
@@ -2786,7 +2784,7 @@ function ngRender(now,into){
  // indicator confluence chips
  const V=F?F.votes:null,chip=(lbl,v,extra="")=>`<span class="ng-chip ${v>0?"up":v<0?"dn":""}">${lbl} ${v>0?"▲":v<0?"▼":"·"}${extra}</span>`;
  const B=A&&A.B,bchip=B?`<span class="ng-chip brain ${B.s>0?"up":B.s<0?"dn":""}">🧠 Brain ${B.s>0?"▲":B.s<0?"▼":"·"} ${Math.round(Math.abs(B.s)*100)}</span><span class="ng-chl">backup:</span>`:"";
- const chips=V?bchip+chip("Supertrend",V.supertrend)+chip(`ZigZag ${ZZ_DEPTH}-${ZZ_DEVIATION}-${ZZ_BACKSTEP}`,V.zigzag)+chip("Trend Speed",V.trendSpeed)+chip("Fractal",V.fractal)+chip(`RSI ${RSI_PERIOD}`,V.rsi,F.rsi!=null?" "+F.rsi.toFixed(0):"")+chip("S/R",V.sr):`<span class="note">Indicator votes appear after the first read.</span>`;
+ const chips=V?bchip+(NG.backup?chip("Supertrend",V.supertrend)+chip(`ZigZag ${ZZ_DEPTH}-${ZZ_DEVIATION}-${ZZ_BACKSTEP}`,V.zigzag)+chip("Trend Speed",V.trendSpeed)+chip("Fractal",V.fractal)+chip(`RSI ${RSI_PERIOD}`,V.rsi,F.rsi!=null?" "+F.rsi.toFixed(0):"")+chip("S/R",V.sr):`<span class="ng-chip">Indicator context hidden</span>`):`<span class="note">Indicator context appears after the first read.</span>`;
  if($("ngChips").dataset.k!==chips){$("ngChips").innerHTML=chips;$("ngChips").dataset.k=chips;}
  // explanation
  let why="";
@@ -2797,7 +2795,7 @@ function ngRender(now,into){
   if(!bs.length&&!useInd)why+=`<li class="ng-meta">no clear price-action trigger on the last candle</li>`;
   if(A.vetoed||(cur.phase!=="fired"&&A.why))why+=`<li class="neg">${escapeHtml(A.why)}</li>`;
   const bk=A.backedStat,sl=A.soloStat,st=o=>o&&o.n?`${ngPct(o.w/o.n)} of ${o.n}`:"—";
-  why+=`<li class="ng-meta">Background indicators: ${A.agree??0} of 6 agree · ${A.against??0} disagree${useInd?"":" — they never block the brain"} · indicator backup ${NG.backup?"ON":"OFF"}</li>`;
+  why+=`<li class="ng-meta">Background indicators: ${A.agree??0} of 6 agree · ${A.against??0} disagree${useInd?"":" — they never block the brain"} · indicator context ${NG.backup?"ON":"OFF"}</li>`;
   if(A.thrB)why+=`<li class="ng-meta">Brain threshold ${Math.round(A.thrB.t*100)} ${ngThrTxt(A.thrB)} · on history the brain won ${st(bk)} when indicators agreed, ${st(sl)} when they did not</li>`;}
  else why=`<li class="ng-meta">${escapeHtml(cur.why||A?.why||"Waiting for completed candles.")}</li>`;
  if($("ngWhy").dataset.k!==why){$("ngWhy").innerHTML=why;$("ngWhy").dataset.k=why;}
@@ -2809,7 +2807,7 @@ function ngRender(now,into){
  // header chips
  ngSet("ngPair",`${A_n()} · ${TF[tf]}`);
  ngSet("ngFeed",cur.phase==="stale"?"FEED STALE":"LIVE",cur.phase==="stale"?"ng-pill bad":"ng-pill ok");
- ngSet("ngCal",NG.calib&&!NG.calib.notReady?`calibrated · ${NG.calib.n} candles`:`calibrating · ${NG.calib?.n??0}/${NG_CFG.minCal}`);
+ ngSet("ngCal",NG.calib&&NG.calib.n>=NG_CFG.minCal?`calibrated · ${NG.calib.n} candles`:`warming · ${NG.calib?.n??0}/${NG_CFG.minCal}`);
  // fire animation
  if(cur.fresh){cur.fresh=false;card.classList.remove("fire","buy","sell");void card.offsetWidth;card.classList.add("fire",dir>0?"buy":"sell");}
  const en=$("en_inst");if(en)en.className="ck "+(cur.phase==="fired"?"ok":cur.phase==="confirm"||al?"run":"");
@@ -3470,7 +3468,7 @@ $("scan4").onclick=()=>doScan("MANUAL");
 $("instSens").value=INST.sens;
 {const b=$("ngConfirm"),paint=()=>{b.classList.toggle("on",NG.confirm);b.setAttribute("aria-pressed",NG.confirm);b.textContent=NG.confirm?"3s confirmation ON":"3s confirmation OFF";};paint();
  b.onclick=()=>{NG.confirm=!NG.confirm;ngSavePrefs();paint();updateSyncNote();};}
-{const b=$("ngBackup"),paint=()=>{b.classList.toggle("on",NG.backup);b.setAttribute("aria-pressed",NG.backup);b.textContent=NG.backup?"🧩 Indicator backup ON":"🧩 Indicator backup OFF";};paint();
+{const b=$("ngBackup"),paint=()=>{b.classList.toggle("on",NG.backup);b.setAttribute("aria-pressed",NG.backup);b.textContent=NG.backup?"🧩 Indicator context ON":"🧩 Indicator context OFF";};paint();
  b.onclick=()=>{NG.backup=!NG.backup;ngSavePrefs();paint();};}$("instSound").setAttribute("aria-pressed",INST.sound);
 $("instSens").onchange=e=>{INST.sens=e.target.value;saveInstPrefs();NG.calibSig="";aiTrain();try{runInstant();}catch(_){}};
 $("instSound").onclick=e=>{INST.sound=!INST.sound;e.currentTarget.setAttribute("aria-pressed",INST.sound);saveInstPrefs();if(INST.sound)beep(880,.1);};
