@@ -409,7 +409,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
       <div class="ck" id="en_rp">Reverse-Psychology Check</div>
       <div class="ck" id="en_mag">Magnet &amp; Reaction Zone</div>
       <div class="ck" id="en_ai">Internal Direction Engine</div>
-      <div class="ck" id="en_inst">⚡ Instant Turn Engine · candle-synced · no added delay</div>
+      <div class="ck" id="en_inst">⚡ Instant Turn Engine (no wait)</div>
       <div class="ck" id="en_learn">AI Learning Engine</div>
     </section>
     <section class="card wr" id="cWr">
@@ -623,11 +623,10 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
       <div class="note">Safety = how many trend readings agree (Q-Trend, Trend Speed, EMA 50, market regime, straight-line check) minus warning signs (exhaustion, momentum loss, overbought/oversold, opposite candle patterns, price close to the Q-Trend flip level). "Enter now" calls are logged and settled at candle close so you can see whether they actually win. It is a read of the chart, not a guarantee.</div>
     </section>
     <section class="card inst" id="instCard" aria-live="polite">
-      <h3>⚡ INSTANT TURN SIGNAL <small id="instSub">REVERSE BRAIN · one signal per candle</small><button class="sw" id="instSound" aria-pressed="true" aria-label="Sound and vibration on signal"></button></h3>
+      <h3>⚡ INSTANT TURN SIGNAL <small id="instSub">no confirmation wait</small><button class="sw" id="instSound" aria-pressed="true" aria-label="Sound and vibration on signal"></button></h3>
       <div class="instmain"><div class="idir mu" id="instDir">STARTING…</div><div class="iscore" id="instScore">—</div></div>
       <div class="icd"><span id="instCdL">CANDLE CLOSES IN</span><b id="instCd">00:00</b></div>
-      <div class="fsub" id="instBrainPulse">CANDLE-COLOR BRAIN · GREEN → PUT · RED → CALL · countdown synced</div>
-      <div class="fsub" id="instMeta">Reads the live candle colour: green → PUT, red → CALL. One signal per selected candle, synced to the candle countdown.</div>
+      <div class="fsub" id="instMeta">Fires the moment the ZigZag turns, or the moment price bounces off support/resistance while the move into it is weakening — no 12-candle wait.</div>
       <div class="istr" id="instStr"></div>
       <div class="rm"><span>Turn score</span><div class="rbar c"><i id="instBar"></i></div><b id="instScoreV">—</b></div>
       <div class="rm"><span>AI win probability</span><div class="rbar g"><i id="instAiBar"></i></div><b id="instAiV">—</b></div>
@@ -846,13 +845,13 @@ function ema(a,n){if(!a.length)return[];const k=2/(n+1);let prev=a[0];return a.m
 const RSI_PERIOD=9,WR_N=14,AROON_PERIOD=5,SUPER_ATR_PERIOD=10,SUPER_MULTIPLIER=3.0;
 // ZigZag 1-1-1 (deviation-depth-backstep, same order as the broker chart). CONFIRM_BARS = closed candles after
 // the extreme that must fail to break it before a signal fires. 1 = the very next closed candle.
-const ZZ_DEVIATION=1,ZZ_DEPTH=9,ZZ_BACKSTEP=1,ZZ_CONFIRM_BARS=1;
+const ZZ_DEVIATION=1,ZZ_DEPTH=1,ZZ_BACKSTEP=1,ZZ_CONFIRM_BARS=1;
 // ===== SIGNAL SETTINGS =====
 // Every confirmed ZigZag reversal is a signal, on the selected timeframe (every timeframe runs its own ZigZag):
 //   line turns at a candle HIGH (line ABOVE the candle) → SELL / PUT
 //   line turns at a candle LOW  (line BELOW the candle) → BUY / CALL
 const ZZ_EVERY_REVERSAL=true;  // true = no trend filter and no score bar; the confidence score is still shown for info
-const EARLY_SIGNALS=true;      // early reversal alerts are enabled; confirmed signals remain separate and closed-candle only
+const EARLY_SIGNALS=false;     // false = the ⚡ instant / level-bounce engine only shows "get ready", it never opens a trade
 const ZZ_MIN_REVERSAL_ATR=0;   // 0 = only the 1-point deviation is needed (no ATR pullback filter)
 const ZZ_MIN_LEG_ATR=0;        // 0 = every swing counts, however small
 const ZZ_REQUIRE_TREND=false;  // ignored while ZZ_EVERY_REVERSAL is true
@@ -1087,7 +1086,7 @@ function qtScoreSignal(rows,k,s,x){
  }catch(e){}
  return{score:clamp(parts.reduce((a,p)=>a+p.pts,0),0,100),parts,blocked,mem};
 }
-// ---- ZigZag 9-1-1 (Depth-Deviation-Backstep), non-repainting confirmation engine ----
+// ---- ZigZag 9-12-5, non-repainting ----
 // A normal ZigZag repaints: its last leg keeps jumping to every new high/low, so on a finished chart it
 // always looks perfect. Here a swing HIGH (→ PUT) or LOW (→ CALL) is only CONFIRMED when:
 //  1) it is the highest high / lowest low of the last DEPTH (12) candles,
@@ -1100,7 +1099,7 @@ function qtScoreSignal(rows,k,s,x){
 function zzPointSize(rows,end){let d=0;for(let i=Math.max(0,end-60);i<=end;i++){const n=(String(rows[i].close).split(".")[1]||"").length;if(n>d)d=n;}return Math.pow(10,-Math.min(d,10));}
 function calcZigZag(rows,through=rows.length-1){
  const pivots=[],signals=[],end=Math.min(through,rows.length-1);
- const base={depth:ZZ_DEPTH,deviation:ZZ_DEVIATION,backstep:ZZ_BACKSTEP,confirmBars:ZZ_CONFIRM_BARS,method:`ZigZag ${ZZ_DEPTH}-${ZZ_DEVIATION}-${ZZ_BACKSTEP} · depth-deviation-backstep · confirmed, non-repainting`};
+ const base={depth:ZZ_DEPTH,deviation:ZZ_DEVIATION,backstep:ZZ_BACKSTEP,confirmBars:ZZ_CONFIRM_BARS,method:`ZigZag ${ZZ_DEVIATION}-${ZZ_DEPTH}-${ZZ_BACKSTEP} · confirmed, non-repainting`};
  if(!rows.length||end<ZZ_DEPTH+1)return{...base,pivots,signals,last:null,pending:null,pointSize:0,devAbs:0};
  const pointSize=zzPointSize(rows,end),dev=ZZ_DEVIATION*pointSize,start=Math.max(0,end-ZZ_HISTORY);
  let look=null,ext=-1;
@@ -1528,7 +1527,7 @@ function runEngine(rows,tf,nowSec,ext={}){
    trend:boxUpSteps>boxDownSteps?"UP":boxDownSteps>boxUpSteps?"DOWN":"MIXED",
    highRejectionAtr:+boxHighReject.toFixed(2),lowRejectionAtr:+boxLowReject.toFixed(2),
    upperWick:boxLast.upper,lowerWick:boxLast.lower};
- // A CONFIRMED signal fires only on the candle that confirms a swing, and requires Trend Speed agreement.
+ // A signal fires only on the candle that CONFIRMS a swing (never on the pivot candle itself).
  const sigNow=zz.signals.length&&zz.signals.at(-1).confirmedAt===k?zz.signals.at(-1):null;
  const zzI={rsi:I.rsi,stoch:I.stoch},zzTrack=zigzagTrack(hist,zz,zzI,k);
  // Self-check: if signals that passed the bar have lost money on this pair's history, raise the bar.
@@ -1544,9 +1543,7 @@ function runEngine(rows,tf,nowSec,ext={}){
   else if(regime.dir&&sigNow.dir===-regime.dir)trendBlock=`a ${side} would fight the ${regime.name.toLowerCase()} market`;
   else if(ZZ_REQUIRE_TREND&&!regime.dir)trendBlock=`the market is ${regime.name.toLowerCase()}, not trending — trend-only mode is on`;
  }else if(sigNow&&!ZZ_EVERY_REVERSAL&&ZZ_REQUIRE_TREND)trendBlock="not enough candles yet to judge the trend";
- const tsConfirm=calcTrendSpeed(hist),tsValue=tsConfirm.speed[k]??0,tsPrior=tsConfirm.speed[k-1]??tsValue,tsAgrees=Number.isFinite(tsValue)&&tsValue*sigNow?.dir>0;
  if(sigNow&&trendBlock){waitWhy.push(`ZigZag ${sigNow.type.toLowerCase()} confirmed at ${fx(sigNow.price)} but skipped: ${trendBlock}`);}
- else if(sigNow&&!tsAgrees){waitWhy.push(`ZigZag ${sigNow.type.toLowerCase()} confirmed, but Trend Speed (${tsValue.toFixed(3)}) does not agree with ${sigNow.dir>0?"CALL":"PUT"}; waiting for momentum alignment.`);}
  else if(sigNow&&zzScore.score>=adaptiveMin){dir=sigNow.dir;mode=dir>0?"zigzag-call":"zigzag-put";
   waitWhy.push(`ZigZag line turned at a candle ${sigNow.dir<0?"HIGH (above the candle) → SELL":"LOW (below the candle) → BUY"}: swing ${sigNow.type.toLowerCase()} (${sigNow.structure}) at ${fx(sigNow.price)} confirmed after ${k-sigNow.i} candles failed to break it; confidence ${zzScore.score}/100`);}
  else if(sigNow){const weak=zzScore.parts.filter(x=>x.pts<0).map(x=>x.txt);
@@ -1601,9 +1598,9 @@ function runEngine(rows,tf,nowSec,ext={}){
 // instead of waiting for closed confirmation candles. Every turn is scored for support/resistance at the
 // extreme, weakness of the move into it, and the AI model's learned win probability.
 const INST_SENS={
- aggressive:{min:40,ai:.50,leg:.6,label:"Aggressive"},
- balanced:{min:50,ai:.53,leg:.9,label:"Balanced"},
- strict:{min:62,ai:.57,leg:1.3,label:"Strict"}};
+ aggressive:{min:46,ai:.50,leg:.8,label:"Aggressive"},
+ balanced:{min:56,ai:.53,leg:1.1,label:"Balanced"},
+ strict:{min:66,ai:.57,leg:1.5,label:"Strict"}};
 const INST_COOLDOWN=3,INST_LATE_ATR=1.1,INST_MIN_BOUNCE_ATR=.12;
 const FEAT_NAMES=["Bias","At support / resistance","Level touches","Round-number level","RSI 9 extreme","Stochastic extreme","RSI divergence","Rejection wick","Bodies shrinking into extreme","Leg size","Opposite side exhausted","Ticks turning","Turn candle colour","Trend against signal","Higher low / lower high","Bounce already made","Stochastic cross out of zone","Level bounce (no swing wait)"];
 function emaArr(rows,n=50){return ema(rows.map(r=>r.close),n);}
@@ -1622,8 +1619,6 @@ function instantCore(rows,n,live,livePrice,I,ctx={}){
  const zz=calcZigZag(rows,ce),last=zz.last,pend=zz.pending;
  if(!pend||(last&&pend.i<=last.i))return{state:"none",why:"no developing swing",zz};
  const dir=pend.dir,side=dir>0?"CALL":"PUT",lowHigh=dir>0?"low":"high";
- const tsEarly=calcTrendSpeed(rows),tsNow=tsEarly.speed[ce]??0,tsPrev=tsEarly.speed[Math.max(0,ce-1)]??tsNow;
- const tsEarlyAgrees=Number.isFinite(tsNow)&&(tsNow*dir>0||(tsNow-tsPrev)*dir>0);
  let e=pend.i,P=pend.price;
  if(live&&rows[n]&&(dir>0?rows[n].low<P:rows[n].high>P)){e=n;P=dir>0?rows[n].low:rows[n].high;}
  const a=atrAt(rows,Math.max(1,ce)),dev=Math.max(zz.devAbs,a*INST_MIN_BOUNCE_ATR);
@@ -1632,8 +1627,7 @@ function instantCore(rows,n,live,livePrice,I,ctx={}){
  const prevW=rows.slice(Math.max(0,e-ZZ_DEPTH),e),from=last?last.price:(dir>0?Math.max(...prevW.map(x=>x.high)):Math.min(...prevW.map(x=>x.low)));
  const legA=dir*(from-P)/a,bounce=dir*(livePrice-P),bounceA=bounce/a,turned=bounce>=dev,late=bounceA>INST_LATE_ATR;
  const parts=[],add=(pts,txt)=>{if(pts)parts.push({pts:Math.round(pts),txt});};
- add(25,`ZigZag developing ${lowHigh} at ${fx(P)} · Depth ${ZZ_DEPTH}, Deviation ${ZZ_DEVIATION}, Backstep ${ZZ_BACKSTEP}`);
- if(tsEarlyAgrees)add(18,`Trend Speed supports ${side} · speed ${tsNow.toFixed(3)}${tsNow*dir>0?"":" · momentum turning"}`);else add(-18,`Trend Speed has not turned toward ${side} yet · speed ${tsNow.toFixed(3)}`);
+ add(25,`ZigZag turned off a new swing ${lowHigh} at ${fx(P)}`);
  // Support / resistance at the extreme
  const lv=srLevelsFor(rows,e,dir,zz);let best=null;lv.forEach(L=>{const d=Math.abs(L.v-P)/a;const sc=(1-d/.5)*L.w;if(d<=.5&&(!best||sc>best.sc))best={...L,d,sc};});
  const srProx=best?clamp(best.sc,0,1):0,touches=lv.filter(L=>Math.abs(L.v-P)<=.35*a).length;
@@ -1671,8 +1665,8 @@ function instantCore(rows,n,live,livePrice,I,ctx={}){
  const score=clamp(parts.reduce((s,x)=>s+x.pts,0),0,100);
  const feats=[1,srProx,Math.min(touches,3)/3,round,rsiExt,stochExt,div,clamp(wick/.6,0,1),shrink,clamp(legA/5,0,1.5),radarExh,tickTurn,liveCol,trendAgainst,hl,clamp(bounceA,0,1.5),st.cross,0];
  const base={mode:"zigzag",st,dir,side,e,time:rows[e].time,P,price:livePrice,a,score,parts,feats,legA,bounceA,dev,sr:best?{level:best.v,src:best.src,touches,prox:srProx}:null,rsiX,kX,zz,need:P+dir*dev};
- if(!turned){const near=legA>=1&&(srProx>=.5||div||(rsiExt>.25&&stochExt>.25));return{...base,state:near&&tsEarlyAgrees?"watch":"track",tsEarlyAgrees,tsNow};}
- return{...base,state:late?"late":tsEarlyAgrees?"turn":"watch",tsEarlyAgrees,tsNow,why:tsEarlyAgrees?"ZigZag reversal developing with Trend Speed alignment":"ZigZag reversal developing; waiting for Trend Speed to turn"};
+ if(!turned){const near=legA>=1&&(srProx>=.5||div||(rsiExt>.25&&stochExt>.25));return{...base,state:near?"watch":"track"};}
+ return{...base,state:late?"late":"turn"};
 }
 // ---- Stochastic 4,3,3 (SMA) read: over high (≥80) / over low (≤20), and %K crossing %D out of the zone ----
 function stochRead(I,n,e,dir){
@@ -2254,14 +2248,14 @@ window.addEventListener("online",updateDataAudit);window.addEventListener("offli
 
 // ---------- Live INSTANT signal runner (replaces the old watch-only early box) ----------
 let earlyOscCache=null;
-const INST={sens:"aggressive",sound:true,lastBar:{"1":-99,"-1":-99},last:null,fireUntil:0,lastFiredId:null};
-try{const p=JSON.parse(localStorage.getItem("apex_inst_v2")||"{}");if(INST_SENS[p.sens])INST.sens=p.sens;if(p.sound===false)INST.sound=false;}catch(e){}
-function saveInstPrefs(){try{localStorage.setItem("apex_inst_v2",JSON.stringify({sens:INST.sens,sound:INST.sound}));}catch(e){}}
+const INST={sens:"balanced",sound:true,lastBar:{"1":-99,"-1":-99},last:null,fireUntil:0,lastFiredId:null};
+try{const p=JSON.parse(localStorage.getItem("apex_inst")||"{}");if(INST_SENS[p.sens])INST.sens=p.sens;if(p.sound===false)INST.sound=false;}catch(e){}
+function saveInstPrefs(){try{localStorage.setItem("apex_inst",JSON.stringify({sens:INST.sens,sound:INST.sound}));}catch(e){}}
 const INTEL={guard:true};let REGIME=null;
 try{const p=JSON.parse(localStorage.getItem("apex_intel")||"{}");if(p.guard===false)INTEL.guard=false;}catch(e){}
 // Edge guard: last 20 finished signals on this pair/timeframe below break-even → raise the bar.
 function edgeGuard(){const be=1/(1+PAYOUT),rec=JOURNAL.filter(j=>j.pair===pair&&j.tf===tf&&(j.res==="Win"||j.res==="Loss")).slice(0,20),n=rec.length,w=rec.filter(j=>j.res==="Win").length,p=n?w/n:null,losing=n>=10&&p<be;return{n,w,p,be,losing,active:INTEL.guard&&losing};}
-const instKey=r=>`${pair}|${tf}|${r.barStamp??r.time}|INSTANT`;
+const instKey=r=>`${pair}|${tf}|${r.time}|${r.dir}${r.mode==="level"?"|L":""}`;
 const ACTIVE_STATES=["turn","late","watch"];
 function earlyReset(){earlyLockedStamp=0;earlyCandidate=null;earlyHistory=[];signalLatch=null;earlyOscCache=null;INST.last=null;INST.lastBar={"1":-99,"-1":-99};AI.replay=[];AI.key=null;AI.replayN=0;AI.ready=false;AI.w=null;AI.n=0;AI.rule=AI.filt=AI.ruleAll=null;AI.acc=null;AI.helps=null;
  $('earlyDir').textContent='WAIT · SCANNING ZIGZAG';$('earlyDir').className='edir wait';$('earlyMeta').textContent='Instant engine follows the live ZigZag leg and fires the moment it turns.';$('earlyConf').textContent='INSTANT ENGINE';
@@ -2270,31 +2264,19 @@ const tickVol=t=>{let s=0;if(tf>1200){for(const[x,v]of tickSec)if(x>=t&&x<t+tf)s
 function evaluateEarlySignal(){try{runInstant();}catch(e){console.error(e);}}
 function runInstant(){
  const all=getSignalRows();
- if(!feedOk||all.length<2||Date.now()-lastFeedAt>45000)return;
+ if(!feedOk||all.length<60||Date.now()-lastFeedAt>45000)return;
  const rows=all.slice(-400),now=nowS(),forming=rows.at(-1).time+tf>now,n=rows.length-1;
- if(!forming)return; // Never reuse the previous closed candle as a signal for the new candle.
- const candleStart=Math.floor((now-tfOffset)/tf)*tf+tfOffset;
- // No artificial open delay: use the provider candle as soon as its current update arrives.
  const ik=`${pair}|${tf}|${rows.at(-1).time}|${rows.at(-1).close}`;
  if(!earlyOscCache||earlyOscCache.key!==ik)earlyOscCache={key:ik,I:instInd(rows)};
  earlyOscCache.rows=rows;
  const I=earlyOscCache.I,price=rows.at(-1).close;
  const failDirs=new Set();JOURNAL.slice(0,6).forEach(j=>{if(j.pair===pair&&j.tf===tf&&j.res==="Loss"&&now-j.exp<tf*6)failDirs.add(j.dir);});
  const ctx={radar:RADAR,failDirs};
- // 1) ZigZag turn off a fresh swing; live S/R bounce is the secondary path. 2) If none is live, the level-bounce engine watches S/R right now.
  REGIME=marketRegime(rows,forming?n-1:n);
+ // 1) ZigZag turn off a fresh 12-candle swing. 2) If none is live, the level-bounce engine watches S/R right now.
  let r=instantCore(rows,n,forming,price,I,ctx);
  if(!ACTIVE_STATES.includes(r.state))r=levelCore(rows,n,forming,price,I,{...ctx,zz:r.zz});
  const S=INST_SENS[INST.sens],bar=Math.floor(now/tf);
- // Fast market-pulse fallback: if no fresh swing/level turn is ready, read the current trend and still issue
- // one opposite-direction signal for this candle. This is the primary per-candle path, not an AI decision.
- const emaSlope=(I.ema[n]??0)-(I.ema[Math.max(0,n-5)]??0),atrNow=atrAt(rows,Math.max(1,n));
- const momentum=rows[n].close-rows[Math.max(0,n-3)].close;
- const pulseDir=(REGIME&&REGIME.ready&&REGIME.dir)?REGIME.dir:(Math.abs(emaSlope)>atrNow*.025?Math.sign(emaSlope):(Math.abs(momentum)>atrNow*.08?Math.sign(momentum):0));
- if(r.state!=="turn"&&pulseDir){
-  const strength=Math.max(Math.abs(emaSlope),Math.abs(momentum));
-  r={state:"turn",mode:"pulse",dir:-pulseDir,side:pulseDir>0?"PUT":"CALL",price,score:clamp(48+strength/Math.max(atrNow,1e-12)*8,0,72),parts:[{pts:24,txt:`Live market pulse is ${pulseDir>0?"UP":"DOWN"}`},{pts:18,txt:`EMA / price momentum confirms ${pulseDir>0?"buyers":"sellers"} in control`},{pts:6,txt:"Fast per-candle mode · no ZigZag confirmation wait"}],legA:.8,feats:null,barStamp:candleStart,marketDir:pulseDir,why:"Fast market pulse"};
- }
  // Intel: regime-adaptive scoring
  if(r.dir&&r.parts&&Number.isFinite(r.score)&&REGIME&&REGIME.ready){
   let adj=r.mode==="level"?REGIME.adj.level:REGIME.adj.zigzag,txt=`${REGIME.name.toLowerCase()} market`;
@@ -2305,30 +2287,17 @@ function runInstant(){
  const G=edgeGuard();r.guard=G.active;
  const minBar=S.min+(r.mode==="level"?4:0)+(G.active?12:0),legNeed=r.mode==="level"?S.leg*.6:S.leg;r.bar=minBar;
  r.ai=AI.ready&&r.feats?aiPredict(r.feats):null;
- // Candle-Color Brain: GREEN candle => PUT; RED candle => CALL.
- // No artificial 3-second wait. Use the latest provider candle update and lock one signal to this candle.
- r.barStamp=candleStart;
- const liveCandle=rows.at(-1), candleBias=liveCandle.close>liveCandle.open?1:liveCandle.close<liveCandle.open?-1:0;
- r.marketDir=candleBias;
- if(candleBias){
-  const signalDir=-candleBias, candleWord=candleBias>0?"GREEN":"RED";
-  r={...r,state:"turn",mode:"candle-color",dir:signalDir,side:signalDir>0?"CALL":"PUT",price:liveCandle.close,
-   score:Math.max(60,Number.isFinite(r.score)?r.score:0),legA:Math.max(1.0,Number.isFinite(r.legA)?r.legA:0),
-   parts:[...(r.parts||[]),{pts:24,txt:`${candleWord} candle detected → ${signalDir>0?"CALL":"PUT"}`},{pts:12,txt:"Candle-colour rule · no indicator confirmation wait"}],
-   barStamp:candleStart,marketDir:candleBias,reverse:true,why:`${candleWord} candle → ${signalDir>0?"CALL":"PUT"}`};
- }else{
-  r={...r,state:"none",dir:0,side:"WAIT",marketDir:0,barStamp:candleStart,why:"Current candle is a doji / has no direction yet."};
- }
- // Learning stays advisory; it cannot delay or veto a live candle-colour signal.
- r.aiGate=false;
+ r.aiGate=AI.ready&&AI.helps!==false;
  if(r.state==="late"){const done=JOURNAL.find(j=>j.key===instKey(r));if(done){r.state="fired";r.entry=done;}}
  if(r.state==="turn"){
   const key=instKey(r),done=JOURNAL.find(j=>j.key===key);
   r.key=key;
   const scoreOk=r.score>=minBar,legOk=r.legA>=legNeed,aiOk=!r.aiGate||r.ai>=S.ai,aiBoost=r.aiGate&&r.ai>=S.ai+.08&&r.score>=minBar-10&&legOk;
+  const cool=bar-INST.lastBar[r.dir]<INST_COOLDOWN;
   if(done){r.state="fired";r.entry=done;}
-  else if(!EARLY_SIGNALS){r.state="skip";r.skipWhy="Instant signals are disabled in settings.";}
-  else if(r.mode==="candle-color"||(scoreOk&&legOk)||aiBoost){
+  else if(!EARLY_SIGNALS){r.state="skip";r.skipWhy="early signals are off — only confirmed ZigZag swings in a clean trend are traded";}
+  else if(cool){r.state="skip";r.skipWhy=`cooldown — a ${r.side} fired ${bar-INST.lastBar[r.dir]} candle(s) ago`;}
+  else if(((scoreOk&&legOk&&aiOk)||aiBoost)){
    const e=openSignal({src:"instant",mode:r.mode,dir:r.dir,price:r.price,score:r.score,aiP:r.ai,feats:r.feats,key,why:r.parts.filter(p=>p.pts>0).slice(1,4).map(p=>p.txt).join("; ")});
    if(e){INST.lastBar[r.dir]=bar;r.state="fired";r.entry=e;r.fresh=true;}
   }else r.skipWhy=!legOk?`move into it only ${r.legA.toFixed(1)}× ATR (needs ${legNeed.toFixed(1)})`:!scoreOk?`score ${r.score} below the ${minBar} bar${G.active?" (edge guard +12)":""}`:`AI gives it only ${Math.round(r.ai*100)}% (needs ${Math.round(S.ai*100)}%)`,r.state=r.state==="turn"?"skip":r.state;
@@ -2338,16 +2307,15 @@ function runInstant(){
 function renderInstant(r){
  const D=$("instDir"),Sc=$("instScore"),why=$("instWhy"),card=$("instCard"),S=INST_SENS[INST.sens],lvl=r.mode==="level";
  const cls=r.dir>0?"buy":r.dir<0?"sell":"";let head="SCANNING",dcls="mu",meta="";
- $("instBrainPulse").textContent=r.marketDir?`REVERSE BRAIN · MARKET ${r.marketDir>0?"UP":"DOWN"} → ${r.side} · ONE SIGNAL SLOT PER ${TF[tf].toUpperCase()} CANDLE · 3s OPEN BUFFER`:`CANDLE-COLOR BRAIN · GREEN → PUT · RED → CALL · countdown synced`;
  const lvTxt=r.sr?`${r.dir>0?"support":"resistance"} ${fx(r.sr.level)}`:"";
  if(r.state==="none"||!r.dir){head=lvl?"WATCHING S/R LEVELS":"SCANNING · NO SWING YET";meta=r.why?`${r.why[0].toUpperCase()+r.why.slice(1)}.`:"Following the live ZigZag and support/resistance.";}
  else if(r.state==="track"){head=lvl?`TESTING ${r.dir>0?"SUPPORT":"RESISTANCE"}`:`FOLLOWING ${r.dir>0?"DROP":"RALLY"}`;meta=r.why?`${r.why[0].toUpperCase()+r.why.slice(1)}.`:`Tracking ${fx(r.P)}.`;}
- else if(r.state==="watch"){head=`⚠ GET READY · ${r.side}`;dcls="wait";meta=`REVERSE BRAIN · market ${r.marketDir>0?"UP":"DOWN"} → ${r.side}. `+(lvl?`Price is reacting at ${lvTxt}${r.weak&&r.weak.length?` — ${r.weak[0]}`:""}. Fires the moment price turns ${r.dir>0?"up":"down"} through ${fx(r.need)}.`:`New swing ${r.dir>0?"low":"high"} ${fx(r.P)} is at a ${r.sr?(r.dir>0?"support":"resistance"):"weak point"}. Signal fires the moment price turns ${r.dir>0?"up":"down"} through ${fx(r.need)}.`);} 
+ else if(r.state==="watch"){head=`⚠ GET READY · ${r.side}`;dcls="wait";meta=lvl?`Price is reacting at ${lvTxt}${r.weak&&r.weak.length?` — ${r.weak[0]}`:""}. Fires the moment price turns ${r.dir>0?"up":"down"} through ${fx(r.need)}.`:`New swing ${r.dir>0?"low":"high"} ${fx(r.P)} is at a ${r.sr?(r.dir>0?"support":"resistance"):"weak point"}. Signal fires the moment price turns ${r.dir>0?"up":"down"} through ${fx(r.need)}.`;}
  else if(r.state==="late"){head=`TURN MISSED · TOO LATE`;dcls="wait";meta=`Price already moved ${r.bounceA.toFixed(1)}× ATR off ${fx(r.P)}. Chasing now is a bad entry.`;}
  else if(r.state==="skip"){head=lvl?`LEVEL BOUNCE · SKIPPED`:`TURN · SKIPPED`;dcls="wait";meta=`${lvl?`Bounce off ${lvTxt}`:`ZigZag turned at ${fx(r.P)}`} but ${r.skipWhy}.`;}
  else if(r.state==="fired"){const e=r.entry,left=Math.max(0,Math.round(e.exp-nowS()));
   head=e.res==="Pending"?`⚡ ${r.side} NOW${lvl?" · LEVEL BOUNCE":""}`:`${r.side} ${e.res.toUpperCase()}`;dcls=cls;
-  meta=e.res==="Pending"?`Candle-color rule · ${r.marketDir>0?"GREEN":"RED"} → ${r.side} · entry ${fx(e.entry)} · expires at this candle close ${tzClock(e.exp)} (${fmtLeft(left)})`:`Closed ${fx(e.exit)} vs entry ${fx(e.entry)}`;}
+  meta=e.res==="Pending"?`Entered ${fx(e.entry)} as price ${lvl?`bounced off ${lvTxt}`:`turned at ${fx(r.P)}`} · expires at ${e.next?"the next ":""}candle close ${tzClock(e.exp)} (${fmtLeft(left)})`:`Closed ${fx(e.exit)} vs entry ${fx(e.entry)}`;}
  D.textContent=head;D.className="idir "+dcls;
  Sc.textContent=Number.isFinite(r.score)?r.score:"—";Sc.className="iscore "+(r.state==="fired"?cls:"");
  $("instMeta").textContent=meta;
@@ -2365,7 +2333,7 @@ function renderInstant(r){
  const en=$("en_inst");if(en){en.className="ck "+(r.state==="fired"?"ok":r.state==="watch"?"run":"");}
 }
 function renderActive(){
- const el=$("instActive"),p=JOURNAL.find(j=>j.res==="Pending"&&j.pair===pair&&j.tf===tf&&j.src==="instant");
+ const el=$("instActive"),p=JOURNAL.find(j=>j.res==="Pending"&&j.pair===pair);
  if(!p){el.hidden=true;return;}
  const left=Math.max(0,Math.round(p.exp-nowS())),cur=candles.at(-1)?.close,winning=Number.isFinite(cur)?(cur-p.entry)*p.dir>0:null;
  el.hidden=false;el.className="iactive "+(p.dir>0?"buy":"sell");
@@ -2378,7 +2346,7 @@ let JOURNAL=(()=>{try{const a=JSON.parse(localStorage.getItem(JR_KEY)||"[]");ret
 function saveJournal(){try{localStorage.setItem(JR_KEY,JSON.stringify(JOURNAL.slice(0,1500)));}catch(e){}}
 function openSignal(o){
  if(!o.key||JOURNAL.some(j=>j.key===o.key))return null;
- const t=nowS(),instStart=Math.floor((t-tfOffset)/tf)*tf+tfOffset,al=o.src==="instant"?{exp:instStart+tf,hs:instStart+tf-t,next:false}:alignedExpiry(t),hs=Math.round(al.hs);
+ const t=nowS(),al=alignedExpiry(t),hs=Math.round(al.hs);
  const e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),key:o.key,pair,tf,src:o.src,mode:o.mode||null,next:al.next,dir:o.dir,entry:o.price,t:+t.toFixed(1),exp:al.exp,hold:hs,
   stake:+$("amt").value||5,score:o.score??null,aiP:o.aiP!=null?+o.aiP.toFixed(3):null,feats:o.feats?o.feats.map(v=>+(+v).toFixed(3)):null,why:String(o.why||"").slice(0,240),res:"Pending",exit:null};
  JOURNAL.unshift(e);if(JOURNAL.length>1500)JOURNAL.length=1500;saveJournal();signalAlert(e);drawStats();try{paintFractals();}catch(_){}
@@ -2945,7 +2913,7 @@ function buildTfUi(){$("tfs").innerHTML=$("fsTf").innerHTML=Object.entries(TF).m
  $("tz").innerHTML=TZS.map(m=>`<option value="${m}">${tzTxt(m)}${m===525?" (broker chart)":""}</option>`).join("");$("tz").value=String(tzMin);
  $("dur").innerHTML=`<option value="smart">Smart hold (momentum + volume)</option><option value="auto">Match time frame (1 candle)</option>`+DURS.map(v=>`<option value="${v}">${durTxt(v)}</option>`).join("");$("dur").value=String(hold);$("ctype").value=chartType;}
 function updateSyncNote(){const el=$("syncNote");if(!el)return;
- el.innerHTML=`<b>OTC candle sync:</b> Chart <b>${TF[tf]}</b>${chartType==="ha"?" · Heikin Ashi view":" · Candles"}. Instant price-action signals and confirmed scans use the selected <b>${TF[tf]} candles</b>; the Instant engine checks 3 seconds after each new candle opens. `+
+ el.innerHTML=`<b>OTC candle sync:</b> Chart <b>${TF[tf]}</b>${chartType==="ha"?" · Heikin Ashi view":" · Candles"}. Confirmed CALL/PUT/WAIT and early ZigZag monitoring use the selected <b>${TF[tf]} candles</b>; every timeframe runs its own independent swing scan. `+
   `Chart clock: <b>${tzTxt(tzMin)} ${tzClock(nowS())}</b> (UTC ${new Date(nowMs()).toISOString().slice(11,19)}). The engine runs on UTC; candle boundaries up to 4h are identical in every time zone, so only the displayed time shifts (1d candles follow the feed day boundary). Live ticks correct this device's clock drift.`+(feedNote?` Data: ${feedNote}.`:"")+` Paper hold: ${durTxt(holdSec())}${hold==="auto"?" (1 candle)":hold==="smart"?" (smart)":""}.`;}
 function fill(sel){const opt=([k,v])=>`<option value="${k}">${v.n}</option>`;sel.innerHTML=`<optgroup label="POCKET OPTION OTC PAIRS">${Object.entries(A).map(opt).join("")}</optgroup>`;}fill($("pairL"));fill($("pairT"));fill($("pairF"));
 function clearChartForSelection(){
