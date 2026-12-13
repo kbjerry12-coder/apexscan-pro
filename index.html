@@ -626,7 +626,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
       <h3>⚡ INSTANT TURN SIGNAL <small id="instSub">no confirmation wait</small><button class="sw" id="instSound" aria-pressed="true" aria-label="Sound and vibration on signal"></button></h3>
       <div class="instmain"><div class="idir mu" id="instDir">STARTING…</div><div class="iscore" id="instScore">—</div></div>
       <div class="icd"><span id="instCdL">CANDLE CLOSES IN</span><b id="instCd">00:00</b></div>
-      <div class="fsub" id="instMeta">Fires the moment the ZigZag turns, or the moment price bounces off support/resistance while the move into it is weakening — no 12-candle wait.</div>
+      <div class="fsub" id="instMeta">ZigZag 9-1-1 detects the developing swing; Trend Speed Analyzer checks its adaptive trend line, smoothed momentum and acceleration. Early turns remain separate from closed-candle confirmation.</div>
       <div class="istr" id="instStr"></div>
       <div class="rm"><span>Turn score</span><div class="rbar c"><i id="instBar"></i></div><b id="instScoreV">—</b></div>
       <div class="rm"><span>AI win probability</span><div class="rbar g"><i id="instAiBar"></i></div><b id="instAiV">—</b></div>
@@ -1621,8 +1621,14 @@ function instantCore(rows,n,live,livePrice,I,ctx={}){
  const zz=calcZigZag(rows,ce),last=zz.last,pend=zz.pending;
  if(!pend||(last&&pend.i<=last.i))return{state:"none",why:"no developing swing",zz};
  const dir=pend.dir,side=dir>0?"CALL":"PUT",lowHigh=dir>0?"low":"high";
- const tsEarly=calcTrendSpeed(rows),tsNow=tsEarly.speed[ce]??0,tsPrev=tsEarly.speed[Math.max(0,ce-1)]??tsNow;
- const tsEarlyAgrees=Number.isFinite(tsNow)&&(tsNow*dir>0||(tsNow-tsPrev)*dir>0);
+ // Read the actual Trend Speed Analyzer: completed-candle adaptive line state and smoothed HMA speed.
+ const tsRead=calcTrendSpeed(rows),tsNow=tsRead.hma[ce],tsPrev=tsRead.hma[Math.max(0,ce-1)],
+       tsPrev2=tsRead.hma[Math.max(0,ce-2)],tsLine=tsRead.trendState[ce]||0,
+       tsLineAgrees=tsLine===dir,tsSpeedAgrees=Number.isFinite(tsNow)&&tsNow*dir>0,
+       tsTurning=Number.isFinite(tsNow)&&Number.isFinite(tsPrev)&&((tsNow-tsPrev)*dir>0)&&
+                 (!Number.isFinite(tsPrev2)||(tsPrev-tsPrev2)*dir>=0),
+       tsEarlyAgrees=tsLineAgrees||tsSpeedAgrees||tsTurning,
+       tsStrong=tsLineAgrees&&tsSpeedAgrees,tsValue=Number.isFinite(tsNow)?tsNow:0;
  let e=pend.i,P=pend.price;
  if(live&&rows[n]&&(dir>0?rows[n].low<P:rows[n].high>P)){e=n;P=dir>0?rows[n].low:rows[n].high;}
  const a=atrAt(rows,Math.max(1,ce)),dev=Math.max(zz.devAbs,a*INST_MIN_BOUNCE_ATR);
@@ -1632,7 +1638,11 @@ function instantCore(rows,n,live,livePrice,I,ctx={}){
  const legA=dir*(from-P)/a,bounce=dir*(livePrice-P),bounceA=bounce/a,turned=bounce>=dev,late=bounceA>INST_LATE_ATR;
  const parts=[],add=(pts,txt)=>{if(pts)parts.push({pts:Math.round(pts),txt});};
  add(25,`ZigZag developing ${lowHigh} at ${fx(P)} · Depth ${ZZ_DEPTH}, Deviation ${ZZ_DEVIATION}, Backstep ${ZZ_BACKSTEP}`);
- if(tsEarlyAgrees)add(18,`Trend Speed supports ${side} · speed ${tsNow.toFixed(3)}${tsNow*dir>0?"":" · momentum turning"}`);else add(-18,`Trend Speed has not turned toward ${side} yet · speed ${tsNow.toFixed(3)}`);
+ if(tsStrong)add(24,`Trend Speed Analyzer confirms ${side}: adaptive line and smoothed speed agree (${tsValue.toFixed(3)})`);
+ else if(tsEarlyAgrees)add(14,`Trend Speed Analyzer is turning toward ${side} · line ${tsLineAgrees?"aligned":"not yet aligned"} · smoothed speed ${Number.isFinite(tsNow)?tsNow.toFixed(3):"warming up"}`);
+ else add(-20,`Trend Speed Analyzer conflicts with ${side} · line ${tsLine>0?"bullish":"bearish"} · smoothed speed ${Number.isFinite(tsNow)?tsNow.toFixed(3):"unavailable"}`);
+ if(tsTurning)add(8,`Trend Speed momentum is accelerating toward ${side}`);
+ if(Number.isFinite(tsNow)&&Number.isFinite(tsPrev)&&Math.abs(tsNow)<Math.abs(tsPrev)*.72&&Math.sign(tsNow)===Math.sign(tsPrev))add(-6,"Trend Speed momentum is fading rather than expanding");
  // Support / resistance at the extreme
  const lv=srLevelsFor(rows,e,dir,zz);let best=null;lv.forEach(L=>{const d=Math.abs(L.v-P)/a;const sc=(1-d/.5)*L.w;if(d<=.5&&(!best||sc>best.sc))best={...L,d,sc};});
  const srProx=best?clamp(best.sc,0,1):0,touches=lv.filter(L=>Math.abs(L.v-P)<=.35*a).length;
@@ -1669,7 +1679,8 @@ function instantCore(rows,n,live,livePrice,I,ctx={}){
  if(ctx.failDirs&&ctx.failDirs.has(dir))add(-10,`the last ${side} on this pair lost — demanding more evidence`);
  const score=clamp(parts.reduce((s,x)=>s+x.pts,0),0,100);
  const feats=[1,srProx,Math.min(touches,3)/3,round,rsiExt,stochExt,div,clamp(wick/.6,0,1),shrink,clamp(legA/5,0,1.5),radarExh,tickTurn,liveCol,trendAgainst,hl,clamp(bounceA,0,1.5),st.cross,0];
- const base={mode:"zigzag",st,dir,side,e,time:rows[e].time,P,price:livePrice,a,score,parts,feats,legA,bounceA,dev,sr:best?{level:best.v,src:best.src,touches,prox:srProx}:null,rsiX,kX,zz,need:P+dir*dev};
+ const base={mode:"zigzag",st,dir,side,e,time:rows[e].time,P,price:livePrice,a,score,parts,feats,legA,bounceA,dev,sr:best?{level:best.v,src:best.src,touches,prox:srProx}:null,rsiX,kX,zz,need:P+dir*dev,
+  trendSpeed:{line:tsLine,speed:tsNow,previous:tsPrev,agrees:tsEarlyAgrees,strong:tsStrong,turning:tsTurning}};
  if(!turned){const near=legA>=1&&(srProx>=.5||div||(rsiExt>.25&&stochExt>.25));return{...base,state:near&&tsEarlyAgrees?"watch":"track",tsEarlyAgrees,tsNow};}
  return{...base,state:late?"late":tsEarlyAgrees?"turn":"watch",tsEarlyAgrees,tsNow,why:tsEarlyAgrees?"ZigZag reversal developing with Trend Speed alignment":"ZigZag reversal developing; waiting for Trend Speed to turn"};
 }
@@ -2278,7 +2289,7 @@ function runInstant(){
  const failDirs=new Set();JOURNAL.slice(0,6).forEach(j=>{if(j.pair===pair&&j.tf===tf&&j.res==="Loss"&&now-j.exp<tf*6)failDirs.add(j.dir);});
  const ctx={radar:RADAR,failDirs};
  REGIME=marketRegime(rows,forming?n-1:n);
- // 1) ZigZag turn off a fresh 12-candle swing. 2) If none is live, the level-bounce engine watches S/R right now.
+ // ZigZag 9-1-1 supplies swing structure; Trend Speed Analyzer supplies adaptive trend + smoothed momentum confirmation.\n // If no active swing is present, the existing S/R level-bounce engine remains available.
  let r=instantCore(rows,n,forming,price,I,ctx);
  if(!ACTIVE_STATES.includes(r.state))r=levelCore(rows,n,forming,price,I,{...ctx,zz:r.zz});
  const S=INST_SENS[INST.sens],bar=Math.floor(now/tf);
