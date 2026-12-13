@@ -665,6 +665,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
           <label><input type="checkbox" data-indicator="tsa" checked> <span>Trend Speed</span></label>
           <label><input type="checkbox" data-indicator="zigzag" checked> <span>ZigZag</span></label>
           <label><input type="checkbox" data-indicator="qtrend" checked> <span>Q-Trend</span></label>
+          <label><input type="checkbox" data-indicator="predator"> <span>APEX Predator</span></label>
         </div>
         <div class="indicator-actions"><button class="mini" id="indAllOn" type="button">ALL ON</button><button class="mini" id="indAllOff" type="button">ALL OFF</button><span id="indCount">3 / 3 visible</span></div>
       </section>
@@ -2014,7 +2015,7 @@ const tsaHistS=chart.addSeries(LW.HistogramSeries,{priceLineVisible:false,lastVa
 [superUpS,superDnS,rsiS,wrS,aroonUpS,aroonDownS,stochKS,stochDS].forEach(s=>s.applyOptions({visible:false}));
 tsaHistS.applyOptions({title:"Trend Speed Analyzer · Zeiierman",priceFormat:{type:"volume",precision:2}});
 let TSA={maxLength:50,accel:5,collection:100,lookback:100,colorCandles:true,table:true,lenMode:"orig"};
-const IND_DEFAULT={tsa:true,zigzag:true,qtrend:true};
+const IND_DEFAULT={tsa:true,zigzag:true,qtrend:true,predator:false};
 let IND={...IND_DEFAULT};
 try{const savedInd=JSON.parse(localStorage.getItem("apex_indicators")||"null");if(savedInd)IND={...IND_DEFAULT,...savedInd};}catch(_){}
 // Q-Trend inputs = your TradingView settings: Source close · Trend period 2 · ATR 34 · Multiplier 1 · Type A · no EMA smoothing (period 10) · All · Labels
@@ -3392,6 +3393,90 @@ function placePill(cands,text,stroke,fill,color,required=true){const m=measure(t
  if(!best){const[x,y,al]=cands[0];best=[clamp(x,2+(al==="right"?m.w:al==="center"?m.w/2:0),bounds.w-2-(al==="left"||!al?m.w:al==="center"?m.w/2:0)),clamp(y,2,bounds.h-m.h-2),al];}
  const b=pill(best[0],best[1],text,stroke,fill,color,best[2]);b.y=best[1];placed.push({x0:b.x0,y:b.y,w:b.w,h:b.h});return b;}
 function arrowHead(x,y,ang,col){ox.fillStyle=col;ox.beginPath();ox.moveTo(x,y);ox.lineTo(x-9*Math.cos(ang-.45),y-9*Math.sin(ang-.45));ox.lineTo(x-9*Math.cos(ang+.45),y-9*Math.sin(ang+.45));ox.closePath();ox.fill();}
+
+// APEX PREDATOR is a chart-only visualization module. It reads the existing real OHLC candles,
+// draws provisional/confirmed markers, and never changes the application's trade-signal decisions.
+const APEX_PREDATOR_CACHE={key:"",scores:[]};
+const predatorClamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+const predatorTanh=v=>Math.tanh(Number.isFinite(v)?v:0);
+function predatorScoreAt(rows,i){
+ if(i<11)return null;
+ const c=rows[i],prev=rows[i-1],prev2=rows[i-2];
+ const atrStart=Math.max(1,i-13);let atrSum=0,atrN=0;
+ for(let j=atrStart;j<=i;j++){const r=rows[j],p=rows[j-1];const tr=Math.max(r.high-r.low,Math.abs(r.high-p.close),Math.abs(r.low-p.close));if(Number.isFinite(tr)){atrSum+=tr;atrN++;}}
+ const atr=atrN?atrSum/atrN:Math.max(c.high-c.low,1e-12);
+ if(!Number.isFinite(atr)||atr<=0)return null;
+ const range=Math.max(c.high-c.low,atr*1e-6),body=c.close-c.open;
+ const clv=predatorClamp((2*c.close-c.high-c.low)/range,-1,1);
+ const bodyPart=predatorClamp(body/range,-1,1);
+ const cpi=predatorClamp((clv*.65+bodyPart*.35)*100,-100,100);
+ const v1=predatorTanh(((c.close-prev.close)/atr)*2.2)*100;
+ const v3=predatorTanh(((c.close-rows[i-3].close)/(3*atr))*2.2)*100;
+ const pv=predatorTanh(((prev.close-prev2.close)/atr)*2.2)*100;
+ const accel=predatorClamp((v1-pv)*.9,-100,100);
+ const mai=predatorClamp(v1*.50+v3*.30+accel*.20,-100,100);
+ const upper=predatorClamp((c.high-Math.max(c.open,c.close))/range,0,1);
+ const lower=predatorClamp((Math.min(c.open,c.close)-c.low)/range,0,1);
+ let priorHigh=-Infinity,priorLow=Infinity;
+ for(let j=Math.max(0,i-5);j<i;j++){priorHigh=Math.max(priorHigh,rows[j].high);priorLow=Math.min(priorLow,rows[j].low);}
+ const failedHigh=c.high>priorHigh&&c.close<priorHigh;
+ const failedLow=c.low<priorLow&&c.close>priorLow;
+ const closePos=predatorClamp((c.close-c.low)/range,0,1);
+ const rii=predatorClamp((lower-upper)*135+(closePos-.5)*35+(failedLow?28:0)-(failedHigh?28:0),-100,100);
+ const n=Math.min(9,i+1),start=i-n+1;let sx=0,sy=0,sxx=0,sxy=0,positive=0;
+ for(let k=0;k<n;k++){const x=k,y=rows[start+k].close;sx+=x;sy+=y;sxx+=x*x;sxy+=x*y;if(k>0&&rows[start+k].close>rows[start+k-1].close)positive++;}
+ const den=n*sxx-sx*sx,slope=den?(n*sxy-sx*sy)/den:0;
+ const slopeMove=(slope*Math.max(1,n-1))/atr;
+ const persistence=n>1?(positive/(n-1))*2-1:0;
+ const msi=predatorClamp(predatorTanh(slopeMove*.75)*75+persistence*25,-100,100);
+ const score=predatorClamp(.28*cpi+.27*mai+.25*rii+.20*msi,-100,100);
+ // Volatility is reported as context only; it does not manufacture bullish or bearish direction.
+ const baseStart=Math.max(1,i-39);let baseSum=0,baseN=0;
+ for(let j=baseStart;j<=i;j++){const r=rows[j],p=rows[j-1],tr=Math.max(r.high-r.low,Math.abs(r.high-p.close),Math.abs(r.low-p.close));if(Number.isFinite(tr)){baseSum+=tr;baseN++;}}
+ const baseAtr=baseN?baseSum/baseN:atr,volRatio=baseAtr>0?atr/baseAtr:1;
+ const volState=volRatio>1.35?"EXPANDING":volRatio<.75?"CONTRACTING":"NORMAL";
+ return {score,cpi,mai,rii,msi,atr,volRatio,volState};
+}
+function predatorScores(rows){
+ if(!rows||rows.length<12)return [];
+ const last=rows[rows.length-1],before=rows[rows.length-2];
+ const key=[pair,tf,rows.length,last.time,last.open,last.high,last.low,last.close,before?.close].join("|");
+ if(APEX_PREDATOR_CACHE.key===key)return APEX_PREDATOR_CACHE.scores;
+ const out=new Array(rows.length);
+ for(let i=11;i<rows.length;i++){
+  const v=predatorScoreAt(rows,i);if(!v)continue;
+  const prior=out[i-1]?.score??0,dir=Math.sign(v.score),strong=Math.abs(v.score)>=62;
+  const reversal=strong&&Math.sign(prior)!==0&&Math.sign(prior)!==dir&&Math.abs(prior)>=22;
+  const rejectionReversal=strong&&((dir>0&&v.rii>=35)||(dir<0&&v.rii<=-35))&&Math.abs(prior)<22;
+  out[i]={...v,dir,trigger:strong&&Math.abs(prior)<62,kind:(reversal||rejectionReversal)?"REVERSAL":"CONTINUATION"};
+ }
+ APEX_PREDATOR_CACHE.key=key;APEX_PREDATOR_CACHE.scores=out;return out;
+}
+function drawApexPredator(X,Y,plotW,paneH){
+ if(!IND.predator||candles.length<12)return;
+ const scores=predatorScores(candles),n=candles.length,last=scores[n-1];
+ if(!last)return;
+ const start=Math.max(11,n-85);
+ for(let i=start;i<n;i++){
+  const v=scores[i];if(!v||!v.trigger||!v.dir)continue;
+  const candle=candles[i],x=X(candle.time),y=Y(v.dir>0?candle.low:candle.high);if(x==null||y==null)continue;
+  const col=v.dir>0?"#22e6b7":"#ff647c",up=v.dir>0;
+  ox.save();ox.shadowColor=col;ox.shadowBlur=6;ox.fillStyle=col;ox.beginPath();
+  if(up){ox.moveTo(x,y+12);ox.lineTo(x-6,y+22);ox.lineTo(x+6,y+22);}else{ox.moveTo(x,y-12);ox.lineTo(x-6,y-22);ox.lineTo(x+6,y-22);}
+  ox.closePath();ox.fill();ox.shadowBlur=0;ox.font="800 9px Inter,system-ui,sans-serif";ox.textAlign="center";ox.textBaseline=up?"top":"bottom";
+  const tag=i===n-1&&candle.time+tf>nowS()?"E":"P";
+  ox.fillText(tag,x,up?y+23:y-23);ox.restore();
+ }
+ const dir=last.score>=0?"CALL BIAS":"PUT BIAS",col=last.score>=0?"#22e6b7":"#ff647c";
+ const state=Math.abs(last.score)>=62?last.kind:Math.abs(last.score)>=38?"DEVELOPING":"NEUTRAL";
+ const label=`APEX PREDATOR  ${last.score>=0?"+":""}${last.score.toFixed(0)}  ·  ${state}`;
+ ox.save();ox.font="800 10px Inter,system-ui,sans-serif";const w=Math.min(230,ox.measureText(label).width+18),h=25,x=Math.max(8,plotW-w-8),y=44;
+ ox.fillStyle="rgba(5,12,27,.91)";ox.strokeStyle=col;ox.lineWidth=1;ox.beginPath();ox.roundRect(x,y,w,h,7);ox.fill();ox.stroke();
+ ox.fillStyle=col;ox.textAlign="left";ox.textBaseline="middle";ox.fillText(label,x+9,y+h/2);
+ ox.font="700 9px Inter,system-ui,sans-serif";ox.fillStyle="#9fb0d8";ox.textAlign="right";
+ const live=candles[n-1].time+tf>nowS(),phase=live?"EARLY / PROVISIONAL":"CANDLE-CLOSE READ";
+ ox.fillText(`${dir}  ·  ${phase}  ·  VOL ${last.volState}`,plotW-8,y+h+12);ox.restore();
+}
 function drawOverlay(){requestAnimationFrame(drawOverlay);if(document.hidden)return;
  const wrap=ov.parentElement,Wd=wrap.clientWidth,Hd=wrap.clientHeight,dpr=window.devicePixelRatio||1;
  if(ov.width!==Math.round(Wd*dpr)||ov.height!==Math.round(Hd*dpr)){ov.width=Math.round(Wd*dpr);ov.height=Math.round(Hd*dpr);ov.style.width=Wd+"px";ov.style.height=Hd+"px";}
@@ -3401,6 +3486,7 @@ function drawOverlay(){requestAnimationFrame(drawOverlay);if(document.hidden)ret
  ox.save();ox.beginPath();ox.rect(0,0,plotW,paneH);ox.clip();placed=[];bounds={w:plotW,h:paneH};
  const f=FC&&FC.pair===pair&&FC.tf===tf?FC:null,scanSet=new Set(f?f.scanTimes:[]);
  drawQT(X,Y,plotW);try{qsDrawFades(X,Y,plotW);}catch(e){}try{axDrawPatterns(X,Y,plotW);}catch(e){}
+ try{drawApexPredator(X,Y,plotW,paneH);}catch(e){}
  // all detected traps (small markers)
  chartTraps.forEach(t=>{if(scanSet.has(t.time))return;const x=X(t.time),y=Y(t.price);if(x==null||y==null)return;const col=t.dir<0?"#ff3b4e":"#22e66b",yy=t.dir<0?y-7:y+7;ox.fillStyle=col;ox.beginPath();if(t.dir<0){ox.moveTo(x,yy+4);ox.lineTo(x-4,yy-3);ox.lineTo(x+4,yy-3);}else{ox.moveTo(x,yy-4);ox.lineTo(x-4,yy+3);ox.lineTo(x+4,yy+3);}ox.fill();});
  if(!f){ox.restore();return;}
@@ -3534,7 +3620,7 @@ document.querySelectorAll("[data-indicator]").forEach(el=>el.addEventListener("c
  IND[e.currentTarget.dataset.indicator]=e.currentTarget.checked;
  applyIndicatorVisibility();renderCandles();
 }));
-$("indAllOn").onclick=()=>{IND={...IND_DEFAULT};applyIndicatorVisibility();renderCandles();};
+$("indAllOn").onclick=()=>{IND=Object.fromEntries(Object.keys(IND_DEFAULT).map(k=>[k,true]));applyIndicatorVisibility();renderCandles();};
 $("indAllOff").onclick=()=>{IND=Object.fromEntries(Object.keys(IND_DEFAULT).map(k=>[k,false]));applyIndicatorVisibility();renderCandles();};
 
 $("guardBtn").onclick=()=>{INTEL.guard=!INTEL.guard;try{localStorage.setItem("apex_intel",JSON.stringify({guard:INTEL.guard}));}catch(e){}renderIntel();try{runInstant();}catch(e){}};
