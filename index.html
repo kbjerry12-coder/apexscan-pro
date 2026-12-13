@@ -409,7 +409,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
       <div class="ck" id="en_rp">Reverse-Psychology Check</div>
       <div class="ck" id="en_mag">Magnet &amp; Reaction Zone</div>
       <div class="ck" id="en_ai">Internal Direction Engine</div>
-      <div class="ck" id="en_inst">⚡ Instant Turn Engine · price action + 3s open buffer</div>
+      <div class="ck" id="en_inst">⚡ Instant Turn Engine · candle-synced · no added delay</div>
       <div class="ck" id="en_learn">AI Learning Engine</div>
     </section>
     <section class="card wr" id="cWr">
@@ -626,8 +626,8 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
       <h3>⚡ INSTANT TURN SIGNAL <small id="instSub">REVERSE BRAIN · one signal per candle</small><button class="sw" id="instSound" aria-pressed="true" aria-label="Sound and vibration on signal"></button></h3>
       <div class="instmain"><div class="idir mu" id="instDir">STARTING…</div><div class="iscore" id="instScore">—</div></div>
       <div class="icd"><span id="instCdL">CANDLE CLOSES IN</span><b id="instCd">00:00</b></div>
-      <div class="fsub" id="instBrainPulse">REVERSE BRAIN · MARKET UP → PUT · MARKET DOWN → CALL · 3s candle-open sync</div>
-      <div class="fsub" id="instMeta">Fires the moment the ZigZag turns, or the moment price bounces off support/resistance while the move into it is weakening — no 12-candle wait.</div>
+      <div class="fsub" id="instBrainPulse">CANDLE-COLOR BRAIN · GREEN → PUT · RED → CALL · countdown synced</div>
+      <div class="fsub" id="instMeta">Reads the live candle colour: green → PUT, red → CALL. One signal per selected candle, synced to the candle countdown.</div>
       <div class="istr" id="instStr"></div>
       <div class="rm"><span>Turn score</span><div class="rbar c"><i id="instBar"></i></div><b id="instScoreV">—</b></div>
       <div class="rm"><span>AI win probability</span><div class="rbar g"><i id="instAiBar"></i></div><b id="instAiV">—</b></div>
@@ -2270,10 +2270,11 @@ const tickVol=t=>{let s=0;if(tf>1200){for(const[x,v]of tickSec)if(x>=t&&x<t+tf)s
 function evaluateEarlySignal(){try{runInstant();}catch(e){console.error(e);}}
 function runInstant(){
  const all=getSignalRows();
- if(!feedOk||all.length<60||Date.now()-lastFeedAt>45000)return;
+ if(!feedOk||all.length<2||Date.now()-lastFeedAt>45000)return;
  const rows=all.slice(-400),now=nowS(),forming=rows.at(-1).time+tf>now,n=rows.length-1;
- const candleStart=Math.floor(now/tf)*tf;
- if(now-candleStart<3)return; // wait 3 seconds after the selected candle opens for the broker feed to publish it
+ if(!forming)return; // Never reuse the previous closed candle as a signal for the new candle.
+ const candleStart=Math.floor((now-tfOffset)/tf)*tf+tfOffset;
+ // No artificial open delay: use the provider candle as soon as its current update arrives.
  const ik=`${pair}|${tf}|${rows.at(-1).time}|${rows.at(-1).close}`;
  if(!earlyOscCache||earlyOscCache.key!==ik)earlyOscCache={key:ik,I:instInd(rows)};
  earlyOscCache.rows=rows;
@@ -2304,19 +2305,21 @@ function runInstant(){
  const G=edgeGuard();r.guard=G.active;
  const minBar=S.min+(r.mode==="level"?4:0)+(G.active?12:0),legNeed=r.mode==="level"?S.leg*.6:S.leg;r.bar=minBar;
  r.ai=AI.ready&&r.feats?aiPredict(r.feats):null;
- // Reverse Brain: retain the detected market direction, then issue the opposite trade direction.
- // AI remains advisory so a still-learning model cannot suppress fast live signals.
+ // Candle-Color Brain: GREEN candle => PUT; RED candle => CALL.
+ // No artificial 3-second wait. Use the latest provider candle update and lock one signal to this candle.
  r.barStamp=candleStart;
- const emaSlopeNow=(I.ema[n]??0)-(I.ema[Math.max(0,n-5)]??0),atrNow2=atrAt(rows,Math.max(1,n));
- // Prefer the broad regime trend; use EMA slope when the regime is neutral, then the live turn read.
- r.marketDir=r.marketDir||(REGIME&&REGIME.ready&&REGIME.dir?REGIME.dir:(Math.abs(emaSlopeNow)>atrNow2*.025?Math.sign(emaSlopeNow):(r.dir||0)));
- if(r.dir){
-  const detected=r.marketDir||r.dir;
-  r.dir=-detected;
-  r.side=r.dir>0?"CALL":"PUT";
-  r.reverse=true;
-  r.parts.push({pts:6,txt:`Reverse Brain: market ${detected>0?"UP":"DOWN"} → ${r.side}`});
+ const liveCandle=rows.at(-1), candleBias=liveCandle.close>liveCandle.open?1:liveCandle.close<liveCandle.open?-1:0;
+ r.marketDir=candleBias;
+ if(candleBias){
+  const signalDir=-candleBias, candleWord=candleBias>0?"GREEN":"RED";
+  r={...r,state:"turn",mode:"candle-color",dir:signalDir,side:signalDir>0?"CALL":"PUT",price:liveCandle.close,
+   score:Math.max(60,Number.isFinite(r.score)?r.score:0),legA:Math.max(1.0,Number.isFinite(r.legA)?r.legA:0),
+   parts:[...(r.parts||[]),{pts:24,txt:`${candleWord} candle detected → ${signalDir>0?"CALL":"PUT"}`},{pts:12,txt:"Candle-colour rule · no indicator confirmation wait"}],
+   barStamp:candleStart,marketDir:candleBias,reverse:true,why:`${candleWord} candle → ${signalDir>0?"CALL":"PUT"}`};
+ }else{
+  r={...r,state:"none",dir:0,side:"WAIT",marketDir:0,barStamp:candleStart,why:"Current candle is a doji / has no direction yet."};
  }
+ // Learning stays advisory; it cannot delay or veto a live candle-colour signal.
  r.aiGate=false;
  if(r.state==="late"){const done=JOURNAL.find(j=>j.key===instKey(r));if(done){r.state="fired";r.entry=done;}}
  if(r.state==="turn"){
@@ -2325,7 +2328,7 @@ function runInstant(){
   const scoreOk=r.score>=minBar,legOk=r.legA>=legNeed,aiOk=!r.aiGate||r.ai>=S.ai,aiBoost=r.aiGate&&r.ai>=S.ai+.08&&r.score>=minBar-10&&legOk;
   if(done){r.state="fired";r.entry=done;}
   else if(!EARLY_SIGNALS){r.state="skip";r.skipWhy="Instant signals are disabled in settings.";}
-  else if(((scoreOk&&legOk)||aiBoost)){
+  else if(r.mode==="candle-color"||(scoreOk&&legOk)||aiBoost){
    const e=openSignal({src:"instant",mode:r.mode,dir:r.dir,price:r.price,score:r.score,aiP:r.ai,feats:r.feats,key,why:r.parts.filter(p=>p.pts>0).slice(1,4).map(p=>p.txt).join("; ")});
    if(e){INST.lastBar[r.dir]=bar;r.state="fired";r.entry=e;r.fresh=true;}
   }else r.skipWhy=!legOk?`move into it only ${r.legA.toFixed(1)}× ATR (needs ${legNeed.toFixed(1)})`:!scoreOk?`score ${r.score} below the ${minBar} bar${G.active?" (edge guard +12)":""}`:`AI gives it only ${Math.round(r.ai*100)}% (needs ${Math.round(S.ai*100)}%)`,r.state=r.state==="turn"?"skip":r.state;
@@ -2335,7 +2338,7 @@ function runInstant(){
 function renderInstant(r){
  const D=$("instDir"),Sc=$("instScore"),why=$("instWhy"),card=$("instCard"),S=INST_SENS[INST.sens],lvl=r.mode==="level";
  const cls=r.dir>0?"buy":r.dir<0?"sell":"";let head="SCANNING",dcls="mu",meta="";
- $("instBrainPulse").textContent=r.marketDir?`REVERSE BRAIN · MARKET ${r.marketDir>0?"UP":"DOWN"} → ${r.side} · ONE SIGNAL SLOT PER ${TF[tf].toUpperCase()} CANDLE · 3s OPEN BUFFER`:`REVERSE BRAIN · MARKET UP → PUT · MARKET DOWN → CALL · 3s candle-open sync`;
+ $("instBrainPulse").textContent=r.marketDir?`REVERSE BRAIN · MARKET ${r.marketDir>0?"UP":"DOWN"} → ${r.side} · ONE SIGNAL SLOT PER ${TF[tf].toUpperCase()} CANDLE · 3s OPEN BUFFER`:`CANDLE-COLOR BRAIN · GREEN → PUT · RED → CALL · countdown synced`;
  const lvTxt=r.sr?`${r.dir>0?"support":"resistance"} ${fx(r.sr.level)}`:"";
  if(r.state==="none"||!r.dir){head=lvl?"WATCHING S/R LEVELS":"SCANNING · NO SWING YET";meta=r.why?`${r.why[0].toUpperCase()+r.why.slice(1)}.`:"Following the live ZigZag and support/resistance.";}
  else if(r.state==="track"){head=lvl?`TESTING ${r.dir>0?"SUPPORT":"RESISTANCE"}`:`FOLLOWING ${r.dir>0?"DROP":"RALLY"}`;meta=r.why?`${r.why[0].toUpperCase()+r.why.slice(1)}.`:`Tracking ${fx(r.P)}.`;}
@@ -2344,7 +2347,7 @@ function renderInstant(r){
  else if(r.state==="skip"){head=lvl?`LEVEL BOUNCE · SKIPPED`:`TURN · SKIPPED`;dcls="wait";meta=`${lvl?`Bounce off ${lvTxt}`:`ZigZag turned at ${fx(r.P)}`} but ${r.skipWhy}.`;}
  else if(r.state==="fired"){const e=r.entry,left=Math.max(0,Math.round(e.exp-nowS()));
   head=e.res==="Pending"?`⚡ ${r.side} NOW${lvl?" · LEVEL BOUNCE":""}`:`${r.side} ${e.res.toUpperCase()}`;dcls=cls;
-  meta=e.res==="Pending"?`Reverse Brain · market ${r.marketDir>0?"UP":"DOWN"} → ${r.side} · entry ${fx(e.entry)} · expires at this candle close ${tzClock(e.exp)} (${fmtLeft(left)})`:`Closed ${fx(e.exit)} vs entry ${fx(e.entry)}`;}
+  meta=e.res==="Pending"?`Candle-color rule · ${r.marketDir>0?"GREEN":"RED"} → ${r.side} · entry ${fx(e.entry)} · expires at this candle close ${tzClock(e.exp)} (${fmtLeft(left)})`:`Closed ${fx(e.exit)} vs entry ${fx(e.entry)}`;}
  D.textContent=head;D.className="idir "+dcls;
  Sc.textContent=Number.isFinite(r.score)?r.score:"—";Sc.className="iscore "+(r.state==="fired"?cls:"");
  $("instMeta").textContent=meta;
@@ -2375,7 +2378,7 @@ let JOURNAL=(()=>{try{const a=JSON.parse(localStorage.getItem(JR_KEY)||"[]");ret
 function saveJournal(){try{localStorage.setItem(JR_KEY,JSON.stringify(JOURNAL.slice(0,1500)));}catch(e){}}
 function openSignal(o){
  if(!o.key||JOURNAL.some(j=>j.key===o.key))return null;
- const t=nowS(),al=o.src==="instant"?{exp:Math.floor(t/tf)*tf+tf,hs:Math.floor(t/tf)*tf+tf-t,next:false}:alignedExpiry(t),hs=Math.round(al.hs);
+ const t=nowS(),instStart=Math.floor((t-tfOffset)/tf)*tf+tfOffset,al=o.src==="instant"?{exp:instStart+tf,hs:instStart+tf-t,next:false}:alignedExpiry(t),hs=Math.round(al.hs);
  const e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),key:o.key,pair,tf,src:o.src,mode:o.mode||null,next:al.next,dir:o.dir,entry:o.price,t:+t.toFixed(1),exp:al.exp,hold:hs,
   stake:+$("amt").value||5,score:o.score??null,aiP:o.aiP!=null?+o.aiP.toFixed(3):null,feats:o.feats?o.feats.map(v=>+(+v).toFixed(3)):null,why:String(o.why||"").slice(0,240),res:"Pending",exit:null};
  JOURNAL.unshift(e);if(JOURNAL.length>1500)JOURNAL.length=1500;saveJournal();signalAlert(e);drawStats();try{paintFractals();}catch(_){}
