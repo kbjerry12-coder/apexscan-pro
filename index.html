@@ -467,7 +467,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
       <div class="ck" id="en_rp">Reverse-Psychology Check</div>
       <div class="ck" id="en_mag">Magnet &amp; Reaction Zone</div>
       <div class="ck" id="en_ai">Internal Direction Engine</div>
-      <div class="ck" id="en_inst">🎯 Loss-Direction Engine · candle-synced · replay-validated</div>
+      <div class="ck" id="en_inst">⚡ Next-Candle Intelligence · candle-synced · calibrated</div>
       <div class="ck" id="en_learn">AI Learning Engine</div>
     </section>
     <section class="card wr" id="cWr">
@@ -683,16 +683,16 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
     <section class="card inst ngx" id="instCard" aria-live="polite">
       <div class="ng-head">
         <h3>⚡ INSTANT TRADE SIGNAL</h3>
-        <span class="ng-pill bad" title="Publishes the side expected to lose at expiry">🎯 LOSS-DIRECTION</span><span class="ng-pill" id="ngPair">—</span><span class="ng-pill ok" id="ngFeed">LIVE</span><span class="ng-pill cal" id="ngCal">calibrating</span>
+        <span class="ng-pill" id="ngPair">—</span><span class="ng-pill ok" id="ngFeed">LIVE</span><span class="ng-pill cal" id="ngCal">calibrating</span>
         <button class="sw" id="instSound" aria-pressed="true" aria-label="Sound and vibration on signal"></button>
       </div>
       <div class="ng-hero wait" id="ngHero">
         <div class="ng-hl">
           <div class="ng-tier" id="ngTier">STARTING</div>
           <div class="ng-dir" id="ngDir">WAIT</div>
-          <div class="ng-sub" id="ngSub">The loss-direction engine reads completed candles, predicts where the candle that has just opened will finish, and publishes the opposite side.</div>
+          <div class="ng-sub" id="ngSub">Independent loss-direction brain: predicts the likely price outcome, then publishes the trade side expected to lose at expiry.</div>
         </div>
-        <div class="ng-conf"><b id="ngConf">—</b><small id="ngConfS">replay</small></div>
+        <div class="ng-conf"><b id="ngConf">—</b><small id="ngConfS">confidence</small></div>
       </div>
       <div class="ng-clocks">
         <div class="ng-clock"><small>CANDLE CLOSES IN</small><b id="ngCandleCd">00:00</b><div class="ng-track"><i id="ngCandleBar"></i></div></div>
@@ -701,26 +701,26 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
       <div class="iactive" id="instActive" hidden></div>
       <div class="ng-alert" id="ngAlert" hidden></div>
       <div class="ng-pred">
-        <div class="ng-predh"><span>ENGINE PREDICTION <small id="ngPredFor"></small></span><b class="ng-pd" id="ngPredDir">—</b></div>
+        <div class="ng-predh"><span>EXPECTED PRICE DIRECTION <small id="ngPredFor"></small></span><b class="ng-pd" id="ngPredDir">—</b></div>
         <div class="ng-bb"><span class="up2" id="ngBullV">—</span><div class="ng-split"><i class="b" id="ngBullBar"></i><i class="s" id="ngBearBar"></i></div><span class="dn2" id="ngBearV">—</span></div>
-        <div class="ng-bbl"><small>FINISHES HIGHER</small><small>FINISHES LOWER</small></div>
+        <div class="ng-bbl"><small>PRICE HIGHER</small><small>PRICE LOWER</small></div>
         <div class="rm"><span>Reversal probability</span><div class="rbar y"><i id="ngRevB"></i></div><b id="ngRevV">—</b></div>
-        <div class="rm"><span>Trend efficiency</span><div class="rbar c"><i id="ngTrendB"></i></div><b id="ngTrendV">—</b></div>
+        <div class="rm"><span>Trend strength</span><div class="rbar c"><i id="ngTrendB"></i></div><b id="ngTrendV">—</b></div>
         <div class="rm"><span>Momentum strength</span><div class="rbar g"><i id="ngMomB"></i></div><b id="ngMomV">—</b></div>
-        <div class="rm"><span>🎯 Engine lean</span><div class="rbar v"><i id="ngBrainB"></i></div><b id="ngBrainV">—</b></div>
-        <div class="rm"><span>Replay holdout lost</span><div class="rbar v"><i id="ngPcB"></i></div><b id="ngPcV">—</b></div>
+        <div class="rm"><span>🧠 Brain conviction</span><div class="rbar v"><i id="ngBrainB"></i></div><b id="ngBrainV">—</b></div>
+        <div class="rm"><span>Loss-side confidence</span><div class="rbar v"><i id="ngPcB"></i></div><b id="ngPcV">—</b></div>
       </div>
       <div class="ng-chips" id="ngChips"></div>
       <ul class="ireasons ng-why" id="ngWhy"></ul>
       <div class="ng-preview" id="ngPreview" hidden></div>
-      <div class="lbl">LOSS-DIRECTION RESULTS · VALIDATED AT EXPIRY PRICE</div>
+      <div class="lbl">PERFORMANCE · VALIDATED AT EXPIRY</div>
       <div class="ng-perf" id="ngPerf"></div>
-      <details class="ng-det"><summary>Recent published signals</summary><table class="t"><thead><tr><th>Candle</th><th>Signal</th><th class="r">Entry → Exit</th><th class="r">Result</th></tr></thead><tbody id="ngHist"></tbody></table></details>
-      <details class="ng-det"><summary>Results by timeframe, pair and historical replay</summary><div id="ngBreak"></div></details>
-      <div class="irow">Sensitivity <select id="instSens" aria-label="Instant signal sensitivity"><option value="aggressive">Aggressive · holdout 84% bound</option><option value="balanced">Balanced · holdout 95% bound</option><option value="strict">Strict · holdout 99% bound</option></select></div>
-      <div class="irow"><button class="mini" id="ngConfirm" type="button" aria-pressed="false">3s confirmation OFF</button><button class="mini" id="ngBackup" type="button" aria-pressed="true">🧩 Indicator context ON</button><button class="mini" id="instNotify">🔔 Turn on alerts</button><button class="mini" id="ldReplay" type="button">▶ Re-run replay</button></div><div class="note" id="ldReplayNote"></div>
+      <details class="ng-det"><summary>Recent signals</summary><table class="t"><thead><tr><th>Candle</th><th>Signal</th><th class="r">Entry → Exit</th><th class="r">Result</th></tr></thead><tbody id="ngHist"></tbody></table></details>
+      <details class="ng-det"><summary>Breakdown by timeframe, pair and condition</summary><div id="ngBreak"></div></details>
+      <div class="irow">Sensitivity <select id="instSens" aria-label="Instant signal sensitivity"><option value="aggressive">Aggressive · lower thresholds</option><option value="balanced">Balanced</option><option value="strict">Strict · higher thresholds</option></select></div>
+      <div class="irow"><button class="mini" id="ngConfirm" type="button" aria-pressed="false">3s confirmation OFF</button><button class="mini" id="ngBackup" type="button" aria-pressed="true">🧩 Indicators support only · LOCKED</button><button class="mini" id="instNotify">🔔 Turn on alerts</button></div>
       <div class="note" id="alertHint" hidden></div>
-      <div class="note">One signal per candle, decided from completed candles only. <b>🎯 Loss-direction engine</b>: a model of candle anatomy, momentum, reversal and exhaustion, false breakouts, liquidity sweeps, buying/selling pressure, swing structure and volatility, plus a memory of how this pair's similar setups actually finished. It predicts whether the candle that just opened will finish higher or lower and publishes the <b>opposite</b> side, so a "Loss" in the results is the engine being right. It is trained and tested by walk-forward replay on this pair and timeframe; it publishes only when the replay's unseen holdout shows a losing rate reliably above 50% (sensitivity sets how reliably) and the current read clears the tested threshold. Otherwise it shows WAIT. Results are settled from the real expiry price and are never adjusted. Indicators are context only. Estimates, not guarantees; no orders are placed.</div>
+      <div class="note">One signal per candle. <b>🧠 BRAIN</b> decides from price action only — pin bars, engulfing, stars, stop-hunt sweeps, swing breaks, level rejections, buying/selling pressure, velocity — plus a pattern memory that looks up the 25 most similar candle shapes in this pair's own history. Indicators (Supertrend, Trend Speed, ZigZag, Fractal, RSI, S/R) run in the background: they never block the brain. <b>BRAIN + INDICATORS</b> means a near-threshold brain call that the indicators pushed over the line. <b>BACKUP</b> means the brain saw nothing and the old indicator rule fired on its own (turn it off with 🧩). Thresholds are chosen on older history and tested on newer history they never saw; a setting that lost on history is paused. Wins and losses are counted only after expiry from the live feed. Signals only — no orders are placed, and past results do not guarantee future ones.</div>
     </section>
     <section class="card intel" id="intelCard">
       <h3>🧠 INTEL CORE <small>regime · edge guard · AI honesty</small></h3>
@@ -2340,13 +2340,13 @@ window.addEventListener("online",updateDataAudit);window.addEventListener("offli
 
 // ---------- Live INSTANT signal runner (replaces the old watch-only early box) ----------
 let earlyOscCache=null;
-const INST={sens:"balanced",sound:true,lastBar:{"1":-99,"-1":-99},last:null,fireUntil:0,lastFiredId:null};
+const INST={sens:"aggressive",sound:true,lastBar:{"1":-99,"-1":-99},last:null,fireUntil:0,lastFiredId:null};
 try{const p=JSON.parse(localStorage.getItem("apex_inst_v2")||"{}");if(INST_SENS[p.sens])INST.sens=p.sens;if(p.sound===false)INST.sound=false;}catch(e){}
 function saveInstPrefs(){try{localStorage.setItem("apex_inst_v2",JSON.stringify({sens:INST.sens,sound:INST.sound}));}catch(e){}}
 const INTEL={guard:true};let REGIME=null;
 try{const p=JSON.parse(localStorage.getItem("apex_intel")||"{}");if(p.guard===false)INTEL.guard=false;}catch(e){}
 // Edge guard: last 20 finished signals on this pair/timeframe below break-even → raise the bar.
-function edgeGuard(){const be=1/(1+PAYOUT),rec=JOURNAL.filter(j=>!j.lde&&j.pair===pair&&j.tf===tf&&(j.res==="Win"||j.res==="Loss")).slice(0,20),n=rec.length,w=rec.filter(j=>j.res==="Win").length,p=n?w/n:null,losing=n>=10&&p<be;return{n,w,p,be,losing,active:INTEL.guard&&losing};}
+function edgeGuard(){const be=1/(1+PAYOUT),rec=JOURNAL.filter(j=>j.pair===pair&&j.tf===tf&&(j.res==="Win"||j.res==="Loss")).slice(0,20),n=rec.length,w=rec.filter(j=>j.res==="Win").length,p=n?w/n:null,losing=n>=10&&p<be;return{n,w,p,be,losing,active:INTEL.guard&&losing};}
 const instKey=r=>`${pair}|${tf}|${r.barStamp??r.time}|INSTANT`;
 const ACTIVE_STATES=["turn","late","watch"];
 function earlyReset(){earlyLockedStamp=0;earlyCandidate=null;earlyHistory=[];signalLatch=null;earlyOscCache=null;INST.last=null;INST.lastBar={"1":-99,"-1":-99};AI.replay=[];AI.key=null;AI.replayN=0;AI.ready=false;AI.w=null;AI.n=0;AI.rule=AI.filt=AI.ruleAll=null;AI.acc=null;AI.helps=null;
@@ -2362,17 +2362,17 @@ function renderActive(){
  if(!p){el.hidden=true;return;}
  const left=Math.max(0,Math.round(p.exp-nowS())),cur=candles.at(-1)?.close,winning=Number.isFinite(cur)?(cur-p.entry)*p.dir>0:null;
  el.hidden=false;el.className="iactive "+(p.dir>0?"buy":"sell");
- el.innerHTML=p.lde?`🎯 ${p.dir>0?"▲ CALL":"▼ PUT"} PUBLISHED · ${left}s left<small>loss-direction · entry ${fx(p.entry)} · now ${fx(cur)} ${winning==null?"":winning?"· signal in profit (engine off target so far)":"· signal losing (engine on target so far)"} · expires ${tzClock(p.exp)}</small>`:`${p.dir>0?"▲ CALL":"▼ PUT"} ACTIVE · ${left}s left<small>${p.src==="instant"?"⚡ instant":"confirmed"} · entry ${fx(p.entry)} · now ${fx(cur)} ${winning==null?"":winning?"· in profit":"· against"} · expires ${tzClock(p.exp)}</small>`;
+ el.innerHTML=`${p.dir>0?"▲ CALL":"▼ PUT"} ACTIVE · ${left}s left<small>${p.src==="instant"?"⚡ instant":"confirmed"} · entry ${fx(p.entry)} · now ${fx(cur)} ${winning==null?"":winning?"· in profit":"· against"} · expires ${tzClock(p.exp)}</small>`;
 }
 
 
 // ===================== v9 · NEXT-GEN INSTANT INTELLIGENCE =====================
-// One engine, one clock, one signal per candle.
+// Dedicated loss-direction engine, one clock, one signal per candle. It first forecasts the market move, then selects the opposite trade side so the published CALL/PUT is the side expected to lose at expiry.
 //  • Reads ONLY completed candles to predict the candle that has just opened (no forming-candle colour rules).
 //  • Probabilities are calibrated on this pair/timeframe's own stored history (closed, contiguous candles only).
 //  • Thresholds adapt to what actually worked in that history (Wilson lower bound), never to invented numbers.
 //  • Signal = entry at candle open (or +3 s when the confirmation window is on) → expiry at that candle's close.
-const NG_CFG={warm:22,histMax:1200,shrink:20,minCal:30,minN:10,confirmSec:3,
+const NG_CFG={warm:60,histMax:1200,shrink:20,minCal:150,minN:30,confirmSec:3,
  grid:[.10,.14,.18,.22,.26,.30,.34,.38,.42,.46,.50,.55,.60],defConf:.30,defEarly:.40,
  sens:{aggressive:-.04,balanced:0,strict:.06},syncFallback:1.0};
 const NG_LATE=t=>Math.max(2,Math.min(10,t*.1));   // join a candle later than this → wait for the next one
@@ -2384,8 +2384,8 @@ const NG_TAG={ // condition library (direction is attached per occurrence)
  divBear:"Bearish RSI divergence",divBull:"Bullish RSI divergence",zzPivot:"Fresh ZigZag 9-1-1 swing",structUp:"Higher highs + higher lows",
  structDn:"Lower highs + lower lows",bos:"Market-structure break",frac:"Fresh fractal",srRes:"At resistance",srSup:"At support"};
 const NG_TRIGGERS=new Set(["rejTop","rejBot","failUp","failDn","exhaust","zzPivot","divBull","divBear","bos","decel"]);
-const NG={confirm:false,backup:true,lib:[],cache:{},calib:null,calibSig:"",cur:null,alert:null,preview:null,previewAt:0,ledger:[],lastRenderKey:""};
-try{const p=JSON.parse(localStorage.getItem("apex_ng_prefs")||"{}");if(p.confirm===true)NG.confirm=true;if(p.backup===false)NG.backup=false;}catch(e){}
+const NG={confirm:false,backup:false,lib:[],cache:{},calib:null,calibSig:"",cur:null,alert:null,preview:null,previewAt:0,ledger:[],lastRenderKey:""};
+try{const p=JSON.parse(localStorage.getItem("apex_ng_prefs")||"{}");if(p.confirm===true)NG.confirm=true;NG.backup=false;}catch(e){}
 try{const a=JSON.parse(localStorage.getItem("apex_ng_ledger_v1")||"[]");if(Array.isArray(a))NG.ledger=a;}catch(e){}
 function ngSavePrefs(){try{localStorage.setItem("apex_ng_prefs",JSON.stringify({confirm:NG.confirm,backup:NG.backup}));}catch(e){}}
 function ngSaveLedger(){try{localStorage.setItem("apex_ng_ledger_v1",JSON.stringify(NG.ledger.slice(0,3000)));}catch(e){}}
@@ -2605,11 +2605,12 @@ function brainMix(B){
  return+clamp(s,-1,1).toFixed(4);}
 // Decision rule — brain first, indicators only as assist or fallback. Used live AND in history replay.
 function brainTier(B,F,thrB,thrC,backupOn){
-  // Price-action brain is the sole signal authority. Indicator votes are display-only context.
-  const dir=Math.sign(B.s),a=Math.abs(B.s),src=Object.values(F.votes);
-  const agree=src.filter(x=>x===dir).length,against=src.filter(x=>x===-dir).length;
-  if(dir&&a>=thrB)return{tier:"BRAIN",dir,agree,against,backed:false};
-  return{tier:"WAIT",dir:0,agree,against};
+ const dir=Math.sign(B.s),a=Math.abs(B.s),src=Object.values(F.votes);
+ const agree=src.filter(x=>x===dir).length,against=src.filter(x=>x===-dir).length;
+ if(dir&&a>=thrB)return{tier:"BRAIN",dir,agree,against,backed:agree>=3&&agree>against};
+ if(dir&&a>=thrB*BRAIN_CFG.assist&&agree>=3&&against===0)return{tier:"ASSIST",dir,agree,against,backed:true};
+ if(backupOn){const T=ngTier(F,thrC,9);if(T.tier==="CONFIRMED"&&!(T.dir===-dir&&a>=thrB*.5))return{tier:"BACKUP",dir:T.dir,agree:T.agree,against:T.against,backed:true};}
+ return{tier:"WAIT",dir:0,agree,against};
 }
 function brainCalibrate(samples,offset){
  const bins=Array.from({length:10},()=>({n:0,up:0})),binOf=s=>clamp(Math.floor((s+1)/2*10),0,9),tagS={};
@@ -2618,193 +2619,15 @@ function brainCalibrate(samples,offset){
  const score=(set,thr)=>{let n=0,w=0;set.forEach(x=>{const d=Math.sign(x.B.s);if(!d||Math.abs(x.B.s)<thr)return;n++;if(d===x.y)w++;});return{n,w};};
  let best=null;BRAIN_CFG.grid.forEach(g=>{const t=+(g+offset).toFixed(3),{n,w}=score(train,t);if(n<NG_CFG.minN)return;const lb=ngWilson(w,n);if(!best||lb>best.lb)best={t,n,w,lb,p:w/n};});
  const o=best||{t:+(BRAIN_CFG.defThr+offset).toFixed(3),n:0,w:0,lb:null,p:null,fallback:true};
- if(best&&best.p<.5){o.caution=true;o.t=+(BRAIN_CFG.defThr+offset).toFixed(3);o.fallback=true;}o.eff=o.t;
+ if(best&&best.p<.5)o.paused=true;o.eff=o.paused?9:o.t;
  const v=score(test,o.t);o.oos={n:v.n,w:v.w,p:v.n?v.w/v.n:null};
  // How the brain did on history when the background indicators agreed vs. when they did not.
  const bk={n:0,w:0},nb={n:0,w:0};samples.forEach(x=>{const d=Math.sign(x.B.s);if(!d||Math.abs(x.B.s)<o.t)return;const ag=Object.values(x.F.votes).filter(v=>v===d).length,ad=Object.values(x.F.votes).filter(v=>v===-d).length,g=ag>=3&&ag>ad?bk:nb;g.n++;if(d===x.y)g.w++;});
  return{bBins:bins,bBinOf:binOf,bTagS:tagS,thrB:o,backedStat:bk,soloStat:nb};
 }
 const brainProb=(cal,s)=>{const b=cal.bBins[cal.bBinOf(s)],K=NG_CFG.shrink;return{p:(b.up+.5*K)/(b.n+K),n:b.n};};
-const brainTierName=(t,short)=>t==="LOSS"?(short?"🎯 LOSS-DIR":"🎯 LOSS-DIRECTION"):t==="BRAIN"?(short?"BRAIN":"🧠 BRAIN"):t==="ASSIST"?(short?"BRAIN+IND":"🧠 BRAIN + INDICATORS"):t==="BACKUP"?(short?"BACKUP":"BACKUP · INDICATORS"):t==="EARLY"?"EARLY":t==="CONFIRMED"?(short?"CONF":"CONFIRMED"):"";
+const brainTierName=(t,short)=>t==="BRAIN"?(short?"BRAIN":"🧠 BRAIN"):t==="ASSIST"?(short?"BRAIN+IND":"🧠 BRAIN + INDICATORS"):t==="BACKUP"?(short?"BACKUP":"BACKUP · INDICATORS"):t==="EARLY"?"EARLY":t==="CONFIRMED"?(short?"CONF":"CONFIRMED"):"";
 // ===================== /BRAIN =====================
-
-// ==LDE== 🎯 LOSS-DIRECTION ENGINE · pure maths (no DOM, no clock, no indicators)
-// The engine predicts where the next candle will FINISH (close vs open, which is what settles a
-// signal entered at the open and expiring at the close). It then publishes the OPPOSITE side, so the
-// published signal is the direction most likely to lose. Its losing rate is therefore exactly the
-// accuracy of the underlying prediction — nothing is flipped after the fact, nothing is forced.
-// Inputs are raw candles only: anatomy, momentum, reversal/exhaustion, false breakouts, liquidity
-// sweeps, pressure, structure and volatility, plus a nearest-neighbour memory of this pair's own
-// outcomes. RSI / EMA / Supertrend etc. are never inputs — they stay as on-screen context.
-const LDE_CFG={warm:60,histMax:1500,minTrain:240,step:100,epochs:60,lr:.5,l2:.003,K:30,libMax:1200,knnMin:200,knnW:.4,
- grid:[0,.02,.03,.04,.05,.06,.08,.10,.12,.15,.18,.22],selFrac:.6,minSel:25,minHold:20,recentN:60,
- gate:{aggressive:{z:1,txt:"holdout 84% lower bound above 50%"},balanced:{z:1.645,txt:"holdout 95% lower bound above 50%"},strict:{z:2.326,txt:"holdout 99% lower bound above 50%"}}};
-const LDE_F=["Last candle body","Previous candle body","Body two candles back","Close location in last candle","Wick rejection (lower vs upper)","3-candle momentum","8-candle momentum","Momentum acceleration","Consecutive-candle streak","Stretch from 20-candle mean","Position in 20-candle range","False breakout / breakdown","Liquidity sweep","Swing break","Swing structure","Buying vs selling pressure","Range expansion","Streak exhaustion","Volatility regime × momentum","Rejection at range extreme","Last candle colour","Colour flip"];
-const ldClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const ldSig=z=>1/(1+Math.exp(-z));
-const ldWilson=(w,n,z=1)=>{if(!n)return null;if(!z)return w/n;const p=w/n,d=1+z*z/n,c=p+z*z/(2*n),r=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n));return(c-r)/d;};
-function ldUnit(rows,k,n){let s=0,c=0;for(let j=Math.max(0,k-n+1);j<=k;j++){s+=rows[j].high-rows[j].low;c++;}return Math.max(c?s/c:0,Math.abs(rows[k].close)*1e-7,1e-12);}
-function ldContig(rows,k,span,step){for(let j=Math.max(1,k-span+1);j<=k;j++)if(rows[j].time-rows[j-1].time!==step)return false;return true;}
-// Causal swing pivots: a pivot at i is only known once N later candles have closed (i+N ≤ k).
-function ldSwings(rows,k,N=2,look=100){const H=[],L=[];
- for(let i=Math.max(N,k-look);i<=k-N;i++){let h=true,l=true;
-  for(let j=1;j<=N;j++){if(!(rows[i].high>=rows[i-j].high&&rows[i].high>rows[i+j].high))h=false;if(!(rows[i].low<=rows[i-j].low&&rows[i].low<rows[i+j].low))l=false;if(!h&&!l)break;}
-  if(h)H.push({i,p:rows[i].high});if(l)L.push({i,p:rows[i].low});}
- return{H,L};}
-// Full read of completed candle k. Uses rows[0..k] only.
-function ldFeat(rows,k,step){
- const c=rows[k],p=rows[k-1],q=rows[k-2],u=ldUnit(rows,k,14),u50=ldUnit(rows,k,50),sg=Math.sign,cl=ldClamp;
- const an=r=>{const rg=Math.max(r.high-r.low,1e-12);return{rg,b:r.close-r.open,up:(r.high-Math.max(r.open,r.close))/rg,lo:(Math.min(r.open,r.close)-r.low)/rg,cl:(r.close-r.low)/rg};};
- const C=an(c),P=an(p),Q=an(q);
- let hi=-Infinity,lo=Infinity,sma=0;for(let j=k-20;j<k;j++){if(rows[j].high>hi)hi=rows[j].high;if(rows[j].low<lo)lo=rows[j].low;}
- for(let j=k-19;j<=k;j++)sma+=rows[j].close;sma/=20;
- let hi20=Math.max(hi,c.high),lo20=Math.min(lo,c.low);
- const net3=(c.close-rows[k-3].close)/u,net3p=(rows[k-3].close-rows[k-6].close)/u,net8=(c.close-rows[k-8].close)/u,net5=(c.close-rows[k-5].close)/u;
- let streak=0;for(let j=k;j>=Math.max(1,k-10);j--){const d=sg(rows[j].close-rows[j].open);if(!d||(streak&&sg(streak)!==d))break;streak+=d;}
- // false breakout / breakdown of the 20-candle range (this candle, or the previous candle failing now)
- let fb=0;
- if(c.high>hi&&c.close<hi&&C.up>=.3)fb=-1;else if(c.low<lo&&c.close>lo&&C.lo>=.3)fb=1;
- else{let hiP=-Infinity,loP=Infinity;for(let j=k-21;j<k-1;j++){if(rows[j].high>hiP)hiP=rows[j].high;if(rows[j].low<loP)loP=rows[j].low;}
-  if(p.close>hiP&&c.close<hiP&&C.b<0)fb=-.6;else if(p.close<loP&&c.close>loP&&C.b>0)fb=.6;}
- // liquidity sweeps, swing breaks, structure (own causal pivots)
- const S=ldSwings(rows,k,2,100),lastH=S.H.at(-1),lastL=S.L.at(-1),H2=S.H.slice(-2),L2=S.L.slice(-2);
- let sw=0;
- if(lastL&&c.low<lastL.p&&c.close>lastL.p&&C.lo>=.35)sw=1;else if(lastH&&c.high>lastH.p&&c.close<lastH.p&&C.up>=.35)sw=-1;
- else if(lastL&&p.low<lastL.p&&p.close>lastL.p&&C.b>0&&c.close>p.high)sw=.6;else if(lastH&&p.high>lastH.p&&p.close<lastH.p&&C.b<0&&c.close<p.low)sw=-.6;
- let bos=0;if(lastH&&c.close>lastH.p&&p.close<=lastH.p)bos=1;else if(lastL&&c.close<lastL.p&&p.close>=lastL.p)bos=-1;
- let struct=0;if(H2.length===2&&L2.length===2){if(H2[1].p>H2[0].p&&L2[1].p>L2[0].p)struct=1;else if(H2[1].p<H2[0].p&&L2[1].p<L2[0].p)struct=-1;}
- if(struct<0&&lastH&&c.close>lastH.p)struct=0;if(struct>0&&lastL&&c.close<lastL.p)struct=0;
- // buying / selling pressure: where the last 5 candles closed inside their ranges, size-weighted
- let pn=0,pd=0;for(let j=k-4;j<=k;j++){const r=an(rows[j]),w=r.rg/u;pn+=(2*r.cl-1)*w;pd+=w;}const press=pd?pn/pd:0;
- const pos=(c.close-lo20)/Math.max(hi20-lo20,1e-12)*2-1;
- let wx=0;if(c.high>=hi-.25*u&&C.up>=.4)wx=-C.up;else if(c.low<=lo+.25*u&&C.lo>=.4)wx=C.lo;
- let path=0;for(let j=k-13;j<=k;j++)path+=Math.abs(rows[j].close-rows[j-1].close);const er=path>0?Math.abs(c.close-rows[k-14].close)/path:0;
- const x=[cl(C.b/u,-3,3),cl(P.b/u,-3,3),cl(Q.b/u,-3,3),2*C.cl-1,C.lo-C.up,cl(net3,-4,4),cl(net8/2,-4,4),cl(net3-net3p,-4,4),cl(streak,-6,6)/3,
-  cl((c.close-sma)/u,-4,4),pos,fb,sw,bos,struct,press,sg(C.b)*cl(C.rg/u-1,0,3),sg(streak)*Math.max(0,Math.abs(streak)-3)/3,
-  sg(net3)*cl(Math.log(u/u50),-1,1),wx,sg(C.b),sg(C.b)&&sg(C.b)===-sg(P.b)?sg(C.b):0].map(v=>+(+v).toFixed(4));
- const fp=[];for(let j=k-2;j<=k;j++){const r=rows[j];fp.push(cl((r.close-r.open)/u,-3,3),cl((r.high-Math.max(r.open,r.close))/u,0,3),cl((Math.min(r.open,r.close)-r.low)/u,0,3));}
- fp.push(cl(net5/2,-3,3),pos*1.5,press*1.5);
- return{t:c.time,x,fp:fp.map(v=>+v.toFixed(3)),ok:ldContig(rows,k,62,step),
-  read:{net3:+net3.toFixed(2),er:+er.toFixed(3),streak,struct,sw,fb,bos,press:+press.toFixed(3),hi,lo,sup:lastL?lastL.p:null,res:lastH?lastH.p:null,u,volR:+(u/u50).toFixed(2)}};
-}
-const ldMirrorFp=v=>{const o=v.slice();for(let j=0;j<9;j+=3){o[j]=-v[j];o[j+1]=v[j+2];o[j+2]=v[j+1];}o[9]=-v[9];o[10]=-v[10];o[11]=-v[11];return o;};
-// Logistic regression with no intercept: the model is symmetric (a mirrored chart gets the mirrored
-// probability), so it cannot learn a blanket CALL or PUT habit from a drifting sample.
-function ldFit(S,a,b,w0,cfg=LDE_CFG){
- const d=S[a].x.length,n=b-a,sc=new Float64Array(d);
- for(let i=a;i<b;i++)for(let j=0;j<d;j++)sc[j]+=S[i].x[j]*S[i].x[j];
- for(let j=0;j<d;j++)sc[j]=Math.sqrt(sc[j]/n)||1;
- const X=new Array(n);for(let i=0;i<n;i++){const r=new Float64Array(d),x=S[a+i].x;for(let j=0;j<d;j++)r[j]=x[j]/sc[j];X[i]=r;}
- const w=w0&&w0.length===d?Float64Array.from(w0):new Float64Array(d),g=new Float64Array(d);
- for(let e=0;e<cfg.epochs;e++){g.fill(0);
-  for(let i=0;i<n;i++){const r=X[i];let z=0;for(let j=0;j<d;j++)z+=w[j]*r[j];const err=ldSig(z)-(S[a+i].y>0?1:0);for(let j=0;j<d;j++)g[j]+=err*r[j];}
-  for(let j=0;j<d;j++)w[j]-=cfg.lr*(g[j]/n+cfg.l2*w[j]);}
- return{w:Array.from(w),sc:Array.from(sc),n};
-}
-function ldPredict(fit,x){let z=0;for(let j=0;j<x.length;j++)z+=fit.w[j]*x[j]/fit.sc[j];return ldSig(z);}
-function ldKnn(fp,lib,K=LDE_CFG.K){
- const best=[];
- for(let i=0;i<lib.length;i++){const v=lib[i].v;let d=0;for(let j=0;j<fp.length;j++){const e=fp[j]-v[j];d+=e*e;}
-  if(best.length<K){best.push([d,lib[i].y]);if(best.length===K)best.sort((a,b)=>a[0]-b[0]);}
-  else if(d<best[K-1][0]){let x=K-1;while(x>0&&best[x-1][0]>d){best[x]=best[x-1];x--;}best[x]=[d,lib[i].y];}}
- let wu=0,wt=0;best.forEach(([d,y])=>{const w=1/(Math.sqrt(d)+.35);wt+=w;if(y>0)wu+=w;});
- return{p:wt?wu/wt:.5,n:lib.length};
-}
-const ldBlend=(pL,pK,cfg=LDE_CFG)=>pK==null?pL:(1-cfg.knnW)*pL+cfg.knnW*pK;
-// Memory probability for every sample, using ONLY samples whose outcome candle had closed before it.
-function ldKnnCausal(S,cfg=LDE_CFG,cache=new Map()){
- const lib=[];
- for(let i=0;i<S.length;i++){const s=S[i];
-  if(cache.has(s.t))s.pK=cache.get(s.t);
-  else{s.pK=lib.length/2>=cfg.knnMin?+ldKnn(s.fp,lib,cfg.K).p.toFixed(4):null;cache.set(s.t,s.pK);}
-  lib.push({v:s.fp,y:s.y},{v:ldMirrorFp(s.fp),y:-s.y});if(lib.length>cfg.libMax*2)lib.splice(0,2);}
- return lib; // the full library (all known outcomes) for the live read
-}
-// A published signal LOSES when price finishes in the predicted direction, so the losing rate of the
-// published side = hit rate of the prediction. Measured on out-of-sample predictions only.
-function ldEvalAt(arr,g){let n=0,w=0;for(const o of arr){const m=Math.abs(o.p-.5);if(m<g||m===0)continue;n++;if(Math.sign(o.p-.5)===o.y)w++;}return{n,w,p:n?w/n:null};}
-// Rolling walk-forward replay: every prediction comes from a model trained only on earlier candles.
-// The threshold is picked on the first part of those predictions and judged on a later holdout it never saw.
-function ldWalkForward(S,cfg=LDE_CFG,z=1){
- const n=S.length,oos=[];let w=null;
- if(n<cfg.minTrain+cfg.step)return{n,oos,thr:null,sel:null,hold:{n:0,w:0,p:null},all:{n:0,w:0,p:null},recent:{n:0,w:0,p:null},fit:n>=40?ldFit(S,0,n,null,cfg):null,
-  gate:{pass:false,why:`replay needs ${cfg.minTrain+cfg.step} usable candles (has ${n})`}};
- for(let b=cfg.minTrain;b<n;b+=cfg.step){const f=ldFit(S,0,b,w,cfg);w=f.w;
-  for(let i=b;i<Math.min(n,b+cfg.step);i++){const pL=ldPredict(f,S[i].x);oos.push({p:ldBlend(pL,S[i].pK,cfg),y:S[i].y,t:S[i].t});}}
- const cut=Math.floor(oos.length*cfg.selFrac),selA=oos.slice(0,cut),holdA=oos.slice(cut);
- let best=null;
- cfg.grid.forEach(g=>{const r=ldEvalAt(selA,g);if(r.n<cfg.minSel)return;const lb=ldWilson(r.w,r.n,1);if(!best||lb>best.lb+1e-9||(Math.abs(lb-best.lb)<1e-9&&r.n>best.n))best={g,...r,lb};});
- const thr=best?best.g:null,hold=thr==null?{n:0,w:0,p:null}:ldEvalAt(holdA,thr),all=thr==null?ldEvalAt(oos,0):ldEvalAt(oos,thr),recent=thr==null?{n:0,w:0,p:null}:ldEvalAt(oos.slice(-cfg.recentN),thr);
- let gate;
- if(!best)gate={pass:false,why:`the replay never produced ${cfg.minSel} confident calls to choose a threshold from`};
- else if(hold.n<cfg.minHold)gate={pass:false,why:`only ${hold.n}/${cfg.minHold} holdout test signals at threshold ${Math.round(thr*200)}`};
- else{const lb=ldWilson(hold.w,hold.n,z);hold.lb=lb;
-  gate=hold.p>.5&&lb>.5?{pass:true,why:""}:{pass:false,why:`holdout losing rate ${Math.round(hold.p*100)}% of ${hold.n}${z?` (lower bound ${Math.round(lb*100)}%)`:""} — not reliably above 50%`};}
- const fit=ldFit(S,0,n,w,cfg);
- return{n,oos:oos.length,thr,sel:best,hold,all,lean:ldEvalAt(oos,0),recent,fit,gate,selN:selA.length,holdN:holdA.length};
-}
-// ==/LDE==
-// ---------- LDE runtime (data, replay cache, live read) ----------
-const LD={cache:{},wf:{},lib:{},replayMsg:"",
- replay:(()=>{try{const o=JSON.parse(localStorage.getItem("apex_lde_replay_v1")||"{}");return o&&typeof o==="object"?o:{};}catch(e){return{};}})()};
-const ldGate=()=>LDE_CFG.gate[INST.sens]||LDE_CFG.gate.balanced;
-function ldSaveReplay(key,W){
- LD.replay[key]={at:Date.now(),n:W.n,oos:W.oos,thr:W.thr,hold:{n:W.hold.n,w:W.hold.w},all:{n:W.all.n,w:W.all.w},lean:{n:W.lean?W.lean.n:0,w:W.lean?W.lean.w:0},pass:W.gate.pass,z:W.z};
- try{localStorage.setItem("apex_lde_replay_v1",JSON.stringify(LD.replay));}catch(e){}}
-// Builds features for every stored completed candle, the causal memory, and (every 5 new candles,
-// or on demand) the full walk-forward replay. Returns the live read of the last completed candle.
-function ldModel(closed,force=false){
- const key=`${pair}|${tf}`,rows=ngHistory(closed).slice(-(LDE_CFG.histMax+LDE_CFG.warm+1)),need=LDE_CFG.warm+LDE_CFG.minTrain+LDE_CFG.step+2;
- if(rows.length<need)return{ready:false,key,have:rows.length,need,why:`collecting ${TF[tf]} history for the loss-direction replay (${rows.length}/${need} candles)`};
- const C=LD.cache[key]||(LD.cache[key]={feat:new Map(),knn:new Map()});
- for(let k=LDE_CFG.warm;k<rows.length;k++){const t=rows[k].time;if(!C.feat.has(t))C.feat.set(t,ldFeat(rows,k,tf));}
- const S=[];
- for(let k=LDE_CFG.warm;k<rows.length-1;k++){const nx=rows[k+1];if(nx.time-rows[k].time!==tf)continue;const F=C.feat.get(rows[k].time);if(!F||!F.ok)continue;
-  const y=Math.sign(nx.close-nx.open);if(!y)continue;S.push({x:F.x,fp:F.fp,y,t:nx.time});}
- if(S.length<LDE_CFG.minTrain+LDE_CFG.step)return{ready:false,key,have:S.length,need:LDE_CFG.minTrain+LDE_CFG.step,why:`only ${S.length} gap-free candles with a known outcome — the replay needs ${LDE_CFG.minTrain+LDE_CFG.step}`};
- const lib=ldKnnCausal(S,LDE_CFG,C.knn);LD.lib[key]=lib;
- if(C.feat.size>rows.length+300){const keep=new Set(rows.map(r=>r.time));for(const t of C.feat.keys())if(!keep.has(t))C.feat.delete(t);for(const t of C.knn.keys())if(!keep.has(t))C.knn.delete(t);}
- const z=ldGate().z;let W=LD.wf[key];const newer=W?S.filter(s=>s.t>W.lastT).length:Infinity;
- if(force||!W||W.z!==z||newer>=5){const t0=performance.now();W=ldWalkForward(S,LDE_CFG,z);W.z=z;W.lastT=S.at(-1).t;W.ms=Math.round(performance.now()-t0);W.at=Date.now();LD.wf[key]=W;ldSaveReplay(key,W);}
- return{ready:true,key,rows,S,W,lib,F:C.feat.get(rows.at(-1).time)};
-}
-// Plain-language description of one model input (value v) for the reasoning list.
-function ldTxt(j,v,R){
- const s=v>0,n=x=>(x>0?"+":"")+(+x).toFixed(2);
- switch(j){
-  case 11:return s?`false breakdown — price swept the 20-candle low ${fx(R.lo)} and closed back inside`:`false breakout — price poked above the 20-candle high ${fx(R.hi)} and closed back inside`;
-  case 12:return s?`liquidity sweep under swing low ${R.sup!=null?fx(R.sup):""} — stops taken, closed back above`:`liquidity sweep over swing high ${R.res!=null?fx(R.res):""} — stops taken, closed back below`;
-  case 13:return s?`close broke above the last swing high`:`close broke below the last swing low`;
-  case 14:return s?"structure: higher highs + higher lows":"structure: lower highs + lower lows";
-  case 17:return `${Math.abs(R.streak)} ${R.streak>0?"green":"red"} candles in a row — exhaustion risk`;
-  case 19:return s?"lower-wick rejection at the bottom of the range":"upper-wick rejection at the top of the range";
-  case 20:return `last candle closed ${s?"green":"red"}`;
-  case 21:return `colour flip — last candle reversed the one before (${s?"red → green":"green → red"})`;
-  case 15:return `${s?"buyers":"sellers"} closing candles near the ${s?"highs":"lows"} (pressure ${n(v)})`;
-  case 5:return `3-candle momentum ${n(R.net3)}× normal range`;
-  case 9:return `price stretched ${n(v)}× range ${s?"above":"below"} its 20-candle mean`;
-  case 10:return `price at ${Math.round((v+1)*50)}% of its 20-candle range`;
-  default:return `${LDE_F[j]} ${n(v)}`;}
-}
-function ldAnalyze(L,M){
- const ctx=M&&M.F?M.F:null;
- if(!L.ready)return{tier:"WAIT",dir:0,ready:false,why:L.why,F:ctx};
- const W=L.W,R=L.F;
- if(!W.fit||!R)return{tier:"WAIT",dir:0,ready:false,why:W.gate.why,F:ctx,W};
- const pL=ldPredict(W.fit,R.x),kn=L.lib.length/2>=LDE_CFG.knnMin,pK=kn?ldKnn(R.fp,L.lib).p:null,p=ldBlend(pL,pK);
- const pred=Math.sign(p-.5),m=Math.abs(p-.5);
- const contrib=R.x.map((v,j)=>({j,v,c:W.fit.w[j]*v/W.fit.sc[j]})).filter(o=>Math.abs(o.c)>.01).sort((a,b)=>Math.abs(b.c)-Math.abs(a.c));
- const rec=JOURNAL.filter(j=>j.lde&&j.pair===pair&&j.tf===tf&&(j.res==="Win"||j.res==="Loss")).slice(0,20),recL=rec.filter(j=>j.res==="Loss").length;
- const out={ready:true,F:ctx,R,W,pUp:p,pL,pK,pred,m,contrib,live:{n:rec.length,l:recL},tier:"WAIT",dir:0};
- if(!R.ok)out.why="gap in the last 62 candles — the read is not trusted";
- else if(!W.gate.pass)out.why=`no verified edge on ${A_n()} ${TF[tf]} — ${W.gate.why}`;
- else if(!pred||m<W.thr)out.why=`engine leans ${p>=.5?"HIGHER":"LOWER"} (${ngPct(.5+m)}) — below its tested threshold ${ngPct(.5+W.thr)}`;
- else if(W.recent.n>=15&&W.recent.p<.47)out.why=`recent replay drift — the last ${W.recent.n} tested calls lost only ${ngPct(W.recent.p)}`;
- else if(rec.length>=12&&recL/rec.length<.42)out.why=`live drift guard — only ${recL} of the last ${rec.length} published signals lost`;
- else{out.tier="LOSS";out.dir=-pred;}
- return out;
-}
-
 
 // ---------- runtime ----------
 function ngSig(){return`${pair}|${tf}|${TSA.maxLength}|${TSA.accel}|${TSA.lenMode}`;}
@@ -2838,14 +2661,14 @@ function ngModel(closed){
   for(let k=NG_CFG.warm;k<rows.length-1;k++){const F=C.feat.get(rows[k].time),B=C.brain.get(rows[k].time),nx=rows[k+1];
    if(!F||!B||!F.ok||nx.time-rows[k].time!==tf)continue;const y=Math.sign(nx.close-nx.open);if(!y)continue;samples.push({F,B,y,t:nx.time});}
   const off=(NG_CFG.sens[INST.sens]||0)+(edgeGuard().active?.06:0);
-  NG.calib={...ngCalibrate(samples,off),...brainCalibrate(samples,off)};NG.calibSig=calSig;
+  NG.calib=samples.length>=NG_CFG.minCal?{...ngCalibrate(samples,off),...brainCalibrate(samples,off)}:{n:samples.length,notReady:true};NG.calibSig=calSig;
  }
  return{ready:!NG.calib.notReady,why:NG.calib.notReady?`calibrating on history (${NG.calib.n}/${NG_CFG.minCal} usable candles)`:"",rows,X,F:C.feat.get(last.time),B:C.brain.get(last.time),cal:NG.calib};
 }
 function ngAnalyze(M){
  const F=M.F,B=M.B,cal=M.cal;if(!F||!B)return{tier:"WAIT",dir:0,why:"no read for the last candle"};
- const T=brainTier(B,F,cal.thrB.eff,cal.thrC.eff,NG.backup),bp=brainProb(cal,B.s),ip=ngProb(cal,F.s),rv=ngRevProb(cal,F);
- const pr=bp,lean=Math.sign(bp.p-.5)||Math.sign(B.s);
+ const T=brainTier(B,F,cal.thrB.eff,cal.thrC.eff,false),bp=brainProb(cal,B.s),ip=ngProb(cal,F.s),rv=ngRevProb(cal,F);
+ const pr=T.tier==="BACKUP"?ip:bp,lean=Math.sign(bp.p-.5)||Math.sign(B.s);
  const out={...T,F,B,pUp:pr.p,pN:pr.n,brainP:bp.p,brainN:bp.n,indP:ip.p,rev:rv,lean,thrB:cal.thrB,thrC:cal.thrC,thrE:cal.thrE,backedStat:cal.backedStat,soloStat:cal.soloStat};
  if(out.tier==="WAIT")out.why=Math.abs(B.s)>=cal.thrB.eff*.5?`brain leaning ${B.s>0?"CALL":"PUT"} (${Math.round(Math.abs(B.s)*100)}) but below its threshold ${Math.round(cal.thrB.eff*100)}${cal.thrB.paused?" (brain paused on this pair — lost on history)":""}`:"price action is mixed — the brain sees no edge on this candle";
  // Calibration veto: if this score bucket historically went the other way, do not trade it.
@@ -2867,7 +2690,7 @@ function ngLivePrice(){const t=tickBuf.at(-1);if(t&&Date.now()-t.t<3000)return t
 function ngRun(){
  const now=nowS(),stamp=Math.floor((now-tfOffset)/tf)*tf+tfOffset,into=now-stamp,id=`${pair}|${tf}|${stamp}`;
  if(!NG.cur||NG.cur.id!==id){NG.cur={id,pair,tf,stamp,phase:"sync",detAt:now,decided:false,res:null,a:null};NG.alert=null;NG.preview=null;}
- const cur=NG.cur,key=`${id}|LDE`,done=JOURNAL.find(j=>j.key===key);
+ const cur=NG.cur,key=`${id}|LOSS_ENGINE_V1`,done=JOURNAL.find(j=>j.key===key);
  if(done&&!cur.decided){cur.decided=true;cur.entry=done;cur.phase="fired";cur.tier=done.tier;cur.dir=done.dir;}
  const fresh=feedOk&&Date.now()-lastFeedAt<45000&&lastTickAt&&Date.now()-lastTickAt<20000;
  let closed=[];try{closed=getClosedSignalRows(now);}catch(e){cur.phase="bad";cur.why=e.message;}
@@ -2880,22 +2703,22 @@ function ngRun(){
    else{cur.decided=true;cur.phase="wait";cur.tier="WAIT";cur.why=`previous ${TF[tf]} candle is missing or incomplete — no signal for this candle`;}}
   else if(!newSeen&&into<NG_CFG.syncFallback){cur.phase="sync";cur.why="new candle opening — syncing";}
   else{
-   if(!cur.a){let M=null;try{M=ngModel(closed);}catch(e){console.error(e);} // indicator context only (display)
-    let Lm;try{Lm=ldModel(closed);}catch(e){console.error(e);Lm={ready:false,why:"loss-direction engine error: "+e.message};}
-    cur.a=ldAnalyze(Lm,M&&M.ready?M:null);cur.model=cur.a.ready;cur.decAt=now;
-    if(cur.a.ready&&cur.a.pred)ngLedgerAdd({pair,tf,stamp,eng:"lde",lean:cur.a.pred,tier:cur.a.tier,dir:cur.a.dir,pUp:+cur.a.pUp.toFixed(4)});}
-   const A=cur.a;
+   if(!cur.a){const M=ngModel(closed);cur.model=M.ready;if(!M.ready){cur.a={tier:"WAIT",dir:0,why:M.why};}else cur.a=ngAnalyze(M);
+    cur.decAt=now;
+    if(cur.a.F&&M.ready)ngLedgerAdd({pair,tf,stamp,lean:cur.a.lean,tier:cur.a.tier,dir:cur.a.dir,pUp:+cur.a.brainP.toFixed(4),s:cur.a.F.s,bs:cur.a.B.s,tags:[...new Set(cur.a.B.tags.map(t=>"b:"+t.key+(t.dir>0?"+":"-")))]});}
+   const A=cur.a,lateCut=NG_LATE(tf)+(NG.confirm?NG_CFG.confirmSec:0);
+   if(A&&A.tier!=="WAIT"&&A.marketDir==null){A.marketDir=A.dir;A.lossDir=-A.marketDir;A.signalProb=A.marketDir>0?A.pUp:1-A.pUp;}
    if(A.tier==="WAIT"){cur.decided=true;cur.phase="wait";cur.tier="WAIT";cur.why=A.why||"evidence is mixed or below the confirmation threshold";}
+   else if(into>lateCut){cur.decided=true;cur.phase="late";cur.tier="WAIT";cur.why=`joined this candle ${into.toFixed(1)}s after it opened (limit ${lateCut.toFixed(0)}s) — waiting for the next candle so the signal keeps its full ${TF[tf]} validity`;}
    else if(NG.confirm&&into<NG_CFG.confirmSec){cur.phase="confirm";cur.why=`${NG_CFG.confirmSec}s confirmation window`;}
    else{
-    let tier=A.tier,dir=A.dir;
-    // Confirmation window: if the opening move already runs against the engine's EXPECTED direction, stand down.
-    if(NG.confirm){const fc=memRows.at(-1);if(fc&&fc.time===stamp){const mv=(fc.close-fc.open)/M_atr(closed)*A.pred;if(mv<-.35){tier="WAIT";cur.why=`opening move ran ${Math.abs(mv).toFixed(2)} ATR against the expected ${A.pred>0?"higher":"lower"} finish during the confirmation window`;}}}
+    let tier=A.tier,marketDir=A.marketDir||A.dir,dir=-marketDir;
+    if(NG.confirm){const fc=memRows.at(-1);if(fc&&fc.time===stamp){const marketDir=A.marketDir||A.dir;const mv=(fc.close-fc.open)/M_atr(closed)*marketDir;if(mv<-.35){tier="WAIT";cur.why=`opening move invalidated the forecast price direction during the confirmation window`;}}}
     cur.decided=true;
     if(tier==="WAIT"){cur.phase="wait";cur.tier="WAIT";}
     else{
-     const why=`[loss-direction] expects ${A.pred>0?"HIGHER":"LOWER"} finish (${ngPct(.5+A.m)}) → published ${dir>0?"CALL":"PUT"} · `+A.contrib.filter(o=>Math.sign(o.c)===A.pred).slice(0,3).map(o=>ldTxt(o.j,o.v,A.R.read)).join("; ")+` · holdout ${A.W.hold.w}/${A.W.hold.n} lost`;
-     const e=openSignal({src:"instant",tier,mode:"loss-direction",dir,price:ngLivePrice(),score:Math.round(A.m*200),aiP:null,prob:.5+A.m,feats:null,key,stamp,why,lde:true,pred:A.pred});
+     const srcTags=tier==="BACKUP"?A.F.tags:A.B.tags,why=`[loss-direction engine] forecast ${marketDir>0?"HIGHER":"LOWER"}; publish ${dir>0?"CALL":"PUT"} as the losing trade side. `+srcTags.filter(t=>t.dir===marketDir).sort((x,y)=>y.w-x.w).slice(0,4).map(t=>t.txt).join("; ")+(tier!=="BACKUP"?` · indicators ${A.agree}/6 agree`:"");
+     const e=openSignal({src:"instant",tier,mode:"loss-"+tier.toLowerCase(),dir,price:ngLivePrice(),score:Math.round(Math.abs(tier==="BACKUP"?A.F.s:A.B.s)*100),aiP:null,prob:A.signalProb,feats:null,key,stamp,why});
      cur.tier=tier;cur.dir=dir;cur.why=null;if(e){cur.entry=e;cur.phase="fired";cur.fresh=true;}else{cur.phase="fired";cur.entry=JOURNAL.find(j=>j.key===key)||null;}
     }
    }
@@ -2914,92 +2737,88 @@ function ngMidCandle(now,into,closed,fresh){
  const I=earlyOscCache.I,price=rows[n].close,ctx={radar:RADAR,failDirs:new Set()};
  let r=instantCore(rows,n,true,price,I,ctx);if(!["turn","watch","late"].includes(r.state))r=levelCore(rows,n,true,price,I,{...ctx,zz:r.zz});
  REGIME=marketRegime(rows,n-1);
- NG.alert=["turn","watch"].includes(r.state)&&r.dir?{dir:r.dir,state:r.state,mode:r.mode,score:r.score,P:r.P,why:(r.parts||[]).filter(p=>p.pts>0).sort((a,b)=>b.pts-a.pts).slice(0,2).map(p=>p.txt).join(" · ")}:null;
- // Provisional loss-direction preview of the NEXT candle: read the forming candle as if it closed now (not traded, not logged).
- const lk=`${pair}|${tf}`,LW=LD.wf[lk];
- if(into>=tf*.55&&LW&&LW.fit&&Date.now()-NG.previewAt>2000){
-  NG.previewAt=Date.now();const R=[...closed.slice(-(LDE_CFG.warm+70)),rows[n]];
-  if(R.length>LDE_CFG.warm+64&&R.at(-2).time===rows[n].time-tf){const F=ldFeat(R,R.length-1,tf),lib=LD.lib[lk]||[],pK=lib.length/2>=LDE_CFG.knnMin?ldKnn(F.fp,lib).p:null,p=ldBlend(ldPredict(LW.fit,F.x),pK),pred=Math.sign(p-.5),m=Math.abs(p-.5);
-   NG.preview={stamp:rows[n].time+tf,p,pred,m,pass:!!(LW.gate.pass&&F.ok&&pred&&m>=LW.thr)};}
+ NG.alert=["turn","watch"].includes(r.state)&&r.dir?{dir:-r.dir,state:r.state,mode:r.mode,score:r.score,P:r.P,why:(r.parts||[]).filter(p=>p.pts>0).sort((a,b)=>b.pts-a.pts).slice(0,2).map(p=>p.txt).join(" · ")}:null;
+ // Provisional preview of the NEXT candle: score the forming candle as if it closed now (not traded, not logged).
+ if(into>=tf*.55&&closed.length>NG_CFG.warm+10&&NG.calib&&!NG.calib.notReady&&Date.now()-NG.previewAt>2000){
+  NG.previewAt=Date.now();const R=[...closed.slice(-(NG_CFG.warm+300)),rows[n]];
+  if(R.at(-2).time===rows[n].time-tf){const X=ngIndicators(R),k=R.length-1,F=ngFeat(R,k,X,tf),B=brainFeat(R,k);B.mem=brainMemory(B.fp,NG.lib||[]);B.s=brainMix(B);
+   const T=brainTier(B,F,NG.calib.thrB.eff,NG.calib.thrC.eff,false),pr=T.tier==="BACKUP"?ngProb(NG.calib,F.s):brainProb(NG.calib,B.s);NG.preview={stamp:rows[n].time+tf,F,B,T,p:pr.p,n:pr.n};}
  }
 }
-// ---------- performance (journal = published signals, ledger = every-candle engine lean) ----------
-// Every published loss-direction signal is settled by the existing journal at its real expiry price.
-// A published signal that the journal marks "Loss" is the engine hitting its objective.
+// ---------- performance (journal = signals, ledger = predictions) ----------
 function ngPerf(){
- const sig=JOURNAL.filter(j=>j.lde),done=sig.filter(j=>j.res==="Win"||j.res==="Loss");
- const pc=a=>{const l=a.filter(j=>j.res==="Loss").length,w=a.filter(j=>j.res==="Win").length;return{l,w,n:l+w,p:l+w?l/(l+w):null};};
- const Lg=NG.ledger.filter(x=>x.eng==="lde"&&(x.res==="hit"||x.res==="miss")),lh=Lg.filter(x=>x.res==="hit").length;
+ const sig=JOURNAL.filter(j=>j.src==="instant"&&j.tier&&String(j.mode||"").startsWith("loss-")),done=sig.filter(j=>j.res==="Win"||j.res==="Loss");
+ const pc=a=>{const w=a.filter(j=>j.res==="Win").length,l=a.filter(j=>j.res==="Loss").length;return{w,l,n:w+l,p:w+l?w/(w+l):null};};
+ const all=pc(done),callLoss=done.filter(j=>j.dir>0&&j.res==="Loss").length,putLoss=done.filter(j=>j.dir<0&&j.res==="Loss").length,early=pc(done.filter(j=>j.tier==="EARLY")),conf=pc(done.filter(j=>j.tier==="CONFIRMED")),brain=pc(done.filter(j=>j.tier==="BRAIN"||j.tier==="ASSIST")),backup=pc(done.filter(j=>j.tier==="BACKUP"));
+ const L=NG.ledger.filter(x=>x.res==="hit"||x.res==="miss"),lh=L.filter(x=>x.res==="hit").length;
  const grp=f=>{const m={};done.forEach(j=>{const k=f(j);(m[k]=m[k]||[]).push(j);});return Object.entries(m).map(([k,a])=>[k,pc(a)]).sort((x,y)=>y[1].n-x[1].n);};
- return{total:sig.length,pending:sig.filter(j=>j.res==="Pending").length,ties:sig.filter(j=>j.res==="Tie").length,voids:sig.filter(j=>j.res==="Void").length,
-  all:pc(done),call:pc(done.filter(j=>j.dir>0)),put:pc(done.filter(j=>j.dir<0)),pred:{n:Lg.length,w:lh,p:Lg.length?lh/Lg.length:null},
-  byTf:grp(j=>TF[j.tf]||j.tf),byPair:grp(j=>A[j.pair]?.n||j.pair),byPairTf:grp(j=>`${A[j.pair]?.n||j.pair} · ${TF[j.tf]||j.tf}`)};
+ return{total:sig.length,pending:sig.filter(j=>j.res==="Pending").length,all,callLoss,putLoss,early,conf,brain,backup,pred:{n:L.length,w:lh,p:L.length?lh/L.length:null},
+  byTf:grp(j=>TF[j.tf]||j.tf),byPair:grp(j=>A[j.pair]?.n||j.pair)};
 }
 // ---------- UI ----------
 const ngPct=v=>v==null||!Number.isFinite(v)?"—":Math.round(v*100)+"%";
 function ngSet(id,v,cls){const e=$(id);if(!e)return;if(e.textContent!==String(v))e.textContent=v;if(cls!==undefined&&e.className!==cls)e.className=cls;}
-const ldCap=s=>s?s[0].toUpperCase()+s.slice(1):"";
 function ngRender(now,into){
- const cur=NG.cur,A0=cur.a,card=$("instCard");if(!card)return;
- const Aa=A0&&A0.ready?A0:null,F=A0&&A0.F,R=Aa&&Aa.R,W=(Aa&&Aa.W)||LD.wf[`${pair}|${tf}`]||null;
- const left=tfLeft(Math.floor(now)),dir=cur.dir||0,fired=cur.phase==="fired"&&!!dir;
+ {const pv=NG.preview;if(pv&&NG.cur&&pv.stamp===NG.cur.stamp+tf&&pv.T.tier!=="WAIT"&&pv.T.tier!=="BACKUP"){const top=pv.B.tags.filter(t=>t.dir===pv.T.dir).sort((a,b)=>b.w-a.w).slice(0,2).map(t=>t.txt).join(" · ");NG.alert={dir:-pv.T.dir,state:"brain",why:`forecast ${pv.T.dir>0?"higher":"lower"}; losing trade side ${pv.T.dir>0?"PUT":"CALL"}. ${top}`,brain:true};}}
+ const cur=NG.cur,A=cur.a,F=A&&A.F,card=$("instCard");if(!card)return;
+ const left=tfLeft(Math.floor(now)),dir=cur.dir||0,tier=cur.tier||(cur.phase==="confirm"?"CONFIRMING":cur.phase==="sync"?"SYNC":"WAIT");
  // hero
- const hero=$("ngHero"),hcls=fired?(dir>0?"buy":"sell"):cur.phase==="confirm"?"confirming":"wait";
+ const hero=$("ngHero"),hcls=cur.phase==="fired"?(dir>0?"buy":"sell")+(tier==="EARLY"||tier==="BACKUP"?" early":""):cur.phase==="confirm"?"confirming":"wait";
  if(hero.className!=="ng-hero "+hcls)hero.className="ng-hero "+hcls;
- ngSet("ngTier",fired?"🎯 LOSS-DIRECTION SIGNAL":cur.phase==="confirm"?`CONFIRMING · ${Math.max(0,Math.ceil(NG_CFG.confirmSec-into))}s`:cur.phase==="sync"?"NEW CANDLE · SYNCING":cur.phase==="stale"?"FEED NOT VERIFIED":"WAIT · NO SIGNAL THIS CANDLE");
- ngSet("ngDir",fired?(dir>0?"▲ CALL":"▼ PUT"):cur.phase==="confirm"&&A0&&A0.dir?(A0.dir>0?"▲ CALL?":"▼ PUT?"):"WAIT");
+ ngSet("ngTier",cur.phase==="fired"?(tier==="BRAIN"?(A&&A.backed?"🧠 BRAIN SIGNAL · INDICATORS AGREE":"🧠 BRAIN SIGNAL"):tier==="ASSIST"?"🧠 BRAIN + INDICATOR ASSIST":tier==="BACKUP"?"BACKUP · INDICATORS ONLY":tier==="EARLY"?"EARLY REVERSAL":"CONFIRMED SIGNAL"):cur.phase==="confirm"?`CONFIRMING · ${Math.max(0,Math.ceil(NG_CFG.confirmSec-into))}s`:cur.phase==="sync"?"NEW CANDLE · SYNCING":cur.phase==="stale"?"FEED NOT VERIFIED":"NO TRADE THIS CANDLE");
+ ngSet("ngDir",cur.phase==="fired"?(dir>0?"▲ CALL":"▼ PUT"):cur.phase==="confirm"&&A&&A.dir?((-A.dir)>0?"▲ CALL?":"▼ PUT?"):"WAIT");
  const e=cur.entry;
- ngSet("ngSub",fired?`Engine expects price to finish ${dir>0?"LOWER":"HIGHER"}, so ${dir>0?"CALL":"PUT"} is the side expected to lose${e?` · entry ${fx(e.entry)}`:""} · ${tzClock(cur.stamp)} → ${tzClock(cur.stamp+tf)}${NG.confirm&&e?` (entered +${(e.t-cur.stamp).toFixed(1)}s)`:""}`:(cur.why?ldCap(cur.why):`Candle ${tzClock(cur.stamp)} → ${tzClock(cur.stamp+tf)}`));
- const H=W&&W.hold;
- ngSet("ngConf",H&&H.n?ngPct(H.p):"—");
- ngSet("ngConfS",H&&H.n?`holdout lost · ${H.n} tests`:"replay");
+ ngSet("ngSub",e?`Entry ${fx(e.entry)} · candle ${tzClock(cur.stamp)} → ${tzClock(cur.stamp+tf)} · validity ${durTxt(tf)}${NG.confirm?` (entered +${(e.t-cur.stamp).toFixed(1)}s)`:""}`:(cur.why?cur.why[0].toUpperCase()+cur.why.slice(1):`Candle ${tzClock(cur.stamp)} → ${tzClock(cur.stamp+tf)}`));
+ const confV=cur.phase==="fired"&&A?A.signalProb:null;
+ ngSet("ngConf",confV!=null?ngPct(confV):"—");
+ ngSet("ngConfS",confV!=null?`${tier==="BACKUP"?"indicators":"brain"} · ${A.pN} similar candles`:A&&A.pN!=null?`lean ${A.lean>0?"▲":"▼"} ${ngPct(Math.max(A.pUp,1-A.pUp))}`:"confidence");
  // prediction panel
- const pr=!!(Aa&&Aa.pUp!=null);
- ngSet("ngPredDir",!pr?"—":Aa.m<.015?"NO CLEAR LEAN":Aa.pUp>.5?"EXPECTS HIGHER":"EXPECTS LOWER",!pr||Aa.m<.015?"ng-pd wt":Aa.pUp>.5?"ng-pd up2":"ng-pd dn2");
- ngSet("ngPredFor",`finish of candle ${tzClock(cur.stamp)}`);
- $("ngBullBar").style.width=pr?(Aa.pUp*100).toFixed(1)+"%":"50%";$("ngBearBar").style.width=pr?((1-Aa.pUp)*100).toFixed(1)+"%":"50%";
- ngSet("ngBullV",pr?ngPct(Aa.pUp):"—");ngSet("ngBearV",pr?ngPct(1-Aa.pUp):"—");
+ const pr=A&&A.pUp!=null;
+ ngSet("ngPredDir",!pr?"—":A.pUp>=.53?"BULLISH":A.pUp<=.47?"BEARISH":"NEUTRAL",!pr?"ng-pd":A.pUp>=.53?"ng-pd up2":A.pUp<=.47?"ng-pd dn2":"ng-pd wt");
+ ngSet("ngPredFor",`next candle · ${tzClock(cur.stamp)}`);
+ $("ngBullBar").style.width=pr?(A.pUp*100).toFixed(1)+"%":"50%";$("ngBearBar").style.width=pr?((1-A.pUp)*100).toFixed(1)+"%":"50%";
+ ngSet("ngBullV",pr?ngPct(A.pUp):"—");ngSet("ngBearV",pr?ngPct(1-A.pUp):"—");
  const meter=(id,v,txt)=>{$(id+"B").style.width=v==null?"0%":(clamp(v,0,1)*100).toFixed(0)+"%";ngSet(id+"V",txt??(v==null?"—":ngPct(v)));};
- const ref=R?Math.sign(R.read.net3):0,rev=pr&&ref?(ref>0?1-Aa.pUp:Aa.pUp):null;
- meter("ngRev",rev,rev==null?"—":`${ngPct(rev)} vs ${ref>0?"up":"down"}-move`);
- meter("ngTrend",R?R.read.er:null,R?`${R.read.struct>0?"▲ HH/HL":R.read.struct<0?"▼ LH/LL":ref>0?"▲ drifting up":ref<0?"▼ drifting down":"SIDEWAYS"} · ${ngPct(R.read.er)}`:"—");
- meter("ngMom",R?clamp(Math.abs(R.read.net3)/4,0,1):null,R?`${R.read.net3>0?"+":""}${R.read.net3}× range · vol ${R.read.volR}×`:"—");
- meter("ngBrain",pr&&W&&W.thr!=null?clamp(Aa.m/Math.max(.05,W.thr*2),0,1):pr?clamp(Aa.m/.25,0,1):null,pr?`lean ${ngPct(.5+Aa.m)}${W&&W.thr!=null?` · needs ${ngPct(.5+W.thr)}`:""}`:"—");
- meter("ngPc",H&&H.n?H.p:null,H&&H.n?`${ngPct(H.p)} of ${H.n}${H.lb!=null?` · LB ${ngPct(H.lb)}`:""}`:"—");
- // engine + indicator context chips
+ meter("ngRev",A&&A.rev?A.rev.p:null,A&&A.rev?`${ngPct(A.rev.p)} · n ${A.rev.n}`:"—");
+ meter("ngTrend",F?F.trendStrength:null,F?`${F.trendDir>0?"▲ UP":F.trendDir<0?"▼ DOWN":"SIDEWAYS"} · ${ngPct(F.trendStrength)}`:"—");
+ meter("ngMom",F?F.momStrength:null,F?`${ngPct(F.momStrength)}${F.accel>0?" · accelerating":F.accel<0?" · decelerating":""}`:"—");
+ meter("ngBrain",A&&A.B?Math.abs(A.B.s):null,A&&A.B?`${A.B.s>0?"▲ CALL":A.B.s<0?"▼ PUT":"·"} ${Math.round(Math.abs(A.B.s)*100)} / ${A.thrB&&!A.thrB.paused?Math.round(A.thrB.eff*100):"—"}${A.B.mem&&A.B.mem.ready?` · memory ${Math.round(A.B.mem.up*100)}%▲`:""}`:"—");
+ meter("ngPc",pr?Math.abs(A.pUp-.5)*2:null,pr?`${ngPct(Math.max(A.pUp,1-A.pUp))} · n ${A.pN}`:"—");
+ // indicator confluence chips
  const V=F?F.votes:null,chip=(lbl,v,extra="")=>`<span class="ng-chip ${v>0?"up":v<0?"dn":""}">${lbl} ${v>0?"▲":v<0?"▼":"·"}${extra}</span>`;
- const echip=pr?`<span class="ng-chip brain ${Aa.pred>0?"up":Aa.pred<0?"dn":""}">🎯 expects ${Aa.pred>0?"▲ higher":Aa.pred<0?"▼ lower":"·"} ${ngPct(.5+Aa.m)}</span>`:"";
- const chips=echip+(V?`<span class="ng-chl">context only:</span>`+(NG.backup?chip("Supertrend",V.supertrend)+chip(`ZigZag ${ZZ_DEPTH}-${ZZ_DEVIATION}-${ZZ_BACKSTEP}`,V.zigzag)+chip("Trend Speed",V.trendSpeed)+chip("Fractal",V.fractal)+chip(`RSI ${RSI_PERIOD}`,V.rsi,F.rsi!=null?" "+F.rsi.toFixed(0):"")+chip("S/R",V.sr):`<span class="ng-chip">Indicator context hidden</span>`):pr?"":`<span class="note">The engine read appears once enough history is stored.</span>`);
+ const B=A&&A.B,bchip=B?`<span class="ng-chip brain ${B.s>0?"up":B.s<0?"dn":""}">🧠 Brain ${B.s>0?"▲":B.s<0?"▼":"·"} ${Math.round(Math.abs(B.s)*100)}</span><span class="ng-chl">backup:</span>`:"";
+ const chips=V?bchip+chip("Supertrend",V.supertrend)+chip(`ZigZag ${ZZ_DEPTH}-${ZZ_DEVIATION}-${ZZ_BACKSTEP}`,V.zigzag)+chip("Trend Speed",V.trendSpeed)+chip("Fractal",V.fractal)+chip(`RSI ${RSI_PERIOD}`,V.rsi,F.rsi!=null?" "+F.rsi.toFixed(0):"")+chip("S/R",V.sr):`<span class="note">Indicator votes appear after the first read.</span>`;
  if($("ngChips").dataset.k!==chips){$("ngChips").innerHTML=chips;$("ngChips").dataset.k=chips;}
  // explanation
  let why="";
- if(pr){const d=Aa.pred,sup=Aa.contrib.filter(o=>Math.sign(o.c)===d).slice(0,4),opp=Aa.contrib.filter(o=>Math.sign(o.c)===-d).slice(0,2);
-  why=sup.map(o=>`<li>🎯 ${escapeHtml(ldTxt(o.j,o.v,R.read))} <small class="note">→ ${o.c>0?"higher":"lower"} finish</small></li>`).join("")+opp.map(o=>`<li class="neg">against: ${escapeHtml(ldTxt(o.j,o.v,R.read))}</li>`).join("");
-  if(!sup.length)why+=`<li class="ng-meta">no strong price-action input on the last candle</li>`;
-  if(!fired&&(cur.why||Aa.why))why+=`<li class="neg">${escapeHtml(ldCap(cur.why||Aa.why))}</li>`;
-  why+=`<li class="ng-meta">Published side = opposite of the expected finish. Rule: ${escapeHtml(ldGate().txt)} (sensitivity: ${INST.sens}).</li>`;
-  if(W)why+=`<li class="ng-meta">Replay: ${W.n} candles · ${W.oos} out-of-sample predictions · threshold ${W.thr!=null?ngPct(.5+W.thr):"—"} chosen on the first ${W.selN}, judged on a holdout of ${W.holdN} it never saw${W.ms!=null?` · ${W.ms} ms`:""}</li>`;
-  why+=`<li class="ng-meta">Live record on this pair/timeframe: ${Aa.live.n?`${Aa.live.l} of the last ${Aa.live.n} published signals lost`:"no settled signals yet"} · indicators are shown as context only and never create or block a signal</li>`;}
- else why=`<li class="ng-meta">${escapeHtml(ldCap(cur.why||A0?.why||"Waiting for completed candles."))}</li>`;
+ if(F){const d=cur.phase==="fired"?-dir:A.lean,sup=F.tags.filter(t=>t.dir===d).sort((x,y)=>y.w-x.w).slice(0,4),opp=F.tags.filter(t=>t.dir===-d).sort((x,y)=>y.w-x.w).slice(0,2);
+  const Bt=A.B?A.B.tags:[],useInd=cur.tier==="BACKUP",src=useInd?F.tags:Bt;
+  const bs=src.filter(t=>t.dir===d).sort((x,y)=>y.w-x.w).slice(0,5),bo=src.filter(t=>t.dir===-d).sort((x,y)=>y.w-x.w).slice(0,2);
+  why=bs.map(t=>`<li>${useInd?"":"🧠 "}${escapeHtml(t.txt)}</li>`).join("")+bo.map(t=>`<li class="neg">against: ${escapeHtml(t.txt)}</li>`).join("");
+  if(!bs.length&&!useInd)why+=`<li class="ng-meta">no clear price-action trigger on the last candle</li>`;
+  if(A.vetoed||(cur.phase!=="fired"&&A.why))why+=`<li class="neg">${escapeHtml(A.why)}</li>`;
+  const bk=A.backedStat,sl=A.soloStat,st=o=>o&&o.n?`${ngPct(o.w/o.n)} of ${o.n}`:"—";
+  why+=`<li class="ng-meta">Background indicators: ${A.agree??0} of 6 agree · ${A.against??0} disagree${useInd?"":" — they never block the brain"} · indicator backup ${NG.backup?"ON":"OFF"}</li>`;
+  if(A.thrB)why+=`<li class="ng-meta">Brain threshold ${Math.round(A.thrB.t*100)} ${ngThrTxt(A.thrB)} · on history the brain won ${st(bk)} when indicators agreed, ${st(sl)} when they did not</li>`;}
+ else why=`<li class="ng-meta">${escapeHtml(cur.why||A?.why||"Waiting for completed candles.")}</li>`;
  if($("ngWhy").dataset.k!==why){$("ngWhy").innerHTML=why;$("ngWhy").dataset.k=why;}
- // mid-candle: provisional engine preview for the NEXT candle + indicator market bias (context)
- const pv=NG.preview&&NG.preview.stamp===cur.stamp+tf?NG.preview:null,al=NG.alert,ab=$("ngAlert");
- if(pv&&pv.pass){ab.hidden=false;ab.className="ng-alert "+(pv.pred>0?"up":"dn");ab.innerHTML=`<b>🎯 ENGINE BUILDING · NEXT CANDLE EXPECTED ${pv.pred>0?"HIGHER":"LOWER"}</b><small>would publish ${pv.pred>0?"PUT":"CALL"} at the next open if the close keeps this shape · provisional, not logged</small>`;}
- else if(al){ab.hidden=false;ab.className="ng-alert "+(al.dir>0?"up":"dn");ab.innerHTML=`<b>MARKET BIAS · ${al.dir>0?"▲ UP":"▼ DOWN"} (indicator context)</b><small>${escapeHtml(al.why||"")} · context only — not a signal</small>`;}
- else ab.hidden=true;
- const pb=$("ngPreview");
- if(pv){pb.hidden=false;pb.innerHTML=`<span>NEXT-CANDLE PREVIEW <small>(provisional · ${tzClock(pv.stamp)})</small></span><b class="${pv.pass?(pv.pred>0?"dn2":"up2"):"wt"}">expects ${pv.pred>0?"▲":"▼"} ${ngPct(.5+pv.m)} · ${pv.pass?`would publish ${pv.pred>0?"PUT":"CALL"}`:"WAIT"}</b>`;}else pb.hidden=true;
+ // early reversal alert (mid-candle) + provisional preview
+ const al=NG.alert,ab=$("ngAlert");
+ if(al){ab.hidden=false;ab.className="ng-alert "+(al.dir>0?"up":"dn");ab.innerHTML=al.brain?`<b>🧠 BRAIN BUILDING A ${al.dir>0?"CALL":"PUT"} FOR THE NEXT CANDLE</b><small>${escapeHtml(al.why||"")} · fires at the next candle open if the close keeps this shape</small>`:`<b>⚠ INDICATOR WATCH · ${al.dir>0?"CALL":"PUT"} bias</b><small>${escapeHtml(al.why||"")} · background only — the brain decides at the next candle open</small>`;}else ab.hidden=true;
+ const pv=NG.preview,pb=$("ngPreview");
+ if(pv&&pv.stamp===cur.stamp+tf){pb.hidden=false;pb.innerHTML=`<span>LOSS-SIDE PREVIEW <small>(provisional · ${tzClock(pv.stamp)})</small></span><b class="${pv.p>=.53?"up2":pv.p<=.47?"dn2":"wt"}">${pv.T.tier==="WAIT"?`WAIT · 🧠 ${pv.B.s>0?"▲":"▼"}${Math.round(Math.abs(pv.B.s)*100)}`:brainTierName(pv.T.tier,true)+" · "+(pv.T.dir>0?"PUT":"CALL")} · price ▲${ngPct(pv.p)} ▼${ngPct(1-pv.p)}</b>`;}else pb.hidden=true;
  // header chips
  ngSet("ngPair",`${A_n()} · ${TF[tf]}`);
  ngSet("ngFeed",cur.phase==="stale"?"FEED STALE":"LIVE",cur.phase==="stale"?"ng-pill bad":"ng-pill ok");
- ngSet("ngCal",W&&W.oos?`replay ${W.n} · ${W.gate.pass?"edge verified":"no verified edge"}`:`warming · ${A0&&A0.why&&/\((\d+)\/(\d+)/.test(A0.why)?A0.why.match(/\((\d+\/\d+)/)[1]:"history"}`,W&&W.oos?(W.gate.pass?"ng-pill ok":"ng-pill cal"):"ng-pill cal");
+ ngSet("ngCal",NG.calib&&!NG.calib.notReady?`calibrated · ${NG.calib.n} candles`:`calibrating · ${NG.calib?.n??0}/${NG_CFG.minCal}`);
+ // fire animation
  if(cur.fresh){cur.fresh=false;card.classList.remove("fire","buy","sell");void card.offsetWidth;card.classList.add("fire",dir>0?"buy":"sell");}
- const en=$("en_inst");if(en)en.className="ck "+(fired?"ok":cur.phase==="confirm"||(pv&&pv.pass)?"run":"");
+ const en=$("en_inst");if(en)en.className="ck "+(cur.phase==="fired"?"ok":cur.phase==="confirm"||al?"run":"");
  // chart early-box mirror
- ngSet("earlyDir",fired?`🎯 ${dir>0?"CALL":"PUT"} · ${fmtLeft(left)}`:pv&&pv.pass?`🎯 BUILDING · ${pv.pred>0?"PUT":"CALL"}`:"WAIT",fired?"edir "+(dir>0?"buy":"sell"):"edir wait");
- ngSet("earlyMeta",fired?`Loss-direction · engine expects ${dir>0?"LOWER":"HIGHER"} · expires ${tzClock(cur.stamp+tf)}`:(cur.why?ldCap(cur.why):"Loss-direction engine waiting for a tested setup."));
- ngSet("earlyConf",pr?`expects ${Aa.pred>0?"▲":"▼"} ${ngPct(.5+Aa.m)}`:"CALIBRATING");
- const sec=Math.floor(now),jk=JOURNAL.length+"|"+JOURNAL.filter(j=>j.res==="Pending").length+"|"+(W?W.at:0);if(NG.lastRenderKey!==jk||(sec%3===0&&NG.lastPerfSec!==sec)){NG.lastRenderKey=jk;NG.lastPerfSec=sec;ngRenderPerf();}
+ ngSet("earlyDir",cur.phase==="fired"?`${brainTierName(tier,true)} ${dir>0?"CALL":"PUT"} · ${fmtLeft(left)}`:al?`${al.brain?"🧠 BRAIN BUILDING":"INDICATOR WATCH"} · ${al.dir>0?"CALL":"PUT"}`:"WAIT",cur.phase==="fired"?"edir "+(dir>0?"buy":"sell"):"edir wait");
+ ngSet("earlyMeta",cur.phase==="fired"?`${brainTierName(tier)} · expires ${tzClock(cur.stamp+tf)}`:(cur.why||"Brain waiting for a clean price-action setup."));
+ ngSet("earlyConf",pr?`▲ ${ngPct(A.pUp)} · ▼ ${ngPct(1-A.pUp)}`:"CALIBRATING");
+ const sec=Math.floor(now),jk=JOURNAL.length+"|"+JOURNAL.filter(j=>j.res==="Pending").length;if(NG.lastRenderKey!==jk||(sec%3===0&&NG.lastPerfSec!==sec)){NG.lastRenderKey=jk;NG.lastPerfSec=sec;ngRenderPerf();}
  renderActive();
 }
 function ngThrTxt(o){return o.paused?`(PAUSED · best setting won only ${ngPct(o.p)} of ${o.n} on history)`:o.fallback?"(default · not enough history)":`(unseen-data test ${o.oos.n?ngPct(o.oos.p)+" of "+o.oos.n:"— no test signals"})`;}
@@ -3010,35 +2829,23 @@ function ngClock(now,r){
  ngSet("ngCandleCd",fmtLeft(r));const cb=$("ngCandleBar");if(cb)cb.style.width=((tf-r)/tf*100).toFixed(1)+"%";
  const eb=$("ngExpBar");if(!eb)return;
  if(e&&e.res==="Pending"&&e.stamp===cur.stamp){const el=Math.max(0,Math.round(e.exp-now));ngSet("ngExpCd",fmtLeft(el),"");eb.style.width=(el/tf*100).toFixed(1)+"%";ngSet("ngExpL",`SIGNAL EXPIRES · ${tzClock(e.exp)}`);}
- else if(e&&e.res!=="Pending"){const t=e.lde?(e.res==="Loss"?"LOST ✓":e.res==="Win"?"WON ✗":e.res.toUpperCase()):e.res.toUpperCase();ngSet("ngExpCd",t,e.lde?(e.res==="Loss"?"up2":e.res==="Win"?"dn2":""):(e.res==="Win"?"up2":e.res==="Loss"?"dn2":""));eb.style.width="0%";ngSet("ngExpL",`RESULT · exit ${fx(e.exit)}`);}
+ else if(e&&e.res!=="Pending"){ngSet("ngExpCd",e.res.toUpperCase(),e.res==="Win"?"up2":e.res==="Loss"?"dn2":"");eb.style.width="0%";ngSet("ngExpL",`RESULT · exit ${fx(e.exit)}`);}
  else{ngSet("ngExpCd","—","");eb.style.width="0%";ngSet("ngExpL",`SIGNAL VALIDITY · ${durTxt(tf)}`);}
 }
 function A_n(){return A[pair]?.n||pair;}
-const ldResTxt=j=>j.lde?(j.res==="Loss"?"LOST ✓":j.res==="Win"?"WON ✗":j.res):j.res;
 function ngRenderPerf(){
- const P=ngPerf(),f=o=>o.n?`${o.l}<small>/${o.n}</small>`:"—",W=LD.wf[`${pair}|${tf}`],H=W&&W.hold;
- const h=`<div><small>Published</small><b>${P.total}</b><span>${P.pending} pending${P.ties?` · ${P.ties} tie`:""}${P.voids?` · ${P.voids} void`:""}</span></div>`+
-  `<div><small>Losing</small><b class="up2">${P.all.l}</b><span>at expiry</span></div>`+
-  `<div><small>Winning</small><b class="dn2">${P.all.w}</b><span>at expiry</span></div>`+
-  `<div><small>Losing %</small><b>${P.all.n?ngPct(P.all.p):"—"}</b><span>coin flip = 50%</span></div>`+
-  `<div><small>CALL losses</small><b>${f(P.call)}</b><span>${P.call.n?ngPct(P.call.p):"—"}</span></div>`+
-  `<div><small>PUT losses</small><b>${f(P.put)}</b><span>${P.put.n?ngPct(P.put.p):"—"}</span></div>`+
-  `<div><small>Replay holdout</small><b>${H&&H.n?ngPct(H.p):"—"}</b><span>${H&&H.n?`${H.w}/${H.n} lost · unseen`:"not tested yet"}</span></div>`+
-  `<div><small>Every-candle lean</small><b>${P.pred.n?ngPct(P.pred.p):"—"}</b><span>${P.pred.w}/${P.pred.n} live candles</span></div>`;
+ const P=ngPerf(),f=o=>o.n?`${ngPct(o.p)} <small>${o.w}-${o.l}</small>`:"—";
+ const h=`<div><small>Loss-side signals</small><b>${P.total}</b><span>${P.pending} pending</span></div><div><small>Wins</small><b class="up2">${P.all.w}</b><span>validated</span></div><div><small>Total losing signals</small><b class="dn2">${P.all.l}</b><span>CALL losses ${P.callLoss} · PUT losses ${P.putLoss}</span></div><div><small>Losing-signal percentage</small><b>${P.all.n?ngPct(P.all.l/P.all.n):"—"}</b><span>${P.all.l} losing / ${P.all.n} settled · actual expiry</span></div>`+
+  `<div><small>🧠 Brain</small><b>${f(P.brain)}</b></div><div><small>Backup</small><b>${f(P.backup)}</b></div><div><small>Prediction</small><b>${P.pred.n?ngPct(P.pred.p):"—"}</b><span>${P.pred.w}/${P.pred.n} candles</span></div><div><small>History lean</small><b>${NG.calib&&NG.calib.lean?ngPct(NG.calib.lean.w/Math.max(1,NG.calib.lean.n)):"—"}</b><span>${NG.calib?.lean?.n||0} replayed</span></div>`;
  if($("ngPerf").dataset.k!==h){$("ngPerf").innerHTML=h;$("ngPerf").dataset.k=h;}
- const head=`<tr><th>Group</th><th class="r">Settled</th><th class="r">Lost</th><th class="r">Losing %</th></tr>`;
- const rows=(arr)=>arr.map(([k,o])=>`<tr><td>${escapeHtml(String(k))}</td><td class="r">${o.n}</td><td class="r">${o.l}</td><td class="r ${o.p!=null&&o.p>.5?"up2":"dn2"}">${o.n?ngPct(o.p):"—"}</td></tr>`).join("");
- const none=`<tr><td colspan="4" class="note">No settled loss-direction signals yet.</td></tr>`;
- const rp=Object.entries(LD.replay).sort((a,b)=>b[1].at-a[1].at).slice(0,16).map(([k,o])=>{const[pp,tt]=k.split("|");const hp=o.hold.n?o.hold.w/o.hold.n:null;
-  return`<tr><td>${escapeHtml(A[pp]?.n||pp)} · ${TF[tt]||tt}</td><td class="r">${o.n}</td><td class="r ${hp!=null&&hp>.5?"up2":"dn2"}">${o.hold.n?`${ngPct(hp)} <small class="note">of ${o.hold.n}</small>`:"—"}</td><td class="r ${o.pass?"up2":"wt"}">${o.pass?"VERIFIED":"WAIT"}</td></tr>`;}).join("")||`<tr><td colspan="4" class="note">No replay yet — needs ${LDE_CFG.warm+LDE_CFG.minTrain+LDE_CFG.step+2} stored candles.</td></tr>`;
- const wt=W&&W.fit?W.fit.w.map((w,j)=>[j,w]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,6).map(([j,w])=>`<tr><td>${escapeHtml(LDE_F[j])}</td><td class="r ${w>0?"up2":"dn2"}" colspan="3">${w>0?"price follows it":"price fades it"} · ${Math.abs(w).toFixed(2)}</td></tr>`).join(""):`<tr><td colspan="4" class="note">Appears after the first replay.</td></tr>`;
- const html=`<div class="ng-tbl"><b>Live · by timeframe</b><table class="t">${head}${rows(P.byTf)||none}</table></div><div class="ng-tbl"><b>Live · by pair</b><table class="t">${head}${rows(P.byPair)||none}</table></div><div class="ng-tbl"><b>Live · by pair &amp; timeframe</b><table class="t">${head}${rows(P.byPairTf)||none}</table></div>`+
-  `<div class="ng-tbl"><b>Historical replay · out-of-sample holdout (per pair &amp; timeframe)</b><table class="t"><tr><th>Pair · TF</th><th class="r">Candles</th><th class="r">Holdout lost</th><th class="r">Gate</th></tr>${rp}</table></div>`+
-  `<div class="ng-tbl"><b>What the engine weighs on ${escapeHtml(A_n())} ${TF[tf]}</b><table class="t">${wt}</table></div>`;
+ const rows=(arr)=>arr.map(([k,o])=>`<tr><td>${escapeHtml(String(k))}</td><td class="r">${o.n}</td><td class="r ${o.p!=null&&o.p>=1/(1+PAYOUT)?"up2":"dn2"}">${o.n?ngPct(o.p):"—"}</td></tr>`).join("");
+ const bt=rows(P.byTf)||`<tr><td colspan="3" class="note">No validated results yet.</td></tr>`,bp=rows(P.byPair)||`<tr><td colspan="3" class="note">No validated results yet.</td></tr>`;
+ const cal=NG.calib&&!NG.calib.notReady?Object.entries({...NG.calib.bTagS,...NG.calib.tagS}).filter(([,o])=>o.n>=20).map(([k,o])=>[k,o,ngWilson(o.w,o.n)]).sort((a,b)=>b[2]-a[2]).slice(0,6):[];
+ const ct=cal.map(([k,o])=>`<tr><td>${escapeHtml(k.startsWith("b:")?"🧠 "+(BR_TAG[k.slice(2)]||k.slice(2)):"ind · "+(NG_TAG[k]||k))}</td><td class="r">${o.n}</td><td class="r">${ngPct(o.w/o.n)}</td></tr>`).join("")||`<tr><td colspan="3" class="note">Needs calibrated history.</td></tr>`;
+ const html=`<div class="ng-tbl"><b>By timeframe</b><table class="t">${bt}</table></div><div class="ng-tbl"><b>By pair</b><table class="t">${bp}</table></div><div class="ng-tbl"><b>Best conditions on ${escapeHtml(A_n())} ${TF[tf]} (history)</b><table class="t">${ct}</table></div>`;
  if($("ngBreak").dataset.k!==html){$("ngBreak").innerHTML=html;$("ngBreak").dataset.k=html;}
- const Hh=JOURNAL.filter(j=>j.lde).slice(0,10).map(j=>`<tr><td>${tzClock(j.stamp??j.t)}<br><small class="note">${escapeHtml(A[j.pair]?.n||j.pair)} ${TF[j.tf]||""}</small></td><td><b class="${j.dir>0?"up2":"dn2"}">${j.dir>0?"CALL":"PUT"}</b> <span class="ng-tag c">🎯</span><br><small class="note">expects ${j.pred>0?"higher":"lower"}</small></td><td class="r">${fx(j.entry)}<br><small class="note">→ ${Number.isFinite(j.exit)?fx(j.exit):"…"}</small></td><td class="r"><b class="${j.res==="Loss"?"W":j.res==="Win"?"Lo":"P"}">${ldResTxt(j)}</b></td></tr>`).join("")||`<tr><td colspan="4" class="note">No loss-direction signals yet.</td></tr>`;
- if($("ngHist").dataset.k!==Hh){$("ngHist").innerHTML=Hh;$("ngHist").dataset.k=Hh;}
- const rn=$("ldReplayNote");if(rn){const t=LD.replayMsg||(W?`Last replay ${new Date(W.at).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})} · ${W.n} candles · ${W.oos} out-of-sample predictions · re-runs every 5 new candles.`:"");if(rn.textContent!==t)rn.textContent=t;}
+ const H=JOURNAL.filter(j=>j.src==="instant"&&j.tier&&String(j.mode||"").startsWith("loss-")).slice(0,8).map(j=>`<tr><td>${tzClock(j.stamp??j.t)}<br><small class="note">${escapeHtml(A[j.pair]?.n||j.pair)} ${TF[j.tf]||""}</small></td><td><b class="${j.dir>0?"up2":"dn2"}">${j.dir>0?"CALL":"PUT"}</b> <span class="ng-tag ${j.tier==="EARLY"||j.tier==="BACKUP"?"e":"c"}">${brainTierName(j.tier,true)}</span></td><td class="r">${fx(j.entry)}<br><small class="note">→ ${Number.isFinite(j.exit)?fx(j.exit):"…"}</small></td><td class="r"><b class="${j.res==="Win"?"W":j.res==="Loss"?"Lo":"P"}">${j.res}</b></td></tr>`).join("")||`<tr><td colspan="4" class="note">No signals yet.</td></tr>`;
+ if($("ngHist").dataset.k!==H){$("ngHist").innerHTML=H;$("ngHist").dataset.k=H;}
 }
 function ngResetUI(){NG.cur=null;NG.alert=null;NG.preview=null;NG.calibSig="";NG.calib=null;
  ["ngDir","ngConf"].forEach(id=>ngSet(id,id==="ngDir"?"WAIT":"—"));ngSet("ngTier","STARTING");}
@@ -3053,7 +2860,7 @@ function openSignal(o){
  const t=nowS(),instStart=Number.isFinite(o.stamp)?o.stamp:Math.floor((t-tfOffset)/tf)*tf+tfOffset,al=o.src==="instant"?{exp:instStart+tf,hs:instStart+tf-t,next:false}:alignedExpiry(t),hs=Math.round(al.hs);
  if(o.src==="instant"&&al.exp<=t)return null; // never open a signal on a candle that has already closed
  const e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),key:o.key,pair,tf,src:o.src,mode:o.mode||null,next:al.next,dir:o.dir,entry:o.price,t:+t.toFixed(1),exp:al.exp,hold:hs,
-  stake:+$("amt").value||5,score:o.score??null,aiP:o.aiP!=null?+o.aiP.toFixed(3):null,feats:o.feats?o.feats.map(v=>+(+v).toFixed(3)):null,why:String(o.why||"").slice(0,240),res:"Pending",exit:null,prob:Number.isFinite(o.prob)?+o.prob.toFixed(3):undefined,stamp:o.src==="instant"?instStart:undefined,tier:o.tier||undefined,validity:o.src==="instant"?tf:undefined,lde:o.lde||undefined,pred:o.pred||undefined};
+  stake:+$("amt").value||5,score:o.score??null,aiP:o.aiP!=null?+o.aiP.toFixed(3):null,feats:o.feats?o.feats.map(v=>+(+v).toFixed(3)):null,why:String(o.why||"").slice(0,240),res:"Pending",exit:null,prob:Number.isFinite(o.prob)?+o.prob.toFixed(3):undefined,stamp:o.src==="instant"?instStart:undefined,tier:o.tier||undefined,validity:o.src==="instant"?tf:undefined};
  JOURNAL.unshift(e);if(JOURNAL.length>1500)JOURNAL.length=1500;saveJournal();signalAlert(e);drawStats();try{paintFractals();}catch(_){}
  return e;
 }
@@ -3093,10 +2900,9 @@ function drawStats(){
  $("jrStreak").innerHTML=sr?`<span class="${sr==="Win"?"W":"Lo"}">${st}${sr==="Win"?"W":"L"}</span>`:"—";
  const rowsB=[];const addB=(label,arr)=>{const o=jrPct(arr);if(o.n)rowsB.push(`<tr><td>${label}</td><td class="r">${o.n}</td><td class="r ${o.p>=Math.ceil(100/(1+PAYOUT))?"up2":"dn2"}">${o.p}%</td></tr>`);};
  addB(`${A[pair].n} · ${TF[tf]}`,done.filter(j=>j.pair===pair&&j.tf===tf));
- addB("⚡ Instant · score ≥ 70",done.filter(j=>!j.lde&&j.src==="instant"&&j.score>=70));
- addB("⚡ Instant · AI ≥ 60%",done.filter(j=>!j.lde&&j.src==="instant"&&j.aiP>=.6));
- addB("🎯 Loss-direction (win % · lower = on target)",done.filter(j=>j.lde));
- addB("🛰 Trend Radar signals",done.filter(j=>j.src==="radar"));addB("Q-Trend signals",done.filter(j=>j.mode==="qtrend"));addB("Q-Trend STRONG",done.filter(j=>j.mode==="qtrend"&&/STRONG/.test(j.why||"")));addB("CALL signals (excl. loss-direction)",done.filter(j=>!j.lde&&j.dir>0));addB("PUT signals (excl. loss-direction)",done.filter(j=>!j.lde&&j.dir<0));
+ addB("⚡ Instant · score ≥ 70",done.filter(j=>j.src==="instant"&&j.score>=70));
+ addB("⚡ Instant · AI ≥ 60%",done.filter(j=>j.src==="instant"&&j.aiP>=.6));
+ addB("🛰 Trend Radar signals",done.filter(j=>j.src==="radar"));addB("Q-Trend signals",done.filter(j=>j.mode==="qtrend"));addB("Q-Trend STRONG",done.filter(j=>j.mode==="qtrend"&&/STRONG/.test(j.why||"")));addB("CALL signals",done.filter(j=>j.dir>0));addB("PUT signals",done.filter(j=>j.dir<0));
  const hrs={};done.forEach(j=>{const h=new Date(j.t*1000).getHours();(hrs[h]=hrs[h]||[]).push(j);});
  const bestH=Object.entries(hrs).filter(([,a])=>a.length>=5).map(([h,a])=>[h,jrPct(a)]).sort((x,y)=>y[1].p-x[1].p)[0];
  if(bestH)rowsB.push(`<tr><td>Best hour (${String(bestH[0]).padStart(2,"0")}:00 local)</td><td class="r">${bestH[1].n}</td><td class="r up2">${bestH[1].p}%</td></tr>`);
@@ -3130,7 +2936,7 @@ function renderAlertBtn(){const b=$("instNotify");if(!b)return;b.textContent=ALE
  h.textContent=sys?"Banner + sound in the app, plus system notifications while the tab is in the background.":isIOS&&!standalone?"iPhone: banner + sound work while ApexScan is open, and the screen stays awake. For lock-screen alerts, tap Share → Add to Home Screen and open ApexScan from there.":"Banner + sound while ApexScan is open; the screen stays awake.";}
 function showAlertOverlay(e){const o=$("alertOv");o.className=e.dir>0?"buy":"sell";o.hidden=false;
  $("aoDir").textContent=`${e.src==="instant"?"⚡ ":""}${e.tier?brainTierName(e.tier,true)+" ":""}${e.dir>0?"CALL ▲":"PUT ▼"} · ${A[e.pair].n} ${TF[e.tf]||""}${e.mode==="level"?" · level bounce":""}`;
- $("aoMeta").textContent=`Entry ${fx(e.entry)} · expires ${tzClock(e.exp)}${e.lde?` · engine expects ${e.pred>0?"HIGHER":"LOWER"} (loss-direction)`:e.score!=null?` · score ${e.score}`:""}`;ALERT.shown=e.id;updateAlertOverlay();
+ $("aoMeta").textContent=`Entry ${fx(e.entry)} · expires ${tzClock(e.exp)}${e.score!=null?` · score ${e.score}`:""}`;ALERT.shown=e.id;updateAlertOverlay();
  clearInterval(ALERT.titleT);const base="ApexScan Pro";let f=0;ALERT.titleT=setInterval(()=>{document.title=f++%2?base:`${e.dir>0?"▲ CALL":"▼ PUT"} ${A[e.pair].n}`;if(f>16){clearInterval(ALERT.titleT);document.title=base;}},700);}
 function updateAlertOverlay(){const o=$("alertOv");if(o.hidden)return;const e=JOURNAL.find(j=>j.id===ALERT.shown);if(!e){o.hidden=true;return;}
  if(e.res!=="Pending"){$("aoCd").textContent=e.res.toUpperCase();if(nowS()>e.exp+5)o.hidden=true;return;}
@@ -3214,7 +3020,7 @@ function renderIntel(){
  if(cal.length>=10){const ap=cal.reduce((s,j)=>s+j.aiP,0)/cal.length,act=cal.filter(j=>j.res==="Win").length/cal.length,gap=ap-act;
   set("igCal",Math.abs(gap)<.05?"HONEST":gap>0?"OVERCONFIDENT":"UNDERCONFIDENT",Math.abs(gap)<.05?"up2":"wt");set("igCalS",`AI said ${Math.round(ap*100)}% on average · actually won ${Math.round(act*100)}% of ${cal.length}`);}
  else{set("igCal","Collecting","");set("igCalS",`${cal.length}/10 AI-scored results so far`);}
- const g={};JOURNAL.forEach(j=>{if(j.lde||(j.res!=="Win"&&j.res!=="Loss"))return;const key=j.pair+"|"+j.tf;g[key]=g[key]||{n:0,w:0,p:j.pair,tf:j.tf};g[key].n++;if(j.res==="Win")g[key].w++;});
+ const g={};JOURNAL.forEach(j=>{if(j.res!=="Win"&&j.res!=="Loss")return;const key=j.pair+"|"+j.tf;g[key]=g[key]||{n:0,w:0,p:j.pair,tf:j.tf};g[key].n++;if(j.res==="Win")g[key].w++;});
  const best=Object.values(g).filter(x=>x.n>=8).sort((a,b)=>b.w/b.n-a.w/a.n)[0];
  if(best){const p=best.w/best.n;set("igBest",`${A[best.p]?.n||best.p} ${TF[best.tf]||""}`,p>=be?"up2":"dn2");set("igBestS",`${best.w}/${best.n} won (${Math.round(p*100)}%)${p<be?" · still below break-even":""}`);}
  else{set("igBest","Not enough data","");set("igBestS","needs 8 finished signals on a pair");}
@@ -3665,9 +3471,7 @@ $("scan4").onclick=()=>doScan("MANUAL");
 $("instSens").value=INST.sens;
 {const b=$("ngConfirm"),paint=()=>{b.classList.toggle("on",NG.confirm);b.setAttribute("aria-pressed",NG.confirm);b.textContent=NG.confirm?"3s confirmation ON":"3s confirmation OFF";};paint();
  b.onclick=()=>{NG.confirm=!NG.confirm;ngSavePrefs();paint();updateSyncNote();};}
-{const b=$("ngBackup"),paint=()=>{b.classList.toggle("on",NG.backup);b.setAttribute("aria-pressed",NG.backup);b.textContent=NG.backup?"🧩 Indicator context ON":"🧩 Indicator context OFF";};paint();
- b.onclick=()=>{NG.backup=!NG.backup;ngSavePrefs();paint();};}$("instSound").setAttribute("aria-pressed",INST.sound);
-$("ldReplay").onclick=()=>{const b=$("ldReplay");b.disabled=true;LD.replayMsg="Running replay…";ngRenderPerf();setTimeout(()=>{try{const M=ldModel(getClosedSignalRows(nowS()),true);LD.replayMsg=M.ready?`Replay done · ${M.W.n} candles · ${M.W.oos} out-of-sample predictions · holdout ${M.W.hold.n?`${M.W.hold.w}/${M.W.hold.n} lost (${ngPct(M.W.hold.p)})`:"no test signals"} · ${M.W.gate.pass?"edge verified":"no verified edge → WAIT"} · ${M.W.ms} ms`:M.why;}catch(e){LD.replayMsg="Replay failed: "+e.message;}b.disabled=false;NG.lastRenderKey="";ngRenderPerf();setTimeout(()=>{LD.replayMsg="";},15000);},30);};
+{const b=$("ngBackup");if(b){b.disabled=true;b.setAttribute("aria-pressed","false");b.textContent="🧩 Indicators support only · LOCKED";}}$("instSound").setAttribute("aria-pressed",INST.sound);
 $("instSens").onchange=e=>{INST.sens=e.target.value;saveInstPrefs();NG.calibSig="";aiTrain();try{runInstant();}catch(_){}};
 $("instSound").onclick=e=>{INST.sound=!INST.sound;e.currentTarget.setAttribute("aria-pressed",INST.sound);saveInstPrefs();if(INST.sound)beep(880,.1);};
 $("instNotify").onclick=async()=>{
@@ -3917,7 +3721,7 @@ function updateSide(){
  const fm=fmCurrent();if(fm){set("spFm",fm.verdict.v,fm.verdict.cls);set("spFmN",fm.r?`${fm.r.n} seen`:"new");
   set("spFmNote",fmLabel(fm.key)+(fm.r&&fm.r.n?` · next ↑${Math.round(fm.r.up/fm.r.n*100)}% ↓${Math.round(fm.r.dn/fm.r.n*100)}%${fm.r.bo>=4?` · fakeouts ${Math.round(fm.r.fk/fm.r.bo*100)}%`:""}`:""));}
  const p=JOURNAL.find(j=>j.res==="Pending"&&j.pair===pair);let txt="WAIT",cls="",note="No active signal.";
- if(p){txt=`${p.dir>0?"▲ CALL":"▼ PUT"} · ${Math.max(0,Math.round(p.exp-nowS()))}s`;cls=p.dir>0?"buy":"sell";note=`${p.mode==="qtrend"?"Q-Trend":p.src==="radar"?"🛰 Trend Radar":p.lde?"🎯 loss-direction":p.src==="instant"?"⚡ instant":"ZigZag"} · entry ${fx(p.entry)} · expires ${tzClock(p.exp)}`;}
+ if(p){txt=`${p.dir>0?"▲ CALL":"▼ PUT"} · ${Math.max(0,Math.round(p.exp-nowS()))}s`;cls=p.dir>0?"buy":"sell";note=`${p.mode==="qtrend"?"Q-Trend":p.src==="radar"?"🛰 Trend Radar":p.src==="instant"?"⚡ instant":"ZigZag"} · entry ${fx(p.entry)} · expires ${tzClock(p.exp)}`;}
  else if(FC&&FC.pair===pair&&FC.tf===tf){txt=FC.dir>0?"▲ CALL":FC.dir<0?"▼ PUT":"WAIT";cls=FC.dir>0?"buy":FC.dir<0?"sell":"";note=FC.dir?`last scan · grade ${FC.grade} · ${FC.conf}/100`:(FC.waitWhy[0]?FC.waitWhy[0].slice(0,160):"waiting for the next closed candle");}
  set("spSig",txt,cls==="buy"?"up2":cls==="sell"?"dn2":"wt");set("spSigNote",note);set("spSigT",p?"ACTIVE":"LAST SCAN");
  const box=$("spSigBox");if(box)box.className="sp-box sp-sig sp-full "+cls;set("fsSig",txt,"fssig "+(cls==="buy"?"up2":cls==="sell"?"dn2":"wt"));
