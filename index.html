@@ -623,16 +623,16 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
       <div class="note">Safety = how many trend readings agree (Q-Trend, Trend Speed, EMA 50, market regime, straight-line check) minus warning signs (exhaustion, momentum loss, overbought/oversold, opposite candle patterns, price close to the Q-Trend flip level). "Enter now" calls are logged and settled at candle close so you can see whether they actually win. It is a read of the chart, not a guarantee.</div>
     </section>
     <section class="card inst" id="instCard" aria-live="polite">
-      <h3>⚡ INSTANT TURN SIGNAL <small id="instSub">Q-Trend + Trend Speed · no close wait</small><button class="sw" id="instSound" aria-pressed="true" aria-label="Sound and vibration on signal"></button></h3>
+      <h3>⚡ INSTANT TURN SIGNAL <small id="instSub">no confirmation wait</small><button class="sw" id="instSound" aria-pressed="true" aria-label="Sound and vibration on signal"></button></h3>
       <div class="instmain"><div class="idir mu" id="instDir">STARTING…</div><div class="iscore" id="instScore">—</div></div>
       <div class="icd"><span id="instCdL">CANDLE CLOSES IN</span><b id="instCd">00:00</b></div>
-      <div class="fsub" id="instMeta">Fires inside the candle the moment price crosses the Q-Trend flip level, once the Trend Speed Analyzer (smoothed speed, adaptive line, acceleration) agrees. Closed-candle Q-Trend signals stay in the confirmed engine.</div>
+      <div class="fsub" id="instMeta">Fires the moment the ZigZag turns, or the moment price bounces off support/resistance while the move into it is weakening — no 12-candle wait.</div>
       <div class="istr" id="instStr"></div>
       <div class="rm"><span>Turn score</span><div class="rbar c"><i id="instBar"></i></div><b id="instScoreV">—</b></div>
       <div class="rm"><span>AI win probability</span><div class="rbar g"><i id="instAiBar"></i></div><b id="instAiV">—</b></div>
       <ul class="ireasons" id="instWhy"></ul>
       <div class="iactive" id="instActive" hidden></div>
-      <div class="irow">Sensitivity <select id="instSens" aria-label="Instant signal sensitivity"><option value="aggressive">Aggressive · speed turning is enough</option><option value="balanced">Balanced · speed must agree</option><option value="strict">Strict · speed + line must agree</option></select><button class="mini" id="instNotify">🔔 Turn on alerts</button></div>
+      <div class="irow">Sensitivity <select id="instSens" aria-label="Instant signal sensitivity"><option value="aggressive">Aggressive · more signals</option><option value="balanced">Balanced</option><option value="strict">Strict · fewer, cleaner</option></select><button class="mini" id="instNotify">🔔 Turn on alerts</button></div>
       <div class="note" id="alertHint" hidden></div>
     </section>
     <section class="card intel" id="intelCard">
@@ -1046,7 +1046,7 @@ function calcQTrend(rows,o=QT){
   if(sell){const x={i,time:rows[i].time,dir:-1,strong:strong(ss),close:rows[i].close,line:mf};if(!sig[i])sig[i]=x;signals.push(x);}
   pSrc=s;pUp=U;pDn=D;
  }
- return{m,ls,atr,up,dn,sb,ss,sig,signals,src,mult,opts:{...o}};
+ return{m,ls,atr,up,dn,sig,signals,src,mult,opts:{...o}};
 }
 function qtSummary(qt,k){
  const ls=qt.ls[k],trend=ls==="B"?1:ls==="S"?-1:0;let age=0;for(let i=k;i>=0&&qt.ls[i]===ls;i--)age++;
@@ -1600,11 +1600,11 @@ function runEngine(rows,tf,nowSec,ext={}){
 // instead of waiting for closed confirmation candles. Every turn is scored for support/resistance at the
 // extreme, weakness of the move into it, and the AI model's learned win probability.
 const INST_SENS={
- aggressive:{min:46,ai:.50,leg:.8,ts:"turning",label:"Aggressive"},
- balanced:{min:56,ai:.53,leg:1.1,ts:"speed",label:"Balanced"},
- strict:{min:66,ai:.57,leg:1.5,ts:"both",label:"Strict"}};
+ aggressive:{min:46,ai:.50,leg:.8,label:"Aggressive"},
+ balanced:{min:56,ai:.53,leg:1.1,label:"Balanced"},
+ strict:{min:66,ai:.57,leg:1.5,label:"Strict"}};
 const INST_COOLDOWN=3,INST_LATE_ATR=1.1,INST_MIN_BOUNCE_ATR=.12;
-const FEAT_NAMES=["Bias","At support / resistance","Level touches","Round-number level","RSI 9 extreme","Stochastic extreme","RSI divergence","Rejection wick","Bodies shrinking into extreme","Leg size","Opposite side exhausted","Ticks turning","Turn candle colour","Trend against signal","Higher low / lower high","Bounce already made","Stochastic cross out of zone","Level bounce (no swing wait)","Q-Trend flip","Q-Trend STRONG","Trend Speed agrees","Trend Speed accelerating","Trend Speed vs average wave"];
+const FEAT_NAMES=["Bias","At support / resistance","Level touches","Round-number level","RSI 9 extreme","Stochastic extreme","RSI divergence","Rejection wick","Bodies shrinking into extreme","Leg size","Opposite side exhausted","Ticks turning","Turn candle colour","Trend against signal","Higher low / lower high","Bounce already made","Stochastic cross out of zone","Level bounce (no swing wait)"];
 function emaArr(rows,n=50){return ema(rows.map(r=>r.close),n);}
 function instInd(rows){return{rsi:calcRSI(rows),stoch:calcStochastic(rows),ema:emaArr(rows,50)};}
 function srLevelsFor(rows,e,dir,zz){
@@ -1621,14 +1621,8 @@ function instantCore(rows,n,live,livePrice,I,ctx={}){
  const zz=calcZigZag(rows,ce),last=zz.last,pend=zz.pending;
  if(!pend||(last&&pend.i<=last.i))return{state:"none",why:"no developing swing",zz};
  const dir=pend.dir,side=dir>0?"CALL":"PUT",lowHigh=dir>0?"low":"high";
- // Read the actual Trend Speed Analyzer: completed-candle adaptive line state and smoothed HMA speed.
- const tsRead=calcTrendSpeed(rows),tsNow=tsRead.hma[ce],tsPrev=tsRead.hma[Math.max(0,ce-1)],
-       tsPrev2=tsRead.hma[Math.max(0,ce-2)],tsLine=tsRead.trendState[ce]||0,
-       tsLineAgrees=tsLine===dir,tsSpeedAgrees=Number.isFinite(tsNow)&&tsNow*dir>0,
-       tsTurning=Number.isFinite(tsNow)&&Number.isFinite(tsPrev)&&((tsNow-tsPrev)*dir>0)&&
-                 (!Number.isFinite(tsPrev2)||(tsPrev-tsPrev2)*dir>=0),
-       tsEarlyAgrees=tsLineAgrees||tsSpeedAgrees||tsTurning,
-       tsStrong=tsLineAgrees&&tsSpeedAgrees,tsValue=Number.isFinite(tsNow)?tsNow:0;
+ const tsEarly=calcTrendSpeed(rows),tsNow=tsEarly.speed[ce]??0,tsPrev=tsEarly.speed[Math.max(0,ce-1)]??tsNow;
+ const tsEarlyAgrees=Number.isFinite(tsNow)&&(tsNow*dir>0||(tsNow-tsPrev)*dir>0);
  let e=pend.i,P=pend.price;
  if(live&&rows[n]&&(dir>0?rows[n].low<P:rows[n].high>P)){e=n;P=dir>0?rows[n].low:rows[n].high;}
  const a=atrAt(rows,Math.max(1,ce)),dev=Math.max(zz.devAbs,a*INST_MIN_BOUNCE_ATR);
@@ -1638,11 +1632,7 @@ function instantCore(rows,n,live,livePrice,I,ctx={}){
  const legA=dir*(from-P)/a,bounce=dir*(livePrice-P),bounceA=bounce/a,turned=bounce>=dev,late=bounceA>INST_LATE_ATR;
  const parts=[],add=(pts,txt)=>{if(pts)parts.push({pts:Math.round(pts),txt});};
  add(25,`ZigZag developing ${lowHigh} at ${fx(P)} · Depth ${ZZ_DEPTH}, Deviation ${ZZ_DEVIATION}, Backstep ${ZZ_BACKSTEP}`);
- if(tsStrong)add(24,`Trend Speed Analyzer confirms ${side}: adaptive line and smoothed speed agree (${tsValue.toFixed(3)})`);
- else if(tsEarlyAgrees)add(14,`Trend Speed Analyzer is turning toward ${side} · line ${tsLineAgrees?"aligned":"not yet aligned"} · smoothed speed ${Number.isFinite(tsNow)?tsNow.toFixed(3):"warming up"}`);
- else add(-20,`Trend Speed Analyzer conflicts with ${side} · line ${tsLine>0?"bullish":"bearish"} · smoothed speed ${Number.isFinite(tsNow)?tsNow.toFixed(3):"unavailable"}`);
- if(tsTurning)add(8,`Trend Speed momentum is accelerating toward ${side}`);
- if(Number.isFinite(tsNow)&&Number.isFinite(tsPrev)&&Math.abs(tsNow)<Math.abs(tsPrev)*.72&&Math.sign(tsNow)===Math.sign(tsPrev))add(-6,"Trend Speed momentum is fading rather than expanding");
+ if(tsEarlyAgrees)add(18,`Trend Speed supports ${side} · speed ${tsNow.toFixed(3)}${tsNow*dir>0?"":" · momentum turning"}`);else add(-18,`Trend Speed has not turned toward ${side} yet · speed ${tsNow.toFixed(3)}`);
  // Support / resistance at the extreme
  const lv=srLevelsFor(rows,e,dir,zz);let best=null;lv.forEach(L=>{const d=Math.abs(L.v-P)/a;const sc=(1-d/.5)*L.w;if(d<=.5&&(!best||sc>best.sc))best={...L,d,sc};});
  const srProx=best?clamp(best.sc,0,1):0,touches=lv.filter(L=>Math.abs(L.v-P)<=.35*a).length;
@@ -1678,86 +1668,10 @@ function instantCore(rows,n,live,livePrice,I,ctx={}){
  if(late)add(-10,`price already bounced ${bounceA.toFixed(1)}× ATR — late entry`);
  if(ctx.failDirs&&ctx.failDirs.has(dir))add(-10,`the last ${side} on this pair lost — demanding more evidence`);
  const score=clamp(parts.reduce((s,x)=>s+x.pts,0),0,100);
- const feats=[1,srProx,Math.min(touches,3)/3,round,rsiExt,stochExt,div,clamp(wick/.6,0,1),shrink,clamp(legA/5,0,1.5),radarExh,tickTurn,liveCol,trendAgainst,hl,clamp(bounceA,0,1.5),st.cross,0,0,0,0,0,0];
- const base={mode:"zigzag",st,dir,side,e,time:rows[e].time,P,price:livePrice,a,score,parts,feats,legA,bounceA,dev,sr:best?{level:best.v,src:best.src,touches,prox:srProx}:null,rsiX,kX,zz,need:P+dir*dev,
-  trendSpeed:{line:tsLine,speed:tsNow,previous:tsPrev,agrees:tsEarlyAgrees,strong:tsStrong,turning:tsTurning}};
+ const feats=[1,srProx,Math.min(touches,3)/3,round,rsiExt,stochExt,div,clamp(wick/.6,0,1),shrink,clamp(legA/5,0,1.5),radarExh,tickTurn,liveCol,trendAgainst,hl,clamp(bounceA,0,1.5),st.cross,0];
+ const base={mode:"zigzag",st,dir,side,e,time:rows[e].time,P,price:livePrice,a,score,parts,feats,legA,bounceA,dev,sr:best?{level:best.v,src:best.src,touches,prox:srProx}:null,rsiX,kX,zz,need:P+dir*dev};
  if(!turned){const near=legA>=1&&(srProx>=.5||div||(rsiExt>.25&&stochExt>.25));return{...base,state:near&&tsEarlyAgrees?"watch":"track",tsEarlyAgrees,tsNow};}
  return{...base,state:late?"late":tsEarlyAgrees?"turn":"watch",tsEarlyAgrees,tsNow,why:tsEarlyAgrees?"ZigZag reversal developing with Trend Speed alignment":"ZigZag reversal developing; waiting for Trend Speed to turn"};
-}
-// ================= INSTANT Q-TREND + TREND SPEED ENGINE =================
-// Fires inside the forming candle the moment price crosses the Q-Trend flip level (trend line ± mult × ATR),
-// i.e. the same BUY / SELL the Q-Trend would print if the candle closed right now — gated by the Trend Speed
-// Analyzer (live smoothed speed, adaptive line, acceleration). Closed-candle Q-Trend flips stay in the
-// confirmed engine; both share one journal key per candle so the same flip is never traded twice.
-const QT_INST_WATCH_ATR=.35;
-const tsF=v=>!Number.isFinite(v)?"—":Math.abs(v)>=1||v===0?v.toFixed(3):v.toPrecision(3);
-let QT_INST_MEMO=null;
-function qtInstCalc(rows){
- const k=`${rows.length}|${rows[0]?.time}|${rows.at(-1)?.time}|${rows.at(-1)?.close}|${JSON.stringify(QT)}`;
- if(QT_INST_MEMO&&QT_INST_MEMO.rows===rows&&QT_INST_MEMO.k===k)return QT_INST_MEMO.R;
- const R=calcQTrend(rows,QT);QT_INST_MEMO={rows,k,R};return R;
-}
-function qtInstantCore(rows,n,live,livePrice,I,ctx={}){
- const ce=live?n-1:n;if(ce<Math.max(60,(+QT.atr||14)+5))return{state:"none",mode:"qtrend",why:"Q-Trend is warming up (needs more candles)"};
- const qt=qtInstCalc(rows),ls=qt.ls[ce];
- if(ls!=="B"&&ls!=="S")return{state:"none",mode:"qtrend",why:"Q-Trend has not picked a side yet"};
- const trend=ls==="B"?1:-1,dir=-trend,side=dir>0?"CALL":"PUT",qtSide=dir>0?"BUY":"SELL";
- let age=0;for(let i=ce;i>=0&&qt.ls[i]===ls;i--)age++;
- const a=atrAt(rows,Math.max(1,ce)),flip=dir>0?qt.up[n]:qt.dn[n],srcNow=qt.src[n];
- if(!Number.isFinite(flip)||!Number.isFinite(srcNow)||!(a>0))return{state:"none",mode:"qtrend",why:"Q-Trend levels not ready"};
- const past=dir*(srcNow-flip)/a,crossed=!!(qt.sig[n]&&qt.sig[n].dir===dir),late=crossed&&past>INST_LATE_ATR;
- let strong=false;for(let j=0;j<=4;j++){const x=n-j;if(x>=0&&(dir>0?qt.sb[x]:qt.ss[x])){strong=true;break;}}
- // ---- Trend Speed Analyzer (live) ----
- const T=calcTrendSpeed(rows),hN=T.hma[n],hC=T.hma[ce],hP=T.hma[Math.max(0,ce-1)],dyn=T.dyn[ce],spd=T.speed[n];
- const speedAgree=Number.isFinite(hN)&&hN*dir>0,
-       accel=Number.isFinite(hN)&&Number.isFinite(hC)&&(hN-hC)*dir>0&&(!Number.isFinite(hP)||(hC-hP)*dir>=0),
-       lineAgree=Number.isFinite(dyn)&&(livePrice-dyn)*dir>0,
-       fading=Number.isFinite(hN)&&Number.isFinite(hC)&&Math.sign(hN)===Math.sign(hC)&&Math.abs(hN)<Math.abs(hC)*.72;
- const waves=(dir>0?T.bullW:T.bearW).slice(0,10).filter(Number.isFinite).map(Math.abs),avgW=waves.length?waves.reduce((x,y)=>x+y,0)/waves.length:0;
- const waveR=avgW&&Number.isFinite(spd)?dir*spd/avgW:0;
- const gate=(INST_SENS[INST.sens]||INST_SENS.balanced).ts,
-       tsOk=gate==="both"?(speedAgree&&lineAgree):gate==="speed"?(speedAgree||(accel&&lineAgree)):(speedAgree||accel);
- const tsTxt=`smoothed speed ${Number.isFinite(hN)?tsF(hN):"warming up"}${accel?" · accelerating":""} · line ${lineAgree?"aligned":"not aligned"}`;
- // ---- score ----
- const parts=[],add=(pts,txt)=>{pts=Math.round(pts);if(pts)parts.push({pts,txt});};
- add(crossed?40:20,crossed?`Q-Trend ${qtSide} flip live — price crossed ${fx(flip)} (line ± ${QT.mult} × ATR ${QT.atr}) inside this candle`:`price is ${Math.max(0,-past).toFixed(2)} ATR from the Q-Trend ${qtSide} flip level ${fx(flip)}`);
- if(strong)add(12,`Q-Trend STRONG: a candle opened in the ${dir>0?"bottom":"top"} 1/8 of the range within the last 5 candles`);
- if(speedAgree&&lineAgree)add(22,`Trend Speed confirms ${side}: smoothed speed and adaptive line agree (${tsF(hN)})`);
- else if(speedAgree)add(14,`Trend Speed has turned ${dir>0?"positive":"negative"} (${tsF(hN)}); adaptive line not crossed yet`);
- else if(accel)add(4,`Trend Speed still ${dir>0?"negative":"positive"} but accelerating toward ${side}`);
- else add(-20,`Trend Speed conflicts with ${side} · ${tsTxt}`);
- if(accel&&speedAgree)add(8,`Trend Speed accelerating toward ${side}`);
- if(fading)add(-6,"Trend Speed momentum is fading rather than expanding");
- if(waveR>=.6)add(6,`speed already ${waveR.toFixed(1)}× the average ${dir>0?"bull":"bear"} wave`);
- if(age<=1)add(-10,`Q-Trend only flipped ${trend>0?"BUY":"SELL"} 1 candle ago — whipsaw risk`);else if(age>=4)add(4,`flip ends a ${age}-candle ${trend>0?"BUY":"SELL"} trend`);
- const tc=rows[n],rng=Math.max(tc.high-tc.low,1e-12),liveCol=Math.sign((tc.close-tc.open)*dir),cl=(livePrice-tc.low)/rng;
- if(liveCol>0)add(5,`flip candle is ${dir>0?"green":"red"}`);else if(liveCol<0)add(-6,`flip candle still ${dir>0?"red":"green"}`);
- if(dir>0?cl>=.7:cl<=.3)add(4,`price is near the candle's ${dir>0?"high":"low"} (clean break)`);
- const rsi=I.rsi[n]??I.rsi[ce];if(Number.isFinite(rsi)&&(dir>0?rsi>=80:rsi<=20))add(-6,`RSI 9 at ${rsi.toFixed(0)}: chasing`);
- const st=stochRead(I,n,n,-dir),stochExt=st&&Number.isFinite(st.ext)?st.ext:0;
- // room to the next opposing level
- let opp=null;try{srLevelsFor(rows,n,-dir,{pivots:[]}).forEach(L=>{const d=dir*(L.v-livePrice)/a;if(d>0&&d<.4&&(!opp||d<opp.d))opp={...L,d};});}catch(_){}
- if(opp)add(-8,`${dir>0?"resistance":"support"} ${fx(opp.v)} only ${opp.d.toFixed(2)} ATR away`);
- const sl=Number.isFinite(I.ema[ce])&&Number.isFinite(I.ema[ce-10])?(I.ema[ce]-I.ema[ce-10])/(10*a):0,trendAgainst=clamp(-dir*sl/.15,-1,1);
- if(trendAgainst>.5)add(-6,`bigger trend still ${dir>0?"down":"up"} (EMA 50)`);else if(trendAgainst<-.3)add(4,"flip goes with the bigger trend (EMA 50)");
- const R=ctx.radar,radarExh=R&&R.ready&&R.trend===-dir?R.exh/100:0,tickTurn=R&&R.ready&&R.tickBuy!=null?clamp((dir>0?R.tickBuy-.5:.5-R.tickBuy)*2,-1,1):0;
- if(tickTurn>.2)add(5,`live ticks pushing ${dir>0?"up":"down"}`);
- if(late)add(-10,`price already ${past.toFixed(1)}× ATR past the flip level — late entry`);
- if(ctx.failDirs&&ctx.failDirs.has(dir))add(-10,`the last ${side} on this pair lost — demanding more evidence`);
- if(crossed)try{const M=fmLoad(),m=M.q[fmSigKey({dir,strong},rows,n)],be=100/(1+PAYOUT);
-  if(m&&m.n>=10){const dec=m.w+m.l,win=dec?m.w/dec*100:null,fk=m.fk/m.n*100;if(win!=null)add((win-be)*.8,`memory: this Q-Trend signal on this candle shape won ${m.w}/${dec} (${win.toFixed(0)}%)`);if(fk>=35)add(-10,`memory: ${fk.toFixed(0)}% of these flipped back within 3 candles`);}}catch(_){}
- const score=clamp(parts.reduce((s,x)=>s+x.pts,0),0,100);
- let lo=Infinity,hi=-Infinity;for(let i=ce;i>ce-age&&i>=0;i--){lo=Math.min(lo,rows[i].low);hi=Math.max(hi,rows[i].high);}
- const legA=Number.isFinite(lo)?(hi-lo)/a:0;
- const feats=[1,0,0,0,clamp(dir>0?(rsi-60)/20:(40-rsi)/20,-1,1)||0,stochExt,0,0,0,clamp(legA/5,0,1.5),radarExh,tickTurn,liveCol,trendAgainst,0,clamp(Math.max(0,past),0,1.5),st&&st.cross||0,0,
-  crossed?1:0,strong?1:0,(speedAgree?.5:-.5)+(lineAgree?.5:-.5),accel?1:0,clamp(waveR,-2,2)];
- const base={mode:"qtrend",dir,side,e:n,time:rows[n].time,P:flip,price:livePrice,a,score,parts,feats,legA,bounceA:Math.max(0,past),past,st,
-  qt:{trend,age,flip,strong,line:qt.m[ce]},trendSpeed:{speed:hN,line:lineAgree,agrees:speedAgree,accel,waveR,ok:tsOk},need:flip};
- if(!crossed){const near=-past<=QT_INST_WATCH_ATR;
-  return{...base,state:near&&(speedAgree||accel)?"watch":"track",why:near?`price is close to the Q-Trend ${qtSide} flip level ${fx(flip)} · ${tsTxt}`:`Q-Trend ${trend>0?"BUY":"SELL"} trend for ${age} candle${age===1?"":"s"}; next ${qtSide} fires if price crosses ${fx(flip)} (${(-past).toFixed(2)} ATR away)`};}
- if(late)return{...base,state:"late"};
- if(!tsOk)return{...base,state:"watch",waitTs:true,why:`Q-Trend crossed ${fx(flip)} but Trend Speed has not confirmed yet (${tsTxt})`};
- return{...base,state:"turn"};
 }
 // ---- Stochastic 4,3,3 (SMA) read: over high (≥80) / over low (≤20), and %K crossing %D out of the zone ----
 function stochRead(I,n,e,dir){
@@ -1838,7 +1752,7 @@ function levelCore(rows,n,live,livePrice,I,ctx={}){
  if(late)add(-10,`price already bounced ${bounceA.toFixed(1)}× ATR — late entry`);
  if(ctx.failDirs&&ctx.failDirs.has(dir))add(-10,`the last ${side} on this pair lost — demanding more evidence`);
  const score=clamp(parts.reduce((s,x)=>s+x.pts,0),0,100);
- const feats=[1,clamp(L.sc,0,1),Math.min(touches,3)/3,round,rsiExt,st.ext,0,clamp(wick/.6,0,1),weak.length>=2?1:0,clamp(legA/5,0,1.5),radarExh,tickTurn,liveCol,trendAgainst,0,clamp(bounceA,0,1.5),st.cross,1,0,0,0,0,0];
+ const feats=[1,clamp(L.sc,0,1),Math.min(touches,3)/3,round,rsiExt,st.ext,0,clamp(wick/.6,0,1),weak.length>=2?1:0,clamp(legA/5,0,1.5),radarExh,tickTurn,liveCol,trendAgainst,0,clamp(bounceA,0,1.5),st.cross,1];
  const base={mode:"level",dir,side,e,time:rows[e].time,P,price:livePrice,a,score,parts,feats,legA,bounceA,dev,sr:{level:L.v,src:L.src,touches,prox:L.sc},rsiX,kX:st.kX,st,weak,build,zz,need:P+dir*dev};
  if(!turned){const ready=weak.length>=1||st.ext>.2||st.cross;return{...base,state:ready&&score>=35?"watch":"track",why:`testing ${lvName} ${fx(L.v)} — ${weak.length?weak[0]:`waiting for ${mover} to weaken`}`};}
  return{...base,state:late?"late":"turn"};
@@ -2346,10 +2260,10 @@ const INTEL={guard:true};let REGIME=null;
 try{const p=JSON.parse(localStorage.getItem("apex_intel")||"{}");if(p.guard===false)INTEL.guard=false;}catch(e){}
 // Edge guard: last 20 finished signals on this pair/timeframe below break-even → raise the bar.
 function edgeGuard(){const be=1/(1+PAYOUT),rec=JOURNAL.filter(j=>j.pair===pair&&j.tf===tf&&(j.res==="Win"||j.res==="Loss")).slice(0,20),n=rec.length,w=rec.filter(j=>j.res==="Win").length,p=n?w/n:null,losing=n>=10&&p<be;return{n,w,p,be,losing,active:INTEL.guard&&losing};}
-const instKey=r=>`${pair}|${tf}|${r.time}|${r.dir}${r.mode==="level"?"|L":r.mode==="qtrend"?"|Q":""}`; // |Q matches the confirmed Q-Trend key → one trade per flip
+const instKey=r=>`${pair}|${tf}|${r.time}|${r.dir}${r.mode==="level"?"|L":""}`;
 const ACTIVE_STATES=["turn","late","watch"];
 function earlyReset(){earlyLockedStamp=0;earlyCandidate=null;earlyHistory=[];signalLatch=null;earlyOscCache=null;INST.last=null;INST.lastBar={"1":-99,"-1":-99};AI.replay=[];AI.key=null;AI.replayN=0;AI.ready=false;AI.w=null;AI.n=0;AI.rule=AI.filt=AI.ruleAll=null;AI.acc=null;AI.helps=null;
- $('earlyDir').textContent='WAIT · WATCHING Q-TREND';$('earlyDir').className='edir wait';$('earlyMeta').textContent='Instant engine fires the moment price crosses the Q-Trend flip level with Trend Speed behind it.';$('earlyConf').textContent='INSTANT ENGINE';
+ $('earlyDir').textContent='WAIT · SCANNING ZIGZAG';$('earlyDir').className='edir wait';$('earlyMeta').textContent='Instant engine follows the live ZigZag leg and fires the moment it turns.';$('earlyConf').textContent='INSTANT ENGINE';
  $("instDir").textContent="STARTING…";$("instDir").className="idir mu";$("instScore").textContent="—";$("instScore").className="iscore";$("instWhy").innerHTML="";}
 const tickVol=t=>{let s=0;if(tf>1200){for(const[x,v]of tickSec)if(x>=t&&x<t+tf)s+=v;return s;}for(let x=t;x<t+tf;x++)s+=tickSec.get(x)||0;return s;};
 function evaluateEarlySignal(){try{runInstant();}catch(e){console.error(e);}}
@@ -2364,8 +2278,9 @@ function runInstant(){
  const failDirs=new Set();JOURNAL.slice(0,6).forEach(j=>{if(j.pair===pair&&j.tf===tf&&j.res==="Loss"&&now-j.exp<tf*6)failDirs.add(j.dir);});
  const ctx={radar:RADAR,failDirs};
  REGIME=marketRegime(rows,forming?n-1:n);
- // Q-Trend supplies the trigger (live cross of its flip level); Trend Speed Analyzer gates and scores it.
- let r=qtInstantCore(rows,n,forming,price,I,ctx);
+ // 1) ZigZag turn off a fresh 12-candle swing. 2) If none is live, the level-bounce engine watches S/R right now.
+ let r=instantCore(rows,n,forming,price,I,ctx);
+ if(!ACTIVE_STATES.includes(r.state))r=levelCore(rows,n,forming,price,I,{...ctx,zz:r.zz});
  const S=INST_SENS[INST.sens],bar=Math.floor(now/tf);
  // Intel: regime-adaptive scoring
  if(r.dir&&r.parts&&Number.isFinite(r.score)&&REGIME&&REGIME.ready){
@@ -2375,7 +2290,7 @@ function runInstant(){
   if(adj){r.parts.push({pts:adj,txt:`Intel regime: ${txt}`});r.score=clamp(r.score+adj,0,100);}
  }
  const G=edgeGuard();r.guard=G.active;
- const minBar=S.min+(r.mode==="level"?4:0)+(G.active?12:0),legNeed=r.mode==="qtrend"?0:r.mode==="level"?S.leg*.6:S.leg;r.bar=minBar;
+ const minBar=S.min+(r.mode==="level"?4:0)+(G.active?12:0),legNeed=r.mode==="level"?S.leg*.6:S.leg;r.bar=minBar;
  r.ai=AI.ready&&r.feats?aiPredict(r.feats):null;
  r.aiGate=AI.ready&&AI.helps!==false;
  if(r.state==="late"){const done=JOURNAL.find(j=>j.key===instKey(r));if(done){r.state="fired";r.entry=done;}}
@@ -2385,7 +2300,7 @@ function runInstant(){
   const scoreOk=r.score>=minBar,legOk=r.legA>=legNeed,aiOk=!r.aiGate||r.ai>=S.ai,aiBoost=r.aiGate&&r.ai>=S.ai+.08&&r.score>=minBar-10&&legOk;
   const cool=bar-INST.lastBar[r.dir]<INST_COOLDOWN;
   if(done){r.state="fired";r.entry=done;}
-  else if(!EARLY_SIGNALS){r.state="skip";r.skipWhy="early signals are off — only closed-candle confirmed signals are traded";}
+  else if(!EARLY_SIGNALS){r.state="skip";r.skipWhy="early signals are off — only confirmed ZigZag swings in a clean trend are traded";}
   else if(cool){r.state="skip";r.skipWhy=`cooldown — a ${r.side} fired ${bar-INST.lastBar[r.dir]} candle(s) ago`;}
   else if(((scoreOk&&legOk&&aiOk)||aiBoost)){
    const e=openSignal({src:"instant",mode:r.mode,dir:r.dir,price:r.price,score:r.score,aiP:r.ai,feats:r.feats,key,why:r.parts.filter(p=>p.pts>0).slice(1,4).map(p=>p.txt).join("; ")});
@@ -2398,20 +2313,19 @@ function renderInstant(r){
  const D=$("instDir"),Sc=$("instScore"),why=$("instWhy"),card=$("instCard"),S=INST_SENS[INST.sens],lvl=r.mode==="level";
  const cls=r.dir>0?"buy":r.dir<0?"sell":"";let head="SCANNING",dcls="mu",meta="";
  const lvTxt=r.sr?`${r.dir>0?"support":"resistance"} ${fx(r.sr.level)}`:"";
- const qm=r.mode==="qtrend",qs=r.dir>0?"BUY":"SELL";
- if(r.state==="none"||!r.dir){head=qm?"SCANNING · Q-TREND":lvl?"WATCHING S/R LEVELS":"SCANNING · NO SWING YET";meta=r.why?`${r.why[0].toUpperCase()+r.why.slice(1)}.`:"Following Q-Trend and Trend Speed.";}
- else if(r.state==="track"){head=qm?`Q-TREND ${r.qt.trend>0?"BUY":"SELL"} · ${r.qt.age} CANDLE${r.qt.age===1?"":"S"}`:lvl?`TESTING ${r.dir>0?"SUPPORT":"RESISTANCE"}`:`FOLLOWING ${r.dir>0?"DROP":"RALLY"}`;meta=r.why?`${r.why[0].toUpperCase()+r.why.slice(1)}.`:`Tracking ${fx(r.P)}.`;}
- else if(r.state==="watch"){head=qm&&r.waitTs?`⚠ ${r.side} · WAITING FOR TREND SPEED`:`⚠ GET READY · ${r.side}`;dcls="wait";meta=qm?(r.waitTs?`Price crossed the Q-Trend ${qs} level ${fx(r.P)}. Fires as soon as Trend Speed confirms (${INST_SENS[INST.sens].label} mode).`:`Price is ${Math.max(0,-r.past).toFixed(2)} ATR from the Q-Trend ${qs} level ${fx(r.P)} and Trend Speed is turning. Fires the moment price crosses it.`):lvl?`Price is reacting at ${lvTxt}${r.weak&&r.weak.length?` — ${r.weak[0]}`:""}. Fires the moment price turns ${r.dir>0?"up":"down"} through ${fx(r.need)}.`:`New swing ${r.dir>0?"low":"high"} ${fx(r.P)} is at a ${r.sr?(r.dir>0?"support":"resistance"):"weak point"}. Signal fires the moment price turns ${r.dir>0?"up":"down"} through ${fx(r.need)}.`;}
- else if(r.state==="late"){head=`TURN MISSED · TOO LATE`;dcls="wait";meta=`Price already moved ${r.bounceA.toFixed(1)}× ATR ${qm?"past the Q-Trend level":"off"} ${fx(r.P)}. Chasing now is a bad entry.`;}
- else if(r.state==="skip"){head=qm?`Q-TREND FLIP · SKIPPED`:lvl?`LEVEL BOUNCE · SKIPPED`:`TURN · SKIPPED`;dcls="wait";meta=`${qm?`Price crossed the Q-Trend ${qs} level ${fx(r.P)}`:lvl?`Bounce off ${lvTxt}`:`ZigZag turned at ${fx(r.P)}`} but ${r.skipWhy}.`;}
+ if(r.state==="none"||!r.dir){head=lvl?"WATCHING S/R LEVELS":"SCANNING · NO SWING YET";meta=r.why?`${r.why[0].toUpperCase()+r.why.slice(1)}.`:"Following the live ZigZag and support/resistance.";}
+ else if(r.state==="track"){head=lvl?`TESTING ${r.dir>0?"SUPPORT":"RESISTANCE"}`:`FOLLOWING ${r.dir>0?"DROP":"RALLY"}`;meta=r.why?`${r.why[0].toUpperCase()+r.why.slice(1)}.`:`Tracking ${fx(r.P)}.`;}
+ else if(r.state==="watch"){head=`⚠ GET READY · ${r.side}`;dcls="wait";meta=lvl?`Price is reacting at ${lvTxt}${r.weak&&r.weak.length?` — ${r.weak[0]}`:""}. Fires the moment price turns ${r.dir>0?"up":"down"} through ${fx(r.need)}.`:`New swing ${r.dir>0?"low":"high"} ${fx(r.P)} is at a ${r.sr?(r.dir>0?"support":"resistance"):"weak point"}. Signal fires the moment price turns ${r.dir>0?"up":"down"} through ${fx(r.need)}.`;}
+ else if(r.state==="late"){head=`TURN MISSED · TOO LATE`;dcls="wait";meta=`Price already moved ${r.bounceA.toFixed(1)}× ATR off ${fx(r.P)}. Chasing now is a bad entry.`;}
+ else if(r.state==="skip"){head=lvl?`LEVEL BOUNCE · SKIPPED`:`TURN · SKIPPED`;dcls="wait";meta=`${lvl?`Bounce off ${lvTxt}`:`ZigZag turned at ${fx(r.P)}`} but ${r.skipWhy}.`;}
  else if(r.state==="fired"){const e=r.entry,left=Math.max(0,Math.round(e.exp-nowS()));
-  head=e.res==="Pending"?`⚡ ${r.side} NOW${qm?" · Q-TREND FLIP":lvl?" · LEVEL BOUNCE":""}`:`${r.side} ${e.res.toUpperCase()}`;dcls=cls;
-  meta=e.res==="Pending"?`Entered ${fx(e.entry)} as price ${qm?`crossed the Q-Trend ${qs} level ${fx(r.P)}`:lvl?`bounced off ${lvTxt}`:`turned at ${fx(r.P)}`} · expires at ${e.next?"the next ":""}candle close ${tzClock(e.exp)} (${fmtLeft(left)})`:`Closed ${fx(e.exit)} vs entry ${fx(e.entry)}`;}
+  head=e.res==="Pending"?`⚡ ${r.side} NOW${lvl?" · LEVEL BOUNCE":""}`:`${r.side} ${e.res.toUpperCase()}`;dcls=cls;
+  meta=e.res==="Pending"?`Entered ${fx(e.entry)} as price ${lvl?`bounced off ${lvTxt}`:`turned at ${fx(r.P)}`} · expires at ${e.next?"the next ":""}candle close ${tzClock(e.exp)} (${fmtLeft(left)})`:`Closed ${fx(e.exit)} vs entry ${fx(e.entry)}`;}
  D.textContent=head;D.className="idir "+dcls;
  Sc.textContent=Number.isFinite(r.score)?r.score:"—";Sc.className="iscore "+(r.state==="fired"?cls:"");
  $("instMeta").textContent=meta;
  const dots=(k,m)=>"●".repeat(Math.min(k,m))+"○".repeat(Math.max(0,m-k));
- $("instStr").innerHTML=qm&&r.dir&&r.qt?`Q-Trend <i class="${r.qt.trend>0?"up2":"dn2"}">${r.qt.trend>0?"BUY":"SELL"} ${r.qt.age}c</i> · flip ${fx(r.qt.flip)}${r.qt.strong?" · STRONG":""} · Trend Speed <i class="${r.trendSpeed.agrees?(r.dir>0?"up2":"dn2"):"wt"}">${tsF(r.trendSpeed.speed)}${r.trendSpeed.accel?" ↗":""}</i> ${r.trendSpeed.ok?"✓":"✗"}`:lvl&&r.dir&&r.weak?`${r.dir>0?"Sellers":"Buyers"} weakening <i class="wt">${dots(r.weak.length,4)}</i> · ${r.dir>0?"Buyers":"Sellers"} building <i class="${r.dir>0?"up2":"dn2"}">${dots(r.build.length,4)}</i> · Stoch ${Number.isFinite(r.st?.kN)?r.st.kN.toFixed(0):"—"}`:(r.st&&r.dir?`Stochastic ${r.st.kN.toFixed(0)} ${r.st.kN>=80?"· over high":r.st.kN<=20?"· over low":"· neutral"}`:"");
+ $("instStr").innerHTML=lvl&&r.dir&&r.weak?`${r.dir>0?"Sellers":"Buyers"} weakening <i class="wt">${dots(r.weak.length,4)}</i> · ${r.dir>0?"Buyers":"Sellers"} building <i class="${r.dir>0?"up2":"dn2"}">${dots(r.build.length,4)}</i> · Stoch ${Number.isFinite(r.st?.kN)?r.st.kN.toFixed(0):"—"}`:(r.st&&r.dir?`Stochastic ${r.st.kN.toFixed(0)} ${r.st.kN>=80?"· over high":r.st.kN<=20?"· over low":"· neutral"}`:"");
  $("instBar").style.width=(r.score||0)+"%";$("instScoreV").textContent=Number.isFinite(r.score)?`${r.score} / bar ${r.bar??S.min}${r.guard?" 🛡":""}`:"—";
  $("instAiBar").style.width=(r.ai!=null?r.ai*100:0)+"%";
  $("instAiV").textContent=r.ai!=null?`${Math.round(r.ai*100)}%${r.aiGate?"":" · advisory"}`:AI.ready?"—":`learning ${AI.n}/40`;
@@ -2540,8 +2454,8 @@ async function aiRebuild(){
   const R=all.slice(0,closedN).slice(-1500),I=instInd(R),H=Math.max(1,Math.min(5,Math.round(holdSec()/tf))),samples=[],fired=new Set(),lastI={"1":-99,"-1":-99};
   for(let i=60;i<R.length-H;i++){
    if(i%200===0){await new Promise(r=>setTimeout(r,0));if(`${pair}|${tf}`!==key)return;}
-   const r=qtInstantCore(R,i,true,R[i].close,I,{});
-   if(r.state!=="turn"&&r.state!=="late")continue;
+   let r=instantCore(R,i,true,R[i].close,I,{});
+   if(r.state!=="turn"&&r.state!=="late"){r=levelCore(R,i,true,R[i].close,I,{zz:r.zz});if(r.state!=="turn"&&r.state!=="late")continue;}
    const k=r.time+"|"+r.dir+"|"+r.mode;if(fired.has(k))continue;fired.add(k);
    if(i-lastI[r.dir]<INST_COOLDOWN)continue;lastI[r.dir]=i;
    const ent=R[i].close,ex=R[i+H].close;if(ex===ent)continue;
