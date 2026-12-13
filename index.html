@@ -401,6 +401,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
 .rbar.v i{background:linear-gradient(90deg,#7c3aed,#a78bfa)}
 .ng-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
 .ng-chip{font-size:11px;font-weight:800;border:1px solid var(--ln);border-radius:8px;padding:3px 7px;color:#c4d0f0;background:#0a1226}
+.ng-chip.brain{border-width:2px;font-size:12px}.ng-chl{font-size:10px;color:var(--mu);align-self:center;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
 .ng-chip.up{border-color:rgba(34,230,107,.6);color:#86efac}.ng-chip.dn{border-color:rgba(255,59,78,.6);color:#fca5a5}
 .ng-why li.ng-meta{list-style:none;margin-left:-18px;color:var(--mu);font-size:11.5px}
 .ng-preview{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:8px;padding:8px 10px;border-radius:10px;border:1px solid rgba(34,211,238,.3);font-size:11px;font-weight:800;color:#7dd3fc;letter-spacing:.04em}
@@ -412,7 +413,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
 .ng-det{margin-top:8px}.ng-det summary{cursor:pointer;font-size:12px;font-weight:800;color:#b8c6ee}
 .ng-tbl{margin-top:8px}.ng-tbl>b{font-size:11.5px;color:#a5b4fc}
 .ng-tag{font-size:9.5px;font-weight:900;border-radius:5px;padding:1px 5px;border:1px solid}.ng-tag.c{color:#7dd3fc;border-color:rgba(34,211,238,.6)}.ng-tag.e{color:var(--warn);border-color:rgba(245,185,66,.6)}
-#ngConfirm.on{border-color:var(--vio);background:rgba(139,92,246,.2);color:#fff}
+#ngBackup.on,#ngConfirm.on{border-color:var(--vio);background:rgba(139,92,246,.2);color:#fff}
 @keyframes ngPulse{0%,100%{box-shadow:0 0 0 rgba(167,139,250,0)}50%{box-shadow:0 0 22px rgba(167,139,250,.45)}}
 @keyframes ngIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media(max-width:420px){.ng-dir{font-size:31px}.ng-conf{width:72px;height:72px}.ng-perf{grid-template-columns:repeat(2,1fr)}}
@@ -689,7 +690,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
         <div class="ng-hl">
           <div class="ng-tier" id="ngTier">STARTING</div>
           <div class="ng-dir" id="ngDir">WAIT</div>
-          <div class="ng-sub" id="ngSub">Reads completed candles and predicts the candle that has just opened.</div>
+          <div class="ng-sub" id="ngSub">The price-action brain reads completed candles and calls the candle that has just opened.</div>
         </div>
         <div class="ng-conf"><b id="ngConf">—</b><small id="ngConfS">confidence</small></div>
       </div>
@@ -706,6 +707,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
         <div class="rm"><span>Reversal probability</span><div class="rbar y"><i id="ngRevB"></i></div><b id="ngRevV">—</b></div>
         <div class="rm"><span>Trend strength</span><div class="rbar c"><i id="ngTrendB"></i></div><b id="ngTrendV">—</b></div>
         <div class="rm"><span>Momentum strength</span><div class="rbar g"><i id="ngMomB"></i></div><b id="ngMomV">—</b></div>
+        <div class="rm"><span>🧠 Brain conviction</span><div class="rbar v"><i id="ngBrainB"></i></div><b id="ngBrainV">—</b></div>
         <div class="rm"><span>Prediction confidence</span><div class="rbar v"><i id="ngPcB"></i></div><b id="ngPcV">—</b></div>
       </div>
       <div class="ng-chips" id="ngChips"></div>
@@ -716,9 +718,9 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
       <details class="ng-det"><summary>Recent signals</summary><table class="t"><thead><tr><th>Candle</th><th>Signal</th><th class="r">Entry → Exit</th><th class="r">Result</th></tr></thead><tbody id="ngHist"></tbody></table></details>
       <details class="ng-det"><summary>Breakdown by timeframe, pair and condition</summary><div id="ngBreak"></div></details>
       <div class="irow">Sensitivity <select id="instSens" aria-label="Instant signal sensitivity"><option value="aggressive">Aggressive · lower thresholds</option><option value="balanced">Balanced</option><option value="strict">Strict · higher thresholds</option></select></div>
-      <div class="irow"><button class="mini" id="ngConfirm" type="button" aria-pressed="false">3s confirmation OFF</button><button class="mini" id="instNotify">🔔 Turn on alerts</button></div>
+      <div class="irow"><button class="mini" id="ngConfirm" type="button" aria-pressed="false">3s confirmation OFF</button><button class="mini" id="ngBackup" type="button" aria-pressed="true">🧩 Indicator backup ON</button><button class="mini" id="instNotify">🔔 Turn on alerts</button></div>
       <div class="note" id="alertHint" hidden></div>
-      <div class="note">One signal per candle. CONFIRMED needs a strong score, at least 3 of 6 indicators agreeing and Supertrend on side (or a proven reversal setup). EARLY REVERSAL means exhaustion, rejection or a failed breakout against the trend before full confirmation. Probabilities come from this pair's own stored candles; thresholds are chosen on older history and tested on newer history they never saw. A win or loss is only counted after expiry from the live feed. Signals only — no orders are placed.</div>
+      <div class="note">One signal per candle. <b>🧠 BRAIN</b> decides from price action only — pin bars, engulfing, stars, stop-hunt sweeps, swing breaks, level rejections, buying/selling pressure, velocity — plus a pattern memory that looks up the 25 most similar candle shapes in this pair's own history. Indicators (Supertrend, Trend Speed, ZigZag, Fractal, RSI, S/R) run in the background: they never block the brain. <b>BRAIN + INDICATORS</b> means a near-threshold brain call that the indicators pushed over the line. <b>BACKUP</b> means the brain saw nothing and the old indicator rule fired on its own (turn it off with 🧩). Thresholds are chosen on older history and tested on newer history they never saw; a setting that lost on history is paused. Wins and losses are counted only after expiry from the live feed. Signals only — no orders are placed, and past results do not guarantee future ones.</div>
     </section>
     <section class="card intel" id="intelCard">
       <h3>🧠 INTEL CORE <small>regime · edge guard · AI honesty</small></h3>
@@ -2382,10 +2384,10 @@ const NG_TAG={ // condition library (direction is attached per occurrence)
  divBear:"Bearish RSI divergence",divBull:"Bullish RSI divergence",zzPivot:"Fresh ZigZag 9-1-1 swing",structUp:"Higher highs + higher lows",
  structDn:"Lower highs + lower lows",bos:"Market-structure break",frac:"Fresh fractal",srRes:"At resistance",srSup:"At support"};
 const NG_TRIGGERS=new Set(["rejTop","rejBot","failUp","failDn","exhaust","zzPivot","divBull","divBear","bos","decel"]);
-const NG={confirm:false,cache:{},calib:null,calibSig:"",cur:null,alert:null,preview:null,previewAt:0,ledger:[],lastRenderKey:""};
-try{const p=JSON.parse(localStorage.getItem("apex_ng_prefs")||"{}");if(p.confirm===true)NG.confirm=true;}catch(e){}
+const NG={confirm:false,backup:true,lib:[],cache:{},calib:null,calibSig:"",cur:null,alert:null,preview:null,previewAt:0,ledger:[],lastRenderKey:""};
+try{const p=JSON.parse(localStorage.getItem("apex_ng_prefs")||"{}");if(p.confirm===true)NG.confirm=true;if(p.backup===false)NG.backup=false;}catch(e){}
 try{const a=JSON.parse(localStorage.getItem("apex_ng_ledger_v1")||"[]");if(Array.isArray(a))NG.ledger=a;}catch(e){}
-function ngSavePrefs(){try{localStorage.setItem("apex_ng_prefs",JSON.stringify({confirm:NG.confirm}));}catch(e){}}
+function ngSavePrefs(){try{localStorage.setItem("apex_ng_prefs",JSON.stringify({confirm:NG.confirm,backup:NG.backup}));}catch(e){}}
 function ngSaveLedger(){try{localStorage.setItem("apex_ng_ledger_v1",JSON.stringify(NG.ledger.slice(0,3000)));}catch(e){}}
 
 // ---------- pure maths (no DOM, no clock) ----------
@@ -2521,6 +2523,112 @@ function ngCalibrate(samples,offset){
 const ngProb=(cal,s)=>{const b=cal.bins[cal.binOf(s)],K=NG_CFG.shrink;return{p:(b.up+.5*K)/(b.n+K),n:b.n};};
 const ngRevProb=(cal,F)=>{if(!F.refDir)return null;const b=cal.rbins[clamp(Math.floor(F.revStrength*5),0,4)],K=NG_CFG.shrink;return{p:(b.rev+.5*K)/(b.n+K),n:b.n};};
 
+// ===================== 🧠 PRICE-ACTION BRAIN (decides first — no lagging indicators) =====================
+// Reads raw candles only: anatomy, wicks, sweeps, swing structure, levels, pressure, velocity,
+// plus a pattern memory that looks up the most similar candle fingerprints in this pair's own history.
+// Indicators are computed separately and only act as a background backup (assist / fallback / info).
+const BRAIN_CFG={unitN:14,swingN:2,K:25,memMin:80,libMax:1000,memW:.35,assist:.75,defThr:.24,
+ grid:[.10,.13,.16,.19,.22,.25,.28,.32,.36,.40,.45,.50,.55]};
+const BR_TAG={pin:"Pin-bar rejection",engulf:"Engulfing candle",marubozu:"Full-body momentum candle",climax:"Climax candle (over-extended)",
+ soldiers:"Three strong candles in a row",star:"Morning / evening star",doji:"Indecision after a run",insideBrk:"Inside-bar breakout",
+ velocity:"Price velocity",stall:"Move stalling",pressure:"Buying / selling pressure",structPA:"Swing structure (HH/HL or LH/LL)",
+ bosPA:"Swing break",sweep:"Liquidity sweep (stop hunt)",sweep2:"Sweep confirmed by next candle",levelRej:"Rejection at a swing level",memory:"Pattern memory"};
+function brainUnit(rows,k){let s=0,n=0;for(let j=Math.max(0,k-BRAIN_CFG.unitN+1);j<=k;j++){s+=rows[j].high-rows[j].low;n++;}return Math.max(n?s/n:0,1e-12);}
+// Causal swing points: a pivot at i is only used once N candles after it have closed (i+N ≤ k).
+function brainSwings(rows,k,N){const H=[],L=[],from=Math.max(N,k-120);
+ for(let i=from;i<=k-N;i++){let h=true,l=true;
+  for(let j=1;j<=N;j++){if(rows[i].high<rows[i-j].high||rows[i].high<=rows[i+j].high)h=false;if(rows[i].low>rows[i-j].low||rows[i].low>=rows[i+j].low)l=false;if(!h&&!l)break;}
+  if(h)H.push({i,p:rows[i].high});if(l)L.push({i,p:rows[i].low});}
+ return{H,L};}
+function brainFeat(rows,k){
+ const u=brainUnit(rows,k),c=rows[k],p=rows[k-1],q=rows[k-2],tags=[];
+ const tag=(key,dir,w,txt)=>{if(dir&&w>0)tags.push({key,dir,w:+w.toFixed(3),txt});};
+ const an=r=>{const rg=Math.max(r.high-r.low,1e-12),b=r.close-r.open;return{rg,b,bd:Math.sign(b),bf:Math.abs(b)/rg,up:(r.high-Math.max(r.open,r.close))/rg,lo:(Math.min(r.open,r.close)-r.low)/rg,cl:(r.close-r.low)/rg,ru:rg/u};};
+ const C=an(c),P=an(p),Q=an(q);
+ let hi10=-Infinity,lo10=Infinity;for(let j=k-10;j<k;j++){if(rows[j].high>hi10)hi10=rows[j].high;if(rows[j].low<lo10)lo10=rows[j].low;}
+ const net5=(c.close-rows[k-5].close)/u,net3=(c.close-rows[k-3].close)/u,net3p=(rows[k-3].close-rows[k-6].close)/u;
+ const runDir=Math.abs(net5)>=1.2?Math.sign(net5):0;
+ let streak=0;for(let j=k;j>=Math.max(1,k-10);j--){const d=Math.sign(rows[j].close-rows[j].open);if(!d||(streak&&Math.sign(streak)!==d))break;streak+=d;}
+ // --- candle anatomy ---
+ if(C.ru>=.7&&C.lo>=.55&&C.bf<=.35){const ext=c.low<=lo10+.3*u;tag("pin",1,ext?.32+.08*Math.min(1,C.ru-.7):.14,`bullish pin bar — ${Math.round(C.lo*100)}% lower wick${ext?" at the 10-candle low":""}`);}
+ if(C.ru>=.7&&C.up>=.55&&C.bf<=.35){const ext=c.high>=hi10-.3*u;tag("pin",-1,ext?.32+.08*Math.min(1,C.ru-.7):.14,`bearish pin bar — ${Math.round(C.up*100)}% upper wick${ext?" at the 10-candle high":""}`);}
+ if(C.bd&&P.bd===-C.bd&&Math.abs(C.b)>=Math.abs(P.b)*1.05&&C.bf>=.55&&C.ru>=.6&&(C.bd>0?c.close>p.open:c.close<p.open))
+  tag("engulf",C.bd,.26+(runDir===-C.bd?.08:0),`${C.bd>0?"bullish":"bearish"} engulfing${runDir===-C.bd?" after a "+(runDir>0?"rise":"drop"):""}`);
+ if(C.bf>=.75&&C.ru>=1.2){if(C.ru>=2.8)tag("climax",-C.bd,.10,`climax candle ${C.ru.toFixed(1)}× normal size — snap-back risk`);else tag("marubozu",C.bd,.20,`full-body ${C.bd>0?"bullish":"bearish"} candle (${Math.round(C.bf*100)}% body)`);}
+ if(Math.abs(streak)>=3&&Math.abs(streak)<=4&&[C,P,Q].every(x=>x.bf>=.5)&&(streak>0?c.close>p.close&&p.close>q.close:c.close<p.close&&p.close<q.close))tag("soldiers",Math.sign(streak),.18,`three strong ${streak>0?"green":"red"} candles`);
+ if(Math.abs(streak)>=6)tag("stall",-Math.sign(streak),.12,`${Math.abs(streak)} candles in one direction — over-extended`);
+ if(Q.bf>=.55&&Q.ru>=.9&&(P.bf<=.3||P.ru<=.5)&&C.bd===-Q.bd&&C.bf>=.45&&(Q.bd>0?c.close<(q.open+q.close)/2:c.close>(q.open+q.close)/2))tag("star",-Q.bd,.30,Q.bd>0?"evening star — buyers rejected":"morning star — sellers rejected");
+ if(C.bf<=.12&&runDir)tag("doji",-runDir,.12,`doji after a ${runDir>0?"rise":"drop"} of ${Math.abs(net5).toFixed(1)}× normal range`);
+ if(p.high<=q.high&&p.low>=q.low){if(c.close>q.high)tag("insideBrk",1,.22,"inside-bar breakout upward");else if(c.close<q.low)tag("insideBrk",-1,.22,"inside-bar breakdown");}
+ // --- velocity / pressure ---
+ if(Math.abs(net3)>=1)tag("velocity",Math.sign(net3),.16*Math.min(1,Math.abs(net3)/3),`price moved ${net3>0?"+":""}${net3.toFixed(1)}× normal range in 3 candles`);
+ if(Math.abs(net3p)>=1.5&&Math.sign(net3)===Math.sign(net3p)&&Math.abs(net3)<Math.abs(net3p)*.4)tag("stall",-Math.sign(net3p),.16,`move stalling (${net3p.toFixed(1)} → ${net3.toFixed(1)})`);
+ let pn=0,pd=0;for(let j=k-4;j<=k;j++){const r=an(rows[j]);pn+=(2*r.cl-1)*r.ru;pd+=r.ru;}const press=pd?pn/pd:0;
+ if(Math.abs(press)>=.3)tag("pressure",Math.sign(press),.14*Math.min(1,Math.abs(press)),`${press>0?"buyers":"sellers"} closing candles near the ${press>0?"highs":"lows"} (${Math.round(Math.abs(press)*100)}%)`);
+ // --- swing structure, sweeps, levels ---
+ const S=brainSwings(rows,k,BRAIN_CFG.swingN),H2=S.H.slice(-2),L2=S.L.slice(-2),lastH=S.H.at(-1),lastL=S.L.at(-1);
+ let struct=0;if(H2.length===2&&L2.length===2){if(H2[1].p>H2[0].p&&L2[1].p>L2[0].p)struct=1;else if(H2[1].p<H2[0].p&&L2[1].p<L2[0].p)struct=-1;}
+ if(struct<0&&lastH&&c.close>lastH.p)struct=0;if(struct>0&&lastL&&c.close<lastL.p)struct=0;
+ if(struct)tag("structPA",struct,.14,struct>0?"higher highs + higher lows":"lower highs + lower lows");
+ let swept=0;
+ if(lastL&&c.low<lastL.p&&c.close>lastL.p&&C.lo>=.4){swept=1;tag("sweep",1,.36,`stop hunt below swing low ${fx(lastL.p)} — closed back above`);}
+ if(lastH&&c.high>lastH.p&&c.close<lastH.p&&C.up>=.4){swept=-1;tag("sweep",-1,.36,`stop hunt above swing high ${fx(lastH.p)} — closed back below`);}
+ if(!swept&&lastL&&p.low<lastL.p&&p.close>lastL.p&&C.bd>0&&c.close>p.high)tag("sweep2",1,.26,"sweep of the swing low confirmed by a bullish follow-through");
+ if(!swept&&lastH&&p.high>lastH.p&&p.close<lastH.p&&C.bd<0&&c.close<p.low)tag("sweep2",-1,.26,"sweep of the swing high confirmed by a bearish follow-through");
+ if(lastH&&c.close>lastH.p&&p.close<=lastH.p&&C.bf>=.4)tag("bosPA",1,.24,`closed above swing high ${fx(lastH.p)}`);
+ if(lastL&&c.close<lastL.p&&p.close>=lastL.p&&C.bf>=.4)tag("bosPA",-1,.24,`closed below swing low ${fx(lastL.p)}`);
+ const lv=[...S.H.map(x=>x.p),...S.L.map(x=>x.p)];let sup=null,res=null;
+ lv.forEach(v=>{if(v<=c.close&&(sup==null||v>sup))sup=v;if(v>=c.close&&(res==null||v<res))res=v;});
+ const touches=v=>lv.filter(x=>Math.abs(x-v)<=.3*u).length;
+ if(!swept&&sup!=null&&c.low<=sup+.2*u&&C.lo>=.35&&C.cl>=.55){const t=touches(sup);tag("levelRej",1,.16+.04*Math.min(3,t-1),`bounced off support ${fx(sup)}${t>1?` (${t} touches)`:""}`);}
+ if(!swept&&res!=null&&c.high>=res-.2*u&&C.up>=.35&&C.cl<=.45){const t=touches(res);tag("levelRej",-1,.16+.04*Math.min(3,t-1),`rejected at resistance ${fx(res)}${t>1?` (${t} touches)`:""}`);}
+ const PA=tags.reduce((s,t)=>s+t.dir*t.w,0),pa=Math.tanh(1.3*PA);
+ // --- fingerprint for pattern memory (shape of the last 3 candles + context) ---
+ let hi20=-Infinity,lo20=Infinity;for(let j=k-19;j<=k;j++){if(rows[j].high>hi20)hi20=rows[j].high;if(rows[j].low<lo20)lo20=rows[j].low;}
+ const pos=(c.close-lo20)/Math.max(hi20-lo20,1e-12)*2-1,fp=[];
+ for(let j=k-2;j<=k;j++){const r=rows[j];fp.push(clamp((r.close-r.open)/u,-3,3),clamp((r.high-Math.max(r.open,r.close))/u,0,3),clamp((Math.min(r.open,r.close)-r.low)/u,0,3));}
+ fp.push(clamp(net5/2,-3,3),pos*1.5,press*1.5);
+ return{t:c.time,pa:+pa.toFixed(4),tags,fp:fp.map(v=>+v.toFixed(3)),levels:{sup,res},unit:u};
+}
+// k-nearest-neighbour lookup in this pair's own history (only candles whose outcome was already known).
+function brainMemory(fp,lib){
+ const K=BRAIN_CFG.K;if(lib.length<BRAIN_CFG.memMin)return{m:0,n:lib.length,up:null,ready:false};
+ const best=[];
+ for(let i=0;i<lib.length;i++){const v=lib[i].v;let d=0;for(let j=0;j<fp.length;j++){const e=fp[j]-v[j];d+=e*e;}
+  if(best.length<K){best.push([d,lib[i].y]);if(best.length===K)best.sort((a,b)=>a[0]-b[0]);}
+  else if(d<best[K-1][0]){let x=K-1;while(x>0&&best[x-1][0]>d){best[x]=best[x-1];x--;}best[x]=[d,lib[i].y];}}
+ let wu=0,wt=0;best.forEach(([d,y])=>{const w=1/(Math.sqrt(d)+.35);wt+=w;if(y>0)wu+=w;});
+ const up=wt?wu/wt:.5;return{m:+((up-.5)*2).toFixed(4),n:lib.length,up:+up.toFixed(4),ready:true};}
+function brainMix(B){
+ const s=B.mem&&B.mem.ready?(1-BRAIN_CFG.memW)*B.pa+BRAIN_CFG.memW*B.mem.m:B.pa;
+ if(B.mem&&B.mem.ready&&Math.abs(B.mem.m)>=.2&&!B.tags.some(t=>t.key==="memory"))B.tags.push({key:"memory",dir:Math.sign(B.mem.m),w:+(Math.abs(B.mem.m)*.35).toFixed(3),txt:`pattern memory: ${Math.round((B.mem.m>0?B.mem.up:1-B.mem.up)*100)}% of the ${BRAIN_CFG.K} most similar setups closed ${B.mem.m>0?"up":"down"}`});
+ return+clamp(s,-1,1).toFixed(4);}
+// Decision rule — brain first, indicators only as assist or fallback. Used live AND in history replay.
+function brainTier(B,F,thrB,thrC,backupOn){
+ const dir=Math.sign(B.s),a=Math.abs(B.s),src=Object.values(F.votes);
+ const agree=src.filter(x=>x===dir).length,against=src.filter(x=>x===-dir).length;
+ if(dir&&a>=thrB)return{tier:"BRAIN",dir,agree,against,backed:agree>=3&&agree>against};
+ if(dir&&a>=thrB*BRAIN_CFG.assist&&agree>=3&&against===0)return{tier:"ASSIST",dir,agree,against,backed:true};
+ if(backupOn){const T=ngTier(F,thrC,9);if(T.tier==="CONFIRMED"&&!(T.dir===-dir&&a>=thrB*.5))return{tier:"BACKUP",dir:T.dir,agree:T.agree,against:T.against,backed:true};}
+ return{tier:"WAIT",dir:0,agree,against};
+}
+function brainCalibrate(samples,offset){
+ const bins=Array.from({length:10},()=>({n:0,up:0})),binOf=s=>clamp(Math.floor((s+1)/2*10),0,9),tagS={};
+ samples.forEach(x=>{const b=bins[binOf(x.B.s)];b.n++;if(x.y>0)b.up++;x.B.tags.forEach(t=>{const o=tagS["b:"+t.key]||(tagS["b:"+t.key]={n:0,w:0});o.n++;if(t.dir===x.y)o.w++;});});
+ const cut=Math.floor(samples.length*.7),train=samples.slice(0,cut),test=samples.slice(cut);
+ const score=(set,thr)=>{let n=0,w=0;set.forEach(x=>{const d=Math.sign(x.B.s);if(!d||Math.abs(x.B.s)<thr)return;n++;if(d===x.y)w++;});return{n,w};};
+ let best=null;BRAIN_CFG.grid.forEach(g=>{const t=+(g+offset).toFixed(3),{n,w}=score(train,t);if(n<NG_CFG.minN)return;const lb=ngWilson(w,n);if(!best||lb>best.lb)best={t,n,w,lb,p:w/n};});
+ const o=best||{t:+(BRAIN_CFG.defThr+offset).toFixed(3),n:0,w:0,lb:null,p:null,fallback:true};
+ if(best&&best.p<.5)o.paused=true;o.eff=o.paused?9:o.t;
+ const v=score(test,o.t);o.oos={n:v.n,w:v.w,p:v.n?v.w/v.n:null};
+ // How the brain did on history when the background indicators agreed vs. when they did not.
+ const bk={n:0,w:0},nb={n:0,w:0};samples.forEach(x=>{const d=Math.sign(x.B.s);if(!d||Math.abs(x.B.s)<o.t)return;const ag=Object.values(x.F.votes).filter(v=>v===d).length,ad=Object.values(x.F.votes).filter(v=>v===-d).length,g=ag>=3&&ag>ad?bk:nb;g.n++;if(d===x.y)g.w++;});
+ return{bBins:bins,bBinOf:binOf,bTagS:tagS,thrB:o,backedStat:bk,soloStat:nb};
+}
+const brainProb=(cal,s)=>{const b=cal.bBins[cal.bBinOf(s)],K=NG_CFG.shrink;return{p:(b.up+.5*K)/(b.n+K),n:b.n};};
+const brainTierName=(t,short)=>t==="BRAIN"?(short?"BRAIN":"🧠 BRAIN"):t==="ASSIST"?(short?"BRAIN+IND":"🧠 BRAIN + INDICATORS"):t==="BACKUP"?(short?"BACKUP":"BACKUP · INDICATORS"):t==="EARLY"?"EARLY":t==="CONFIRMED"?(short?"CONF":"CONFIRMED"):"";
+// ===================== /BRAIN =====================
+
 // ---------- runtime ----------
 function ngSig(){return`${pair}|${tf}|${TSA.maxLength}|${TSA.accel}|${TSA.lenMode}`;}
 // Older completed candles served natively by the provider (2m+ and 1m rings) extend the replay history.
@@ -2535,25 +2643,34 @@ function ngHistory(closed){
 function ngModel(closed){
  const key=ngSig(),rows=ngHistory(closed).slice(-(NG_CFG.histMax+NG_CFG.warm));
  if(rows.length<NG_CFG.warm+10)return{ready:false,why:`collecting ${TF[tf]} history (${rows.length}/${NG_CFG.warm+10} candles)`,rows};
- let C=NG.cache[key];if(!C||C.first>rows[0].time+tf*200){C=NG.cache[key]={feat:new Map(),first:rows[0].time};}
+ let C=NG.cache[key];if(!C||C.first>rows[0].time+tf*200){C=NG.cache[key]={feat:new Map(),brain:new Map(),first:rows[0].time};}
  const X=ngIndicators(rows);
  for(let k=NG_CFG.warm;k<rows.length;k++){const t=rows[k].time;if(!C.feat.has(t))C.feat.set(t,ngFeat(rows,k,X,tf));}
- if(C.feat.size>NG_CFG.histMax+200){const keep=new Set(rows.map(r=>r.time));for(const t of C.feat.keys())if(!keep.has(t))C.feat.delete(t);}
+ // Brain: price-action read + pattern memory. Memory for candle k only uses candles whose outcome was known at k (no look-ahead).
+ const lib=[];
+ for(let k=NG_CFG.warm;k<rows.length;k++){
+  const pk=rows[k-1],pB=C.brain.get(pk.time);
+  if(pB&&k-1>=NG_CFG.warm&&rows[k].time-pk.time===tf){const y=Math.sign(rows[k].close-rows[k].open);if(y){lib.push({v:pB.fp,y});if(lib.length>BRAIN_CFG.libMax)lib.shift();}}
+  const t=rows[k].time;if(!C.brain.has(t)){const B=brainFeat(rows,k);B.mem=brainMemory(B.fp,lib);B.s=brainMix(B);C.brain.set(t,B);}
+ }
+ NG.lib=lib;
+ if(C.feat.size>NG_CFG.histMax+200){const keep=new Set(rows.map(r=>r.time));for(const t of C.feat.keys())if(!keep.has(t))C.feat.delete(t);for(const t of C.brain.keys())if(!keep.has(t))C.brain.delete(t);}
  const last=rows.at(-1),calSig=`${key}|${last.time}|${INST.sens}|${edgeGuard().active}`;
  if(NG.calibSig!==calSig){
   const samples=[];
-  for(let k=NG_CFG.warm;k<rows.length-1;k++){const F=C.feat.get(rows[k].time),nx=rows[k+1];
-   if(!F||!F.ok||nx.time-rows[k].time!==tf)continue;const y=Math.sign(nx.close-nx.open);if(!y)continue;samples.push({F,y,t:nx.time});}
+  for(let k=NG_CFG.warm;k<rows.length-1;k++){const F=C.feat.get(rows[k].time),B=C.brain.get(rows[k].time),nx=rows[k+1];
+   if(!F||!B||!F.ok||nx.time-rows[k].time!==tf)continue;const y=Math.sign(nx.close-nx.open);if(!y)continue;samples.push({F,B,y,t:nx.time});}
   const off=(NG_CFG.sens[INST.sens]||0)+(edgeGuard().active?.06:0);
-  NG.calib=samples.length>=NG_CFG.minCal?ngCalibrate(samples,off):{n:samples.length,notReady:true};NG.calibSig=calSig;
+  NG.calib=samples.length>=NG_CFG.minCal?{...ngCalibrate(samples,off),...brainCalibrate(samples,off)}:{n:samples.length,notReady:true};NG.calibSig=calSig;
  }
- return{ready:!NG.calib.notReady,why:NG.calib.notReady?`calibrating on history (${NG.calib.n}/${NG_CFG.minCal} usable candles)`:"",rows,X,F:C.feat.get(last.time),cal:NG.calib};
+ return{ready:!NG.calib.notReady,why:NG.calib.notReady?`calibrating on history (${NG.calib.n}/${NG_CFG.minCal} usable candles)`:"",rows,X,F:C.feat.get(last.time),B:C.brain.get(last.time),cal:NG.calib};
 }
 function ngAnalyze(M){
- const F=M.F,cal=M.cal;if(!F)return{tier:"WAIT",dir:0,why:"no feature read for the last candle"};
- const T=ngTier(F,cal.thrC.eff,cal.thrE.eff),pr=ngProb(cal,F.s),rv=ngRevProb(cal,F);
- const lean=Math.sign(pr.p-.5)||Math.sign(F.s);
- const out={...T,F,pUp:pr.p,pN:pr.n,rev:rv,lean,thrC:cal.thrC,thrE:cal.thrE};
+ const F=M.F,B=M.B,cal=M.cal;if(!F||!B)return{tier:"WAIT",dir:0,why:"no read for the last candle"};
+ const T=brainTier(B,F,cal.thrB.eff,cal.thrC.eff,NG.backup),bp=brainProb(cal,B.s),ip=ngProb(cal,F.s),rv=ngRevProb(cal,F);
+ const pr=T.tier==="BACKUP"?ip:bp,lean=Math.sign(bp.p-.5)||Math.sign(B.s);
+ const out={...T,F,B,pUp:pr.p,pN:pr.n,brainP:bp.p,brainN:bp.n,indP:ip.p,rev:rv,lean,thrB:cal.thrB,thrC:cal.thrC,thrE:cal.thrE,backedStat:cal.backedStat,soloStat:cal.soloStat};
+ if(out.tier==="WAIT")out.why=Math.abs(B.s)>=cal.thrB.eff*.5?`brain leaning ${B.s>0?"CALL":"PUT"} (${Math.round(Math.abs(B.s)*100)}) but below its threshold ${Math.round(cal.thrB.eff*100)}${cal.thrB.paused?" (brain paused on this pair — lost on history)":""}`:"price action is mixed — the brain sees no edge on this candle";
  // Calibration veto: if this score bucket historically went the other way, do not trade it.
  if(out.tier!=="WAIT"&&pr.n>=NG_CFG.minN&&Math.sign(pr.p-.5)===-out.dir){out.vetoed=out.tier;out.tier="WAIT";out.dir=0;out.why=`calibration veto: in history this score bucket went ${pr.p>.5?"up":"down"} ${Math.round(Math.max(pr.p,1-pr.p)*100)}% of ${pr.n} times`;}
  if(!F.ok&&out.tier!=="WAIT"){out.tier="WAIT";out.dir=0;out.why="gap in the last 22 candles — read not trusted";}
@@ -2588,7 +2705,7 @@ function ngRun(){
   else{
    if(!cur.a){const M=ngModel(closed);cur.model=M.ready;if(!M.ready){cur.a={tier:"WAIT",dir:0,why:M.why};}else cur.a=ngAnalyze(M);
     cur.decAt=now;
-    if(cur.a.F&&M.ready)ngLedgerAdd({pair,tf,stamp,lean:cur.a.lean,tier:cur.a.tier,dir:cur.a.dir,pUp:+cur.a.pUp.toFixed(4),s:cur.a.F.s,tags:[...new Set(cur.a.F.tags.map(t=>t.key+(t.dir>0?"+":"-")))]});}
+    if(cur.a.F&&M.ready)ngLedgerAdd({pair,tf,stamp,lean:cur.a.lean,tier:cur.a.tier,dir:cur.a.dir,pUp:+cur.a.brainP.toFixed(4),s:cur.a.F.s,bs:cur.a.B.s,tags:[...new Set(cur.a.B.tags.map(t=>"b:"+t.key+(t.dir>0?"+":"-")))]});}
    const A=cur.a,lateCut=NG_LATE(tf)+(NG.confirm?NG_CFG.confirmSec:0);
    if(A.tier==="WAIT"){cur.decided=true;cur.phase="wait";cur.tier="WAIT";cur.why=A.why||"evidence is mixed or below the confirmation threshold";}
    else if(into>lateCut){cur.decided=true;cur.phase="late";cur.tier="WAIT";cur.why=`joined this candle ${into.toFixed(1)}s after it opened (limit ${lateCut.toFixed(0)}s) — waiting for the next candle so the signal keeps its full ${TF[tf]} validity`;}
@@ -2599,8 +2716,8 @@ function ngRun(){
     cur.decided=true;
     if(tier==="WAIT"){cur.phase="wait";cur.tier="WAIT";}
     else{
-     const why=A.F.tags.filter(t=>t.dir===dir).sort((x,y)=>y.w-x.w).slice(0,4).map(t=>t.txt).join("; ");
-     const e=openSignal({src:"instant",tier,mode:"ng-"+tier.toLowerCase(),dir,price:ngLivePrice(),score:Math.round(Math.abs(A.F.s)*100),aiP:null,prob:dir>0?A.pUp:1-A.pUp,feats:null,key,stamp,why});
+     const srcTags=tier==="BACKUP"?A.F.tags:A.B.tags,why=(tier==="BACKUP"?"[indicator backup] ":"[brain] ")+srcTags.filter(t=>t.dir===dir).sort((x,y)=>y.w-x.w).slice(0,4).map(t=>t.txt).join("; ")+(tier!=="BACKUP"?` · indicators ${A.agree}/6 agree`:"");
+     const e=openSignal({src:"instant",tier,mode:"ng-"+tier.toLowerCase(),dir,price:ngLivePrice(),score:Math.round(Math.abs(tier==="BACKUP"?A.F.s:A.B.s)*100),aiP:null,prob:dir>0?A.pUp:1-A.pUp,feats:null,key,stamp,why});
      cur.tier=tier;cur.dir=dir;cur.why=null;if(e){cur.entry=e;cur.phase="fired";cur.fresh=true;}else{cur.phase="fired";cur.entry=JOURNAL.find(j=>j.key===key)||null;}
     }
    }
@@ -2623,35 +2740,37 @@ function ngMidCandle(now,into,closed,fresh){
  // Provisional preview of the NEXT candle: score the forming candle as if it closed now (not traded, not logged).
  if(into>=tf*.55&&closed.length>NG_CFG.warm+10&&NG.calib&&!NG.calib.notReady&&Date.now()-NG.previewAt>2000){
   NG.previewAt=Date.now();const R=[...closed.slice(-(NG_CFG.warm+300)),rows[n]];
-  if(R.at(-2).time===rows[n].time-tf){const X=ngIndicators(R),F=ngFeat(R,R.length-1,X,tf),T=ngTier(F,NG.calib.thrC.eff,NG.calib.thrE.eff),pr=ngProb(NG.calib,F.s);NG.preview={stamp:rows[n].time+tf,F,T,p:pr.p,n:pr.n};}
+  if(R.at(-2).time===rows[n].time-tf){const X=ngIndicators(R),k=R.length-1,F=ngFeat(R,k,X,tf),B=brainFeat(R,k);B.mem=brainMemory(B.fp,NG.lib||[]);B.s=brainMix(B);
+   const T=brainTier(B,F,NG.calib.thrB.eff,NG.calib.thrC.eff,NG.backup),pr=T.tier==="BACKUP"?ngProb(NG.calib,F.s):brainProb(NG.calib,B.s);NG.preview={stamp:rows[n].time+tf,F,B,T,p:pr.p,n:pr.n};}
  }
 }
 // ---------- performance (journal = signals, ledger = predictions) ----------
 function ngPerf(){
  const sig=JOURNAL.filter(j=>j.src==="instant"&&j.tier),done=sig.filter(j=>j.res==="Win"||j.res==="Loss");
  const pc=a=>{const w=a.filter(j=>j.res==="Win").length,l=a.filter(j=>j.res==="Loss").length;return{w,l,n:w+l,p:w+l?w/(w+l):null};};
- const all=pc(done),early=pc(done.filter(j=>j.tier==="EARLY")),conf=pc(done.filter(j=>j.tier==="CONFIRMED"));
+ const all=pc(done),early=pc(done.filter(j=>j.tier==="EARLY")),conf=pc(done.filter(j=>j.tier==="CONFIRMED")),brain=pc(done.filter(j=>j.tier==="BRAIN"||j.tier==="ASSIST")),backup=pc(done.filter(j=>j.tier==="BACKUP"));
  const L=NG.ledger.filter(x=>x.res==="hit"||x.res==="miss"),lh=L.filter(x=>x.res==="hit").length;
  const grp=f=>{const m={};done.forEach(j=>{const k=f(j);(m[k]=m[k]||[]).push(j);});return Object.entries(m).map(([k,a])=>[k,pc(a)]).sort((x,y)=>y[1].n-x[1].n);};
- return{total:sig.length,pending:sig.filter(j=>j.res==="Pending").length,all,early,conf,pred:{n:L.length,w:lh,p:L.length?lh/L.length:null},
+ return{total:sig.length,pending:sig.filter(j=>j.res==="Pending").length,all,early,conf,brain,backup,pred:{n:L.length,w:lh,p:L.length?lh/L.length:null},
   byTf:grp(j=>TF[j.tf]||j.tf),byPair:grp(j=>A[j.pair]?.n||j.pair)};
 }
 // ---------- UI ----------
 const ngPct=v=>v==null||!Number.isFinite(v)?"—":Math.round(v*100)+"%";
 function ngSet(id,v,cls){const e=$(id);if(!e)return;if(e.textContent!==String(v))e.textContent=v;if(cls!==undefined&&e.className!==cls)e.className=cls;}
 function ngRender(now,into){
+ {const pv=NG.preview;if(pv&&NG.cur&&pv.stamp===NG.cur.stamp+tf&&pv.T.tier!=="WAIT"&&pv.T.tier!=="BACKUP"){const top=pv.B.tags.filter(t=>t.dir===pv.T.dir).sort((a,b)=>b.w-a.w).slice(0,2).map(t=>t.txt).join(" · ");NG.alert={dir:pv.T.dir,state:"brain",why:top,brain:true};}}
  const cur=NG.cur,A=cur.a,F=A&&A.F,card=$("instCard");if(!card)return;
  const left=tfLeft(Math.floor(now)),dir=cur.dir||0,tier=cur.tier||(cur.phase==="confirm"?"CONFIRMING":cur.phase==="sync"?"SYNC":"WAIT");
  // hero
- const hero=$("ngHero"),hcls=cur.phase==="fired"?(dir>0?"buy":"sell")+(tier==="EARLY"?" early":""):cur.phase==="confirm"?"confirming":"wait";
+ const hero=$("ngHero"),hcls=cur.phase==="fired"?(dir>0?"buy":"sell")+(tier==="EARLY"||tier==="BACKUP"?" early":""):cur.phase==="confirm"?"confirming":"wait";
  if(hero.className!=="ng-hero "+hcls)hero.className="ng-hero "+hcls;
- ngSet("ngTier",cur.phase==="fired"?(tier==="EARLY"?"EARLY REVERSAL":"CONFIRMED SIGNAL"):cur.phase==="confirm"?`CONFIRMING · ${Math.max(0,Math.ceil(NG_CFG.confirmSec-into))}s`:cur.phase==="sync"?"NEW CANDLE · SYNCING":cur.phase==="stale"?"FEED NOT VERIFIED":"NO TRADE THIS CANDLE");
+ ngSet("ngTier",cur.phase==="fired"?(tier==="BRAIN"?(A&&A.backed?"🧠 BRAIN SIGNAL · INDICATORS AGREE":"🧠 BRAIN SIGNAL"):tier==="ASSIST"?"🧠 BRAIN + INDICATOR ASSIST":tier==="BACKUP"?"BACKUP · INDICATORS ONLY":tier==="EARLY"?"EARLY REVERSAL":"CONFIRMED SIGNAL"):cur.phase==="confirm"?`CONFIRMING · ${Math.max(0,Math.ceil(NG_CFG.confirmSec-into))}s`:cur.phase==="sync"?"NEW CANDLE · SYNCING":cur.phase==="stale"?"FEED NOT VERIFIED":"NO TRADE THIS CANDLE");
  ngSet("ngDir",cur.phase==="fired"?(dir>0?"▲ CALL":"▼ PUT"):cur.phase==="confirm"&&A&&A.dir?(A.dir>0?"▲ CALL?":"▼ PUT?"):"WAIT");
  const e=cur.entry;
  ngSet("ngSub",e?`Entry ${fx(e.entry)} · candle ${tzClock(cur.stamp)} → ${tzClock(cur.stamp+tf)} · validity ${durTxt(tf)}${NG.confirm?` (entered +${(e.t-cur.stamp).toFixed(1)}s)`:""}`:(cur.why?cur.why[0].toUpperCase()+cur.why.slice(1):`Candle ${tzClock(cur.stamp)} → ${tzClock(cur.stamp+tf)}`));
  const confV=cur.phase==="fired"&&A?(dir>0?A.pUp:1-A.pUp):null;
  ngSet("ngConf",confV!=null?ngPct(confV):"—");
- ngSet("ngConfS",confV!=null?`calibrated on ${A.pN} similar candles`:A&&A.pN!=null?`lean ${A.lean>0?"▲":"▼"} ${ngPct(Math.max(A.pUp,1-A.pUp))}`:"confidence");
+ ngSet("ngConfS",confV!=null?`${tier==="BACKUP"?"indicators":"brain"} · ${A.pN} similar candles`:A&&A.pN!=null?`lean ${A.lean>0?"▲":"▼"} ${ngPct(Math.max(A.pUp,1-A.pUp))}`:"confidence");
  // prediction panel
  const pr=A&&A.pUp!=null;
  ngSet("ngPredDir",!pr?"—":A.pUp>=.53?"BULLISH":A.pUp<=.47?"BEARISH":"NEUTRAL",!pr?"ng-pd":A.pUp>=.53?"ng-pd up2":A.pUp<=.47?"ng-pd dn2":"ng-pd wt");
@@ -2662,24 +2781,31 @@ function ngRender(now,into){
  meter("ngRev",A&&A.rev?A.rev.p:null,A&&A.rev?`${ngPct(A.rev.p)} · n ${A.rev.n}`:"—");
  meter("ngTrend",F?F.trendStrength:null,F?`${F.trendDir>0?"▲ UP":F.trendDir<0?"▼ DOWN":"SIDEWAYS"} · ${ngPct(F.trendStrength)}`:"—");
  meter("ngMom",F?F.momStrength:null,F?`${ngPct(F.momStrength)}${F.accel>0?" · accelerating":F.accel<0?" · decelerating":""}`:"—");
+ meter("ngBrain",A&&A.B?Math.abs(A.B.s):null,A&&A.B?`${A.B.s>0?"▲ CALL":A.B.s<0?"▼ PUT":"·"} ${Math.round(Math.abs(A.B.s)*100)} / ${A.thrB&&!A.thrB.paused?Math.round(A.thrB.eff*100):"—"}${A.B.mem&&A.B.mem.ready?` · memory ${Math.round(A.B.mem.up*100)}%▲`:""}`:"—");
  meter("ngPc",pr?Math.abs(A.pUp-.5)*2:null,pr?`${ngPct(Math.max(A.pUp,1-A.pUp))} · n ${A.pN}`:"—");
  // indicator confluence chips
  const V=F?F.votes:null,chip=(lbl,v,extra="")=>`<span class="ng-chip ${v>0?"up":v<0?"dn":""}">${lbl} ${v>0?"▲":v<0?"▼":"·"}${extra}</span>`;
- const chips=V?chip("Supertrend",V.supertrend)+chip(`ZigZag ${ZZ_DEPTH}-${ZZ_DEVIATION}-${ZZ_BACKSTEP}`,V.zigzag)+chip("Trend Speed",V.trendSpeed)+chip("Fractal",V.fractal)+chip(`RSI ${RSI_PERIOD}`,V.rsi,F.rsi!=null?" "+F.rsi.toFixed(0):"")+chip("S/R",V.sr):`<span class="note">Indicator votes appear after the first read.</span>`;
+ const B=A&&A.B,bchip=B?`<span class="ng-chip brain ${B.s>0?"up":B.s<0?"dn":""}">🧠 Brain ${B.s>0?"▲":B.s<0?"▼":"·"} ${Math.round(Math.abs(B.s)*100)}</span><span class="ng-chl">backup:</span>`:"";
+ const chips=V?bchip+chip("Supertrend",V.supertrend)+chip(`ZigZag ${ZZ_DEPTH}-${ZZ_DEVIATION}-${ZZ_BACKSTEP}`,V.zigzag)+chip("Trend Speed",V.trendSpeed)+chip("Fractal",V.fractal)+chip(`RSI ${RSI_PERIOD}`,V.rsi,F.rsi!=null?" "+F.rsi.toFixed(0):"")+chip("S/R",V.sr):`<span class="note">Indicator votes appear after the first read.</span>`;
  if($("ngChips").dataset.k!==chips){$("ngChips").innerHTML=chips;$("ngChips").dataset.k=chips;}
  // explanation
  let why="";
  if(F){const d=cur.phase==="fired"?dir:A.lean,sup=F.tags.filter(t=>t.dir===d).sort((x,y)=>y.w-x.w).slice(0,4),opp=F.tags.filter(t=>t.dir===-d).sort((x,y)=>y.w-x.w).slice(0,2);
-  why=sup.map(t=>`<li>${escapeHtml(t.txt)}</li>`).join("")+opp.map(t=>`<li class="neg">against: ${escapeHtml(t.txt)}</li>`).join("");
-  if(A.vetoed)why+=`<li class="neg">${escapeHtml(A.why)}</li>`;
-  why+=`<li class="ng-meta">${A.agree??0} of 6 indicators agree · ${A.against??0} disagree · adaptive thresholds: confirmed ${A.thrC.t.toFixed(2)} ${ngThrTxt(A.thrC)}, early ${A.thrE.t.toFixed(2)} ${ngThrTxt(A.thrE)}</li>`;}
+  const Bt=A.B?A.B.tags:[],useInd=cur.tier==="BACKUP",src=useInd?F.tags:Bt;
+  const bs=src.filter(t=>t.dir===d).sort((x,y)=>y.w-x.w).slice(0,5),bo=src.filter(t=>t.dir===-d).sort((x,y)=>y.w-x.w).slice(0,2);
+  why=bs.map(t=>`<li>${useInd?"":"🧠 "}${escapeHtml(t.txt)}</li>`).join("")+bo.map(t=>`<li class="neg">against: ${escapeHtml(t.txt)}</li>`).join("");
+  if(!bs.length&&!useInd)why+=`<li class="ng-meta">no clear price-action trigger on the last candle</li>`;
+  if(A.vetoed||(cur.phase!=="fired"&&A.why))why+=`<li class="neg">${escapeHtml(A.why)}</li>`;
+  const bk=A.backedStat,sl=A.soloStat,st=o=>o&&o.n?`${ngPct(o.w/o.n)} of ${o.n}`:"—";
+  why+=`<li class="ng-meta">Background indicators: ${A.agree??0} of 6 agree · ${A.against??0} disagree${useInd?"":" — they never block the brain"} · indicator backup ${NG.backup?"ON":"OFF"}</li>`;
+  if(A.thrB)why+=`<li class="ng-meta">Brain threshold ${Math.round(A.thrB.t*100)} ${ngThrTxt(A.thrB)} · on history the brain won ${st(bk)} when indicators agreed, ${st(sl)} when they did not</li>`;}
  else why=`<li class="ng-meta">${escapeHtml(cur.why||A?.why||"Waiting for completed candles.")}</li>`;
  if($("ngWhy").dataset.k!==why){$("ngWhy").innerHTML=why;$("ngWhy").dataset.k=why;}
  // early reversal alert (mid-candle) + provisional preview
  const al=NG.alert,ab=$("ngAlert");
- if(al){ab.hidden=false;ab.className="ng-alert "+(al.dir>0?"up":"dn");ab.innerHTML=`<b>⚠ EARLY REVERSAL ${al.state==="turn"?"DEVELOPING":"WATCH"} · ${al.dir>0?"CALL":"PUT"} bias</b><small>${escapeHtml(al.why||"")} · informational — the next signal is decided at the next candle open</small>`;}else ab.hidden=true;
+ if(al){ab.hidden=false;ab.className="ng-alert "+(al.dir>0?"up":"dn");ab.innerHTML=al.brain?`<b>🧠 BRAIN BUILDING A ${al.dir>0?"CALL":"PUT"} FOR THE NEXT CANDLE</b><small>${escapeHtml(al.why||"")} · fires at the next candle open if the close keeps this shape</small>`:`<b>⚠ INDICATOR WATCH · ${al.dir>0?"CALL":"PUT"} bias</b><small>${escapeHtml(al.why||"")} · background only — the brain decides at the next candle open</small>`;}else ab.hidden=true;
  const pv=NG.preview,pb=$("ngPreview");
- if(pv&&pv.stamp===cur.stamp+tf){pb.hidden=false;pb.innerHTML=`<span>NEXT-CANDLE PREVIEW <small>(provisional · ${tzClock(pv.stamp)})</small></span><b class="${pv.p>=.53?"up2":pv.p<=.47?"dn2":"wt"}">${pv.T.tier==="WAIT"?"WAIT":(pv.T.tier==="EARLY"?"EARLY ":"")+(pv.T.dir>0?"CALL":"PUT")} · ▲${ngPct(pv.p)} ▼${ngPct(1-pv.p)}</b>`;}else pb.hidden=true;
+ if(pv&&pv.stamp===cur.stamp+tf){pb.hidden=false;pb.innerHTML=`<span>NEXT-CANDLE PREVIEW <small>(provisional · ${tzClock(pv.stamp)})</small></span><b class="${pv.p>=.53?"up2":pv.p<=.47?"dn2":"wt"}">${pv.T.tier==="WAIT"?`WAIT · 🧠 ${pv.B.s>0?"▲":"▼"}${Math.round(Math.abs(pv.B.s)*100)}`:brainTierName(pv.T.tier,true)+" "+(pv.T.dir>0?"CALL":"PUT")} · ▲${ngPct(pv.p)} ▼${ngPct(1-pv.p)}</b>`;}else pb.hidden=true;
  // header chips
  ngSet("ngPair",`${A_n()} · ${TF[tf]}`);
  ngSet("ngFeed",cur.phase==="stale"?"FEED STALE":"LIVE",cur.phase==="stale"?"ng-pill bad":"ng-pill ok");
@@ -2688,8 +2814,8 @@ function ngRender(now,into){
  if(cur.fresh){cur.fresh=false;card.classList.remove("fire","buy","sell");void card.offsetWidth;card.classList.add("fire",dir>0?"buy":"sell");}
  const en=$("en_inst");if(en)en.className="ck "+(cur.phase==="fired"?"ok":cur.phase==="confirm"||al?"run":"");
  // chart early-box mirror
- ngSet("earlyDir",cur.phase==="fired"?`${tier==="EARLY"?"EARLY ":""}${dir>0?"CALL":"PUT"} · ${fmtLeft(left)}`:al?`EARLY REVERSAL WATCH · ${al.dir>0?"CALL":"PUT"}`:"WAIT",cur.phase==="fired"?"edir "+(dir>0?"buy":"sell"):"edir wait");
- ngSet("earlyMeta",cur.phase==="fired"?`${tier==="EARLY"?"Early reversal":"Confirmed"} · expires ${tzClock(cur.stamp+tf)}`:(cur.why||"Next-candle engine waiting for evidence."));
+ ngSet("earlyDir",cur.phase==="fired"?`${brainTierName(tier,true)} ${dir>0?"CALL":"PUT"} · ${fmtLeft(left)}`:al?`${al.brain?"🧠 BRAIN BUILDING":"INDICATOR WATCH"} · ${al.dir>0?"CALL":"PUT"}`:"WAIT",cur.phase==="fired"?"edir "+(dir>0?"buy":"sell"):"edir wait");
+ ngSet("earlyMeta",cur.phase==="fired"?`${brainTierName(tier)} · expires ${tzClock(cur.stamp+tf)}`:(cur.why||"Brain waiting for a clean price-action setup."));
  ngSet("earlyConf",pr?`▲ ${ngPct(A.pUp)} · ▼ ${ngPct(1-A.pUp)}`:"CALIBRATING");
  const sec=Math.floor(now),jk=JOURNAL.length+"|"+JOURNAL.filter(j=>j.res==="Pending").length;if(NG.lastRenderKey!==jk||(sec%3===0&&NG.lastPerfSec!==sec)){NG.lastRenderKey=jk;NG.lastPerfSec=sec;ngRenderPerf();}
  renderActive();
@@ -2709,15 +2835,15 @@ function A_n(){return A[pair]?.n||pair;}
 function ngRenderPerf(){
  const P=ngPerf(),f=o=>o.n?`${ngPct(o.p)} <small>${o.w}-${o.l}</small>`:"—";
  const h=`<div><small>Signals</small><b>${P.total}</b><span>${P.pending} pending</span></div><div><small>Wins</small><b class="up2">${P.all.w}</b><span>validated</span></div><div><small>Losses</small><b class="dn2">${P.all.l}</b><span>validated</span></div><div><small>Win rate</small><b>${P.all.n?ngPct(P.all.p):"—"}</b><span>BE ${(100/(1+PAYOUT)).toFixed(1)}%</span></div>`+
-  `<div><small>Confirmed</small><b>${f(P.conf)}</b></div><div><small>Early</small><b>${f(P.early)}</b></div><div><small>Prediction</small><b>${P.pred.n?ngPct(P.pred.p):"—"}</b><span>${P.pred.w}/${P.pred.n} candles</span></div><div><small>History lean</small><b>${NG.calib&&NG.calib.lean?ngPct(NG.calib.lean.w/Math.max(1,NG.calib.lean.n)):"—"}</b><span>${NG.calib?.lean?.n||0} replayed</span></div>`;
+  `<div><small>🧠 Brain</small><b>${f(P.brain)}</b></div><div><small>Backup</small><b>${f(P.backup)}</b></div><div><small>Prediction</small><b>${P.pred.n?ngPct(P.pred.p):"—"}</b><span>${P.pred.w}/${P.pred.n} candles</span></div><div><small>History lean</small><b>${NG.calib&&NG.calib.lean?ngPct(NG.calib.lean.w/Math.max(1,NG.calib.lean.n)):"—"}</b><span>${NG.calib?.lean?.n||0} replayed</span></div>`;
  if($("ngPerf").dataset.k!==h){$("ngPerf").innerHTML=h;$("ngPerf").dataset.k=h;}
  const rows=(arr)=>arr.map(([k,o])=>`<tr><td>${escapeHtml(String(k))}</td><td class="r">${o.n}</td><td class="r ${o.p!=null&&o.p>=1/(1+PAYOUT)?"up2":"dn2"}">${o.n?ngPct(o.p):"—"}</td></tr>`).join("");
  const bt=rows(P.byTf)||`<tr><td colspan="3" class="note">No validated results yet.</td></tr>`,bp=rows(P.byPair)||`<tr><td colspan="3" class="note">No validated results yet.</td></tr>`;
- const cal=NG.calib&&!NG.calib.notReady?Object.entries(NG.calib.tagS).filter(([,o])=>o.n>=20).map(([k,o])=>[k,o,ngWilson(o.w,o.n)]).sort((a,b)=>b[2]-a[2]).slice(0,6):[];
- const ct=cal.map(([k,o])=>`<tr><td>${escapeHtml(NG_TAG[k]||k)}</td><td class="r">${o.n}</td><td class="r">${ngPct(o.w/o.n)}</td></tr>`).join("")||`<tr><td colspan="3" class="note">Needs calibrated history.</td></tr>`;
+ const cal=NG.calib&&!NG.calib.notReady?Object.entries({...NG.calib.bTagS,...NG.calib.tagS}).filter(([,o])=>o.n>=20).map(([k,o])=>[k,o,ngWilson(o.w,o.n)]).sort((a,b)=>b[2]-a[2]).slice(0,6):[];
+ const ct=cal.map(([k,o])=>`<tr><td>${escapeHtml(k.startsWith("b:")?"🧠 "+(BR_TAG[k.slice(2)]||k.slice(2)):"ind · "+(NG_TAG[k]||k))}</td><td class="r">${o.n}</td><td class="r">${ngPct(o.w/o.n)}</td></tr>`).join("")||`<tr><td colspan="3" class="note">Needs calibrated history.</td></tr>`;
  const html=`<div class="ng-tbl"><b>By timeframe</b><table class="t">${bt}</table></div><div class="ng-tbl"><b>By pair</b><table class="t">${bp}</table></div><div class="ng-tbl"><b>Best conditions on ${escapeHtml(A_n())} ${TF[tf]} (history)</b><table class="t">${ct}</table></div>`;
  if($("ngBreak").dataset.k!==html){$("ngBreak").innerHTML=html;$("ngBreak").dataset.k=html;}
- const H=JOURNAL.filter(j=>j.src==="instant"&&j.tier).slice(0,8).map(j=>`<tr><td>${tzClock(j.stamp??j.t)}<br><small class="note">${escapeHtml(A[j.pair]?.n||j.pair)} ${TF[j.tf]||""}</small></td><td><b class="${j.dir>0?"up2":"dn2"}">${j.dir>0?"CALL":"PUT"}</b> <span class="ng-tag ${j.tier==="EARLY"?"e":"c"}">${j.tier==="EARLY"?"EARLY":"CONF"}</span></td><td class="r">${fx(j.entry)}<br><small class="note">→ ${Number.isFinite(j.exit)?fx(j.exit):"…"}</small></td><td class="r"><b class="${j.res==="Win"?"W":j.res==="Loss"?"Lo":"P"}">${j.res}</b></td></tr>`).join("")||`<tr><td colspan="4" class="note">No signals yet.</td></tr>`;
+ const H=JOURNAL.filter(j=>j.src==="instant"&&j.tier).slice(0,8).map(j=>`<tr><td>${tzClock(j.stamp??j.t)}<br><small class="note">${escapeHtml(A[j.pair]?.n||j.pair)} ${TF[j.tf]||""}</small></td><td><b class="${j.dir>0?"up2":"dn2"}">${j.dir>0?"CALL":"PUT"}</b> <span class="ng-tag ${j.tier==="EARLY"||j.tier==="BACKUP"?"e":"c"}">${brainTierName(j.tier,true)}</span></td><td class="r">${fx(j.entry)}<br><small class="note">→ ${Number.isFinite(j.exit)?fx(j.exit):"…"}</small></td><td class="r"><b class="${j.res==="Win"?"W":j.res==="Loss"?"Lo":"P"}">${j.res}</b></td></tr>`).join("")||`<tr><td colspan="4" class="note">No signals yet.</td></tr>`;
  if($("ngHist").dataset.k!==H){$("ngHist").innerHTML=H;$("ngHist").dataset.k=H;}
 }
 function ngResetUI(){NG.cur=null;NG.alert=null;NG.preview=null;NG.calibSig="";NG.calib=null;
@@ -2808,7 +2934,7 @@ function renderAlertBtn(){const b=$("instNotify");if(!b)return;b.textContent=ALE
  const h=$("alertHint");if(!h)return;h.hidden=!ALERT.on;const sys="Notification"in window&&Notification.permission==="granted";
  h.textContent=sys?"Banner + sound in the app, plus system notifications while the tab is in the background.":isIOS&&!standalone?"iPhone: banner + sound work while ApexScan is open, and the screen stays awake. For lock-screen alerts, tap Share → Add to Home Screen and open ApexScan from there.":"Banner + sound while ApexScan is open; the screen stays awake.";}
 function showAlertOverlay(e){const o=$("alertOv");o.className=e.dir>0?"buy":"sell";o.hidden=false;
- $("aoDir").textContent=`${e.src==="instant"?"⚡ ":""}${e.tier==="EARLY"?"EARLY ":e.tier==="CONFIRMED"?"CONFIRMED ":""}${e.dir>0?"CALL ▲":"PUT ▼"} · ${A[e.pair].n} ${TF[e.tf]||""}${e.mode==="level"?" · level bounce":""}`;
+ $("aoDir").textContent=`${e.src==="instant"?"⚡ ":""}${e.tier?brainTierName(e.tier,true)+" ":""}${e.dir>0?"CALL ▲":"PUT ▼"} · ${A[e.pair].n} ${TF[e.tf]||""}${e.mode==="level"?" · level bounce":""}`;
  $("aoMeta").textContent=`Entry ${fx(e.entry)} · expires ${tzClock(e.exp)}${e.score!=null?` · score ${e.score}`:""}`;ALERT.shown=e.id;updateAlertOverlay();
  clearInterval(ALERT.titleT);const base="ApexScan Pro";let f=0;ALERT.titleT=setInterval(()=>{document.title=f++%2?base:`${e.dir>0?"▲ CALL":"▼ PUT"} ${A[e.pair].n}`;if(f>16){clearInterval(ALERT.titleT);document.title=base;}},700);}
 function updateAlertOverlay(){const o=$("alertOv");if(o.hidden)return;const e=JOURNAL.find(j=>j.id===ALERT.shown);if(!e){o.hidden=true;return;}
@@ -3343,7 +3469,9 @@ $("slMode").onclick=e=>{straightMode=!straightMode;e.currentTarget.setAttribute(
 $("scan4").onclick=()=>doScan("MANUAL");
 $("instSens").value=INST.sens;
 {const b=$("ngConfirm"),paint=()=>{b.classList.toggle("on",NG.confirm);b.setAttribute("aria-pressed",NG.confirm);b.textContent=NG.confirm?"3s confirmation ON":"3s confirmation OFF";};paint();
- b.onclick=()=>{NG.confirm=!NG.confirm;ngSavePrefs();paint();updateSyncNote();};}$("instSound").setAttribute("aria-pressed",INST.sound);
+ b.onclick=()=>{NG.confirm=!NG.confirm;ngSavePrefs();paint();updateSyncNote();};}
+{const b=$("ngBackup"),paint=()=>{b.classList.toggle("on",NG.backup);b.setAttribute("aria-pressed",NG.backup);b.textContent=NG.backup?"🧩 Indicator backup ON":"🧩 Indicator backup OFF";};paint();
+ b.onclick=()=>{NG.backup=!NG.backup;ngSavePrefs();paint();};}$("instSound").setAttribute("aria-pressed",INST.sound);
 $("instSens").onchange=e=>{INST.sens=e.target.value;saveInstPrefs();NG.calibSig="";aiTrain();try{runInstant();}catch(_){}};
 $("instSound").onclick=e=>{INST.sound=!INST.sound;e.currentTarget.setAttribute("aria-pressed",INST.sound);saveInstPrefs();if(INST.sound)beep(880,.1);};
 $("instNotify").onclick=async()=>{
