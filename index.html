@@ -552,6 +552,40 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
 @media(prefers-reduced-motion:reduce){.wv.fire{animation:none}}
 .cw.wv-on{height:640px}
 @media(max-width:420px){.cw.wv-on{height:540px}}
+/* ===== Pocket Option screen link ===== */
+#scrCard{order:4}
+.scr{border-color:rgba(34,211,238,.65);box-shadow:0 0 24px rgba(34,211,238,.14)}
+.scr h3 .sw{margin-left:auto;flex:none}
+.scr h3 small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scr-steps{display:grid;gap:6px;font-size:12.5px;color:#d7e0fa}
+.scr-steps .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(139,92,246,.3);color:#fff;font-size:11px;margin-right:6px}
+.scr-cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:10px;align-items:end}
+.scr-cfg label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:800;color:#c4d0f0}
+.scr-cfg select{font-size:13px;padding:7px 8px}
+.scr-cfg .scr-ck{flex-direction:row;align-items:center;gap:7px;font-size:12px}.scr-ck input{width:16px;height:16px;margin:0;accent-color:#22d3ee}
+.scr-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.scr-sw{width:18px;height:18px;border-radius:5px;border:1px solid var(--ln);background:repeating-linear-gradient(45deg,#1a2240 0 4px,#0a1226 4px 8px)}
+.scr-tools .mini.on{border-color:var(--cy);box-shadow:0 0 10px rgba(34,211,238,.4)}
+.scr-view{position:relative;margin-top:10px;border:1px solid var(--ln);border-radius:10px;background:#050a17;min-height:140px;overflow:hidden}
+#scrPrev{display:block;width:100%;height:auto;cursor:crosshair;touch-action:none}
+.scr-empty[hidden]{display:none}
+.scr-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mu);font-weight:700;font-size:13px;pointer-events:none}
+.scr-read{margin-top:8px;font-size:12px;color:#b8c6ee;font-weight:700}
+.scr-read.bad{color:#ffb0b9}.scr-read.ok{color:#9cffc4}
+.scr-cw{position:relative;height:360px;border:1px solid rgba(90,120,255,.18);border-radius:10px;overflow:hidden}
+#scrChart{position:absolute;inset:0}
+.scr-sig{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding:12px;border-radius:14px;border:1px solid var(--ln)}
+.scr-sig small{display:block;font-size:10.5px;letter-spacing:.08em;color:var(--cy);font-weight:800}
+.scr-sig b{display:block;font:900 28px/1.1 Orbitron,Inter,sans-serif;color:var(--warn)}
+.scr-sig span{display:block;font-size:12px;color:#c4d0f0;margin-top:2px}
+.scr-sig.buy{border-color:rgba(34,230,107,.8);background:rgba(34,230,107,.08)}.scr-sig.buy b{color:var(--up)}
+.scr-sig.sell{border-color:rgba(255,59,78,.8);background:rgba(255,59,78,.08)}.scr-sig.sell b{color:var(--dn)}
+.scr-sig.fire{animation:fire .55s ease-in-out 6}.scr-sig.buy.fire{--fc:rgba(34,230,107,.95)}.scr-sig.sell.fire{--fc:rgba(255,59,78,.95)}
+.scr-score{min-width:70px;text-align:center;border:1px solid var(--ln);border-radius:12px;padding:6px 8px}
+.scr-score b{font:800 20px Orbitron,sans-serif;color:#fff}.scr-score small{color:var(--mu);letter-spacing:0}
+.scr-perf{font-size:12.5px;color:#d7e0fa;line-height:1.5}
+@media(prefers-reduced-motion:reduce){.scr-sig.fire{animation:none}}
+@media(max-width:420px){.scr-cw{height:300px}}
 </style>
 </head>
 <body>
@@ -561,7 +595,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
     <div><b>APEXSCAN <i>PRO</i></b><small>EXTREME INTELLIGENCE SIGNAL BOT</small></div>
   </div>
   <div class="hr"><span class="pill" id="feedBadge"><span class="dot"></span>OTC FEED: CONNECTING</span><span class="pill" id="clk">UTC --:--:--</span></div>
-  <nav id="nav"><button class="on" data-go="top">⌂ Dashboard</button><button data-go="waveCard">🌊 Wave</button><button data-go="trCard">🛰 Radar</button><button data-go="patCard">🔺 Patterns</button><button data-go="probCard">🎲 Probability</button><button data-go="dataCard">🧪 Data</button><button data-go="piCard">📈 Performance</button><button data-go="visionCard">📷 Vision</button><button data-go="fmCard">🧬 Memory</button><button data-go="guideCard">🎯 Entry</button><button data-go="instCard">⚡ Instant</button><button data-go="intelCard">🧠 Intel</button><button data-go="jrCard">Journal</button><button data-go="aiCard">AI Engine</button><button data-go="tlCard">Scan History</button><button data-go="pmCard">Pattern Memory</button><button data-go="slCard">Straight-Line</button><button data-go="radarCard">Momentum Radar</button><button data-go="dnaCard">Candle DNA</button><button data-go="plCard">Pattern Library</button><button data-go="fkCard">Fakeout Library</button><button data-go="perfCard">Paper Trade</button></nav>
+  <nav id="nav"><button class="on" data-go="top">⌂ Dashboard</button><button data-go="waveCard">🌊 Wave</button><button data-go="trCard">🛰 Radar</button><button data-go="patCard">🔺 Patterns</button><button data-go="probCard">🎲 Probability</button><button data-go="dataCard">🧪 Data</button><button data-go="piCard">📈 Performance</button><button data-go="visionCard">📷 Vision</button><button data-go="scrCard">🖥 PO Screen</button><button data-go="fmCard">🧬 Memory</button><button data-go="guideCard">🎯 Entry</button><button data-go="instCard">⚡ Instant</button><button data-go="intelCard">🧠 Intel</button><button data-go="jrCard">Journal</button><button data-go="aiCard">AI Engine</button><button data-go="tlCard">Scan History</button><button data-go="pmCard">Pattern Memory</button><button data-go="slCard">Straight-Line</button><button data-go="radarCard">Momentum Radar</button><button data-go="dnaCard">Candle DNA</button><button data-go="plCard">Pattern Library</button><button data-go="fkCard">Fakeout Library</button><button data-go="perfCard">Paper Trade</button></nav>
 </header>
 
 <main class="app" id="top">
@@ -838,6 +872,33 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
         </div>
         <div class="note">Server mode calls <code>/api/chart-vision</code> (the edge function shipped with this update; set ANTHROPIC_API_KEY in Netlify). Direct mode sends the image straight from this device to Anthropic and keeps your key in this browser's storage only.</div>
       </details>
+    </section>
+    <section class="card scr" id="scrCard">
+      <h3>🖥 POCKET OPTION SCREEN LINK <small id="scrState">not linked</small><button class="sw" id="scrSound" aria-pressed="true" aria-label="Sound on screen-link signals"></button></h3>
+      <div class="scr-steps">
+        <div><span class="n">1</span> Open Pocket Option in its own tab and sign in yourself. The bot never sees your password.</div>
+        <div><span class="n">2</span> Press <b>Link screen</b> and choose that Pocket Option tab.</div>
+        <div><span class="n">3</span> Drag a box over the candle area only, leaving out the price axis and the time axis.</div>
+      </div>
+      <div class="btnrow"><button class="mini" id="scrOpen" type="button">↗ Open Pocket Option</button><button class="mini on" id="scrLink" type="button">🔗 Link screen</button><button class="mini" id="scrStop" type="button" disabled>■ Stop</button><button class="mini" id="scrToVis" type="button" disabled>📷 Send frame to AI Vision</button></div>
+      <div class="scr-cfg">
+        <label>PO candle timeframe<select id="scrTf"></select></label>
+        <label>Read every<select id="scrRate"><option value="500">0.5 s</option><option value="1000" selected>1 s</option><option value="2000">2 s</option></select></label>
+        <label>Mode<select id="scrMode"><option value="standard">Standard</option><option value="reversal">Reversal</option></select></label>
+        <label class="scr-ck"><input type="checkbox" id="scrForming" checked> Rightmost candle is still forming</label>
+      </div>
+      <div class="scr-tools"><button class="mini" id="scrPickUp" type="button">🎯 Pick UP colour</button><button class="mini" id="scrPickDn" type="button">🎯 Pick DOWN colour</button><button class="mini" id="scrAuto" type="button">Auto colours</button><span class="scr-sw" id="scrSwU"></span><span class="scr-sw" id="scrSwD"></span><button class="mini" id="scrRegion" type="button">▭ Redraw box</button></div>
+      <div class="scr-view" id="scrView"><canvas id="scrPrev" aria-label="Live view of the linked Pocket Option screen. Drag to select the candle area."></canvas><div class="scr-empty" id="scrEmpty">No screen linked yet.<br><small>Works in Chrome or Edge on a laptop or desktop.</small></div></div>
+      <div class="scr-read" id="scrRead">—</div>
+      <div class="lbl">BOT MIRROR · CANDLES RE-BUILT FROM YOUR SCREEN + BOT INDICATORS</div>
+      <div class="scr-cw"><div id="scrChart"></div></div>
+      <div class="legend"><span><i style="background:#9be04a"></i>Supertrend up</span><span><i style="background:#ee3a26"></i>Supertrend down</span><span><i style="background:#22d3ee"></i>Trend Speed line</span><span><i style="background:#f5b942"></i>Q-Trend</span><span><i style="background:#a78bfa"></i>bot signal (replayed)</span></div>
+      <div class="scr-sig wait" id="scrSig"><div><small>SCREEN SIGNAL · NEXT CANDLE</small><b id="scrDir">WAIT</b><span id="scrTier">link a screen to start</span></div><div class="scr-score"><b id="scrScore">—</b><small>strength</small></div></div>
+      <ul class="ireasons" id="scrWhy"></ul>
+      <div class="lbl">ON-SCREEN REPLAY · BOT RULE ON THE VISIBLE CANDLES</div>
+      <div class="scr-perf" id="scrPerf">—</div>
+      <details><summary>Live signals from the screen</summary><table class="t"><thead><tr><th>Candle</th><th>Signal</th><th class="r">Score</th><th class="r">Result</th></tr></thead><tbody id="scrHist"></tbody></table></details>
+      <div class="note">The bot reads only pixels. Prices are on a <b>screen scale</b> because Pocket Option re-scales its axis as price moves. Every indicator here uses ratios and ATR, so directions and signals still match. For a good read: use <b>candles</b> (not line or area), zoom out until at least 80 candles show with bodies 4 px wide or more, and hide Pocket Option's own indicators over the candles. Results are settled from the next on-screen candle, and the replay covers only the candles you can see, so treat it as a rough check. Signals only; nothing is clicked or traded on Pocket Option.</div>
     </section>
     <section class="card radar" id="radarCard">
       <h3>MOMENTUM RADAR <small id="radarSrc">waiting for data</small></h3>
@@ -5112,6 +5173,238 @@ function axUiInit(){
 axUiInit();
 
 buildTfUi();wvUiInit();applyIndicatorVisibility();qtUiInit();visInit();setFeedState(false,"OTC FEED: CONNECTING");renderPatternGuide();resetScan();renderAI();updateDataAudit();setInterval(tick,1000);tick();
+
+// ===================== POCKET OPTION SCREEN LINK =====================
+// You sign in to Pocket Option yourself in another tab. The bot watches that tab through the browser's
+// screen-share (getDisplayMedia), finds green/red candles by colour inside the box you draw, rebuilds OHLC
+// on a screen scale, and runs the bot's own engines (ixIndicators → ixRead → ixClassify) on them.
+// Pixel prices are an affine map of real prices, so ATR/ratio-based indicators give the same directions.
+(function scrInit(){
+ if(!$("scrCard"))return;
+ const TFS=[[5,"5s"],[10,"10s"],[15,"15s"],[30,"30s"],[60,"1m"],[120,"2m"],[180,"3m"],[300,"5m"],[600,"10m"],[900,"15m"],[1800,"30m"],[3600,"1h"]];
+ const MIN_ROWS=60,SCALE=.02;
+ const S={stream:null,video:null,cap:null,worker:null,tf:60,rate:1000,mode:"standard",forming:true,region:null,up:null,dn:null,pick:null,sound:true,
+  rows:[],found:[],live:[],drag:null,busy:false,lastSigT:null,replayKey:"",replay:null,chart:null,ser:null,fitted:false,frame:document.createElement("canvas"),lastPhaseOk:false};
+ try{const p=JSON.parse(localStorage.getItem("apex_scr")||"{}");if(p.tf)S.tf=+p.tf;if(p.rate)S.rate=+p.rate;if(p.mode)S.mode=p.mode;if(p.forming===false)S.forming=false;
+  if(p.region)S.region=p.region;if(Array.isArray(p.up))S.up=p.up;if(Array.isArray(p.dn))S.dn=p.dn;if(p.sound===false)S.sound=false;}catch(e){}
+ try{const a=JSON.parse(localStorage.getItem("apex_scr_live")||"[]");if(Array.isArray(a))S.live=a;}catch(e){}
+ const save=()=>{try{localStorage.setItem("apex_scr",JSON.stringify({tf:S.tf,rate:S.rate,mode:S.mode,forming:S.forming,region:S.region,up:S.up,dn:S.dn,sound:S.sound}));}catch(e){}};
+ const saveLive=()=>{try{localStorage.setItem("apex_scr_live",JSON.stringify(S.live.slice(0,100)));}catch(e){}};
+ const tfName=s=>(TFS.find(x=>x[0]===s)||[0,s+"s"])[1];
+ const clk=t=>{try{return tzClock(t,S.tf<60);}catch(e){return new Date(t*1000).toISOString().slice(11,19);}};
+ const setRead=(t,cls="")=>{const e=$("scrRead");e.textContent=t;e.className="scr-read "+cls;};
+
+ // ---------- colour classification ----------
+ const cd=(r,g,b,c)=>Math.abs(r-c[0])+Math.abs(g-c[1])+Math.abs(b-c[2]);
+ const isUp=(r,g,b)=>S.up?cd(r,g,b,S.up)<75:(g>=100&&g-r>=40&&g-b>=15);
+ const isDn=(r,g,b)=>S.dn?cd(r,g,b,S.dn)<75:(r>=120&&r-g>=55&&r-b>=35);
+ const swatch=()=>{[["scrSwU",S.up],["scrSwD",S.dn]].forEach(([id,c])=>{$(id).style.background=c?`rgb(${c.join(",")})`:"";$(id).title=c?`rgb(${c.join(",")})`:"auto";});};
+
+ // ---------- candle detection from pixels ----------
+ const median=a=>{if(!a.length)return 0;const s=a.slice().sort((x,y)=>x-y);return s[Math.floor(s.length/2)];};
+ function detect(d,W,H){
+  const cls=new Uint8Array(W*H);
+  for(let i=0,p=0;i<W*H;i++,p+=4){const r=d[p],g=d[p+1],b=d[p+2];cls[i]=isUp(r,g,b)?1:isDn(r,g,b)?2:0;}
+  // wipe long horizontal runs: current-price line, trade lines, grid highlights
+  const maxRun=Math.max(30,Math.round(W*.05));
+  for(let y=0;y<H;y++){const row=y*W;let x=0;while(x<W){const c=cls[row+x];if(!c){x++;continue;}let e=x;while(e<W&&cls[row+e]===c)e++;if(e-x>maxRun)cls.fill(0,row+x,row+e);x=e;}}
+  const colC=new Uint8Array(W),top=new Int32Array(W),bot=new Int32Array(W);
+  for(let x=0;x<W;x++){let u=0,v=0;for(let y=0;y<H;y++){const c=cls[y*W+x];if(c===1)u++;else if(c===2)v++;}
+   const c=u>=v?(u>=2?1:0):(v>=2?2:0);if(!c)continue;colC[x]=c;
+   for(let y=0;y<H;y++)if(cls[y*W+x]===c){top[x]=y;break;}for(let y=H-1;y>=0;y--)if(cls[y*W+x]===c){bot[x]=y;break;}}
+  let groups=[];
+  for(let x=0;x<W;){if(!colC[x]){x++;continue;}const c=colC[x];let e=x;while(e<W&&colC[e]===c)e++;groups.push({x0:x,x1:e-1,cls:c});x=e;}
+  groups=groups.filter(g=>{let lo=-1,hi=H;for(let x=g.x0;x<=g.x1;x++){hi=Math.min(hi,top[x]);lo=Math.max(lo,bot[x]);}return lo-hi>=2;});
+  const wMed=Math.max(1,median(groups.map(g=>g.x1-g.x0+1).filter(w=>w>=2)));
+  // same-colour candles that touch merge into one block: split them back by the typical width
+  const parts=[];
+  groups.forEach(g=>{const w=g.x1-g.x0+1;if(wMed>=2&&w>1.7*wMed){const k=Math.max(2,Math.round(w/wMed));for(let j=0;j<k;j++){const a=g.x0+Math.round(j*w/k),b=g.x0+Math.round((j+1)*w/k)-1;parts.push({x0:a,x1:b,cls:g.cls});}}else parts.push(g);});
+  const out=[];
+  parts.forEach(g=>{
+   let hi=H,lo=-1;for(let x=g.x0;x<=g.x1;x++){if(colC[x]!==g.cls)continue;hi=Math.min(hi,top[x]);lo=Math.max(lo,bot[x]);}
+   if(lo<0||lo-hi<1)return;
+   const rc=new Int32Array(lo-hi+1);let mx=0;
+   for(let y=hi;y<=lo;y++){let n=0;for(let x=g.x0;x<=g.x1;x++)if(cls[y*W+x]===g.cls)n++;rc[y-hi]=n;if(n>mx)mx=n;}
+   let bt=hi,bb=lo;
+   if(g.x1-g.x0+1>=3&&mx>=3){const th=Math.max(2,Math.ceil(.6*mx));bt=-1;for(let y=hi;y<=lo;y++)if(rc[y-hi]>=th){if(bt<0)bt=y;bb=y;}if(bt<0){bt=hi;bb=lo;}}
+   out.push({x0:g.x0,x1:g.x1,cx:(g.x0+g.x1)/2,cls:g.cls,hi,lo,bt,bb});
+  });
+  out.sort((a,b)=>a.cx-b.cx);
+  // fill missing slots (flat dojis are often drawn grey) with a flat candle at the previous close
+  const sp=median(out.slice(1).map((c,i)=>c.cx-out[i].cx));let filled=0;const full=[];
+  out.forEach((c,i)=>{if(i&&sp>0){const gap=c.cx-out[i-1].cx,m=Math.round(gap/sp)-1;if(gap>1.6*sp&&m>0&&m<6){const p=out[i-1],y=p.cls===1?p.bt:p.bb;for(let j=1;j<=m;j++){full.push({x0:p.cx+j*sp-1,x1:p.cx+j*sp+1,cx:p.cx+j*sp,cls:0,hi:y,lo:y,bt:y,bb:y,fill:true});filled++;}}}full.push(c);});
+  return{candles:full,wMed,sp,filled};
+ }
+ function toRows(found,H){
+  const px=y=>+(1+(H-y)*(SCALE/H)).toFixed(5),n=found.length,now=nowS(),cur=Math.floor(now/S.tf)*S.tf,lastT=S.forming?cur:cur-S.tf;
+  return found.map((c,i)=>{const t=lastT-(n-1-i)*S.tf;let o,cl;
+   if(c.cls===1){o=px(c.bb);cl=px(c.bt);}else if(c.cls===2){o=px(c.bt);cl=px(c.bb);}else{o=cl=px(c.bt);}
+   const high=Math.max(px(c.hi),o,cl),low=Math.min(px(c.lo),o,cl);return{time:t,open:o,high,low,close:cl};});
+ }
+
+ // ---------- mirror chart ----------
+ function ensureChart(){
+  if(S.chart)return;
+  const ch=LW.createChart($("scrChart"),{autoSize:true,layout:{background:{type:"solid",color:"#050a17"},textColor:"#9fb0d8",fontSize:11},grid:{vertLines:{color:"rgba(70,90,160,.12)"},horzLines:{color:"rgba(70,90,160,.12)"}},
+   rightPriceScale:{visible:false},leftPriceScale:{visible:false},localization:{priceFormatter:()=>"",timeFormatter:t=>clk(+t)},timeScale:{borderColor:"#1b2a4a",timeVisible:true,secondsVisible:S.tf<60,rightOffset:3}});
+  const line=(c,w)=>ch.addSeries(LW.LineSeries,{color:c,lineWidth:w,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
+  const candles=ch.addSeries(LW.CandlestickSeries,{upColor:"#22e66b",downColor:"#ff3b4e",borderVisible:false,wickUpColor:"#22e66b",wickDownColor:"#ff3b4e",priceLineVisible:false,lastValueVisible:false});
+  S.ser={candles,stUp:line("#9be04a",2),stDn:line("#ee3a26",2),ts:line("#22d3ee",2),qt:line("#f5b942",2),mk:typeof LW.createSeriesMarkers==="function"?LW.createSeriesMarkers(candles,[]):null};
+  S.chart=ch;
+ }
+ function paintMirror(rows,X,markers){
+  ensureChart();const s=S.ser;
+  s.candles.setData(rows);
+  s.stUp.setData(rows.map((r,i)=>X.st.direction[i]>0&&Number.isFinite(X.st.line[i])?{time:r.time,value:X.st.line[i]}:{time:r.time}));
+  s.stDn.setData(rows.map((r,i)=>X.st.direction[i]<0&&Number.isFinite(X.st.line[i])?{time:r.time,value:X.st.line[i]}:{time:r.time}));
+  s.ts.setData(rows.map((r,i)=>Number.isFinite(X.ts.dyn[i])&&i>=20?{time:r.time,value:X.ts.dyn[i],color:X.tState[i]>0?"#22e66b":"#ff3b4e"}:{time:r.time}));
+  s.qt.setData(rows.map((r,i)=>X.qt&&Number.isFinite(X.qt.m[i])?{time:r.time,value:X.qt.m[i],color:X.qt.ls[i]==="S"?"#ef4444":"#f5b942"}:{time:r.time}));
+  if(s.mk)s.mk.setMarkers(markers);
+  if(!S.fitted){S.chart.timeScale().fitContent();S.fitted=true;}
+ }
+
+ // ---------- the bot's rule on screen candles ----------
+ const allowed=r=>r&&(S.mode==="reversal"||r.tier!=="REVERSAL");
+ function replay(rows,X,ce){
+  const key=`${rows.length}|${rows[ce].time}|${S.mode}`;if(key===S.replayKey&&S.replay)return S.replay;
+  const by={},markers=[];let w=0,n=0;
+  for(let k=Math.max(MIN_ROWS-10,30);k<ce;k++){let r=null;try{r=ixClassify(ixRead(rows,k,X,S.tf));}catch(e){}if(!allowed(r))continue;
+   const nx=rows[k+1].close-rows[k].close,res=nx===0?null:Math.sign(nx)===r.dir;
+   markers.push({time:rows[k].time,position:r.dir>0?"belowBar":"aboveBar",color:"#a78bfa",shape:r.dir>0?"arrowUp":"arrowDown",text:r.tier[0]});
+   if(res===null)continue;n++;if(res)w++;(by[r.tier]=by[r.tier]||{w:0,n:0}).n++;if(res)by[r.tier].w++;}
+  S.replayKey=key;S.replay={w,n,by,markers};return S.replay;
+ }
+ function settleLive(rows,ce){
+  let ch=false;
+  S.live.forEach(e=>{if(e.res||e.tf!==S.tf)return;const i=rows.findIndex(r=>r.time===e.t);
+   if(i<0){if(rows.length&&e.t<rows[0].time){e.res="Void";ch=true;}return;}
+   if(i+e.hold<=ce){const d=rows[i+e.hold].close-rows[i].close;e.res=d===0?"Tie":Math.sign(d)===e.dir?"Win":"Loss";ch=true;}});
+  if(ch){saveLive();renderHist();}
+ }
+ function renderHist(){
+  const a=S.live.slice(0,30);
+  $("scrHist").innerHTML=a.length?a.map(e=>`<tr><td>${escapeHtml(clk(e.t))} · ${escapeHtml(tfName(e.tf))}</td><td class="${e.dir>0?"up2":"dn2"}">${e.dir>0?"CALL ▲":"PUT ▼"} <small class="note">${escapeHtml(e.tier)}</small></td><td class="r">${e.score}</td><td class="r ${e.res==="Win"?"W":e.res==="Loss"?"Lo":"P"}">${e.res||"Pending"}</td></tr>`).join(""):`<tr><td colspan="4" class="note">No screen signals yet.</td></tr>`;
+ }
+ function showSignal(r,lean,rows,ce,fresh){
+  const box=$("scrSig");
+  if(r){   box.className="scr-sig "+(r.dir>0?"buy":"sell");$("scrDir").textContent=r.dir>0?"CALL ▲":"PUT ▼";
+   $("scrTier").textContent=`${r.tier} · for the candle now forming · 1 candle (${tfName(S.tf)})${r.hold>1?` · smart hold ${r.hold}`:""} · ends ${clk(rows[ce].time+2*S.tf)}`;
+   $("scrScore").textContent=r.score;
+   $("scrWhy").innerHTML=r.parts.filter(p=>p.pts>0).sort((a,b)=>b.pts-a.pts).slice(0,6).map(p=>`<li>+${p.pts} ${escapeHtml(p.txt)}</li>`).join("")+r.warn.map(t=>`<li class="neg">⚠ ${escapeHtml(t)}</li>`).join("");
+   if(fresh){box.classList.remove("fire");void box.offsetWidth;box.classList.add("fire");if(S.sound){try{beep(r.dir>0?988:523,.14);setTimeout(()=>beep(r.dir>0?1319:392,.18),170);}catch(e){}}}
+  }else{
+   box.className="scr-sig wait";$("scrDir").textContent=lean.dir>0?"LEAN ▲":lean.dir<0?"LEAN ▼":"WAIT";
+   $("scrTier").textContent=`no setup on the last closed candle · up ${lean.up} / down ${lean.dn}`;$("scrScore").textContent=Math.max(lean.up,lean.dn);
+   $("scrWhy").innerHTML=lean.S.parts.filter(p=>p.pts>0).sort((a,b)=>b.pts-a.pts).slice(0,4).map(p=>`<li>${escapeHtml(p.txt)}</li>`).join("");
+  }
+ }
+ function analyze(img,W,H){
+  const D=detect(img.data,W,H);S.found=D.candles;
+  if(D.candles.length<8){setRead("No candles found in the box. Check that Pocket Option shows candles, redraw the box, or pick the UP/DOWN colours.","bad");return;}
+  const rows=toRows(D.candles,H);S.rows=rows;
+  const ce=S.forming?rows.length-2:rows.length-1;
+  setRead(`Reading ${rows.length} candles · body ${D.wMed}px · spacing ${D.sp.toFixed(1)}px${D.filled?` · ${D.filled} gap${D.filled>1?"s":""} filled`:""}${rows.length<MIN_ROWS?` · zoom out: ${MIN_ROWS}+ candles needed for signals`:""}`,rows.length<MIN_ROWS||D.wMed<3?"bad":"ok");
+  let X;try{X=ixIndicators(rows);}catch(e){setRead("Indicator error: "+e.message,"bad");return;}
+  if(rows.length<MIN_ROWS||ce<MIN_ROWS-5){paintMirror(rows,X,[]);return;}
+  const rp=replay(rows,X,ce);paintMirror(rows,X,rp.markers);
+  $("scrPerf").innerHTML=rp.n?`${rp.w}/${rp.n} replayed signals closed the right way on the next candle (<b>${Math.round(rp.w/rp.n*100)}%</b>) · `+Object.entries(rp.by).map(([k,v])=>`${escapeHtml(k)} ${v.w}/${v.n}`).join(" · ")+` · break-even about ${(100/(1+PAYOUT)).toFixed(1)}%`:"No bot signals on the visible candles yet.";
+  settleLive(rows,ce);
+  let R,r,lean;try{R=ixRead(rows,ce,X,S.tf);r=ixClassify(R);lean=ixLean(R);}catch(e){setRead("Engine error: "+e.message,"bad");return;}
+  if(!allowed(r))r=null;
+  // skip the first 1.5 s of each candle: Pocket Option may not have scrolled to the new candle yet
+  const phase=((nowS()%S.tf)+S.tf)%S.tf,settled=phase>=1.5;let fresh=false;
+  if(r&&settled&&S.lastSigT!==rows[ce].time){S.lastSigT=rows[ce].time;fresh=true;
+   S.live.unshift({t:rows[ce].time,tf:S.tf,dir:r.dir,tier:r.tier,score:r.score,hold:1,res:null});S.live=S.live.slice(0,100);saveLive();renderHist();}
+  const pending=!!(r&&S.lastSigT!==rows[ce].time&&!settled);if(pending)r=null;
+  showSignal(r,lean,rows,ce,fresh);if(pending)$("scrTier").textContent="new candle · checking the screen has scrolled…";
+ }
+
+ // ---------- capture + preview ----------
+ const pv=$("scrPrev"),pg=pv.getContext("2d");
+ function drawPreview(){
+  const f=S.frame;if(!f.width)return;const w=Math.min(960,f.width),h=Math.round(f.height*w/f.width);
+  if(pv.width!==w||pv.height!==h){pv.width=w;pv.height=h;}
+  pg.drawImage(f,0,0,w,h);
+  const rg=S.drag?S.drag.r:S.region;if(!rg)return;
+  const x=rg.x*w,y=rg.y*h,rw=rg.w*w,rh=rg.h*h;
+  pg.fillStyle="rgba(3,6,15,.45)";pg.fillRect(0,0,w,y);pg.fillRect(0,y+rh,w,h-y-rh);pg.fillRect(0,y,x,rh);pg.fillRect(x+rw,y,w-x-rw,rh);
+  pg.strokeStyle="#22d3ee";pg.lineWidth=2;pg.setLineDash([6,4]);pg.strokeRect(x,y,rw,rh);pg.setLineDash([]);
+  if(S.drag||!S.found.length)return;
+  const sx=rw/(rg.w*f.width),sy=rh/(rg.h*f.height);
+  S.found.forEach(c=>{pg.strokeStyle=c.fill?"#f5b942":c.cls===1?"#9cffc4":"#ffb0b9";pg.lineWidth=1;pg.strokeRect(x+c.x0*sx-1,y+c.hi*sy-1,(c.x1-c.x0+1)*sx+2,(c.lo-c.hi+1)*sy+2);});
+ }
+ async function grab(){
+  const v=S.video;if(!v||v.readyState<2||!v.videoWidth)return false;
+  const f=S.frame,W=v.videoWidth,H=v.videoHeight,s=Math.min(1,1600/W),w=Math.round(W*s),h=Math.round(H*s);
+  if(f.width!==w||f.height!==h){f.width=w;f.height=h;}
+  const g=f.getContext("2d",{willReadFrequently:true});
+  if(S.cap){try{const bmp=await Promise.race([S.cap.grabFrame(),new Promise((_,j)=>setTimeout(()=>j(new Error("t")),700))]);g.drawImage(bmp,0,0,w,h);bmp.close&&bmp.close();return true;}catch(e){}}
+  g.drawImage(v,0,0,w,h);return true;
+ }
+ async function tickScr(){
+  if(S.busy||!S.stream)return;S.busy=true;
+  try{if(await grab()){drawPreview();
+    if(S.region&&!S.drag){const f=S.frame,x=Math.round(S.region.x*f.width),y=Math.round(S.region.y*f.height),w=Math.round(S.region.w*f.width),h=Math.round(S.region.h*f.height);
+     if(w>=40&&h>=40)analyze(f.getContext("2d",{willReadFrequently:true}).getImageData(x,y,w,h),w,h);}
+    else if(!S.region)setRead("Drag a box over the candle area in the view above.","");}}
+  catch(e){setRead("Read error: "+e.message,"bad");}
+  S.busy=false;
+ }
+ function startTimer(){
+  stopTimer();
+  // a worker timer keeps ticking at full speed while this tab sits behind the Pocket Option tab
+  try{const src=`let t=null;onmessage=e=>{clearInterval(t);if(e.data>0)t=setInterval(()=>postMessage(0),e.data);}`;
+   S.worker=new Worker(URL.createObjectURL(new Blob([src],{type:"text/javascript"})));S.worker.onmessage=tickScr;S.worker.postMessage(S.rate);}
+  catch(e){S.worker={iv:setInterval(tickScr,S.rate),terminate(){clearInterval(this.iv);}};}
+ }
+ function stopTimer(){if(S.worker){try{S.worker.terminate();}catch(e){}S.worker=null;}}
+ async function link(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){setRead("This browser cannot share a screen. Use Chrome or Edge on a laptop or desktop (phones and iPads can't).","bad");return;}
+  try{
+   const st=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:5,max:10},cursor:"never",displaySurface:"browser"},audio:false,selfBrowserSurface:"exclude",surfaceSwitching:"include",preferCurrentTab:false});
+   stop();S.stream=st;const tr=st.getVideoTracks()[0];tr.addEventListener("ended",stop);
+   S.cap=typeof ImageCapture==="function"?new ImageCapture(tr):null;
+   const v=document.createElement("video");v.muted=true;v.playsInline=true;v.srcObject=st;await v.play().catch(()=>{});S.video=v;
+   $("scrEmpty").hidden=true;$("scrStop").disabled=false;$("scrToVis").disabled=false;$("scrState").textContent=/^(web-contents|window|screen):/.test(tr.label||"")||!(tr.label||"").trim()||(tr.label||"").length>40?"linked":"linked · "+tr.label;
+   S.fitted=false;startTimer();
+  }catch(e){setRead(e&&e.name==="NotAllowedError"?"Screen sharing was cancelled.":"Could not link the screen: "+(e&&e.message||e),"bad");}
+ }
+ function stop(){
+  stopTimer();if(S.stream)S.stream.getTracks().forEach(t=>t.stop());S.stream=null;S.video=null;S.cap=null;
+  $("scrEmpty").hidden=false;$("scrStop").disabled=true;$("scrToVis").disabled=true;$("scrState").textContent="not linked";
+ }
+
+ // ---------- box drawing + colour picking on the preview ----------
+ const frac=e=>{const b=pv.getBoundingClientRect();return{x:Math.min(1,Math.max(0,(e.clientX-b.left)/b.width)),y:Math.min(1,Math.max(0,(e.clientY-b.top)/b.height))};};
+ pv.addEventListener("pointerdown",e=>{
+  if(!S.stream||!S.frame.width)return;const p=frac(e);
+  if(S.pick){const f=S.frame,d=f.getContext("2d",{willReadFrequently:true}).getImageData(Math.floor(p.x*f.width)-1,Math.floor(p.y*f.height)-1,3,3).data;
+   let r=0,g=0,b=0;for(let i=0;i<36;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2];}const c=[Math.round(r/9),Math.round(g/9),Math.round(b/9)];
+   S[S.pick]=c;S.pick=null;$("scrPickUp").classList.remove("on");$("scrPickDn").classList.remove("on");swatch();save();S.replayKey="";return;}
+  pv.setPointerCapture(e.pointerId);S.drag={a:p,r:{x:p.x,y:p.y,w:0,h:0}};
+ });
+ pv.addEventListener("pointermove",e=>{if(!S.drag)return;const p=frac(e),a=S.drag.a;S.drag.r={x:Math.min(a.x,p.x),y:Math.min(a.y,p.y),w:Math.abs(p.x-a.x),h:Math.abs(p.y-a.y)};drawPreview();});
+ pv.addEventListener("pointerup",()=>{if(!S.drag)return;const r=S.drag.r;S.drag=null;if(r.w>.05&&r.h>.05){S.region=r;S.found=[];S.fitted=false;S.replayKey="";save();}drawPreview();});
+
+ // ---------- controls ----------
+ $("scrTf").innerHTML=TFS.map(([s,n])=>`<option value="${s}"${s===S.tf?" selected":""}>${n}</option>`).join("");
+ $("scrTf").onchange=e=>{S.tf=+e.target.value;S.fitted=false;S.replayKey="";S.lastSigT=null;if(S.chart)S.chart.applyOptions({timeScale:{secondsVisible:S.tf<60}});save();};
+ $("scrRate").value=String(S.rate);$("scrRate").onchange=e=>{S.rate=+e.target.value;save();if(S.stream)startTimer();};
+ $("scrMode").value=S.mode;$("scrMode").onchange=e=>{S.mode=e.target.value;S.replayKey="";save();};
+ $("scrForming").checked=S.forming;$("scrForming").onchange=e=>{S.forming=e.target.checked;S.replayKey="";save();};
+ $("scrSound").setAttribute("aria-pressed",S.sound);$("scrSound").onclick=()=>{S.sound=!S.sound;$("scrSound").setAttribute("aria-pressed",S.sound);save();};
+ $("scrOpen").onclick=()=>window.open("https://pocketoption.com/","_blank","noopener");
+ $("scrLink").onclick=link;$("scrStop").onclick=stop;
+ $("scrPickUp").onclick=()=>{S.pick=S.pick==="up"?null:"up";$("scrPickUp").classList.toggle("on",S.pick==="up");$("scrPickDn").classList.remove("on");};
+ $("scrPickDn").onclick=()=>{S.pick=S.pick==="dn"?null:"dn";$("scrPickDn").classList.toggle("on",S.pick==="dn");$("scrPickUp").classList.remove("on");};
+ $("scrAuto").onclick=()=>{S.up=S.dn=null;swatch();save();S.replayKey="";};
+ $("scrRegion").onclick=()=>{S.region=null;S.found=[];save();drawPreview();setRead("Drag a box over the candle area in the view above.","");};
+ $("scrToVis").onclick=()=>{const f=S.frame;if(!f.width)return;let src=f,w=f.width,h=f.height;
+  if(S.region){const c=document.createElement("canvas"),x=S.region.x*f.width,y=S.region.y*f.height;w=Math.round(S.region.w*f.width);h=Math.round(S.region.h*f.height);c.width=w;c.height=h;c.getContext("2d").drawImage(f,x,y,w,h,0,0,w,h);src=c;}
+  try{visSetImage(visDownscale(src,w,h));$("visOut").innerHTML="";$("visionCard").scrollIntoView({behavior:"smooth",block:"start"});}catch(e){setRead("Could not hand the frame to AI Vision: "+e.message,"bad");}};
+ swatch();renderHist();
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.stream)tickScr();});
+})();
 </script>
 </body>
 </html>
