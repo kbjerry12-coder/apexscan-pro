@@ -587,6 +587,61 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
 @media(prefers-reduced-motion:reduce){.scr-sig.fire{animation:none}}
 @media(max-width:420px){.scr-cw{height:300px}}
 </style>
+<style id="cpi-style">
+/* ===== AUTO CHART PATTERN INTELLIGENCE ===== */
+#cpiCard{order:1;overflow-anchor:none}
+.cpi{border-color:rgba(34,211,238,.55);box-shadow:0 0 26px rgba(34,211,238,.14),inset 0 0 40px rgba(139,92,246,.06)}
+.cpi h3 .sw{margin-left:auto}
+.cpi-tabs{display:flex;gap:6px;margin:2px 0 10px;flex-wrap:wrap}
+.cpi-tabs button{flex:1 1 auto;background:#0a1226;border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-weight:800;font-size:12px;letter-spacing:.05em;color:#c4d0f0;cursor:pointer}
+.cpi-tabs button b{display:inline-block;min-width:18px;margin-left:4px;padding:0 5px;border-radius:6px;background:#14203d;color:#a5f3fc}
+.cpi-tabs button.on{border-color:var(--cy);background:rgba(34,211,238,.12);color:#fff;box-shadow:0 0 12px rgba(34,211,238,.35)}
+.cpi-hero{display:flex;gap:12px;align-items:center;border:1px solid var(--ln);border-radius:14px;padding:12px;background:linear-gradient(110deg,rgba(34,211,238,.08),rgba(139,92,246,.08))}
+.cpi-hero.call{border-color:rgba(34,230,107,.75);box-shadow:0 0 22px rgba(34,230,107,.25)}.cpi-hero.put{border-color:rgba(255,59,78,.75);box-shadow:0 0 22px rgba(255,59,78,.25)}
+.cpi-act{flex:none;min-width:92px;text-align:center;font:800 26px Orbitron,sans-serif;letter-spacing:.04em;padding:10px 8px;border-radius:12px;border:1px solid var(--ln);background:#060c1c;color:var(--warn)}
+.cpi-hero.call .cpi-act{color:var(--up);border-color:rgba(34,230,107,.7)}.cpi-hero.put .cpi-act{color:var(--dn);border-color:rgba(255,59,78,.7)}
+.cpi-hs{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cpi-hs b{font-size:16px;font-weight:900;line-height:1.2}
+.cpi-state{align-self:flex-start;font-size:11px;font-weight:900;letter-spacing:.08em;border-radius:7px;padding:2px 8px;background:#14203d;color:#a5f3fc}
+.cpi-state.s-early{background:#3a2d06;color:#fde68a}.cpi-state.s-breakout{background:#0b3a22;color:#9cffc4}.cpi-state.s-retest{background:#0b3a22;color:#9cffc4}.cpi-state.s-invalidated{background:#3a0b14;color:#ffb0b9}
+.cpi-hs small{color:var(--mu);font-size:11.5px}
+.cpi-reason{margin:8px 0 0;font-size:12.5px;color:#d7e0fa}
+.cpi-cd{margin-top:6px;font-size:11.5px;color:#a5f3fc;font-weight:700;font-variant-numeric:tabular-nums}
+.cpi-report{margin-top:10px;border:1px dashed rgba(34,211,238,.6);border-radius:12px;padding:10px 12px;font:700 12.5px/1.6 Inter,system-ui,sans-serif;background:rgba(4,20,30,.55)}
+.cpi-report span{color:#7dd3fc;letter-spacing:.05em}.cpi-report b{color:#fff}
+.cpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+@media(min-width:720px){.cpi-grid{grid-template-columns:repeat(3,1fr)}}
+.cpi-f{border:1px solid rgba(90,120,255,.22);border-radius:10px;padding:7px 9px;background:rgba(4,10,24,.55);min-width:0}
+.cpi-f.wide{grid-column:1/-1}
+.cpi-f small{display:block;color:var(--mu);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.cpi-f b{display:block;font-size:12.5px;font-weight:800;margin-top:2px;overflow-wrap:anywhere}
+.cpi-row{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:none;border:0;border-top:1px solid rgba(90,120,255,.15);padding:8px 2px;color:inherit;cursor:pointer}
+.cpi-row.on{background:rgba(34,211,238,.08)}
+.cpi-row i{flex:none;width:10px;height:10px;border-radius:3px}
+.cpi-row span{flex:1;min-width:0;font-size:12.5px}.cpi-row small{display:block;color:var(--mu);font-size:11px}
+.cpi-row em{font-style:normal;font-weight:900;font-size:12px}
+.cpi-sv{display:flex;align-items:center;gap:6px;border-top:1px solid rgba(90,120,255,.15);padding:6px 0;font-size:12.5px}
+.cpi-sv span{flex:1;min-width:0}.cpi-sv small{display:block;color:var(--mu);font-size:11px}
+.cpi-tools{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.cpi-btn{flex:1 1 auto;background:#07142a;border:1px solid rgba(34,211,238,.45);border-radius:10px;padding:8px 10px;font-weight:800;font-size:12px;letter-spacing:.04em;color:#cffafe;cursor:pointer;touch-action:manipulation}
+.cpi-btn.hot{border-color:#22d3ee;background:linear-gradient(180deg,rgba(34,211,238,.25),rgba(34,211,238,.08));box-shadow:0 0 12px rgba(34,211,238,.35)}
+.cpi-btn.on{border-color:#f5b942;color:#fde68a;background:rgba(245,185,66,.12)}
+.cpi-btn:disabled{opacity:.45;cursor:not-allowed}
+/* on-chart layer */
+.cpi-cap{position:absolute;left:0;top:0;z-index:8;cursor:crosshair;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:rgba(34,211,238,.035);outline:1px dashed rgba(34,211,238,.35);outline-offset:-1px}
+.cpi-hint{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:9;pointer-events:none;background:rgba(4,24,34,.94);border:1px solid #22d3ee;color:#cffafe;border-radius:10px;padding:6px 10px;font:800 11.5px Inter,system-ui,sans-serif;text-align:center;max-width:86%;box-shadow:0 0 14px rgba(34,211,238,.4)}
+.cpi-float{position:absolute;left:8px;z-index:7;display:flex;gap:6px}
+.cpi-fbtn{height:34px;min-width:34px;padding:0 10px;border-radius:10px;border:1px solid #22d3ee;background:rgba(4,20,34,.9);color:#cffafe;font:800 11.5px Inter,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 0 10px rgba(34,211,238,.35);touch-action:manipulation}
+.cpi-fbtn.on{border-color:#f5b942;color:#fde68a}
+.cpi-h{position:absolute;z-index:7;width:40px;height:40px;margin:-20px 0 0 -20px;display:grid;place-items:center;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.cpi-h i{display:block;width:12px;height:12px;border-radius:3px;background:#22d3ee;border:2px solid #03141a;box-shadow:0 0 8px #22d3ee;font-style:normal}
+.cpi-h-n i,.cpi-h-s i{width:24px;height:8px}.cpi-h-e i,.cpi-h-w i{width:8px;height:24px}
+.cpi-h-mv i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px;color:#03141a;line-height:1}
+.cpi-h.act i{background:#f5b942;box-shadow:0 0 12px #f5b942}
+.cpi-h-nw,.cpi-h-se{cursor:nwse-resize}.cpi-h-ne,.cpi-h-sw{cursor:nesw-resize}.cpi-h-n,.cpi-h-s{cursor:ns-resize}.cpi-h-e,.cpi-h-w{cursor:ew-resize}.cpi-h-mv{cursor:move}
+.cpi-dragtag{position:absolute;z-index:9;transform:translateX(-50%);pointer-events:none;background:rgba(4,24,34,.95);border:1px solid #22d3ee;border-radius:8px;padding:3px 8px;font:800 11px Inter,system-ui,sans-serif;color:#cffafe;white-space:nowrap}
+@media(hover:none){.cpi-h{width:44px;height:44px;margin:-22px 0 0 -22px}.cpi-h i{width:14px;height:14px}.cpi-h-n i,.cpi-h-s i{width:28px;height:9px}.cpi-h-e i,.cpi-h-w i{width:9px;height:28px}}
+</style>
 </head>
 <body>
 <header>
@@ -595,7 +650,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
     <div><b>APEXSCAN <i>PRO</i></b><small>EXTREME INTELLIGENCE SIGNAL BOT</small></div>
   </div>
   <div class="hr"><span class="pill" id="feedBadge"><span class="dot"></span>OTC FEED: CONNECTING</span><span class="pill" id="clk">UTC --:--:--</span></div>
-  <nav id="nav"><button class="on" data-go="top">⌂ Dashboard</button><button data-go="waveCard">🌊 Wave</button><button data-go="trCard">🛰 Radar</button><button data-go="patCard">🔺 Patterns</button><button data-go="probCard">🎲 Probability</button><button data-go="dataCard">🧪 Data</button><button data-go="piCard">📈 Performance</button><button data-go="visionCard">📷 Vision</button><button data-go="scrCard">🖥 PO Screen</button><button data-go="fmCard">🧬 Memory</button><button data-go="guideCard">🎯 Entry</button><button data-go="instCard">⚡ Instant</button><button data-go="intelCard">🧠 Intel</button><button data-go="jrCard">Journal</button><button data-go="aiCard">AI Engine</button><button data-go="tlCard">Scan History</button><button data-go="pmCard">Pattern Memory</button><button data-go="slCard">Straight-Line</button><button data-go="radarCard">Momentum Radar</button><button data-go="dnaCard">Candle DNA</button><button data-go="plCard">Pattern Library</button><button data-go="fkCard">Fakeout Library</button><button data-go="perfCard">Paper Trade</button></nav>
+  <nav id="nav"><button class="on" data-go="top">⌂ Dashboard</button><button data-go="waveCard">🌊 Wave</button><button data-go="trCard">🛰 Radar</button><button data-go="patCard">🔺 Patterns</button><button data-go="cpiCard">◈ Chart Patterns AI</button><button data-go="probCard">🎲 Probability</button><button data-go="dataCard">🧪 Data</button><button data-go="piCard">📈 Performance</button><button data-go="visionCard">📷 Vision</button><button data-go="scrCard">🖥 PO Screen</button><button data-go="fmCard">🧬 Memory</button><button data-go="guideCard">🎯 Entry</button><button data-go="instCard">⚡ Instant</button><button data-go="intelCard">🧠 Intel</button><button data-go="jrCard">Journal</button><button data-go="aiCard">AI Engine</button><button data-go="tlCard">Scan History</button><button data-go="pmCard">Pattern Memory</button><button data-go="slCard">Straight-Line</button><button data-go="radarCard">Momentum Radar</button><button data-go="dnaCard">Candle DNA</button><button data-go="plCard">Pattern Library</button><button data-go="fkCard">Fakeout Library</button><button data-go="perfCard">Paper Trade</button></nav>
 </header>
 
 <main class="app" id="top">
@@ -619,6 +674,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
       <div class="ck" id="en_fmem">Candle Formation Memory</div>
       <div class="ck" id="en_dna">Candle DNA Analyzer</div>
       <div class="ck" id="en_pat">Candle Pattern Recognizer</div>
+      <div class="ck" id="en_cpi">◈ Auto Chart Pattern Intelligence · 13 formations</div>
       <div class="ck" id="en_mem">Pattern Memory Match</div>
       <div class="ck" id="en_fake">Fakeout &amp; Trap Detector</div>
       <div class="ck" id="en_wick">Wick &amp; S/R Rejection Scan</div>
@@ -709,6 +765,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
         <button class="mini" id="fsTool" type="button">⛶ Full screen</button>
         <span class="pill" id="next"><span class="dot"></span>Confirmed Scan: New Completed Bar</span>
       </div>
+      <div class="cpi-tools" role="toolbar" aria-label="Pattern scan box"><button class="cpi-btn hot" id="cpiRedraw" type="button">▭ REDRAW BOX</button><button class="cpi-btn" id="cpiScan" type="button" disabled>⌖ SCAN SELECTED AREA</button><button class="cpi-btn" id="cpiRescan" type="button">↻ RESCAN</button><button class="cpi-btn" id="cpiClear" type="button" disabled>✕ CLEAR BOX</button><button class="cpi-btn" id="cpiSave" type="button" disabled>💾 SAVE SELECTION</button></div>
       <div class="chost" id="chartHost"><div class="chartbox" id="chartBox">
         <div class="fsbar" id="fsBar"><select id="pairF" aria-label="OTC pair"></select><div class="seg" id="fsTf"></div><span class="fscd" id="fsCd">00:00</span><span class="fssig" id="fsSig">WAIT</span><button class="mini" id="fsQt" type="button">Q-Trend</button><button class="mini fsx" id="fsExit" type="button">✕ Exit</button></div>
         <div class="cw"><div id="chart"></div><canvas id="ov"></canvas><div id="fc">FORMING<br>CANDLE<br>(NEW)<br>↓</div><button class="fsbtn" id="fsBtn" type="button" aria-label="Full screen chart">⛶</button><div class="ohlc" id="ohlc">—</div></div>
@@ -723,7 +780,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
           <div class="sp-box sp-sig sp-full" id="spSigBox"><div class="sp-h"><span>BOT SIGNAL</span><span id="spSigT">—</span></div><b id="spSig">WAIT</b><small class="sp-note" id="spSigNote">—</small></div>
         </aside>
       </div></div>
-      <div class="legend"><span><i style="background:#22e66b;height:3px"></i>Single adaptive trend line · close-confirmed green / red</span><span><i style="background:#ff765e"></i>ZigZag swing path</span><span><i style="background:rgba(34,211,238,.5)"></i>Trend Speed histogram</span><span><i style="background:#22c55e"></i>Q-Trend line · BUY / SELL / STRONG labels · bar colours</span><span><i style="background:linear-gradient(90deg,#22e66b 50%,#ff3b4e 50%)"></i>🌊 Momentum Wave · bottom pane, white wave line · 🌊BUY / 🌊SELL arrows</span></div>
+      <div class="legend"><span><i style="background:#22e66b;height:3px"></i>Single adaptive trend line · close-confirmed green / red</span><span><i style="background:#ff765e"></i>ZigZag swing path</span><span><i style="background:rgba(34,211,238,.5)"></i>Trend Speed histogram</span><span><i style="background:#22c55e"></i>Q-Trend line · BUY / SELL / STRONG labels · bar colours</span><span><i style="background:linear-gradient(90deg,#22e66b 50%,#ff3b4e 50%)"></i>🌊 Momentum Wave · bottom pane, white wave line · 🌊BUY / 🌊SELL arrows</span><span><i style="background:#fdba74"></i>◈ Chart patterns · numbered pivots · shaded breakout zone · dashed cyan = your scan box</span></div>
       <section class="indicator-dock" aria-label="Chart indicator visibility">
         <div class="indicator-dock-head"><b>ACTIVE CHART INDICATORS</b><span>MINIMAL CHART MODE</span></div>
         <div class="indicator-switches">
@@ -783,6 +840,26 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
         <div class="eleft"><div class="etitle">LIVE EARLY-SIGNAL ENGINE</div><div class="edir wait" id="earlyDir">WAIT · MONITORING</div><div class="emeta" id="earlyMeta">Watching for a developing ZigZag swing high or low.</div></div>
         <div class="badge" id="earlyConf">CONFLUENCE 0/5</div>
       </div>
+    </section>
+    <section class="card cpi" id="cpiCard" aria-live="polite">
+      <h3>◈ PATTERN INTELLIGENCE <small id="cpiSub">auto chart patterns</small><button class="sw" id="cpiAutoSw" aria-pressed="true" aria-label="Auto chart pattern detection on or off"></button></h3>
+      <div class="cpi-tabs" id="cpiTabs" role="tablist" aria-label="Pattern source"><button type="button" data-src="auto" class="on">AUTO DETECTED<b id="cpiAutoN">0</b></button><button type="button" data-src="manual">MANUAL BOX</button><button type="button" data-src="screen" id="cpiScrTab" hidden>PO SCREEN</button></div>
+      <div class="cpi-hero wait" id="cpiHero"><div class="cpi-act" id="cpiAct">WAIT</div><div class="cpi-hs"><b id="cpiName">WAITING FOR CANDLES</b><span class="cpi-state" id="cpiState">SCANNING</span></div></div>
+      <div class="cpi-reason" id="cpiReason">—</div>
+      <div class="cpi-cd" id="cpiCd">—</div>
+      <div class="cpi-report" id="cpiReport" hidden></div>
+      <div class="cpi-grid" id="cpiGrid"></div>
+      <ul class="ireasons" id="cpiWhy"></ul>
+      <div class="lbl" style="margin-top:12px">FORMATIONS TRACKED ON THIS CHART · TAP ONE TO FOCUS</div>
+      <div id="cpiList"></div>
+      <div class="lbl" style="margin-top:12px">PATTERN SIGNAL LOG · LIVE CANDLE CLOSES ONLY · NEVER REDRAWN</div>
+      <table class="t"><thead><tr><th>Candle</th><th>Signal</th><th class="r">Close</th><th class="r">Next candle</th></tr></thead><tbody id="cpiLog"></tbody></table>
+      <div class="note" id="cpiLogSum"></div>
+      <div class="lbl" style="margin-top:12px">SAVED SELECTIONS</div>
+      <div id="cpiSaved"></div>
+      <div class="irow"><button class="mini on" id="cpiShow" type="button">Chart drawing ON</button><button class="mini" id="cpiSound" type="button">🔕 Breakout alert OFF</button><span class="note" id="cpiStat" style="margin:0"></span></div>
+      <details class="ng-det"><summary>How the pattern engine decides</summary><div class="note"><b>Swings:</b> ZigZag pivots at four strengths (2, 3, 5 and 8 candles each side, fewer when the chart is short), confirmed only after those candles close, so a swing never moves. <b>Lines:</b> every run of 5 or 6 alternating swings gets a resistance line through the highs and a support line through the lows, drawn so the other touches stay inside; the middle swings must sit within 20% of the pattern height of their line and no candle may close well outside. <b>Class:</b> a line moving less than 20% of the pattern width is flat; width change within ±20% is a channel, shrinking is contracting, growing is expanding. <b>States:</b> judged on closed candles only; the developing candle shows a preview. A breakout needs a close 0.05 ATR beyond the line; a weak breakout candle needs a second close. A close back inside within 3 candles is a false breakout. CALL / PUT appears only on the candle that confirms (or on a confirmed retest); after that the read is late. Wedges only trade their own direction; triangles and channels trade whichever side breaks. <b>Structure score</b> = trendline fit 30 + touches 15 + containment 15 + spacing 10 + shape clarity 15 + amplitude 15. It measures how clean the formation is, not a win chance — on random price data breakouts follow through about half the time, so judge it by the signal log. <b>Redraw Box:</b> scans only the closed candles whose time span is at least half inside the box, with the same engine; the box is stored in time and price, so zoom, scroll, new candles and 30s ↔ 1m switches keep it on the same stretch of chart.</div></details>
+      <div class="note">Pattern classes and the ZigZag-trendline method follow Trendoscope® "Auto Chart Patterns" for TradingView (CC BY-NC-SA 4.0). This is an independent JavaScript implementation for APEXSCAN PRO, shared under the same non-commercial, share-alike terms. Signals and analysis only — nothing is sent to Pocket Option.</div>
     </section>
     <section class="card wv" id="waveCard" aria-live="polite">
       <h3>🌊 MOMENTUM WAVE <small id="wvSub">AO 5/34 · waiting for candles</small><button class="sw" id="wvSound" aria-pressed="true" aria-label="Sound on Momentum Wave signals"></button></h3>
@@ -2628,6 +2705,7 @@ function renderCandles(){if(!candles.length)return;
   ind=paint(false);
  }
  RENDERED={sig,times:candles.map(c=>c.time),rows:displayRows.slice(),colors};markOverlay();
+ try{if(typeof cpiOnCandles==="function")cpiOnCandles();}catch(e){console.error(e);}
 }
 // Heikin Ashi is a VIEW only. The engine always reads real OHLC candles.
 function heikinAshi(rows){const out=[];let po=null,pc=null;for(const c of rows){const hc=(c.open+c.high+c.low+c.close)/4,ho=po==null?(c.open+c.close)/2:(po+pc)/2;out.push({time:c.time,open:ho,high:Math.max(c.high,ho,hc),low:Math.min(c.low,ho,hc),close:hc});po=ho;pc=hc;}return out;}
@@ -2732,6 +2810,7 @@ function liveDraw(){
  RENDERED.rows[n-1]=shown;
  if(!OHLC_HOVER)setOhlc(bar);
  markOverlay();
+ try{if(typeof cpiOnLive==="function")cpiOnLive();}catch(e){}
 }
 function clearStreamRetry(){if(streamRetryTimer){clearTimeout(streamRetryTimer);streamRetryTimer=null;}}
 function closeLiveStream(){
@@ -3913,6 +3992,7 @@ function drawOverlay(){requestAnimationFrame(drawOverlay);if(document.hidden)ret
  ox.save();ox.beginPath();ox.rect(0,0,plotW,paneH);ox.clip();placed=[];bounds={w:plotW,h:paneH};
  const f=FC&&FC.pair===pair&&FC.tf===tf?FC:null,scanSet=new Set(f?f.scanTimes:[]);
  drawQT(X,Y,plotW);try{qsDrawFades(X,Y,plotW);}catch(e){}try{axDrawPatterns(X,Y,plotW);}catch(e){}
+ try{if(typeof cpiDraw==="function")cpiDraw(X,Y,plotW,paneH);}catch(e){console.error(e);}
  try{drawApexPredator(X,Y,plotW,paneH);}catch(e){}
  // all detected traps (small markers)
  chartTraps.forEach(t=>{if(scanSet.has(t.time))return;const x=X(t.time),y=Y(t.price);if(x==null||y==null)return;const col=t.dir<0?"#ff3b4e":"#22e66b",yy=t.dir<0?y-7:y+7;ox.fillStyle=col;ox.beginPath();if(t.dir<0){ox.moveTo(x,yy+4);ox.lineTo(x-4,yy-3);ox.lineTo(x+4,yy-3);}else{ox.moveTo(x,yy-4);ox.lineTo(x-4,yy+3);ox.lineTo(x+4,yy+3);}ox.fill();});
@@ -3996,7 +4076,7 @@ function resetScan({reloadHistory=true,keepStream=false}={}){gapFetchN=0;gapFetc
  $("dir").className="fdir";$("dir").textContent="— No scan yet";$("sig").className="card sigc";["k_conf","k_st","k_fr","k_hold","k_score","k_mem","k_risk","k_mag","k_zone","k_ai"].forEach(id=>$(id).textContent="—");
  $("why").innerHTML="<li>Run a scan to see why the engine picks UP, DOWN or WAIT.</li>";$("rec").textContent="Recommendation: —";$("tfLbl").textContent="SELECTED TF SIGNAL";loadTimeline();renderTimeline();renderTrack();setStatus("Loading candles…","busy");
  refreshFeed();if(!keepStream)openLiveStream(pair);updateSyncNote();
- drawStats();try{axReset();}catch(e){console.error(e);}}
+ drawStats();try{axReset();}catch(e){console.error(e);}try{if(typeof cpiReset==="function")cpiReset();}catch(e){}}
 function setPair(k){fmSave();pair=k;$("pairL").value=$("pairT").value=$("pairF").value=k;resetScan();}
 function setTf(v){fmSave();tf=+v;baseRes=baseFor(tf);tfOffset=0;$("tfT").value=String(tf);[...$("tfs").children,...$("fsTf").children].forEach(b=>b.classList.toggle("on",b.dataset.v==v));savePrefs();resetScan({keepStream:true});}
 $("pairL").onchange=$("pairT").onchange=$("pairF").onchange=e=>setPair(e.target.value);$("fsTf").onclick=e=>{const b=e.target.closest("button[data-v]");if(b)setTf(b.dataset.v);};$("tfs").onclick=e=>{const b=e.target.closest("button[data-v]");if(b)setTf(b.dataset.v);};$("tfT").onchange=e=>setTf(e.target.value);$("tz").onchange=e=>{tzMin=+e.target.value;savePrefs();applyChartTz();renderTimeline();if(FC)showForecast();updateSyncNote();};
@@ -5302,6 +5382,7 @@ buildTfUi();wvUiInit();applyIndicatorVisibility();qtUiInit();visInit();setFeedSt
   const D=detect(img.data,W,H);S.found=D.candles;
   if(D.candles.length<8){setRead("No candles found in the box. Check that Pocket Option shows candles, redraw the box, or pick the UP/DOWN colours.","bad");return;}
   const rows=toRows(D.candles,H);S.rows=rows;
+  try{if(typeof cpiScreenFeed==="function")cpiScreenFeed(rows,S.tf,S.forming);}catch(e){} // pattern engine reads the rebuilt OHLC series, never pixels
   const ce=S.forming?rows.length-2:rows.length-1;
   setRead(`Reading ${rows.length} candles · body ${D.wMed}px · spacing ${D.sp.toFixed(1)}px${D.filled?` · ${D.filled} gap${D.filled>1?"s":""} filled`:""}${rows.length<MIN_ROWS?` · zoom out: ${MIN_ROWS}+ candles needed for signals`:""}`,rows.length<MIN_ROWS||D.wMed<3?"bad":"ok");
   let X;try{X=ixIndicators(rows);}catch(e){setRead("Indicator error: "+e.message,"bad");return;}
@@ -5404,6 +5485,1095 @@ buildTfUi();wvUiInit();applyIndicatorVisibility();qtUiInit();visInit();setFeedSt
   try{visSetImage(visDownscale(src,w,h));$("visOut").innerHTML="";$("visionCard").scrollIntoView({behavior:"smooth",block:"start"});}catch(e){setRead("Could not hand the frame to AI Vision: "+e.message,"bad");}};
  swatch();renderHist();
  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.stream)tickScr();});
+})();
+</script>
+<script id="cpi-engine">
+/*! APEXSCAN PRO · AUTO CHART PATTERN INTELLIGENCE ENGINE (CPI) v1.0
+ *
+ * Attribution: the pattern taxonomy (13 wedge / triangle / channel classes) and the general method
+ * (ZigZag pivots → a pair of trendlines through alternate pivots → classify by slope and convergence)
+ * follow the published "Auto Chart Patterns" indicator by Trendoscope® for TradingView (Pine Script v6),
+ * which is licensed CC BY-NC-SA 4.0 — https://creativecommons.org/licenses/by-nc-sa/4.0/
+ * This file is an independent JavaScript implementation written for APEXSCAN PRO. It contains no Pine
+ * code and does not import Trendoscope's libraries. Because it is modelled on that work, it is shared
+ * under the same CC BY-NC-SA 4.0 terms: non-commercial use, keep this notice, share alike.
+ *
+ * Pure functions only: no DOM, no network, no randomness. The same candles always give the same result.
+ * Candle rows: [{time (unix s), open, high, low, close}], oldest first, one timeframe only.
+ */
+(function (root) {
+"use strict";
+
+const CFG = {
+  levels: [2, 3, 5, 8],   // ZigZag pivot strengths (bars each side) scanned in parallel, like multi-level zigzags
+  barsPerLevel: 12,       // a level is used only when the chart holds ≥ 12 × strength closed candles (adaptive lookback)
+  errRatio: 0.20,         // a middle pivot may sit ≤ 20 % of the pattern height off its trendline
+  flatRatio: 0.20,        // a line moving ≤ 20 % of the pattern width across its span counts as flat
+  parallelRatio: 0.20,    // width change within ±20 % = parallel (channel)
+  barRatio: 0.25,         // shortest / longest spacing between touches on one line (rejects lopsided fits)
+  closeOut: 0.12,         // between the first and last pivot no candle may CLOSE > 12 % of the height outside a line
+  wickOut: 0.20,          // … and at most 10 % of candles may poke a WICK > 20 % of the height outside
+  minLegAtr: 0.25,        // ZigZag legs smaller than 0.25 ATR are noise
+  minHeightAtr: 1.0,      // auto patterns must be at least 1 ATR tall (manual box: no minimum, flagged instead)
+  breakAtr: 0.05,         // a breakout close must clear the line by 0.05 ATR
+  nearRatio: 0.18,        // "close to the line": within 18 % of the current width …
+  nearAtr: 0.35,          // … or within 0.35 ATR
+  falseBars: 3,           // a close back inside within 3 candles of confirmation = false breakout
+  retestAtr: 0.30,        // retest = candle comes back within 0.3 ATR of the broken line and closes on the breakout side
+  lifeMin: 10,            // a pattern with no breakout is void after max(10, its own length) candles
+  lifeMult: 1.0,
+  trackAfter: 20          // stop tracking a confirmed breakout 20 candles later
+};
+
+const META = {
+  rwc: { n: "Rising Wedge (Contracting)",        fam: "Wedge",    form: "Contracting", bias: -1, both: false, col: "#f0abfc" },
+  rwe: { n: "Rising Wedge (Expanding)",          fam: "Wedge",    form: "Expanding",   bias: -1, both: false, col: "#d8b4fe" },
+  fwc: { n: "Falling Wedge (Contracting)",       fam: "Wedge",    form: "Contracting", bias: 1,  both: false, col: "#5eead4" },
+  fwe: { n: "Falling Wedge (Expanding)",         fam: "Wedge",    form: "Expanding",   bias: 1,  both: false, col: "#99f6e4" },
+  atc: { n: "Ascending Triangle (Contracting)",  fam: "Triangle", form: "Contracting", bias: 1,  both: true,  col: "#fdba74" },
+  ate: { n: "Ascending Triangle (Expanding)",    fam: "Triangle", form: "Expanding",   bias: 1,  both: true,  col: "#fcd9b6" },
+  dtc: { n: "Descending Triangle (Contracting)", fam: "Triangle", form: "Contracting", bias: -1, both: true,  col: "#fda4af" },
+  dte: { n: "Descending Triangle (Expanding)",   fam: "Triangle", form: "Expanding",   bias: -1, both: true,  col: "#fecdd3" },
+  ct:  { n: "Converging Triangle",               fam: "Triangle", form: "Contracting", bias: 0,  both: true,  col: "#fde68a" },
+  dt:  { n: "Diverging Triangle",                fam: "Triangle", form: "Expanding",   bias: 0,  both: true,  col: "#93c5fd" },
+  ac:  { n: "Ascending Channel",                 fam: "Channel",  form: "Parallel",    bias: 1,  both: true,  col: "#7dd3fc" },
+  dc:  { n: "Descending Channel",                fam: "Channel",  form: "Parallel",    bias: -1, both: true,  col: "#c4b5fd" },
+  rc:  { n: "Ranging Channel",                   fam: "Channel",  form: "Parallel",    bias: 0,  both: true,  col: "#fbbf24" }
+};
+const STATES = ["FORMING", "DEVELOPING", "EARLY WARNING", "BREAKOUT IMMINENT", "BREAKOUT CONFIRMED", "RETEST CONFIRMED", "INVALIDATED"];
+
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lineAt = (L, i) => L.v0 + L.s * (i - L.i0);
+
+// Wilder ATR(14); never zero so ratios stay finite on a flat feed.
+function atrSeries(rows, n = 14) {
+  const o = new Float64Array(rows.length);
+  let a = 0;
+  for (let i = 0; i < rows.length; i++) {
+    const c = rows[i];
+    const tr = i ? Math.max(c.high - c.low, Math.abs(c.high - rows[i - 1].close), Math.abs(c.low - rows[i - 1].close)) : c.high - c.low;
+    a = i < n ? (a * i + tr) / (i + 1) : (a * (n - 1) + tr) / n;
+    o[i] = a > 0 ? a : (i ? o[i - 1] : Math.max(Math.abs(c.close) * 1e-6, 1e-12));
+  }
+  return o;
+}
+
+// ---------- ZigZag ----------
+// Bar i is a swing high when its high is above every high L bars to the left and right (ties go to the later bar);
+// the same for lows. A pivot is CONFIRMED only once all L candles to its right have closed (conf = i + L), so it
+// can never move afterwards. truncL/truncR let a manual box use its own edges as the window limits.
+function pivotCandidates(rows, L, from, to, truncL, truncR) {
+  const out = [];
+  for (let i = from; i <= to; i++) {
+    if (!truncL && i - L < from) continue;
+    if (!truncR && i + L > to) continue;
+    const c = rows[i];
+    let isH = true, isL = true;
+    const a = Math.max(from, i - L), b = Math.min(to, i + L);
+    for (let k = a; k <= b && (isH || isL); k++) {
+      if (k === i) continue;
+      const r = rows[k];
+      if (k < i) { if (r.high > c.high) isH = false; if (r.low < c.low) isL = false; }
+      else { if (r.high >= c.high) isH = false; if (r.low <= c.low) isL = false; }
+    }
+    if (a === i && b === i) continue;
+    const conf = Math.min(to, i + L), tent = i + L > to;
+    if (isH) out.push({ i, type: "H", price: c.high, conf, tent });
+    if (isL) out.push({ i, type: "L", price: c.low, conf, tent });
+  }
+  return out;
+}
+
+// Alternating swing list built in confirmation order. onChange(P, confIdx) fires whenever the list changes,
+// which is exactly the moment a live chart would learn about the new swing (no look-ahead).
+function buildZigzag(rows, cands, atr, minLegAtr, onChange) {
+  const P = [];
+  for (const c of cands) {
+    const p = { i: c.i, time: rows[c.i].time, price: c.price, type: c.type, tent: !!c.tent };
+    const last = P[P.length - 1];
+    if (!last) { P.push(p); if (onChange) onChange(P, c.conf); continue; }
+    if (last.type === p.type) {
+      if (p.type === "H" ? p.price > last.price : p.price < last.price) { P[P.length - 1] = p; if (onChange) onChange(P, c.conf); }
+      continue;
+    }
+    if (p.i === last.i) continue;
+    if (p.type === "H" ? p.price <= last.price : p.price >= last.price) continue;
+    if (Math.abs(p.price - last.price) < minLegAtr * atr[p.i]) continue;
+    P.push(p); if (onChange) onChange(P, c.conf);
+  }
+  return P;
+}
+
+// ---------- trendline pair fit ----------
+function twoPoint(a, b) { return { i0: a.i, t0: a.time, v0: a.price, s: (b.price - a.price) / ((b.i - a.i) || 1) }; }
+// Trendline through two touches that keeps every other touch on the inside (upper: all highs at or below,
+// lower: all lows at or above) — the way a trader draws support and resistance. Longest valid span wins.
+function envelope(pts, upper) {
+  if (pts.length === 2) return twoPoint(pts[0], pts[1]);
+  let best = null;
+  for (let a = 0; a < pts.length - 1; a++) for (let b = a + 1; b < pts.length; b++) {
+    const L = twoPoint(pts[a], pts[b]), eps = Math.abs(pts[a].price) * 1e-9;
+    let ok = true;
+    for (let k = 0; k < pts.length && ok; k++) {
+      if (k === a || k === b) continue;
+      const d = pts[k].price - lineAt(L, pts[k].i);
+      if (upper ? d > eps : d < -eps) ok = false;
+    }
+    const span = pts[b].i - pts[a].i;
+    if (ok && (!best || span > best.span)) best = { L, span };
+  }
+  return best ? best.L : twoPoint(pts[0], pts[pts.length - 1]);
+}
+function leastSquares(pts) {
+  const n = pts.length, mx = pts.reduce((s, p) => s + p.i, 0) / n, my = pts.reduce((s, p) => s + p.price, 0) / n;
+  let sxy = 0, sxx = 0;
+  for (const p of pts) { sxy += (p.i - mx) * (p.price - my); sxx += (p.i - mx) ** 2; }
+  const s = sxx ? sxy / sxx : 0;
+  return { i0: pts[0].i, t0: pts[0].time, v0: my + s * (pts[0].i - mx), s };
+}
+
+function classify(U, D, i0, i1, cfg) {
+  const span = i1 - i0, dU = U.s * span, dL = D.s * span;
+  const w0 = lineAt(U, i0) - lineAt(D, i0), w1 = lineAt(U, i1) - lineAt(D, i1), ref = Math.max(w0, w1);
+  const flat = v => Math.abs(v) <= cfg.flatRatio * ref;
+  const dirU = flat(dU) ? 0 : Math.sign(dU), dirL = flat(dL) ? 0 : Math.sign(dL);
+  const ch = (w1 - w0) / ref;
+  let code, form;
+  if (Math.abs(ch) <= cfg.parallelRatio) {
+    form = "P"; const m = (dU + dL) / 2; code = flat(m) ? "rc" : m > 0 ? "ac" : "dc";
+  } else if (ch < 0) {
+    form = "C";
+    code = dirU > 0 && dirL > 0 ? "rwc" : dirU < 0 && dirL < 0 ? "fwc" : dirU === 0 && dirL > 0 ? "atc" : dirU < 0 && dirL === 0 ? "dtc" : "ct";
+  } else {
+    form = "E";
+    code = dirU > 0 && dirL > 0 ? "rwe" : dirU < 0 && dirL < 0 ? "fwe" : dirU > 0 && dirL === 0 ? "ate" : dirU === 0 && dirL < 0 ? "dte" : "dt";
+  }
+  // how clearly the lines sit on their side of each threshold (0 = on the boundary, 1 = unambiguous)
+  const margin = v => { const r = Math.abs(v) / (cfg.flatRatio * ref); return r <= 1 ? 1 - r : clamp((r - 1) / 1.5, 0, 1); };
+  const formClarity = form === "P" ? 1 - Math.abs(ch) / cfg.parallelRatio : clamp((Math.abs(ch) - cfg.parallelRatio) / 0.4, 0, 1);
+  return { code, form, dirU, dirL, dU, dL, w0, w1, ch, clarity: (margin(dU) + margin(dL) + 2 * formClarity) / 4 };
+}
+
+// Fits one window of alternating pivots. Returns null when the pivots do not make a valid two-line formation.
+function fitPivots(rows, piv, atr, cfg, opt) {
+  opt = opt || {};
+  const n = piv.length, H = [], Lo = [];
+  for (const p of piv) (p.type === "H" ? H : Lo).push(p);
+  if (H.length < 2 || Lo.length < 2) return null;
+  const i0 = piv[0].i, i1 = piv[n - 1].i, span = i1 - i0;
+  if (span < 3) return null;
+  const U = opt.regress ? leastSquares(H) : envelope(H, true);
+  const D = opt.regress ? leastSquares(Lo) : envelope(Lo, false);
+  let hiMax = -Infinity, loMin = Infinity;
+  for (const p of H) hiMax = Math.max(hiMax, p.price);
+  for (const p of Lo) loMin = Math.min(loMin, p.price);
+  const height = hiMax - loMin;
+  if (!(height > 0)) return null;
+  const aRef = atr[i1] || atr[atr.length - 1];
+  const lowAmp = height < cfg.minHeightAtr * aRef;
+  if (lowAmp && !opt.manual) return null;
+  const tol = cfg.errRatio * height;
+  let maxErr = 0;
+  for (const p of H) maxErr = Math.max(maxErr, Math.abs(p.price - lineAt(U, p.i)));
+  for (const p of Lo) maxErr = Math.max(maxErr, Math.abs(p.price - lineAt(D, p.i)));
+  if (maxErr > tol) return null;
+  const w0 = lineAt(U, i0) - lineAt(D, i0), w1 = lineAt(U, i1) - lineAt(D, i1);
+  if (!(w0 > 0 && w1 > 0)) return null;
+  for (const p of H) if (p.price <= lineAt(D, p.i)) return null;
+  for (const p of Lo) if (p.price >= lineAt(U, p.i)) return null;
+  const pivotBars = new Set(piv.map(p => p.i));
+  let wickOut = 0, extra = 0, worstClose = 0;
+  const touch = 0.06 * height;
+  for (let k = i0; k <= i1; k++) {
+    const r = rows[k], u = lineAt(U, k), d = lineAt(D, k);
+    if (!pivotBars.has(k)) {
+      const co = Math.max(r.close - u, d - r.close, 0);
+      worstClose = Math.max(worstClose, co);
+      if (co > cfg.closeOut * height) return null;
+      if (Math.abs(r.high - u) <= touch || Math.abs(r.low - d) <= touch) extra++;
+    }
+    if (Math.max(r.high - u, d - r.low, 0) > cfg.wickOut * height) wickOut++;
+  }
+  if (wickOut > Math.max(1, 0.1 * (span + 1))) return null;
+  const spacing = pts => { let mn = Infinity, mx = 0; for (let k = 1; k < pts.length; k++) { const g = pts[k].i - pts[k - 1].i; mn = Math.min(mn, g); mx = Math.max(mx, g); } return mx ? mn / mx : 1; };
+  const br = Math.min(spacing(H), spacing(Lo));
+  if (br < cfg.barRatio && !opt.manual) return null;
+  const C = classify(U, D, i0, i1, cfg);
+  const M = META[C.code];
+
+  // Structure score: every point comes from a measured property of these candles.
+  const parts = [
+    { k: "Trendline fit", w: 30, v: clamp(1 - maxErr / tol, 0, 1), txt: n > 4 || opt.regress ? `middle pivots sit within ${Math.round(maxErr / height * 100)}% of the height from their lines` : "two touches per line" },
+    { k: "Touches", w: 15, v: clamp((n - 4) / 2 + extra * 0.2, 0, 1), txt: `${n} pivots${extra ? ` + ${extra} extra candle touch${extra === 1 ? "" : "es"}` : ""}` },
+    { k: "Containment", w: 15, v: clamp(1 - wickOut / Math.max(1, 0.1 * (span + 1)) * 0.5 - worstClose / (cfg.closeOut * height) * 0.5, 0, 1), txt: wickOut ? `${wickOut} wick${wickOut === 1 ? "" : "s"} poke outside` : "every candle stays inside the lines" },
+    { k: "Spacing", w: 10, v: clamp((br - 0.15) / 0.6, 0, 1), txt: `touch spacing ratio ${br.toFixed(2)}` },
+    { k: "Shape clarity", w: 15, v: clamp(C.clarity, 0, 1), txt: C.form === "P" ? `width changes ${Math.round(Math.abs(C.ch) * 100)}% (parallel)` : `width ${C.ch < 0 ? "shrinks" : "grows"} ${Math.round(Math.abs(C.ch) * 100)}%` },
+    { k: "Amplitude", w: 15, v: clamp(height / aRef / 4, 0, 1), txt: `${(height / aRef).toFixed(1)} ATR tall${lowAmp ? " (small)" : ""}` }
+  ];
+  const score = Math.round(parts.reduce((s, p) => s + p.w * p.v, 0));
+  return {
+    code: C.code, name: M.n, fam: M.fam, form: M.form, bias: M.bias, both: M.both, col: M.col,
+    n, piv: piv.map(p => ({ i: p.i, time: p.time, price: p.price, type: p.type, tent: !!p.tent })),
+    i0, i1, t0: piv[0].time, t1: piv[n - 1].time, U, D, w0, w1, height, cls: C, score, parts,
+    extraTouches: extra, lowAmp, method: opt.regress ? "lsq" : "two"
+  };
+}
+
+// ---------- auto detection (bar-by-bar replay, so history looks exactly as it would have live) ----------
+function detectAll(rows, o) {
+  o = o || {};
+  const cfg = Object.assign({}, CFG, o.cfg || {});
+  const end = o.lastClosed != null ? o.lastClosed : rows.length - 1;
+  const atr = o.atr || atrSeries(rows);
+  const found = new Map();
+  if (end < 8) return { cands: [], atr, levels: [] };
+  const levels = cfg.levels.filter(L => end + 1 >= L * cfg.barsPerLevel);
+  for (const L of levels) {
+    const cands = pivotCandidates(rows, L, 0, end, true, false);
+    buildZigzag(rows, cands, atr, cfg.minLegAtr, (P, confIdx) => {
+      for (const n of [6, 5]) {
+        if (P.length < n) continue;
+        const win = P.slice(-n);
+        const key = n + "|" + win.map(p => p.type + p.time).join(",");
+        if (found.has(key)) continue;
+        const f = fitPivots(rows, win, atr, cfg, {});
+        if (!f) continue;
+        f.key = key; f.level = L; f.det = confIdx; f.detT = rows[confIdx].time; f.src = "auto";
+        found.set(key, f);
+      }
+    });
+  }
+  return { cands: [...found.values()], atr, levels };
+}
+
+// ---------- registry: patterns are frozen once seen, so drawings and signals never repaint ----------
+function remap(p, idxOf) {
+  const ix = t => idxOf.get(t);
+  for (const v of p.piv) { const i = ix(v.time); if (i == null) return false; v.i = i; }
+  const u = ix(p.U.t0), d = ix(p.D.t0), dt = ix(p.detT);
+  if (u == null || d == null || dt == null) return false;
+  p.U.i0 = u; p.D.i0 = d; p.det = dt;
+  p.i0 = p.piv[0].i; p.i1 = p.piv[p.piv.length - 1].i;
+  return true;
+}
+function overlapRatio(a, b) {
+  const lo = Math.max(a.t0, b.t0), hi = Math.min(a.t1, b.t1);
+  return hi <= lo ? 0 : (hi - lo) / Math.max(1, Math.min(a.t1 - a.t0, b.t1 - b.t0));
+}
+function sharedPivots(a, b) {
+  const s = new Set(a.piv.map(p => p.type + p.time));
+  return b.piv.filter(p => s.has(p.type + p.time)).length;
+}
+function resolvedAt(ev) {
+  return Math.min(ev.conf ? ev.conf.j : Infinity, ev.fail ? ev.fail.j : Infinity, ev.inv ? ev.inv.j : Infinity);
+}
+// reg: Map(key → pattern). Adds new candidates in the order a live chart would have found them. A candidate that
+// overlaps a pattern still in play is skipped (no duplicates) unless it is the same formation extended by a new
+// touch while still unbroken — then it replaces it under the same id (FORMING → DEVELOPING).
+function register(reg, cands, rows, atr, lastClosed) {
+  const idxOf = new Map(rows.map((r, i) => [r.time, i]));
+  for (const [k, p] of reg) if (!remap(p, idxOf)) reg.delete(k);
+  const evAt = p => evaluate(p, rows, { lastClosed, atr });
+  const added = [];
+  cands.sort((x, y) => x.det - y.det || y.score - x.score);
+  for (const c of cands) {
+    if (reg.has(c.key)) continue;
+    let skip = false, replace = null;
+    for (const r of reg.values()) {
+      const ov = overlapRatio(r, c), sh = sharedPivots(r, c);
+      if (ov < 0.5 && sh < 3) continue;
+      const rEnd = resolvedAt(evAt(r));
+      if (rEnd < c.det && ov < 0.8 && sh < 3) continue;
+      // same structure, newer window (extended by a touch, or rolled forward by one pivot) while still unbroken
+      if (rEnd >= c.det && c.t1 > r.t1 && sh >= Math.min(r.n, c.n) - 1 && c.score >= r.score - 10 && !replace) { replace = r; continue; }
+      skip = true; break;
+    }
+    if (skip) continue;
+    if (replace) { reg.delete(replace.key); c.id = replace.id; c.upgraded = (replace.upgraded || 0) + 1; c.firstDetT = replace.firstDetT; }
+    else { c.id = c.key; c.firstDetT = c.detT; }
+    reg.set(c.key, c); added.push(c);
+  }
+  return added;
+}
+
+// ---------- candle reads ----------
+function strengthOf(r, dir, line, a) {
+  const rng = Math.max(r.high - r.low, 1e-12), body = Math.abs(r.close - r.open);
+  const loc = dir > 0 ? (r.close - r.low) / rng : (r.high - r.close) / rng;
+  const beyond = (dir > 0 ? r.close - line : line - r.close) / a;
+  const col = Math.sign(r.close - r.open) === dir;
+  const why = []; let pts = 0;
+  if (body / rng >= 0.5) { pts++; why.push(`body ${Math.round(body / rng * 100)}% of the range`); }
+  if (loc >= 0.65) { pts++; why.push(`closed in the ${dir > 0 ? "top" : "bottom"} ${Math.round((1 - loc) * 100) || 1}% of the candle`); }
+  if (beyond >= 0.25) { pts++; why.push(`closed ${beyond.toFixed(2)} ATR beyond the line`); }
+  if (col) { pts++; why.push(`${dir > 0 ? "green" : "red"} candle in the breakout direction`); }
+  if (rng >= 0.8 * a) { pts++; why.push(`range ${(rng / a).toFixed(1)} ATR`); }
+  return { pts, grade: pts >= 4 ? "STRONG" : pts >= 3 ? "MODERATE" : "WEAK", bodyPct: body / rng, loc, beyond, col, why };
+}
+function avgBody(rows, a, b) { let s = 0, n = 0; for (let k = Math.max(0, a); k <= b; k++) { s += Math.abs(rows[k].close - rows[k].open); n++; } return n ? s / n : 0; }
+
+function metrics(p, rows, atr, lc) {
+  const H = p.piv.filter(x => x.type === "H"), L = p.piv.filter(x => x.type === "L");
+  const seq = arr => { let up = 0, dn = 0; for (let k = 1; k < arr.length; k++) { if (arr[k].price > arr[k - 1].price) up++; else if (arr[k].price < arr[k - 1].price) dn++; } return up && !dn ? 1 : dn && !up ? -1 : 0; };
+  const hs = seq(H), ls = seq(L);
+  const structure = `${hs > 0 ? "Higher highs" : hs < 0 ? "Lower highs" : "Equal / mixed highs"} · ${ls > 0 ? "higher lows" : ls < 0 ? "lower lows" : "equal / mixed lows"}`;
+  const legs = [];
+  for (let k = 1; k < p.piv.length; k++) { const a = p.piv[k - 1], b = p.piv[k]; legs.push({ dir: Math.sign(b.price - a.price), amp: Math.abs(b.price - a.price), bars: Math.max(1, b.i - a.i) }); }
+  const aRef = atr[Math.min(lc, rows.length - 1)];
+  const midMove = (p.U.s + p.D.s) / 2 * (p.i1 - p.i0) / aRef;
+  const drift = Math.abs(midMove) >= 0.5 ? Math.sign(midMove) : 0;
+  let momentum = "STEADY", momSide = drift, momRatio = 1;
+  const same = legs.filter(l => l.dir === (drift || 1));
+  if (drift && same.length >= 2) momRatio = same[same.length - 1].amp / same[same.length - 2].amp;
+  else if (!drift && legs.length >= 3) { momRatio = legs[legs.length - 1].amp / legs[legs.length - 3].amp; momSide = 0; }
+  momentum = momRatio < 0.85 ? "WEAKENING" : momRatio > 1.15 ? "STRENGTHENING" : "STEADY";
+  const trendStrength = Math.abs(midMove) < 1 ? "WEAK" : Math.abs(midMove) < 3 ? "MODERATE" : "STRONG";
+  const recentBody = avgBody(rows, lc - 2, lc), patBody = avgBody(rows, p.i0, p.i1);
+  const bodyRatio = patBody ? recentBody / patBody : 1;
+  const bodies = bodyRatio < 0.75 ? "shrinking" : bodyRatio > 1.3 ? "expanding" : "steady";
+  // prior trend (context for bilateral patterns, shown as a lean only)
+  const pb = Math.max(0, p.i0 - 20);
+  const prior = p.i0 - pb >= 5 ? (rows[p.i0].close - rows[pb].close) / aRef : 0;
+  const priorDir = Math.abs(prior) >= 1.5 ? Math.sign(prior) : 0;
+  return { structure, hs, ls, legs, midMove, drift, momentum, momSide, momRatio, trendStrength, bodies, bodyRatio, priorDir, prior };
+}
+
+// ---------- lifecycle & state on CLOSED candles; the developing candle only adds a preview ----------
+function evaluate(p, rows, o) {
+  const cfg = Object.assign({}, CFG, o.cfg || {});
+  const lc = o.lastClosed, fi = o.forming != null ? o.forming : -1, atr = o.atr || atrSeries(rows);
+  const M = META[p.code], at = (L, i) => lineAt(L, i);
+  const i0 = p.i0, i1 = p.i1, det = p.det != null ? p.det : i1;
+  const dS = p.D.s - p.U.s;
+  const apex = p.form === "Contracting" && dS > 0 ? i0 + (at(p.U, i0) - at(p.D, i0)) / dS : Infinity;
+  const life = Math.max(cfg.lifeMin, Math.round((i1 - i0) * cfg.lifeMult));
+  const voidAfter = Math.min(i1 + life, Number.isFinite(apex) ? Math.floor(apex) - 1 : Infinity);
+  let brk = null, conf = null, fail = null, retest = null, inv = null;
+  const pokes = [];
+  for (let j = i1 + 1; j <= lc; j++) {
+    const r = rows[j], u = at(p.U, j), d = at(p.D, j), a = atr[j], buf = cfg.breakAtr * a;
+    if (!brk) {
+      if (r.close > u + buf) brk = { j, dir: 1 };
+      else if (r.close < d - buf) brk = { j, dir: -1 };
+      else if (j > voidAfter) { inv = { j, why: Number.isFinite(apex) && j >= Math.floor(apex) - 1 ? "reached the apex with no breakout" : `no breakout within ${life} candles` }; break; }
+      if (brk) {
+        brk.time = r.time; brk.close = r.close; brk.line = brk.dir > 0 ? u : d;
+        brk.str = strengthOf(r, brk.dir, brk.line, a);
+        if (!M.both && brk.dir !== M.bias) { inv = { j, why: `closed ${brk.dir > 0 ? "above resistance" : "below support"} — against the ${M.bias < 0 ? "bearish" : "bullish"} wedge` }; break; }
+        if (brk.str.grade !== "WEAK") conf = { j, dir: brk.dir, time: r.time, close: r.close, line: brk.line };
+      }
+      continue;
+    }
+    if (!conf) {
+      // a WEAK first close beyond the line needs a second close beyond it; a close back inside cancels the
+      // attempt (recorded as a poke) and the formation stays in play
+      if (brk.dir > 0 ? r.close > u + buf : r.close < d - buf) { conf = { j, dir: brk.dir, time: r.time, close: r.close, line: brk.dir > 0 ? u : d, second: true }; continue; }
+      pokes.push({ j: brk.j, dir: brk.dir }); brk = null;
+      if (j > voidAfter) { inv = { j, why: Number.isFinite(apex) && j >= Math.floor(apex) - 1 ? "reached the apex with no breakout" : `no breakout within ${life} candles` }; break; }
+      continue;
+    }
+    if (j - conf.j <= cfg.falseBars && (conf.dir > 0 ? r.close < u : r.close > d)) { fail = { j, why: "false breakout — closed back inside the pattern" }; break; }
+    if (!retest && j > conf.j && (conf.dir > 0 ? r.low <= u + cfg.retestAtr * a && r.close > u + buf : r.high >= d - cfg.retestAtr * a && r.close < d - buf)) retest = { j, time: r.time };
+    if (j - conf.j > cfg.trackAfter) break;
+  }
+
+  const mt = metrics(p, rows, atr, lc);
+  const e = Math.max(lc + 1, fi >= 0 ? fi : lc + 1);            // the candle whose close decides next
+  const res = at(p.U, e), sup = at(p.D, e), aNow = atr[lc];
+  const out = { brk, conf, fail, retest, inv, pokes, apex, voidAfter, life, mt, res, sup, evalIdx: e, late: false, preview: 0, ew: null, progress: null };
+  if (Number.isFinite(apex)) out.progress = clamp((lc - i0) / (apex - i0), 0, 1);
+
+  if (inv) { out.state = "INVALIDATED"; out.reason = inv.why; }
+  else if (fail) { out.state = "INVALIDATED"; out.reason = fail.why; }
+  else if (conf) {
+    out.state = retest ? "RETEST CONFIRMED" : "BREAKOUT CONFIRMED";
+    out.reason = retest ? `broke ${conf.dir > 0 ? "up" : "down"}, came back to the line and held` : `${conf.second ? "second " : ""}close ${conf.dir > 0 ? "above resistance" : "below support"} · ${brk.str.grade.toLowerCase()} breakout candle`;
+    out.late = conf.j <= det;
+  } else if (brk) {
+    out.state = "BREAKOUT IMMINENT"; out.reason = "weak first close beyond the line — needs a second close further out";
+  } else {
+    const c = rows[lc], u = at(p.U, lc), d = at(p.D, lc), w = Math.max(u - d, 1e-12), buf = cfg.breakAtr * aNow;
+    const near = x => x <= Math.max(cfg.nearRatio * w, cfg.nearAtr * aNow);
+    const nearU = near(u - c.close), nearD = near(c.close - d);
+    const rejAt = (k) => {
+      const r = rows[k]; if (!r) return 0;
+      const uu = at(p.U, k), dd = at(p.D, k), ww = Math.max(uu - dd, 1e-12), rg = Math.max(r.high - r.low, 1e-12);
+      const upW = (r.high - Math.max(r.open, r.close)) / rg, loW = (Math.min(r.open, r.close) - r.low) / rg;
+      if (r.high >= uu - 0.12 * ww && r.close < uu && (upW >= 0.4 || r.high > uu + buf)) return -1;   // rejected at resistance
+      if (r.low <= dd + 0.12 * ww && r.close > dd && (loW >= 0.4 || r.low < dd - buf)) return 1;      // rejected at support
+      return 0;
+    };
+    const rej = rejAt(lc) || rejAt(lc - 1);
+    if (fi >= 0) { const f = rows[fi], uf = at(p.U, fi), df = at(p.D, fi), bf = cfg.breakAtr * atr[lc]; out.preview = f.close > uf + bf ? 1 : f.close < df - bf ? -1 : 0; }
+    const exp = M.bias, sq = mt.bodies === "shrinking";
+    if (out.preview && (M.both || out.preview === exp)) {
+      out.state = "BREAKOUT IMMINENT"; out.reason = `developing candle is ${out.preview > 0 ? "above resistance" : "below support"} — confirmation needs the close`;
+    } else if ((exp > 0 && nearU) || (exp < 0 && nearD) || (exp === 0 && (nearU || nearD) && (p.fam === "Channel" || (out.progress != null && out.progress >= 0.6))) || (out.progress != null && out.progress >= 0.8)) {
+      out.state = "BREAKOUT IMMINENT"; out.reason = out.progress != null && out.progress >= 0.8 ? `${Math.round(out.progress * 100)}% of the way to the apex` : `price is pressing ${nearU ? "resistance" : "support"}`;
+    } else if (M.fam === "Channel" && rej) {
+      out.state = "EARLY WARNING"; out.ew = rej; out.reason = `rejection at the channel ${rej > 0 ? "support" : "resistance"} — possible ${rej > 0 ? "bounce up" : "drop"} inside the channel`;
+    } else if (exp !== 0 && (rej === exp || (mt.momentum === "WEAKENING" && mt.drift === -exp && (exp < 0 ? c.close > d + 0.6 * w : c.close < d + 0.4 * w)))) {
+      out.state = "EARLY WARNING"; out.ew = exp;
+      out.reason = rej === exp ? `rejection at ${exp < 0 ? "upper resistance" : "lower support"}` : `${exp < 0 ? "upward" : "downward"} momentum weakening near ${exp < 0 ? "resistance" : "support"}`;
+    } else if (exp === 0 && p.form === "Contracting" && out.progress != null && out.progress >= 0.5 && sq) {
+      out.state = "EARLY WARNING"; out.ew = 0; out.reason = "price compressing and candle bodies shrinking — breakout either way is building";
+    } else if (p.n >= 6 || p.upgraded || p.extraTouches >= 1 || lc - i1 >= Math.max(2, (i1 - i0) / 3)) {
+      out.state = "DEVELOPING"; out.reason = "structure holding; price inside the lines";
+    } else { out.state = "FORMING"; out.reason = "minimum pivot structure just completed"; }
+  }
+  out.signal = signalOf(p, out, lc);
+  return out;
+}
+
+function signalOf(p, ev, lc) {
+  const M = META[p.code];
+  let action = "WAIT", fresh = false, kind = "";
+  if (ev.state === "BREAKOUT CONFIRMED" && ev.conf && ev.conf.j === lc && !ev.late && (M.both || ev.conf.dir === M.bias)) { action = ev.conf.dir > 0 ? "CALL" : "PUT"; fresh = true; kind = "breakout"; }
+  else if (ev.state === "RETEST CONFIRMED" && ev.retest && ev.retest.j === lc && (M.both || ev.conf.dir === M.bias)) { action = ev.conf.dir > 0 ? "CALL" : "PUT"; fresh = true; kind = "retest"; }
+  return { action, fresh, kind };
+}
+
+// ---------- manual box scan: the same fit / classify / evaluate on the candles inside [a, b] ----------
+function scanRange(rows, a, b, o) {
+  o = o || {};
+  const cfg = Object.assign({}, CFG, o.cfg || {});
+  const atr = o.atr || atrSeries(rows);
+  const lc = o.lastClosed != null ? o.lastClosed : rows.length - 1;
+  b = Math.min(b, lc);
+  const nSel = b - a + 1;
+  if (nSel < 6) return { ok: false, nSel, reason: `${Math.max(0, nSel)} closed candle${nSel === 1 ? "" : "s"} selected — a formation needs at least 6.` };
+  const levels = [1, 2, 3, 5, 8].filter(L => nSel >= L * 6);
+  const cands = [], seen = new Set();
+  let structureP = null;
+  for (const L of levels) {
+    const P = buildZigzag(rows, pivotCandidates(rows, L, a, b, true, true), atr, cfg.minLegAtr * 0.5);
+    if (L === 2 || !structureP) structureP = P;
+    const tryFit = (win, regress) => {
+      const key = (regress ? "R" : win.length) + "|" + win.map(p => p.type + p.time).join(",");
+      if (seen.has(key)) return; seen.add(key);
+      const f = fitPivots(rows, win, atr, cfg, { manual: true, regress });
+      if (!f) return;
+      f.key = "M|" + key; f.level = L; f.det = b; f.detT = rows[b].time; f.src = "manual";
+      f.coverage = (f.i1 - f.i0) / Math.max(1, nSel - 1);
+      f.rank = f.score * 0.7 + f.coverage * 30 - (f.lowAmp ? 8 : 0) - (regress ? 15 : 0);   // touch-based lines first, best-fit only as a fallback
+      cands.push(f);
+    };
+    for (const n of [6, 5]) for (let s = 0; s + n <= P.length; s++) tryFit(P.slice(s, s + n), false);
+    if (P.length >= 7) tryFit(P, true);
+    if (P.length >= 5) tryFit(P, true);
+  }
+  const H = (structureP || []).filter(p => p.type === "H").length, Lw = (structureP || []).filter(p => p.type === "L").length;
+  if (!cands.length) {
+    let structure = "not enough swings";
+    if (structureP && H >= 2 && Lw >= 2) {
+      const seq = t => { const arr = structureP.filter(p => p.type === t); let up = 0, dn = 0; for (let k = 1; k < arr.length; k++) { if (arr[k].price > arr[k - 1].price) up++; else if (arr[k].price < arr[k - 1].price) dn++; } return up && !dn ? 1 : dn && !up ? -1 : 0; };
+      const hs = seq("H"), ls = seq("L");
+      structure = `${hs > 0 ? "higher highs" : hs < 0 ? "lower highs" : "mixed highs"}, ${ls > 0 ? "higher lows" : ls < 0 ? "lower lows" : "mixed lows"}`;
+    }
+    return { ok: false, nSel, swings: { H, L: Lw }, reason: H < 2 || Lw < 2 ? `Only ${H} swing high${H === 1 ? "" : "s"} and ${Lw} swing low${Lw === 1 ? "" : "s"} inside the box — a formation needs at least 2 of each.` : `The swings (${structure}) do not line up on two trendlines within ${Math.round(cfg.errRatio * 100)}% of the range, so no wedge, triangle or channel is confirmed here.` };
+  }
+  cands.sort((x, y) => y.rank - x.rank);
+  const best = cands[0];
+  const ev = evaluate(best, rows, { lastClosed: lc, forming: o.forming, atr, cfg });
+  const alt = [];
+  for (const c of cands.slice(1)) { if (c.code !== best.code && !alt.some(x => x.code === c.code)) alt.push({ code: c.code, name: c.name, score: c.score, coverage: c.coverage }); if (alt.length >= 2) break; }
+  return { ok: true, nSel, pat: best, ev, alt, tentative: best.piv.some(p => p.tent) };
+}
+
+const API = { CFG, META, STATES, atrSeries, pivotCandidates, buildZigzag, fitPivots, classify, detectAll, register, evaluate, scanRange, lineAt, strengthOf, metrics, overlapRatio };
+if (typeof module !== "undefined" && module.exports) module.exports = API;
+root.CPIEngine = API;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script id="cpi-ui">
+/*! APEXSCAN PRO · AUTO CHART PATTERN INTELLIGENCE — chart drawings, Redraw Box scanner and panel.
+ * Uses the existing chart (chart / cs), its candles array, timeframe (tf), overlay canvas helpers (ox, pill,
+ * measure, placePill) and feed state. Never places orders; signals and analysis only.
+ * Pattern method modelled on Trendoscope® "Auto Chart Patterns" (CC BY-NC-SA 4.0) — see cpi-engine header.
+ */
+(function () {
+"use strict";
+const E = window.CPIEngine;
+if (!E || typeof chart === "undefined" || typeof cs === "undefined" || !document.getElementById("cpiCard")) return;
+
+const KEY = "apex_cpi_v1";
+const ST = {
+  auto: true, show: true, sound: false, src: "auto",
+  reg: new Map(), regKey: "", atr: null, levels: [], ncand: 0, list: [], pinId: null, closedSig: "", lc: -1, fi: -1, ms: 0,
+  box: null, boxRes: null, mode: "idle", drag: null,
+  log: [], saved: [], screen: null, sreg: null, sregKey: "", screenAt: 0,
+  previewAt: 0, renderAt: 0
+};
+try { const p = JSON.parse(localStorage.getItem(KEY) || "{}"); ["auto", "show", "sound"].forEach(k => { if (typeof p[k] === "boolean") ST[k] = p[k]; }); } catch (e) {}
+try { const a = JSON.parse(localStorage.getItem(KEY + "_log") || "[]"); if (Array.isArray(a)) ST.log = a; } catch (e) {}
+try { const a = JSON.parse(localStorage.getItem(KEY + "_saved") || "[]"); if (Array.isArray(a)) ST.saved = a; } catch (e) {}
+const savePrefs = () => { try { localStorage.setItem(KEY, JSON.stringify({ auto: ST.auto, show: ST.show, sound: ST.sound })); } catch (e) {} };
+const saveLog = () => { try { localStorage.setItem(KEY + "_log", JSON.stringify(ST.log.slice(0, 200))); } catch (e) {} };
+const saveSaved = () => { try { localStorage.setItem(KEY + "_saved", JSON.stringify(ST.saved.slice(0, 40))); } catch (e) {} };
+
+// ---------- helpers ----------
+const esc = s => (typeof escapeHtml === "function" ? escapeHtml(s) : String(s));
+const fmtP = v => Number.isFinite(v) ? fx(v) : "—";
+const forming = () => candles.length > 0 && candles[candles.length - 1].time + tf > nowS();
+const lastClosedIdx = () => candles.length ? (forming() ? candles.length - 2 : candles.length - 1) : -1;
+const feedFresh = () => !!(typeof feedOk !== "undefined" && feedOk && lastFeedAt && Date.now() - lastFeedAt < 45000);
+const tfName = () => TF[tf] || tf + "s";
+const arrow = d => d > 0 ? "▲" : d < 0 ? "▼" : "◆";
+const biasWord = d => d > 0 ? "BULLISH" : d < 0 ? "BEARISH" : "NEUTRAL";
+const hexA = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
+const hasGap = p => { for (let k = Math.max(1, p.i0); k <= Math.min(candles.length - 1, p.i1 + 1); k++) if (candles[k].time - candles[k - 1].time > tf * 1.5) return true; return false; };
+const resolvedIdx = ev => Math.min(ev.conf ? ev.conf.j : Infinity, ev.fail ? ev.fail.j : Infinity, ev.inv ? ev.inv.j : Infinity);
+
+// ---------- auto engine ----------
+function evaluateAll() {
+  const lc = ST.lc, fi = ST.fi;
+  ST.list = [...ST.reg.values()].map(p => { const ev = E.evaluate(p, candles, { lastClosed: lc, forming: fi, atr: ST.atr }); ev.gap = hasGap(p); return { p, ev }; });
+  // forget formations that resolved long ago
+  for (const x of ST.list) if (resolvedIdx(x.ev) < lc - 80) ST.reg.delete(x.p.key);
+  ST.list = ST.list.filter(x => ST.reg.has(x.p.key));
+  const w = { "BREAKOUT CONFIRMED": 6, "RETEST CONFIRMED": 6, "BREAKOUT IMMINENT": 5, "EARLY WARNING": 4, "DEVELOPING": 3, "FORMING": 2, "INVALIDATED": 0 };
+  const rank = x => {
+    let r = w[x.ev.state] || 0;
+    if (x.ev.state === "BREAKOUT CONFIRMED" && x.ev.conf && lc - x.ev.conf.j > 3) r = 1.5;
+    if (x.ev.state === "RETEST CONFIRMED" && x.ev.retest && lc - x.ev.retest.j > 3) r = 1.5;
+    return r * 1000 + x.p.i1 + x.p.score / 100;
+  };
+  ST.list.sort((a, b) => rank(b) - rank(a));
+}
+function focusItem() {
+  if (ST.pinId) { const f = ST.list.find(x => x.p.id === ST.pinId); if (f) return f; ST.pinId = null; }
+  return ST.list[0] || null;
+}
+function recompute(force) {
+  const n = candles.length, lc = lastClosedIdx();
+  ST.lc = lc; ST.fi = forming() ? n - 1 : -1;
+  const regKey = pair + "|" + tf;
+  if (ST.regKey !== regKey) { ST.reg = new Map(); ST.regKey = regKey; ST.pinId = null; ST.closedSig = ""; }
+  if (lc < 0) { ST.list = []; render(); return; }
+  const sig = [pair, tf, n, candles[0].time, candles[lc].time, candles[lc].open, candles[lc].high, candles[lc].low, candles[lc].close].join("|");
+  if (!force && sig === ST.closedSig) { preview(); return; }
+  ST.closedSig = sig;
+  const t = performance.now();
+  if (ST.auto) {
+    const det = E.detectAll(candles, { lastClosed: lc });
+    ST.atr = det.atr; ST.levels = det.levels; ST.ncand = det.cands.length;
+    E.register(ST.reg, det.cands, candles, det.atr, lc);
+    evaluateAll();
+    logSignals();
+  } else { ST.atr = E.atrSeries(candles); ST.list = []; }
+  settleLog();
+  if (ST.box) scanBox(true);
+  ST.ms = performance.now() - t;
+  const en = document.getElementById("en_cpi"); if (en) en.className = "ck " + (ST.auto ? "ok" : "");
+  render(); markOverlay();
+}
+function preview() {
+  const now = performance.now(); if (now - ST.previewAt < 250) return; ST.previewAt = now;
+  ST.fi = forming() ? candles.length - 1 : -1;
+  if (ST.auto && ST.atr && ST.atr.length === candles.length) { evaluateAll(); logSignals(); }
+  if (ST.box && ST.boxRes && ST.boxRes.ok) ST.boxRes.ev = E.evaluate(ST.boxRes.pat, candles, { lastClosed: ST.lc, forming: ST.fi, atr: ST.atr || E.atrSeries(candles) });
+  render();
+}
+
+// ---------- non-repainting signal log ----------
+function logSignals() {
+  const lc = ST.lc; if (lc < 0) return;
+  const justClosed = nowS() - (candles[lc].time + tf) < Math.max(tf, 20);   // live close, not history replayed on load
+  if (!justClosed || !feedFresh()) return;
+  for (const { p, ev } of ST.list) {
+    if (!ev.signal.fresh || ev.gap) continue;
+    const key = `${pair}|${tf}|${p.id}|${ev.signal.kind}`;
+    if (ST.log.some(x => x.key === key)) continue;
+    ST.log.unshift({ key, pair, tf, t: candles[lc].time, dir: ev.conf.dir, act: ev.signal.action, kind: ev.signal.kind, name: p.name, code: p.code, line: ev.conf.line, close: candles[lc].close, score: p.score, str: ev.brk && ev.brk.str ? ev.brk.str.grade : "", src: "auto", res: null });
+    if (ST.sound && typeof beep === "function") { try { beep(ev.conf.dir > 0 ? 988 : 523, .14); setTimeout(() => beep(ev.conf.dir > 0 ? 1319 : 392, .16), 170); } catch (e) {} }
+  }
+  ST.log = ST.log.slice(0, 200); saveLog();
+}
+// paper check only: did the NEXT candle close beyond the breakout close? (1-candle expiry, ties = flat)
+function settleLog() {
+  let ch = false;
+  const byT = new Map(candles.map((c, i) => [c.time, i]));
+  for (const x of ST.log) {
+    if (x.res || x.pair !== pair || x.tf !== tf) continue;
+    const i = byT.get(x.t); if (i == null) continue;
+    if (i + 1 <= ST.lc) { const d = candles[i + 1].close - x.close; x.res = d === 0 ? "Flat" : Math.sign(d) === x.dir ? "Win" : "Loss"; ch = true; }
+  }
+  if (ch) saveLog();
+}
+
+// ---------- manual box ----------
+function boxIdxRange() {
+  const b = ST.box; if (!b || !candles.length) return null;
+  let a = -1, z = -1;
+  for (let i = 0; i < candles.length; i++) {
+    const t = candles[i].time, ov = Math.min(t + tf, b.tEnd) - Math.max(t, b.tStart);
+    if (ov >= tf / 2 - 1e-9) { if (a < 0) a = i; z = i; }
+  }
+  return a < 0 ? null : { a, b: z };
+}
+function scanBox(quiet) {
+  if (!ST.box) return;
+  if (ST.box.pair !== pair) { ST.boxRes = { ok: false, reason: "This box was drawn on another pair." }; render(); return; }
+  const R = boxIdxRange();
+  if (!R) { ST.boxRes = { ok: false, reason: `The box is outside the ${tfName()} candles loaded on the chart.`, nSel: 0 }; if (!quiet) ST.src = "manual"; render(); markOverlay(); return; }
+  const lc = ST.lc >= 0 ? ST.lc : lastClosedIdx();
+  const atr = ST.atr && ST.atr.length === candles.length ? ST.atr : E.atrSeries(candles);
+  let res = E.scanRange(candles, R.a, R.b, { lastClosed: lc, forming: forming() ? candles.length - 1 : -1, atr });
+  // Same engine, same answer: when the box frames a formation the auto scanner already tracks, report that exact
+  // formation (identical lines, state and signal) instead of a second, slightly different fit.
+  const span = ST.box.tEnd - ST.box.tStart;
+  const framed = ST.list.filter(x => x.p.t0 >= ST.box.tStart - tf && x.p.t1 < ST.box.tEnd && (x.p.t1 - x.p.t0 + tf) >= 0.6 * span)
+    .sort((a, b) => (b.p.t1 - b.p.t0) - (a.p.t1 - a.p.t0) || b.p.score - a.p.score)[0];
+  if (framed) {
+    const alt = res.ok ? [res.pat, ...(res.alt || [])].filter(x => x.code !== framed.p.code).slice(0, 2).map(x => ({ code: x.code, name: x.name, score: x.score })) : [];
+    res = { ok: true, nSel: R.b - Math.max(R.a, 0) + 1 - (R.b > lc ? R.b - lc : 0), pat: framed.p, ev: framed.ev, alt, fromAuto: true, tentative: false };
+  }
+  res.range = R; res.at = Date.now(); res.tf = tf; res.pair = pair; res.hasForming = R.b > lc;
+  if (res.ok) { res.coverage = (res.pat.i1 - res.pat.i0) / Math.max(1, Math.min(R.b, lc) - R.a); res.ev.gap = hasGap(res.pat); }
+  ST.boxRes = res;
+  if (!quiet) ST.src = "manual";
+  render(); markOverlay();
+}
+// time ↔ logical index (fractional; bar k spans k-0.5 … k+0.5) so a box keeps its candles through zoom, pan,
+// new candles and timeframe switches
+function timeToLogical(T) {
+  const n = candles.length; if (!n) return null;
+  if (T <= candles[0].time) return -0.5 - (candles[0].time - T) / tf;
+  let lo = 0, hi = n - 1;
+  while (lo < hi) { const m = (lo + hi + 1) >> 1; if (candles[m].time <= T) lo = m; else hi = m - 1; }
+  const f = (T - candles[lo].time) / tf;
+  return lo - 0.5 + (lo === n - 1 ? f : Math.min(1, f));
+}
+function logicalToTime(b) {
+  const n = candles.length, k = Math.floor(b + 0.5), f = b + 0.5 - k;
+  if (k < 0) return candles[0].time + (b + 0.5) * tf;
+  if (k >= n) return candles[n - 1].time + (b + 0.5 - (n - 1)) * tf;
+  return candles[k].time + f * tf;
+}
+function lx(b) { const ts = chart.timeScale(), k = Math.floor(b), x0 = ts.logicalToCoordinate(k), x1 = ts.logicalToCoordinate(k + 1); return x0 == null || x1 == null ? null : x0 + (b - k) * (x1 - x0); }
+function xl(x) {
+  const ts = chart.timeScale(); let l = null;
+  try { l = ts.coordinateToLogical(x); } catch (e) {}
+  if (l == null || !Number.isFinite(+l)) return null;
+  const k = Math.round(l), xk = ts.logicalToCoordinate(k), bs = ts.options().barSpacing || 6;
+  return xk == null ? +l : k + (x - xk) / bs;
+}
+function boxRect() {
+  const b = ST.box; if (!b || !candles.length || b.pair !== pair) return null;
+  const x0 = lx(timeToLogical(b.tStart)), x1 = lx(timeToLogical(b.tEnd)), y0 = cs.priceToCoordinate(b.pHi), y1 = cs.priceToCoordinate(b.pLo);
+  if ([x0, x1, y0, y1].some(v => v == null || !Number.isFinite(v))) return null;
+  return { x0: Math.min(x0, x1), x1: Math.max(x0, x1), y0: Math.min(y0, y1), y1: Math.max(y0, y1) };
+}
+function setBoxFromRect(r) {
+  const l0 = xl(r.x0), l1 = xl(r.x1), pHi = cs.coordinateToPrice(r.y0), pLo = cs.coordinateToPrice(r.y1);
+  if ([l0, l1, pHi, pLo].some(v => v == null || !Number.isFinite(+v))) return;
+  ST.box = { pair, tfDrawn: (ST.box && ST.box.tfDrawn) || tf, tStart: logicalToTime(l0), tEnd: logicalToTime(l1), pHi: Math.max(pHi, pLo), pLo: Math.min(pHi, pLo) };
+}
+function snapBox() {
+  const b = ST.box; if (!b) return;
+  let l0 = Math.round(timeToLogical(b.tStart) + 0.5) - 0.5, l1 = Math.round(timeToLogical(b.tEnd) + 0.5) - 0.5;
+  if (l1 - l0 < 1) l1 = l0 + 1;
+  b.tStart = logicalToTime(l0); b.tEnd = logicalToTime(l1);
+}
+function defaultBoxAt(p) {
+  const l = xl(p.x); if (l == null) return;
+  const n = candles.length, k = Math.max(0, Math.min(n - 1, Math.round(l))), a = Math.max(0, k - 10), z = Math.min(n - 1, k + 10);
+  let hi = -Infinity, lo = Infinity; for (let i = a; i <= z; i++) { hi = Math.max(hi, candles[i].high); lo = Math.min(lo, candles[i].low); }
+  const pad = (hi - lo) * 0.12;
+  ST.box = { pair, tfDrawn: tf, tStart: candles[a].time, tEnd: candles[z].time + tf, pHi: hi + pad, pLo: lo - pad };
+}
+function clearBox() { ST.box = null; ST.boxRes = null; if (ST.src === "manual") ST.src = "auto"; exitDraw(); render(); markOverlay(); }
+
+// ---------- DOM layer on the chart: draw-capture surface, box handles, floating buttons ----------
+const cw = $("chart").parentElement;
+const cap = document.createElement("div"); cap.className = "cpi-cap"; cap.hidden = true; cap.setAttribute("aria-label", "Drag to draw the pattern scan box");
+const hint = document.createElement("div"); hint.className = "cpi-hint"; hint.hidden = true;
+hint.textContent = "Drag across the candles to draw the scan box · tap once for a 21-candle box";
+const fl = document.createElement("div"); fl.className = "cpi-float";
+fl.innerHTML = `<button type="button" class="cpi-fbtn" id="cpiFloatDraw" aria-label="Redraw the pattern scan box">▭ REDRAW BOX</button><button type="button" class="cpi-fbtn" id="cpiFloatScan" hidden aria-label="Rescan the selected area">↻</button><button type="button" class="cpi-fbtn" id="cpiFloatClear" hidden aria-label="Clear the scan box">✕</button>`;
+const HN = ["nw", "n", "ne", "e", "se", "s", "sw", "w", "mv"];
+const handles = HN.map(h => { const d = document.createElement("div"); d.className = "cpi-h cpi-h-" + h; d.dataset.h = h; d.hidden = true; d.innerHTML = h === "mv" ? "<i>✥</i>" : "<i></i>"; d.setAttribute("aria-label", h === "mv" ? "Move the scan box" : "Resize the scan box"); return d; });
+const tag = document.createElement("div"); tag.className = "cpi-dragtag"; tag.hidden = true;
+cw.append(cap, hint, fl, tag, ...handles);
+
+const ptOf = e => { const r = cw.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+// one drag binder for mouse, pen and touch (Pointer Events, with a touch/mouse fallback for old browsers)
+function bindDrag(el, start, move, end) {
+  if (window.PointerEvent) {
+    el.addEventListener("pointerdown", e => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (ST.drag && ST.drag.pid != null && ST.drag.pid !== e.pointerId) return;     // ignore a second finger
+      e.preventDefault(); e.stopPropagation();
+      try { el.setPointerCapture(e.pointerId); } catch (_) {}
+      const id = e.pointerId;
+      start(ptOf(e), id);
+      const mv = ev => { if (ev.pointerId !== id) return; ev.preventDefault(); move(ptOf(ev)); };
+      const up = ev => { if (ev.pointerId !== id) return; el.removeEventListener("pointermove", mv); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up); end(ptOf(ev), ev.type === "pointercancel"); };
+      el.addEventListener("pointermove", mv); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+    });
+  } else {
+    const tp = e => { const t = (e.changedTouches || e.touches)[0]; return ptOf(t); };
+    el.addEventListener("touchstart", e => { e.preventDefault(); start(tp(e), "t"); }, { passive: false });
+    el.addEventListener("touchmove", e => { e.preventDefault(); move(tp(e)); }, { passive: false });
+    el.addEventListener("touchend", e => { e.preventDefault(); end(tp(e), false); }, { passive: false });
+    el.addEventListener("mousedown", e => {
+      if (e.button !== 0) return; e.preventDefault(); start(ptOf(e), "m");
+      const mv = ev => move(ptOf(ev)), up = ev => { window.removeEventListener("mousemove", mv); window.removeEventListener("mouseup", up); end(ptOf(ev), false); };
+      window.addEventListener("mousemove", mv); window.addEventListener("mouseup", up);
+    });
+  }
+}
+function showTag(p, txt) { tag.hidden = false; tag.textContent = txt; tag.style.left = Math.round(p.x) + "px"; tag.style.top = Math.round(Math.max(4, p.y - 46)) + "px"; }
+function liveCount() { const R = boxIdxRange(); return R ? R.b - R.a + 1 : 0; }
+
+// draw a new box
+bindDrag(cap,
+  (p, id) => { ST.drag = { h: "new", p0: p, pid: id, moved: false }; },
+  p => { const d = ST.drag; if (!d) return; if (Math.abs(p.x - d.p0.x) > 6 || Math.abs(p.y - d.p0.y) > 6) d.moved = true; if (!d.moved) return;
+    setBoxFromRect({ x0: Math.min(d.p0.x, p.x), x1: Math.max(d.p0.x, p.x), y0: Math.min(d.p0.y, p.y), y1: Math.max(d.p0.y, p.y) });
+    showTag(p, `${liveCount()} candles`); markOverlay(); },
+  (p, cancelled) => { const d = ST.drag; ST.drag = null; tag.hidden = true; if (!d || cancelled) return; if (!d.moved) defaultBoxAt(p); snapBox(); exitDraw(); scanBox(false); });
+// resize / move with handles
+handles.forEach(el => bindDrag(el,
+  (p, id) => { ST.drag = { h: el.dataset.h, p0: p, r0: boxRect(), pid: id }; el.classList.add("act"); },
+  p => { const d = ST.drag; if (!d || !d.r0) return; const dx = p.x - d.p0.x, dy = p.y - d.p0.y; let { x0, y0, x1, y1 } = d.r0;
+    if (d.h === "mv") { x0 += dx; x1 += dx; y0 += dy; y1 += dy; }
+    else { if (d.h.includes("w")) x0 += dx; if (d.h.includes("e")) x1 += dx; if (d.h.includes("n")) y0 += dy; if (d.h.includes("s")) y1 += dy; }
+    const r = { x0: Math.min(x0, x1), x1: Math.max(x0, x1), y0: Math.min(y0, y1), y1: Math.max(y0, y1) };
+    if (r.x1 - r.x0 < 12) r.x1 = r.x0 + 12; if (r.y1 - r.y0 < 12) r.y1 = r.y0 + 12;
+    setBoxFromRect(r); showTag(p, `${liveCount()} candles`); markOverlay(); },
+  (p, cancelled) => { el.classList.remove("act"); tag.hidden = true; ST.drag = null; snapBox(); markOverlay(); if (!cancelled) scanBox(false); }));
+
+function enterDraw() {
+  if (!candles.length) return;
+  ST.mode = "draw"; cap.hidden = false; hint.hidden = false;
+  $("cpiFloatDraw").textContent = "✕ CANCEL"; $("cpiFloatDraw").classList.add("on");
+  const b = $("cpiRedraw"); if (b) { b.classList.add("on"); b.textContent = "✕ CANCEL DRAWING"; }
+  markOverlay();
+}
+function exitDraw() {
+  ST.mode = "idle"; cap.hidden = true; hint.hidden = true;
+  const f = $("cpiFloatDraw"); if (f) { f.textContent = "▭ REDRAW BOX"; f.classList.remove("on"); }
+  const b = $("cpiRedraw"); if (b) { b.classList.remove("on"); b.textContent = "▭ REDRAW BOX"; }
+}
+function toggleDraw() { if (ST.mode === "draw") exitDraw(); else enterDraw(); }
+document.addEventListener("keydown", e => { if (e.key === "Escape" && ST.mode === "draw") exitDraw(); });
+
+// ---------- chart drawing (called from drawOverlay inside the clipped price pane) ----------
+function seg(L, a, b, dash) {
+  const xa = lx(a), xb = lx(b), ya = cs.priceToCoordinate(E.lineAt(L, a)), yb = cs.priceToCoordinate(E.lineAt(L, b));
+  if ([xa, xb, ya, yb].some(v => v == null)) return;
+  ox.setLineDash(dash || []); ox.beginPath(); ox.moveTo(xa, ya); ox.lineTo(xb, yb); ox.stroke(); ox.setLineDash([]);
+}
+function drawPattern(p, ev, o) {
+  const col = o.color || p.col, faded = ev.state === "INVALIDATED", lc = ST.lc, n = candles.length;
+  const bs = chart.timeScale().options().barSpacing || 6;
+  let end = ev.conf ? ev.conf.j + 1 : ev.inv ? ev.inv.j : ev.fail ? ev.fail.j : Math.max(p.i1, Math.min(lc + 4, n + 3));
+  if (Number.isFinite(ev.apex)) end = Math.min(end, ev.apex);
+  ox.save(); ox.globalAlpha = faded ? 0.38 : o.dim ? 0.7 : 1;
+  ox.strokeStyle = col; ox.lineWidth = o.focus ? 2.2 : 1.5;
+  seg(p.U, p.i0, p.i1); seg(p.D, p.i0, p.i1);
+  if (end > p.i1) { seg(p.U, p.i1, end, [6, 4]); seg(p.D, p.i1, end, [6, 4]); }
+  // pivots, numbered like the reference indicator
+  ox.font = "800 9px Inter,system-ui,sans-serif"; ox.textAlign = "center";
+  p.piv.forEach((v, k) => {
+    const x = lx(v.i), y = cs.priceToCoordinate(v.price); if (x == null || y == null) return;
+    ox.beginPath(); ox.arc(x, y, o.focus ? 3.2 : 2.5, 0, 7); ox.fillStyle = col; ox.fill();
+    if (bs >= 4 && (o.focus || o.numbers)) { ox.fillStyle = col; ox.textBaseline = v.type === "H" ? "bottom" : "top"; ox.fillText(String(k + 1), x, v.type === "H" ? y - 5 : y + 5); }
+  });
+  ox.restore();
+  // breakout zone ahead of the live candle (where a close would confirm), focus pattern only
+  if (o.focus && !ev.conf && !faded && lc >= 0) {
+    const dirs = ev.brk ? [ev.brk.dir] : p.bias > 0 && !p.both ? [1] : p.bias < 0 && !p.both ? [-1] : p.bias > 0 ? [1, -1] : p.bias < 0 ? [-1, 1] : [1, -1];
+    const a = lc + 0.5, b = Math.min(lc + 4.5, Number.isFinite(ev.apex) ? Math.max(lc + 1.5, ev.apex) : Infinity), aRef = ST.atr ? ST.atr[lc] : 0;
+    dirs.forEach((d, idx) => {
+      const L = d > 0 ? p.U : p.D, xa = lx(a), xb = lx(b), ya = cs.priceToCoordinate(E.lineAt(L, a)), yb = cs.priceToCoordinate(E.lineAt(L, b));
+      if ([xa, xb, ya, yb].some(v => v == null)) return;
+      const hpx = Math.max(4, Math.abs(cs.priceToCoordinate(E.lineAt(L, a) + 0.15 * aRef) - ya) || 4), main = idx === 0 && (p.bias !== 0 || ev.brk);
+      ox.save(); ox.fillStyle = d > 0 ? "rgba(34,230,107,.17)" : "rgba(255,59,78,.17)"; ox.strokeStyle = d > 0 ? "rgba(34,230,107,.75)" : "rgba(255,59,78,.75)"; ox.lineWidth = 1; ox.setLineDash([4, 3]);
+      ox.beginPath(); ox.moveTo(xa, ya - hpx); ox.lineTo(xb, yb - hpx); ox.lineTo(xb, yb + hpx); ox.lineTo(xa, ya + hpx); ox.closePath(); ox.fill(); ox.stroke(); ox.restore();
+      const lvl = E.lineAt(L, ST.fi >= 0 ? ST.fi : lc + 1), txt = `${d > 0 ? "▲ CALL if close >" : "▼ PUT if close <"} ${fmtP(lvl)}`;
+      placePill(d > 0 ? [[xb + 4, yb - 22, "left"], [xb, yb - 26, "right"], [xa - 4, ya - 26, "right"]] : [[xb + 4, yb + 6, "left"], [xb, yb + 8, "right"], [xa - 4, ya + 8, "right"]], txt, d > 0 ? "rgba(34,230,107,.9)" : "rgba(255,59,78,.9)", d > 0 ? "rgba(6,30,14,.92)" : "rgba(40,6,14,.92)", "#fff", !!main);
+    });
+  }
+  // breakout / retest / failure marks
+  const mk = (j, d, txt, c) => { const x = lx(j), cdl = candles[j]; if (x == null || !cdl) return; const y = cs.priceToCoordinate(d > 0 ? cdl.low : cdl.high); if (y == null) return;
+    ox.save(); ox.fillStyle = c; ox.beginPath(); if (d > 0) { ox.moveTo(x, y + 6); ox.lineTo(x - 6, y + 16); ox.lineTo(x + 6, y + 16); } else { ox.moveTo(x, y - 6); ox.lineTo(x - 6, y - 16); ox.lineTo(x + 6, y - 16); } ox.closePath(); ox.fill();
+    ox.font = "800 10px Inter,system-ui,sans-serif"; ox.textAlign = "center"; ox.textBaseline = d > 0 ? "top" : "bottom"; ox.fillText(txt, x, d > 0 ? y + 18 : y - 18); ox.restore(); };
+  if (ev.conf && !ST.log.some(x => x.pair === pair && x.tf === tf && x.t === candles[ev.conf.j]?.time)) mk(ev.conf.j, ev.conf.dir, (ev.conf.dir > 0 ? "CALL" : "PUT") + (ev.late ? " (late)" : " ✓"), ev.conf.dir > 0 ? "#22e66b" : "#ff3b4e");
+  if (ev.retest) mk(ev.retest.j, ev.conf.dir, "RETEST", "#22d3ee");
+  if (ev.fail) mk(ev.fail.j, -(ev.conf ? ev.conf.dir : ev.brk ? ev.brk.dir : 1), "✕ FALSE", "#f5b942");
+  // name label (placed by the shared label placer so it never sits on another label)
+  if (o.label !== false) {
+    const mid = Math.round((p.i0 + p.i1) / 2), xm = lx(mid), x0 = lx(p.i0), x1 = lx(p.i1), yu = cs.priceToCoordinate(E.lineAt(p.U, mid)), yd = cs.priceToCoordinate(E.lineAt(p.D, mid));
+    if ([xm, x0, x1, yu, yd].every(v => v != null)) {
+      const txt = o.focus ? `${p.name} ${arrow(p.bias)}\n${ev.state}${ev.signal.action !== "WAIT" ? " · " + ev.signal.action : ""}` : `${p.name} ${arrow(p.bias)}`;
+      const m = measure(txt);
+      ox.save(); ox.globalAlpha = faded ? 0.5 : 1;
+      placePill([[xm, yu - m.h - 8, "center"], [xm, yd + 8, "center"], [x0, yu - m.h - 8, "left"], [x1, yd + 8, "right"], [x1 + 8, yu - m.h / 2, "left"]], txt, col, hexA(col.length === 7 ? col : "#a5f3fc", 0.93), "#07101f", !!o.focus);
+      ox.restore();
+    }
+  }
+}
+function drawLog() {
+  const pos = new Map(candles.map((c, i) => [c.time, i]));
+  ST.log.forEach(x => {
+    if (x.pair !== pair || x.tf !== tf) return; const j = pos.get(x.t); if (j == null) return;
+    const xx = lx(j), c = candles[j], y = cs.priceToCoordinate(x.dir > 0 ? c.low : c.high); if (xx == null || y == null) return;
+    const col = x.dir > 0 ? "#22e66b" : "#ff3b4e";
+    ox.save(); ox.fillStyle = col; ox.beginPath();
+    if (x.dir > 0) { ox.moveTo(xx, y + 6); ox.lineTo(xx - 6, y + 16); ox.lineTo(xx + 6, y + 16); } else { ox.moveTo(xx, y - 6); ox.lineTo(xx - 6, y - 16); ox.lineTo(xx + 6, y - 16); }
+    ox.closePath(); ox.fill(); ox.font = "800 10px Inter,system-ui,sans-serif"; ox.textAlign = "center"; ox.textBaseline = x.dir > 0 ? "top" : "bottom";
+    ox.fillText(`◈${x.act}${x.res === "Win" ? " ✓" : x.res === "Loss" ? " ✕" : ""}`, xx, x.dir > 0 ? y + 18 : y - 18); ox.restore();
+  });
+}
+function hideUi() { handles.forEach(h => { h.hidden = true; }); fl.querySelector("#cpiFloatClear").hidden = true; fl.querySelector("#cpiFloatScan").hidden = true; }
+const hit = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
+window.cpiDraw = function (X, Y, plotW, paneH) {
+  // layout reads first (no style writes in between), then writes
+  const fw = fl.offsetWidth || 130, fh = 34, cr = cw.getBoundingClientRect();
+  const domBoxes = ["fsBtn", "ohlc"].map(id => document.getElementById(id)).filter(el => el && el.offsetParent).map(el => { const b = el.getBoundingClientRect(); return { x0: b.left - cr.left - 2, y: b.top - cr.top - 2, w: b.width + 4, h: b.height + 4 }; });
+  cap.style.width = plotW + "px"; cap.style.height = paneH + "px";
+  const r0 = candles.length ? boxRect() : null, keep = r0 ? { x0: r0.x0 - 26, x1: r0.x1 + 26, y0: r0.y0 - 26, y1: r0.y1 + 26 } : null;
+  // floating controls: bottom-left of the price pane, moved to another corner when the box is there
+  const spots = [[8, Math.max(52, paneH - 44)], [plotW - fw - 8, Math.max(52, paneH - 44)], [plotW - fw - 8, 8], [8, paneH + 24]];   // last resort: just under the price pane
+  const spot = spots.find(([x, y]) => !keep || !hit({ x0: x, x1: x + fw, y0: y, y1: y + fh }, keep)) || spots[3];
+  fl.style.left = Math.max(4, spot[0]) + "px"; fl.style.top = spot[1] + "px";
+  placed.push({ x0: spot[0], y: spot[1], w: fw, h: fh });
+  // keep canvas labels clear of the chart's own HTML overlays (full-screen button, OHLC readout)
+  domBoxes.forEach(b => placed.push(b));
+  if (!candles.length) { hideUi(); return; }
+  // HUD: the focus read, visible in normal and full-screen mode; drawn first so labels keep clear of it
+  const c = current();
+  if (c && c.p && (ST.show || c.src !== "auto") && !(c.src === "manual" && r0)) {
+    const act = c.action, col = act === "CALL" ? "#22e66b" : act === "PUT" ? "#ff3b4e" : "#f5b942";
+    const nm = plotW < 420 ? c.p.name.replace(" (Contracting)", " (C)").replace(" (Expanding)", " (E)") : c.p.name;
+    const txt = `◈ ${c.src === "screen" ? "SCREEN" : "AUTO"} · ${nm} ${arrow(c.p.bias)}\n${c.ev.state} · ${act}`, m = measure(txt);
+    const hs = [[8, 50], [plotW - m.w - 8, 50], [8, paneH - m.h - 50]].find(([x, y]) => (!keep || !hit({ x0: x, x1: x + m.w, y0: y, y1: y + m.h }, keep)) && !placed.some(q => hit({ x0: x, x1: x + m.w, y0: y, y1: y + m.h }, { x0: q.x0, x1: q.x0 + q.w, y0: q.y, y1: q.y + q.h })));
+    if (hs) { const b = pill(hs[0], hs[1], txt, col, "rgba(5,12,27,.9)", "#eaf0ff", "left"); placed.push({ x0: b.x0, y: hs[1], w: b.w, h: b.h }); }
+  }
+  if (ST.auto && ST.show) {
+    const f = focusItem(), lc = ST.lc;
+    const vis = ST.list.filter(x => x !== f && (x.ev.state !== "INVALIDATED" || lc - resolvedIdx(x.ev) <= 25) && !(x.ev.conf && lc - x.ev.conf.j > 30)).slice(0, 3);
+    vis.forEach(x => drawPattern(x.p, x.ev, { dim: true, label: true }));
+    if (f && !(ST.src === "manual" && ST.boxRes && ST.boxRes.ok && f.p.t0 >= ST.box.tStart && f.p.t1 <= ST.box.tEnd)) drawPattern(f.p, f.ev, { focus: ST.src === "auto", numbers: true });
+  }
+  drawLog();
+  // manual box
+  const r = boxRect();
+  if (r) {
+    ox.save(); ox.fillStyle = "rgba(34,211,238,.06)"; ox.fillRect(r.x0, r.y0, r.x1 - r.x0, r.y1 - r.y0);
+    ox.strokeStyle = "#22d3ee"; ox.lineWidth = 2; ox.setLineDash([6, 4]); ox.shadowColor = "rgba(34,211,238,.6)"; ox.shadowBlur = 8; ox.strokeRect(r.x0, r.y0, r.x1 - r.x0, r.y1 - r.y0); ox.restore();
+    placed.push({ x0: r.x0, y: r.y0, w: r.x1 - r.x0, h: 1 }, { x0: r.x0, y: r.y1, w: r.x1 - r.x0, h: 1 });
+    const R = ST.boxRes;
+    if (R && R.ok && !ST.drag) drawPattern(R.pat, R.ev, { focus: ST.src === "manual", color: "#a5f3fc", numbers: true, label: false });
+    const nm = R && R.ok ? (plotW < 420 ? R.pat.name.replace(" (Contracting)", " (C)").replace(" (Expanding)", " (E)") : R.pat.name).toUpperCase() : "";
+    const head = ST.drag ? `SCAN BOX · ${liveCount()} candles` : R ? (R.ok ? `◈ BOX · ${nm} ${arrow(R.pat.bias)}\n${R.ev.state} · ${R.ok && R.ev.signal.action !== "WAIT" && feedFresh() && !R.ev.gap ? R.ev.signal.action : "WAIT"}` : "◈ BOX · NO FORMATION CONFIRMED") : `SCAN BOX · ${liveCount()} candles`;
+    const hm2 = measure(head).h;
+    const got = placePill([[r.x0, r.y0 - hm2 - 6, "left"], [r.x1, r.y0 - hm2 - 6, "right"], [r.x0, r.y1 + 6, "left"], [r.x1, r.y1 + 6, "right"], [r.x0 + 6, r.y0 + 6, "left"], [r.x0 + 6, r.y1 - hm2 - 6, "left"]], head, "#22d3ee", "rgba(4,24,34,.94)", "#cffafe", false);
+    if (!got) {   // box fills the pane (common on phones): pin the result inside its top-left corner
+      const lx0 = clamp(r.x0 + 6, 4, Math.max(4, plotW - measure(head).w - 4)), ly0 = clamp(r.y0 + 26, 4, Math.max(4, paneH - hm2 - 4));
+      const b = pill(lx0, ly0, head, "#22d3ee", "rgba(4,24,34,.96)", "#cffafe", "left"); placed.push({ x0: b.x0, y: ly0, w: b.w, h: b.h });
+    }
+  }
+  // handles follow the box through zoom, pan and resize; hidden when outside the price pane
+  const show = !!r && ST.mode !== "draw";
+  const hp = r ? { nw: [r.x0, r.y0], n: [(r.x0 + r.x1) / 2, r.y0], ne: [r.x1, r.y0], e: [r.x1, (r.y0 + r.y1) / 2], se: [r.x1, r.y1], s: [(r.x0 + r.x1) / 2, r.y1], sw: [r.x0, r.y1], w: [r.x0, (r.y0 + r.y1) / 2], mv: [(r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2] } : null;
+  handles.forEach(h => {
+    const k = h.dataset.h, q = hp && hp[k];
+    const vis = show && q && q[0] >= -2 && q[0] <= plotW + 2 && q[1] >= -2 && q[1] <= paneH + 2 && (k !== "mv" || (r.x1 - r.x0 > 70 && r.y1 - r.y0 > 50));
+    h.hidden = !vis; if (vis) { h.style.left = q[0] + "px"; h.style.top = q[1] + "px"; }
+  });
+  fl.querySelector("#cpiFloatClear").hidden = !ST.box; fl.querySelector("#cpiFloatScan").hidden = !ST.box;
+};
+
+// ---------- panel ----------
+function current() {
+  const stale = !feedFresh();
+  const wrap = (src, p, ev, extra) => {
+    let action = ev.signal.action, why = "";
+    if (action !== "WAIT" && stale) { action = "WAIT"; why = "feed is not live — no entry on stale data"; }
+    if (action !== "WAIT" && ev.gap) { action = "WAIT"; why = "a candle is missing inside the pattern"; }
+    return Object.assign({ src, p, ev, action, why }, extra || {});
+  };
+  if (ST.src === "manual" && ST.boxRes) return ST.boxRes.ok ? wrap("manual", ST.boxRes.pat, ST.boxRes.ev, { R: ST.boxRes }) : { src: "manual", R: ST.boxRes, p: null };
+  if (ST.src === "screen" && ST.screen) { const f = ST.screen.list[0]; return f ? Object.assign(wrap("screen", f.p, f.ev), { action: "WAIT", why: "screen candles are on a pixel scale — use them to read the shape, confirm on the live chart" }) : { src: "screen", p: null }; }
+  const f = focusItem(); return f ? wrap("auto", f.p, f.ev) : { src: "auto", p: null };
+}
+function entryRule(p, ev, side) {
+  const t = tfName(), res = fmtP(ev.res), sup = fmtP(ev.sup);
+  if (side === "screen") return "Read the shape here; confirm the close on the live chart.";
+  if (ev.state === "INVALIDATED") return `No entry — ${ev.reason}.`;
+  if (ev.conf) {
+    const ago = ST.lc - ev.conf.j, d = ev.conf.dir;
+    if (ev.state === "RETEST CONFIRMED") return ev.signal.fresh ? `${d > 0 ? "CALL" : "PUT"} — the retest candle closed ${d > 0 ? "above" : "below"} the broken line. Entry window: the next ${t} candle.` : `Retest held ${ST.lc - ev.retest.j} candle(s) ago — late. Wait for a new formation.`;
+    return ev.signal.fresh ? `${d > 0 ? "CALL" : "PUT"} — the ${t} candle closed ${d > 0 ? "above resistance" : "below support"} at ${fmtP(ev.conf.close)} (${ev.brk && ev.brk.str ? ev.brk.str.grade.toLowerCase() : "second close"}). Entry window: the next ${t} candle.`
+      : ev.late ? "Broke out before the pattern was confirmed on this chart — no entry; wait for a retest."
+      : `Broke ${d > 0 ? "up" : "down"} ${ago} candle${ago === 1 ? "" : "s"} ago — late. Possible ${d > 0 ? "CALL" : "PUT"} only on a retest of ${fmtP(E.lineAt(d > 0 ? p.U : p.D, ev.evalIdx))} that closes back ${d > 0 ? "above" : "below"} it.`;
+  }
+  if (ev.brk) return `Weak first close ${ev.brk.dir > 0 ? "above" : "below"} the line. ${ev.brk.dir > 0 ? "CALL" : "PUT"} only if the next ${t} candle also closes ${ev.brk.dir > 0 ? `above ${res}` : `below ${sup}`}.`;
+  if (!p.both) return p.bias < 0 ? `PUT only after a ${t} candle CLOSES below ${sup} (lower support). A close above ${res} cancels the setup.` : `CALL only after a ${t} candle CLOSES above ${res} (upper resistance). A close below ${sup} cancels the setup.`;
+  if (p.bias > 0) return `CALL after a ${t} candle CLOSES above ${res}. PUT instead if a candle closes below ${sup}.`;
+  if (p.bias < 0) return `PUT after a ${t} candle CLOSES below ${sup}. CALL instead if a candle closes above ${res}.`;
+  return `CALL on a ${t} close above ${res} · PUT on a ${t} close below ${sup}. Direction is not assumed.`;
+}
+function invalidation(p, ev) {
+  if (ev.state === "INVALIDATED") return "Already invalidated";
+  if (ev.conf) return `${ev.conf.dir > 0 ? "Close below" : "Close above"} ${fmtP(E.lineAt(ev.conf.dir > 0 ? p.U : p.D, ev.evalIdx))} within ${E.CFG.falseBars} candles = false breakout`;
+  const voidTxt = Number.isFinite(ev.apex) ? `apex in ${Math.max(0, Math.round(ev.apex - ST.lc))} candles` : `void after ${Math.max(0, ev.voidAfter - ST.lc)} more candles without a breakout`;
+  if (!p.both) return `${p.bias < 0 ? "Close above" : "Close below"} ${fmtP(p.bias < 0 ? ev.res : ev.sup)} · ${voidTxt}`;
+  return `No break by the ${voidTxt.startsWith("apex") ? voidTxt : voidTxt}`;
+}
+function report(c) {
+  const p = c.p, ev = c.ev, M = E.META[p.code];
+  const status = ev.state === "INVALIDATED" ? "INVALIDATED — NO ENTRY" : c.action !== "WAIT" ? `CONFIRMED — ${c.action} ON THE NEXT CANDLE` : ev.conf ? (ev.late ? "BROKE OUT BEFORE IT WAS CONFIRMED — NO ENTRY" : `BREAKOUT CONFIRMED ${ST.lc - ev.conf.j} CANDLE(S) AGO — LATE`) : ev.state === "BREAKOUT IMMINENT" ? "BREAKOUT IMMINENT — WAIT FOR THE CANDLE CLOSE" : ev.state === "EARLY WARNING" ? "EARLY WARNING — WAITING FOR CONFIRMATION" : "WAITING FOR CONFIRMATION";
+  const potential = !p.both ? (p.bias < 0 ? "PUT AFTER CONFIRMED SUPPORT BREAKDOWN" : "CALL AFTER CONFIRMED RESISTANCE BREAKOUT")
+    : p.bias > 0 ? "CALL AFTER CONFIRMED RESISTANCE BREAKOUT · PUT IF SUPPORT BREAKS INSTEAD"
+    : p.bias < 0 ? "PUT AFTER CONFIRMED SUPPORT BREAKDOWN · CALL IF RESISTANCE BREAKS INSTEAD"
+    : "CALL ABOVE RESISTANCE · PUT BELOW SUPPORT — AFTER A CONFIRMED CLOSE";
+  const mom = ev.mt.momentum;
+  const rows = [["PATTERN DETECTED", p.name.toUpperCase()], ["DIRECTIONAL BIAS", biasWord(p.bias)], ["FORMATION", M.form.toUpperCase()], ["TREND MOMENTUM", mom], ["EXPECTED BREAKOUT", p.bias > 0 ? "UPWARD" : p.bias < 0 ? "DOWNWARD" : "EITHER WAY"], ["ENTRY STATUS", status], ["POTENTIAL ENTRY", potential]];
+  return rows.map(([k, v]) => `<div><span>${k}:</span> <b class="${k === "DIRECTIONAL BIAS" ? (p.bias > 0 ? "up2" : p.bias < 0 ? "dn2" : "wt") : ""}">${esc(v)}</b></div>`).join("");
+}
+function render() {
+  const now = performance.now(); ST.renderAt = now;
+  const autoN = ST.list.filter(x => x.ev.state !== "INVALIDATED").length;
+  $("cpiAutoN").textContent = String(autoN);
+  document.querySelectorAll("#cpiTabs button").forEach(b => b.classList.toggle("on", b.dataset.src === ST.src));
+  $("cpiScrTab").hidden = !ST.screen;
+  $("cpiSub").textContent = `${A[pair] ? A[pair].n : pair} · ${tfName()} · ${candles.length} candles`;
+  const c = current(), hero = $("cpiHero");
+  const showReport = ST.src === "manual";
+  $("cpiReport").hidden = !showReport;
+  if (!c.p) {
+    hero.className = "cpi-hero wait"; $("cpiAct").textContent = "WAIT";
+    if (c.src === "manual") {
+      const R = c.R;
+      $("cpiName").textContent = R ? "NO FORMATION CONFIRMED" : "NO BOX YET";
+      $("cpiState").textContent = R ? "SCANNED" : "DRAW A BOX"; $("cpiReason").textContent = R ? R.reason : "Press REDRAW BOX, then drag across any candles on the chart.";
+      $("cpiReport").innerHTML = R ? `<div><span>PATTERN DETECTED:</span> <b>NONE</b></div><div><span>CANDLES IN BOX:</span> <b>${R.nSel || 0}</b></div><div><span>RESULT:</span> <b>${esc(R.reason)}</b></div><div><span>ENTRY STATUS:</span> <b>WAIT — NO FORMATION</b></div>` : "";
+    } else {
+      $("cpiName").textContent = ST.auto ? (candles.length ? "NO ACTIVE FORMATION" : "WAITING FOR CANDLES") : "AUTO DETECTION OFF";
+      $("cpiState").textContent = ST.auto ? "SCANNING" : "OFF";
+      $("cpiReason").textContent = ST.auto ? `No wedge, triangle or channel with enough pivot structure on the ${tfName()} candles right now.` : "Turn auto detection on, or use the Redraw Box to scan an area.";
+    }
+    $("cpiGrid").innerHTML = ""; $("cpiWhy").innerHTML = "";
+  } else {
+    const p = c.p, ev = c.ev, M = E.META[p.code], screen = c.src === "screen";
+    hero.className = "cpi-hero " + (c.action === "CALL" ? "call" : c.action === "PUT" ? "put" : "wait");
+    $("cpiAct").textContent = c.action;
+    $("cpiName").textContent = `${p.name} ${arrow(p.bias)}`;
+    $("cpiState").textContent = ev.state; $("cpiState").className = "cpi-state s-" + ev.state.split(" ")[0].toLowerCase();
+    $("cpiReason").textContent = (c.why ? c.why + " · " : "") + ev.reason;
+    if (showReport) $("cpiReport").innerHTML = report(c);
+    const mt = ev.mt, lvl = v => screen ? "screen scale" : fmtP(v);
+    const brkLvl = ev.conf ? `${fmtP(ev.conf.line)} (broken ${ev.conf.dir > 0 ? "resistance" : "support"})` : !p.both ? (p.bias < 0 ? `${lvl(ev.sup)} ↓` : `${lvl(ev.res)} ↑`) : p.bias > 0 ? `${lvl(ev.res)} ↑ · alt ${lvl(ev.sup)} ↓` : p.bias < 0 ? `${lvl(ev.sup)} ↓ · alt ${lvl(ev.res)} ↑` : `${lvl(ev.res)} ↑ / ${lvl(ev.sup)} ↓`;
+    const drift = mt.drift > 0 ? "Rising" : mt.drift < 0 ? "Falling" : "Sideways";
+    const exp = p.bias > 0 ? "UPWARD" + (p.both ? " (either side can confirm)" : "") : p.bias < 0 ? "DOWNWARD" + (p.both ? " (either side can confirm)" : "") : `EITHER WAY${mt.priorDir ? ` · prior trend ${mt.priorDir > 0 ? "up" : "down"} (context only)` : ""}`;
+    const F = [
+      ["Pattern name", p.name], ["Pattern type", `${M.fam} · ${M.form}`], ["Formation direction", `${drift} · ${M.form.toLowerCase()}`],
+      ["Bias", biasWord(p.bias), p.bias > 0 ? "up2" : p.bias < 0 ? "dn2" : "wt"], ["Formation status", ev.state, "s"],
+      ["Pattern confidence", `${p.score}/100 structure score`], ["Trend strength", `${mt.trendStrength} · ${drift.toLowerCase()} ${Math.abs(mt.midMove).toFixed(1)} ATR`],
+      ["Momentum", `${mt.momentum}${mt.momSide ? ` · ${mt.momSide > 0 ? "up" : "down"}-swings ${Math.round(mt.momRatio * 100)}% of the previous` : ` · last swing ${Math.round(mt.momRatio * 100)}% of 2 swings ago`}`],
+      ["Resistance", lvl(ev.res)], ["Support", lvl(ev.sup)], ["Breakout level", brkLvl], ["Expected direction", exp],
+      ["Entry confirmation", entryRule(p, ev, screen ? "screen" : ""), "wide"], ["Invalidation", screen ? "—" : invalidation(p, ev), "wide"],
+      ["Active timeframe", screen ? `PO screen ${ST.screen ? (TF[ST.screen.tf] || ST.screen.tf + "s") : ""}` : `${tfName()} · ${c.src === "manual" ? "manual box" : "auto"} · ${feedFresh() ? "live feed" : "feed not live"}`]
+    ];
+    $("cpiGrid").innerHTML = F.map(([k, v, cl]) => `<div class="cpi-f${cl === "wide" ? " wide" : ""}"><small>${k}</small><b class="${cl && cl !== "wide" && cl !== "s" ? cl : ""}">${esc(v)}</b></div>`).join("");
+    const why = [];
+    p.parts.forEach(x => why.push(`<li><b>${x.k}</b> ${Math.round(x.w * x.v)}/${x.w} · ${esc(x.txt)}</li>`));
+    why.push(`<li><b>Swings</b> ${esc(mt.structure)} · ${p.n} pivots${p.method === "lsq" ? " (best-fit lines through all swings)" : ""}</li>`);
+    why.push(`<li><b>Candles</b> bodies ${mt.bodies} (last 3 vs pattern ${Math.round(mt.bodyRatio * 100)}%)${ev.progress != null ? ` · ${Math.round(ev.progress * 100)}% of the way to the apex` : ""}</li>`);
+    if (ev.brk && ev.brk.str) why.push(`<li><b>Breakout candle</b> ${ev.brk.str.grade} · ${esc(ev.brk.str.why.join(", ") || "no supporting traits")}</li>`);
+    if (ev.pokes && ev.pokes.length) why.push(`<li class="neg">⚠ ${ev.pokes.length} weak close${ev.pokes.length === 1 ? "" : "s"} beyond a line already failed (false-break risk)</li>`);
+    if (p.lowAmp) why.push(`<li class="neg">⚠ Small formation: under 1 ATR tall</li>`);
+    if (ev.gap) why.push(`<li class="neg">⚠ A candle is missing inside the pattern — entries are blocked</li>`);
+    if (!feedFresh() && !screen) why.push(`<li class="neg">⚠ Live feed is not fresh — CALL/PUT is held at WAIT</li>`);
+    if (c.R && c.R.tentative) why.push(`<li class="neg">⚠ The last swing in the box is not confirmed yet (box ends at the live edge)</li>`);
+    if (c.R && c.R.alt && c.R.alt.length) why.push(`<li><b>Other fits</b> ${esc(c.R.alt.map(a => `${a.name} (${a.score})`).join(" · "))}</li>`);
+    if (c.R) why.push(`<li><b>Selection</b> ${c.R.nSel} closed ${tfName()} candle${c.R.nSel === 1 ? "" : "s"}${c.R.hasForming ? " + the developing candle (preview only)" : ""} · pattern covers ${Math.round(Math.min(1, c.R.coverage || 0) * 100)}% of the box${c.R.fromAuto ? " · same formation the auto scanner tracks" : ""}</li>`);
+    $("cpiWhy").innerHTML = why.join("");
+  }
+  // detected list
+  const L = ST.list.slice(0, 8);
+  $("cpiList").innerHTML = L.length ? L.map(x => { const e = x.ev, sel = ST.src === "auto" && focusItem() === x;
+    const age = e.conf ? `broke ${e.conf.dir > 0 ? "up" : "down"} ${ST.lc - e.conf.j}c ago` : e.inv || e.fail ? "ended" : `${ST.lc - x.p.i1}c since last pivot`;
+    return `<button type="button" class="cpi-row${sel ? " on" : ""}" data-id="${esc(x.p.id)}"><i style="background:${x.p.col}"></i><span><b>${esc(x.p.name)}</b> ${arrow(x.p.bias)}<small>${esc(e.state)} · ${age} · score ${x.p.score} · ${x.p.n} pivots · L${x.p.level}</small></span><em class="${e.signal.action === "CALL" ? "up2" : e.signal.action === "PUT" ? "dn2" : ""}">${e.signal.action}</em></button>`; }).join("")
+    : `<div class="note">${ST.auto ? "No formations tracked yet on this chart." : "Auto detection is off."}</div>`;
+  // log
+  const lg = ST.log.filter(x => x.pair === pair).slice(0, 12);
+  $("cpiLog").innerHTML = lg.length ? lg.map(x => `<tr><td>${esc(hm(x.t))} · ${esc(TF[x.tf] || x.tf)}</td><td class="${x.dir > 0 ? "up2" : "dn2"}"><b>${x.act}</b> <small class="note">${esc(x.name)}${x.kind === "retest" ? " · retest" : ""}</small></td><td class="r">${fmtP(x.close)}</td><td class="r ${x.res === "Win" ? "W" : x.res === "Loss" ? "Lo" : "P"}">${x.res || "pending"}</td></tr>`).join("") : `<tr><td colspan="4" class="note">No confirmed pattern signals on ${esc(A[pair] ? A[pair].n : pair)} yet. Signals are logged only on a live candle close and never redrawn.</td></tr>`;
+  const done = lg.filter(x => x.res === "Win" || x.res === "Loss"), w = done.filter(x => x.res === "Win").length;
+  $("cpiLogSum").textContent = done.length ? `${w}/${done.length} next-candle follow-through on this pair (paper check, 1 candle)` : "";
+  // saved
+  const sv = ST.saved.filter(x => x.pair === pair);
+  $("cpiSaved").innerHTML = sv.length ? sv.map((x, i) => `<div class="cpi-sv"><span><b>${esc(x.name || "No formation")}</b> <small>${esc(TF[x.tf] || x.tf)} · ${esc(hm(x.tStart))} → ${esc(hm(x.tEnd - x.tf))} · ${esc(x.state || "")}</small></span><button type="button" class="mini" data-load="${i}">Load</button><button type="button" class="mini" data-del="${i}" aria-label="Delete saved selection">✕</button></div>`).join("") : `<div class="note">No saved selections for this pair.</div>`;
+  $("cpiStat").textContent = ST.auto ? `${ST.ncand} candidate fits · ${ST.reg.size} tracked · ZigZag levels ${ST.levels.join("/") || "—"} · ${ST.ms.toFixed(1)} ms` : "auto detection off";
+  updateClock();
+  const b = $("cpiShow"); b.textContent = ST.show ? "Chart drawing ON" : "Chart drawing OFF"; b.classList.toggle("on", ST.show);
+  const s = $("cpiSound"); s.textContent = ST.sound ? "🔔 Breakout alert ON" : "🔕 Breakout alert OFF"; s.classList.toggle("on", ST.sound);
+  $("cpiAutoSw").setAttribute("aria-pressed", ST.auto);
+  ["cpiScan", "cpiClear", "cpiSave"].forEach(id => { const el = $(id); if (el) el.disabled = !ST.box; });
+}
+function updateClock() {
+  const el = $("cpiCd"); if (!el) return;
+  if (!candles.length) { el.textContent = "—"; return; }
+  const left = tfLeft(Math.floor(nowS()));
+  el.textContent = `${tfName()} candle closes in ${fmtLeft(left)} · confirmation is judged on that close`;
+}
+
+// ---------- screen-link candles (PO Screen Link reconstructs OHLC; we read its series, not pixels) ----------
+window.cpiScreenFeed = function (rows, stf, isForming) {
+  const now = Date.now(); if (now - ST.screenAt < 900) return; ST.screenAt = now;
+  if (!rows || rows.length < 20) { ST.screen = null; return; }
+  const lc = isForming ? rows.length - 2 : rows.length - 1;
+  const det = E.detectAll(rows, { lastClosed: lc });
+  if (!ST.sreg || ST.sregKey !== stf) { ST.sreg = new Map(); ST.sregKey = stf; }
+  E.register(ST.sreg, det.cands, rows, det.atr, lc);
+  const list = [...ST.sreg.values()].map(p => ({ p, ev: E.evaluate(p, rows, { lastClosed: lc, forming: isForming ? rows.length - 1 : -1, atr: det.atr }) })).filter(x => x.ev.state !== "INVALIDATED").sort((a, b) => b.p.i1 - a.p.i1);
+  const first = !ST.screen;
+  ST.screen = { tf: stf, n: rows.length, list, at: now };
+  if (ST.src === "screen" || first) render();
+};
+
+// ---------- hooks called by the existing chart code ----------
+window.cpiOnCandles = function () { try { recompute(false); } catch (e) { console.error("CPI", e); } };
+window.cpiOnLive = function () { try { if (candles.length && lastClosedIdx() !== ST.lc) recompute(false); else preview(); } catch (e) { console.error("CPI", e); } };
+window.cpiReset = function () {
+  ST.reg = new Map(); ST.regKey = ""; ST.list = []; ST.pinId = null; ST.closedSig = ""; ST.lc = -1;
+  if (ST.box && ST.box.pair !== pair) { ST.box = null; ST.boxRes = null; if (ST.src === "manual") ST.src = "auto"; }
+  else if (ST.box) ST.boxRes = null;      // same pair, new timeframe: the box keeps its time range and rescans when candles load
+  exitDraw(); hideUi(); render();
+};
+
+// ---------- controls ----------
+$("cpiRedraw").onclick = toggleDraw; $("cpiFloatDraw").onclick = toggleDraw;
+$("cpiScan").onclick = () => { snapBox(); scanBox(false); };
+$("cpiRescan").onclick = () => { ST.closedSig = ""; recompute(true); scanBox(false); };
+$("cpiFloatScan").onclick = () => { scanBox(false); };
+$("cpiClear").onclick = clearBox; $("cpiFloatClear").onclick = clearBox;
+$("cpiSave").onclick = () => {
+  if (!ST.box) return; const R = ST.boxRes;
+  ST.saved.unshift({ pair, tf, tStart: ST.box.tStart, tEnd: ST.box.tEnd, pHi: ST.box.pHi, pLo: ST.box.pLo, at: Date.now(), name: R && R.ok ? R.pat.name : "No formation", state: R && R.ok ? R.ev.state : "" });
+  ST.saved = ST.saved.slice(0, 40); saveSaved(); render();
+  const b = $("cpiSave"); b.textContent = "✓ SAVED"; setTimeout(() => { b.textContent = "💾 SAVE SELECTION"; }, 1600);
+};
+$("cpiSaved").onclick = e => {
+  const ld = e.target.closest("[data-load]"), dl = e.target.closest("[data-del]");
+  const sv = ST.saved.filter(x => x.pair === pair);
+  if (ld) { const x = sv[+ld.dataset.load]; if (!x) return; ST.box = { pair: x.pair, tfDrawn: x.tf, tStart: x.tStart, tEnd: x.tEnd, pHi: x.pHi, pLo: x.pLo }; ST.src = "manual";
+    if (x.tf !== tf && typeof setTf === "function" && (x.tf === 30 || x.tf === 60 || TF[x.tf])) { setTf(x.tf); } else { scanBox(false); markOverlay(); } }
+  if (dl) { const x = sv[+dl.dataset.del]; ST.saved = ST.saved.filter(y => y !== x); saveSaved(); render(); }
+};
+$("cpiTabs").onclick = e => { const b = e.target.closest("button[data-src]"); if (!b) return; ST.src = b.dataset.src; render(); markOverlay(); };
+$("cpiList").onclick = e => { const b = e.target.closest("[data-id]"); if (!b) return; ST.pinId = ST.pinId === b.dataset.id ? null : b.dataset.id; ST.src = "auto"; render(); markOverlay(); };
+$("cpiAutoSw").onclick = () => { ST.auto = !ST.auto; savePrefs(); ST.closedSig = ""; if (!ST.auto) { ST.reg = new Map(); ST.list = []; } recompute(true); };
+$("cpiShow").onclick = () => { ST.show = !ST.show; savePrefs(); render(); markOverlay(); };
+$("cpiSound").onclick = () => { ST.sound = !ST.sound; savePrefs(); if (ST.sound && typeof beep === "function") { try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); beep(880, .1); } catch (e) {} } render(); };
+setInterval(() => { try { updateClock(); if (candles.length && lastClosedIdx() !== ST.lc) recompute(false); } catch (e) {} }, 1000);
+window.CPI_STATE = ST;   // for diagnostics / tests
+render();
+if (candles.length) recompute(true);
 })();
 </script>
 </body>
