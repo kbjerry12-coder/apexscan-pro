@@ -522,6 +522,36 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
 .ix-tile.t-qstrong.on,.ix-tile.t-qstrong.live{border-color:#4ade80;box-shadow:0 0 16px rgba(74,222,128,.55)}
 .ix-tile.t-qstrong.on{background:linear-gradient(180deg,#0f3d22,#06170d)}
 .ix-tile.t-fade.on,.ix-tile.t-fade.live{border-color:#94a3b8;box-shadow:0 0 14px rgba(148,163,184,.45)}
+
+/* ===== Momentum Wave ===== */
+#waveCard{order:1}
+.wv h3 .sw{margin-left:auto}
+.wv-hero{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+.wv-hero small{display:block;font-size:10px;letter-spacing:.08em;color:var(--mu);font-weight:800}
+.wv-phase{display:block;font-size:22px;font-weight:900;line-height:1.15}
+.wv-phase.up{color:var(--up)}.wv-phase.dn{color:var(--dn)}.wv-phase.wt{color:var(--warn)}
+.wv-verdict{border:1px solid var(--ln);border-radius:10px;padding:7px 11px;font-size:12px;font-weight:900;letter-spacing:.04em}
+.wv-verdict.up{color:var(--up);border-color:rgba(34,230,107,.6);box-shadow:0 0 12px rgba(34,230,107,.2)}
+.wv-verdict.dn{color:var(--dn);border-color:rgba(255,59,78,.6);box-shadow:0 0 12px rgba(255,59,78,.2)}
+.wv-verdict.wt{color:var(--warn);border-color:rgba(245,185,66,.55)}
+.wv-tfs{display:flex;flex-wrap:wrap;gap:6px}
+.wv-tfs span{font-size:11px;font-weight:800;border:1px solid rgba(90,120,255,.3);border-radius:999px;padding:4px 9px;color:#f5d48a;white-space:nowrap}
+.wv-tfs span.u{color:#9cffc4;border-color:rgba(34,230,107,.55)}.wv-tfs span.d{color:#ffb0b9;border-color:rgba(255,59,78,.55)}
+.wv-live{margin-top:8px;font-size:12px;color:#cfe9ff;padding:7px 10px;border:1px dashed rgba(34,211,238,.45);border-radius:10px;line-height:1.4}
+.wv-sig{margin-top:10px;border:1px solid var(--ln);border-radius:12px;padding:10px 12px;background:#070e20}
+.wv-sig.buy{border-color:rgba(34,230,107,.75);box-shadow:0 0 16px rgba(34,230,107,.25)}.wv-sig.sell{border-color:rgba(255,59,78,.75);box-shadow:0 0 16px rgba(255,59,78,.25)}
+.wv-sig.old>b{opacity:.75}
+.wv-sigh{display:flex;justify-content:space-between;gap:8px;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--mu)}
+.wv-sig>b{display:block;font-size:20px;font-weight:900;margin-top:3px}
+.wv-sig>small{display:block;color:var(--mu);font-size:11.5px;margin-top:3px;line-height:1.4}
+.wv-trust{margin-top:6px;font-size:11.5px;font-weight:700;color:#d7e0fa}.wv-trust span{font-weight:900}
+.wv-set{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:8px}
+.wv-set label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:800;color:#b8c6ee}
+.wv-set input,.wv-set select{font-size:13px;padding:7px 9px}
+.wv.fire{animation:fire .55s ease-in-out 6}.wv.fire.buy{--fc:rgba(34,230,107,.95)}.wv.fire.sell{--fc:rgba(255,59,78,.95)}
+@media(prefers-reduced-motion:reduce){.wv.fire{animation:none}}
+.cw.wv-on{height:640px}
+@media(max-width:420px){.cw.wv-on{height:540px}}
 </style>
 </head>
 <body>
@@ -531,7 +561,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
     <div><b>APEXSCAN <i>PRO</i></b><small>EXTREME INTELLIGENCE SIGNAL BOT</small></div>
   </div>
   <div class="hr"><span class="pill" id="feedBadge"><span class="dot"></span>OTC FEED: CONNECTING</span><span class="pill" id="clk">UTC --:--:--</span></div>
-  <nav id="nav"><button class="on" data-go="top">⌂ Dashboard</button><button data-go="trCard">🛰 Radar</button><button data-go="patCard">🔺 Patterns</button><button data-go="probCard">🎲 Probability</button><button data-go="dataCard">🧪 Data</button><button data-go="piCard">📈 Performance</button><button data-go="visionCard">📷 Vision</button><button data-go="fmCard">🧬 Memory</button><button data-go="guideCard">🎯 Entry</button><button data-go="instCard">⚡ Instant</button><button data-go="intelCard">🧠 Intel</button><button data-go="jrCard">Journal</button><button data-go="aiCard">AI Engine</button><button data-go="tlCard">Scan History</button><button data-go="pmCard">Pattern Memory</button><button data-go="slCard">Straight-Line</button><button data-go="radarCard">Momentum Radar</button><button data-go="dnaCard">Candle DNA</button><button data-go="plCard">Pattern Library</button><button data-go="fkCard">Fakeout Library</button><button data-go="perfCard">Paper Trade</button></nav>
+  <nav id="nav"><button class="on" data-go="top">⌂ Dashboard</button><button data-go="waveCard">🌊 Wave</button><button data-go="trCard">🛰 Radar</button><button data-go="patCard">🔺 Patterns</button><button data-go="probCard">🎲 Probability</button><button data-go="dataCard">🧪 Data</button><button data-go="piCard">📈 Performance</button><button data-go="visionCard">📷 Vision</button><button data-go="fmCard">🧬 Memory</button><button data-go="guideCard">🎯 Entry</button><button data-go="instCard">⚡ Instant</button><button data-go="intelCard">🧠 Intel</button><button data-go="jrCard">Journal</button><button data-go="aiCard">AI Engine</button><button data-go="tlCard">Scan History</button><button data-go="pmCard">Pattern Memory</button><button data-go="slCard">Straight-Line</button><button data-go="radarCard">Momentum Radar</button><button data-go="dnaCard">Candle DNA</button><button data-go="plCard">Pattern Library</button><button data-go="fkCard">Fakeout Library</button><button data-go="perfCard">Paper Trade</button></nav>
 </header>
 
 <main class="app" id="top">
@@ -654,11 +684,12 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
           <div class="sp-box sp-full"><div class="sp-h"><span>CONFLUENCE</span><span id="spVoting">— voting</span></div><div class="sp-conf"><b id="spConf">—</b></div><div class="sp-rail"><i id="spKnob"></i></div><div class="sp-votes" id="spVotes"></div></div>
           <div class="sp-box"><div class="sp-h"><span>Q-TREND</span><span id="spQtAge">—</span></div><b id="spQt">—</b><small class="sp-note" id="spQtNote">—</small></div>
           <div class="sp-box"><div class="sp-h"><span>CANDLE MEMORY</span><span id="spFmN">—</span></div><b id="spFm">—</b><small class="sp-note" id="spFmNote">—</small></div>
+          <div class="sp-box sp-full" id="spWvBox"><div class="sp-h"><span>🌊 MOMENTUM WAVE</span><span id="spWvS">—</span></div><b id="spWv">—</b><small class="sp-note" id="spWvNote">—</small></div>
           <div class="sp-box sp-full" id="spGdBox"><div class="sp-h"><span>TREND SAFETY · ENTRY</span><span id="spGdS">—</span></div><b id="spGd">—</b><small class="sp-note" id="spGdNote">—</small></div>
           <div class="sp-box sp-sig sp-full" id="spSigBox"><div class="sp-h"><span>BOT SIGNAL</span><span id="spSigT">—</span></div><b id="spSig">WAIT</b><small class="sp-note" id="spSigNote">—</small></div>
         </aside>
       </div></div>
-      <div class="legend"><span><i style="background:#22e66b;height:3px"></i>Single adaptive trend line · close-confirmed green / red</span><span><i style="background:#ff765e"></i>ZigZag swing path</span><span><i style="background:rgba(34,211,238,.5)"></i>Trend Speed histogram</span><span><i style="background:#22c55e"></i>Q-Trend line · BUY / SELL / STRONG labels · bar colours</span></div>
+      <div class="legend"><span><i style="background:#22e66b;height:3px"></i>Single adaptive trend line · close-confirmed green / red</span><span><i style="background:#ff765e"></i>ZigZag swing path</span><span><i style="background:rgba(34,211,238,.5)"></i>Trend Speed histogram</span><span><i style="background:#22c55e"></i>Q-Trend line · BUY / SELL / STRONG labels · bar colours</span><span><i style="background:linear-gradient(90deg,#22e66b 50%,#ff3b4e 50%)"></i>🌊 Momentum Wave · bottom pane, white wave line · 🌊BUY / 🌊SELL arrows</span></div>
       <section class="indicator-dock" aria-label="Chart indicator visibility">
         <div class="indicator-dock-head"><b>ACTIVE CHART INDICATORS</b><span>MINIMAL CHART MODE</span></div>
         <div class="indicator-switches">
@@ -666,6 +697,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
           <label><input type="checkbox" data-indicator="zigzag" checked> <span>ZigZag</span></label>
           <label><input type="checkbox" data-indicator="qtrend" checked> <span>Q-Trend</span></label>
           <label><input type="checkbox" data-indicator="predator"> <span>APEX Predator</span></label>
+          <label><input type="checkbox" data-indicator="wave" checked> <span>🌊 Momentum Wave</span></label>
         </div>
         <div class="indicator-actions"><button class="mini" id="indAllOn" type="button">ALL ON</button><button class="mini" id="indAllOff" type="button">ALL OFF</button><span id="indCount">3 / 3 visible</span></div>
       </section>
@@ -717,6 +749,37 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
         <div class="eleft"><div class="etitle">LIVE EARLY-SIGNAL ENGINE</div><div class="edir wait" id="earlyDir">WAIT · MONITORING</div><div class="emeta" id="earlyMeta">Watching for a developing ZigZag swing high or low.</div></div>
         <div class="badge" id="earlyConf">CONFLUENCE 0/5</div>
       </div>
+    </section>
+    <section class="card wv" id="waveCard" aria-live="polite">
+      <h3>🌊 MOMENTUM WAVE <small id="wvSub">AO 5/34 · waiting for candles</small><button class="sw" id="wvSound" aria-pressed="true" aria-label="Sound on Momentum Wave signals"></button></h3>
+      <div class="wv-hero">
+        <div><small>WAVE NOW · CLOSED CANDLES</small><b class="wv-phase wt" id="wvPhase">WAITING FOR CANDLES</b></div>
+        <div class="wv-verdict wt" id="wvVerdict">—</div>
+      </div>
+      <div class="rm"><span>Trend strength</span><div class="rbar v"><i id="wvStrB"></i></div><b id="wvStrV">—</b></div>
+      <div class="rm"><span>Wave size</span><div class="rbar c"><i id="wvMagB"></i></div><b id="wvMagV">—</b></div>
+      <div class="rm"><span>Bars pushing</span><div class="rbar g"><i id="wvConsB"></i></div><b id="wvConsV">—</b></div>
+      <div class="rm"><span>Candles agree</span><div class="rbar g"><i id="wvPriceB"></i></div><b id="wvPriceV">—</b></div>
+      <div class="rm"><span>Chop · fake risk</span><div class="rbar y"><i id="wvChopB"></i></div><b id="wvChopV">—</b></div>
+      <div class="lbl" style="margin-top:10px">WAVE ON EACH TIMEFRAME · BUILT FROM THE SAME CANDLES</div>
+      <div class="wv-tfs" id="wvTfs"></div>
+      <div class="wv-live" id="wvLiveBar">Waiting for candles.</div>
+      <div class="wv-sig old" id="wvSig"><div class="wv-sigh"><span>LAST WAVE SIGNAL</span><span id="wvSigAge">—</span></div><b id="wvSigDir">—</b><small id="wvSigMeta">—</small><div class="wv-trust" id="wvTrust"></div></div>
+      <ul class="ireasons" id="wvWhy"></ul>
+      <details class="ng-det" open><summary>History test · how each signal did on this pair and timeframe</summary><table class="t" id="wvTest"></table></details>
+      <details class="ng-det"><summary>Momentum Wave settings</summary>
+        <div class="wv-set">
+          <label>Fast period<input id="wvFast" type="number" min="1" max="50" step="1"></label>
+          <label>Slow period<input id="wvSlow" type="number" min="5" max="200" step="1"></label>
+          <label>Wave line smoothing<input id="wvSmooth" type="number" min="1" max="20" step="1"></label>
+          <label>Confirm bars<select id="wvConfirm"><option value="1">1 bar · faster</option><option value="2">2 bars · fewer fakes</option><option value="3">3 bars · slowest</option></select></label>
+          <label>Min wave length (bars)<input id="wvMinRun" type="number" min="1" max="20" step="1"></label>
+          <label>Show on chart<select id="wvShow"><option value="all">All (weak = grey "?")</option><option value="normal">Normal + Strong</option><option value="strong">Strong only</option></select></label>
+          <label>Expiry for the stats<select id="wvExp"><option value="1">1 candle</option><option value="2">2 candles</option><option value="3">3 candles</option></select></label>
+        </div>
+        <div class="irow"><button class="mini" id="wvPaper" type="button" aria-pressed="false">Paper-track OFF</button><button class="mini" id="wvReset" type="button">Reset to AO 5 / 34</button></div>
+      </details>
+      <div class="note">Awesome-Oscillator wave (SMA 5 − SMA 34 of the candle midpoint) on the <b>selected timeframe's candles</b>, in its own pane under the chart. Green bar = wave rising, red = falling; bright = stronger than usual, faded = weaker; the white line traces the wave. Signals fire only on a <b>closed</b> candle: <b>WAVE TOP / BOTTOM</b> = the wave turns after a run (reversal), <b>RALLY FAIL / DIP END</b> = a pullback inside the trend ends (continuation), <b>ZERO CROSS</b> = trend confirmed. Each is graded from turn force, candle agreement, a structure break, the higher-timeframe waves, chop and wave size; <b>WEAK</b> means false-trend risk. The history test replays every signal on this pair's stored candles, and a grade that loses there gets no sound and no paper trade. Paper-track uses the bot's trade duration. Signals only; past results don't guarantee future ones.</div>
     </section>
     <section class="card ax" id="trCard" aria-live="polite">
       <h3>🛰 TREND RADAR <small id="trSub">multi-timeframe · Trend Speed</small><button class="sw" id="trPaper" aria-pressed="true" aria-label="Paper-trade Trend Radar signals"></button></h3>
@@ -2015,7 +2078,7 @@ const tsaHistS=chart.addSeries(LW.HistogramSeries,{priceLineVisible:false,lastVa
 [superUpS,superDnS,rsiS,wrS,aroonUpS,aroonDownS,stochKS,stochDS].forEach(s=>s.applyOptions({visible:false}));
 tsaHistS.applyOptions({title:"Trend Speed Analyzer · Zeiierman",priceFormat:{type:"volume",precision:2}});
 let TSA={maxLength:50,accel:5,collection:100,lookback:100,colorCandles:true,table:true,lenMode:"orig"};
-const IND_DEFAULT={tsa:true,zigzag:true,qtrend:true,predator:false};
+const IND_DEFAULT={tsa:true,zigzag:true,qtrend:true,predator:false,wave:true};
 let IND={...IND_DEFAULT};
 try{const savedInd=JSON.parse(localStorage.getItem("apex_indicators")||"null");if(savedInd)IND={...IND_DEFAULT,...savedInd};}catch(_){}
 // Q-Trend inputs = your TradingView settings: Source close · Trend period 2 · ATR 34 · Multiplier 1 · Type A · no EMA smoothing (period 10) · All · Labels
@@ -2026,7 +2089,8 @@ const qtSummaryText=()=>`${QT.src} ${QT.p} ${QT.atr} ${QT.mult} ${QT.mode} ${QT.
 const qtSig=()=>[QT.src,QT.p,QT.atr,QT.mult,QT.mode,QT.smooth,QT.ema].join("_").replace(/\s+/g,"");
 
 function applyIndicatorVisibility(){
- const pairs=[["tsa",[tsaLineS,tsaHistS]],["zigzag",[zigzagS]]];
+ const pairs=[["tsa",[tsaLineS,tsaHistS]],["zigzag",[zigzagS]],["wave",[waveHistS,waveLineS]]];
+ try{document.querySelector(".cw")?.classList.toggle("wv-on",!!IND.wave);chart.panes()[2]?.setHeight(IND.wave?120:28);}catch(_){}
  pairs.forEach(([key,series])=>series.forEach(s=>s.applyOptions({visible:!!IND[key]})));
  qtLineS.applyOptions({visible:!!IND.qtrend&&QT.line});const fq=$("fsQt");if(fq)fq.classList.toggle("on",!!IND.qtrend);
  [superUpS,superDnS,rsiS,wrS,aroonUpS,aroonDownS,stochKS,stochDS].forEach(s=>s.applyOptions({visible:false}));
@@ -2093,6 +2157,225 @@ function renderTrendSpeed(rows,full){
  return R;
 }
 
+// ===================== 🌊 MOMENTUM WAVE (Awesome-Oscillator style wave engine) =====================
+// Runs on the SELECTED timeframe's candles (same rows as the chart), so it re-syncs on every pair/timeframe switch.
+// AO = SMA(hl2, fast) − SMA(hl2, slow). Bars are green when the wave rises, red when it falls (like the broker AO).
+// The white "wave line" is a short EMA of AO — the curve you trace over the tops of the bars.
+// Signals are decided on CLOSED candles only, so they never repaint:
+//   WAVE TOP     · up wave above 0 turns red after a green run   → SELL (reversal)
+//   WAVE BOTTOM  · down wave below 0 turns green after a red run → BUY  (reversal)
+//   RALLY FAIL   · bounce inside a down wave (below 0) turns red  → SELL (trend continues)
+//   DIP END      · dip inside an up wave (above 0) turns green    → BUY  (trend continues)
+//   ZERO CROSS   · AO crosses 0                                  → trend confirmed
+// Every signal is graded STRONG / NORMAL / WEAK from: turn force, candle agreement, price structure break,
+// higher-timeframe waves (built from the same candles, no look-ahead), chop and wave size. WEAK = false-trend risk.
+// The engine replays itself on this pair's stored history so every grade shows its real hit rate.
+const WV_DEFAULT={fast:5,slow:34,smooth:3,confirm:1,minRun:3,show:"all",exp:1,sound:true,paper:false};
+let WV={...WV_DEFAULT};
+try{const s=JSON.parse(localStorage.getItem("apex_wave")||"null");if(s)WV={...WV_DEFAULT,...s};}catch(_){}
+function wvSave(){try{localStorage.setItem("apex_wave",JSON.stringify(WV));}catch(_){}}
+let WAVE_LAST=null,WAVE_MEMO=null,WAVE_ALERT_KEY=null,WAVE_UI_AT=0,WAVE_UI_KEY="";
+const waveHistS=chart.addSeries(LW.HistogramSeries,{priceLineVisible:false,lastValueVisible:true,base:0,title:"Momentum Wave"},2);
+const waveLineS=chart.addSeries(LW.LineSeries,{color:"rgba(255,255,255,.92)",lineWidth:2,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false},2);
+waveHistS.createPriceLine({price:0,color:"#3a4a75",lineWidth:1,lineStyle:2,axisLabelVisible:false,title:""});
+try{chart.panes()[2]?.setHeight(120);}catch(e){}
+
+function wvSma(a,n){const o=new Array(a.length).fill(NaN);let s=0;for(let i=0;i<a.length;i++){s+=a[i];if(i>=n)s-=a[i-n];if(i>=n-1)o[i]=s/n;}return o;}
+function wvEma(a,n){const o=new Array(a.length).fill(NaN),k=2/(n+1);let p=NaN;for(let i=0;i<a.length;i++){const v=a[i];if(!Number.isFinite(v))continue;p=Number.isFinite(p)?v*k+p*(1-k):v;o[i]=p;}return o;}
+function wvAtr(r,n=14){const o=new Array(r.length).fill(NaN);let a=NaN;for(let i=0;i<r.length;i++){const c=r[i],tr=i?Math.max(c.high-c.low,Math.abs(c.high-r[i-1].close),Math.abs(c.low-r[i-1].close)):c.high-c.low;a=i<n?(i?(a*i+tr)/(i+1):tr):(a*(n-1)+tr)/n;o[i]=a;}return o;}
+// Share of the last `win` |values| that are ≤ v (0..1): "how big is this wave compared with recent waves".
+function wvPct(arr,i,win,v){let c=0,t=0;for(let j=Math.max(0,i-win+1);j<=i;j++){const x=Math.abs(arr[j]);if(!Number.isFinite(x))continue;t++;if(x<=v)c++;}return t?c/t:.5;}
+function wvLin(ys){const n=ys.length,mx=(n-1)/2,my=ys.reduce((a,b)=>a+b,0)/n;let sxy=0,sxx=0,syy=0;ys.forEach((y,x)=>{sxy+=(x-mx)*(y-my);sxx+=(x-mx)**2;syy+=(y-my)**2;});return{slope:sxx?sxy/sxx:0,r2:sxx&&syy?sxy*sxy/(sxx*syy):0};}
+// Higher-timeframe AO built from the same candles. At bar i it only uses candles up to i (the HTF bar is partial),
+// so the history test never peeks at the future.
+function wvHtf(rows,htf,F,S){
+ const n=rows.length,dir=new Int8Array(n),side=new Int8Array(n),ok=new Uint8Array(n),comp=[],pre=[0];let bucket=null,bh=-Infinity,bl=Infinity;
+ for(let i=0;i<n;i++){const c=rows[i],b=Math.floor(c.time/htf)*htf;
+  if(b!==bucket){if(bucket!==null){comp.push((bh+bl)/2);pre.push(pre[pre.length-1]+comp[comp.length-1]);}bucket=b;bh=-Infinity;bl=Infinity;}
+  bh=Math.max(bh,c.high);bl=Math.min(bl,c.low);const part=(bh+bl)/2,m=comp.length;
+  if(m>=S){const sp=N=>pre[m]-pre[m-(N-1)]+part,sc=N=>pre[m]-pre[m-N],ao=sp(F)/F-sp(S)/S,prev=sc(F)/F-sc(S)/S;dir[i]=Math.sign(ao-prev);side[i]=Math.sign(ao);ok[i]=1;}}
+ return{dir,side,ok,bars:comp.length};
+}
+function wvHtfList(){const ks=Object.keys(TF).map(Number).filter(v=>v>tf&&v%tf===0&&v<=14400);const a=ks.find(v=>v/tf>=3),b=ks.find(v=>v/tf>=10&&v!==a)||ks.find(v=>v/tf>=6&&v!==a);return[a,b].filter(Boolean);}
+// Divergence: the wave being left made a new price extreme but a SMALLER momentum peak than the previous wave.
+function wvDivergence(R,i,d){const{ao,side,rows}=R,sg=-d,lim=Math.max(1,i-250);if(side[i]!==sg&&side[i-1]!==sg)return false;
+ let j=i;while(j>lim&&side[j-1]===sg)j--;const s1=j;let k=s1-1;while(k>lim&&side[k]!==sg)k--;const e0=k;if(e0<=lim||side[e0]!==sg)return false;while(k>lim&&side[k-1]===sg)k--;const s0=k;
+ const ext=(a,b)=>{let pa=sg>0?-Infinity:Infinity,pp=pa;for(let x=a;x<=b;x++){if(!Number.isFinite(ao[x]))continue;if(sg>0){pa=Math.max(pa,ao[x]);pp=Math.max(pp,rows[x].high);}else{pa=Math.min(pa,ao[x]);pp=Math.min(pp,rows[x].low);}}return{pa,pp};};
+ const cur=ext(s1,i),prev=ext(s0,e0);if(!Number.isFinite(cur.pa)||!Number.isFinite(prev.pa))return false;
+ return sg>0?(cur.pp>prev.pp&&cur.pa<prev.pa):(cur.pp<prev.pp&&cur.pa>prev.pa);}
+const wvTfName=v=>TF[v]||`${v}s`;
+function wvGrade(R,i,d,type){
+ const{rows,ao,aoN,dir,atr,dAbs,htfs}=R,c=rows[i],why=[],flags=[],conf=Math.max(1,WV.confirm|0),pk=type==="ZERO CROSS"?i-1:i-conf;
+ // 1) Turn force: how hard the wave changed compared with a normal bar-to-bar change here.
+ const med=[];for(let j=Math.max(1,i-100);j<=i;j++)if(Number.isFinite(dAbs[j]))med.push(dAbs[j]);med.sort((a,b)=>a-b);const md=med.length?med[med.length>>1]:0;
+ const push=atr[i]>0?Math.abs(ao[i]-ao[pk])/atr[i]:0,force=md>0?clamp(push/(md*2*(i-pk)),0,1):.5;
+ // 2) Candles agree with the new direction.
+ let agree=0;for(let k=0;k<3;k++)if(Math.sign(rows[i-k].close-rows[i-k].open)===d)agree++;
+ const body=Math.abs(c.close-c.open)/Math.max(1e-12,c.high-c.low),candle=clamp(agree/3*.7+(Math.sign(c.close-c.open)===d?body*.3:0),0,1);
+ // 3) Structure: the signal candle closed beyond the last 3 candles' low (SELL) / high (BUY).
+ let lo=Infinity,hi=-Infinity;for(let k=1;k<=3;k++){lo=Math.min(lo,rows[i-k].low);hi=Math.max(hi,rows[i-k].high);}
+ const structure=d<0?(c.close<lo?1:c.close<rows[i-1].close?.5:0):(c.close>hi?1:c.close>rows[i-1].close?.5:0);
+ // 4) Higher-timeframe waves (rising/falling + above/below zero).
+ let hv=0,hn=0;const hAgree=[],hAgainst=[];htfs.forEach(h=>{if(!h.ok[i])return;hn++;const v=(h.dir[i]===d?.5:0)+(h.side[i]===d?.5:0);hv+=v;(v>=.5?hAgree:hAgainst).push(wvTfName(h.tf));});
+ const htf=hn?hv/hn:.5;
+ // 5) Chop: colour flips in the last 20 bars. 6) Size of the wave being turned or crossed.
+ let flips=0;for(let j=Math.max(1,i-19);j<=i;j++)if(dir[j]!==dir[j-1])flips++;
+ const chop=clamp((flips-3)/9,0,1),mag=wvPct(aoN,i,150,Math.abs(aoN[pk]));
+ const div=(type==="WAVE TOP"||type==="WAVE BOTTOM")&&wvDivergence(R,i,d);
+ let score=100*(.2*force+.2*candle+.18*structure+.2*htf+.14*(1-chop)+.08*mag)+(div?8:0);
+ if(force>=.6)why.push("Strong momentum change");
+ if(candle>=.67)why.push("Candles agree with the turn");
+ if(structure===1)why.push(`Close broke the last 3 candles' ${d<0?"low":"high"}`);
+ if(hn&&htf>=.75)why.push(`Higher timeframe${hAgree.length>1?"s":""} agree (${hAgree.join(", ")})`);
+ if(div)why.push(d<0?"Bearish divergence: new price high, weaker wave":"Bullish divergence: new price low, weaker wave");
+ if(chop<.2)why.push("Clean wave, little chop");
+ if(flips>=8)flags.push(`Choppy: ${flips} colour flips in 20 bars`);
+ if(mag<.25)flags.push("Small wave: momentum is flat");
+ if(candle<.34)flags.push("Candles don't confirm the turn");
+ if(hn&&htf<.25)flags.push(`Higher timeframe against (${hAgainst.join(", ")})`);
+ if(structure===0)flags.push("Price hasn't broken the last candles");
+ score=Math.round(clamp(score,0,100));
+ const cls=score>=68&&flags.length<=1?"STRONG":score>=50&&flags.length<=2?"NORMAL":"WEAK";
+ return{i,time:c.time,d,type,score,cls,why,flags,price:c.close,parts:{force,candle,structure,htf,chop,mag,div}};
+}
+// History test: entry = signal candle close, exit = close 1/2/3 candles later. Gaps in the feed are skipped.
+function wvBacktest(R){const{rows,signals,ce}=R,agg={};
+ const add=(k,h,r)=>{const a=agg[k]||(agg[k]={1:{w:0,l:0},2:{w:0,l:0},3:{w:0,l:0}});if(r>0)a[h].w++;else if(r<0)a[h].l++;};
+ signals.forEach(s=>[1,2,3].forEach(h=>{const j=s.i+h;if(j>ce||rows[j].time-rows[s.i].time!==h*tf)return;const r=Math.sign((rows[j].close-rows[s.i].close)*s.d);add("ALL",h,r);add(s.cls,h,r);add(s.type,h,r);}));
+ return agg;}
+function wvTrust(R,s){const be=1/(1+PAYOUT),a=R.stats[s.cls]?.[WV.exp]||{w:0,l:0},n=a.w+a.l,p=n?a.w/n:null,lb=n?axWilson(a.w,n):null;
+ if(n<15)return{tag:"LEARNING",cls:"wt",txt:`${s.cls} signals: only ${n} tested on ${TF[tf]} here so far`};
+ if(lb!=null&&lb>be)return{tag:"PROVEN",cls:"up2",txt:`${s.cls} won ${Math.round(p*100)}% of ${n} at ${WV.exp}-candle expiry (low bound ${Math.round(lb*100)}% > break-even)`};
+ if(p<be)return{tag:"LOSING HERE",cls:"dn2",txt:`${s.cls} won only ${Math.round(p*100)}% of ${n} at ${WV.exp}-candle expiry — below ${Math.round(be*100)}% break-even`};
+ return{tag:"UNPROVEN",cls:"wt",txt:`${s.cls} won ${Math.round(p*100)}% of ${n} at ${WV.exp}-candle expiry — not clearly above break-even yet`};}
+function wvLive(R){const{ao,aoN,line,dir,side,rows,ce,htfs,n}=R,i=ce;if(i<WV.slow+8||!Number.isFinite(ao[i]))return null;
+ const trend=side[i],building=dir[i]===trend&&trend!==0,notes=[],warn=[];
+ const phase=trend>0?(dir[i]>0?"UP WAVE · BUILDING":"UP WAVE · FADING"):trend<0?(dir[i]<0?"DOWN WAVE · BUILDING":"DOWN WAVE · FADING"):"AT ZERO";
+ let cons=0;for(let k=0;k<5;k++)if(dir[i-k]===trend)cons++;cons/=5;
+ let fadeBars=0;for(let k=i;k>0&&dir[k]===-trend;k--)fadeBars++;
+ const mag=wvPct(aoN,i,150,Math.abs(aoN[i])),lr=wvLin(rows.slice(i-7,i+1).map(c=>c.close)),price=Math.sign(lr.slope)===trend?clamp(lr.r2*1.25,0,1):0;
+ let hv=0,hn=0;const hl=htfs.map(h=>{const o={tf:h.tf,ok:!!h.ok[i],dir:h.dir[i],side:h.side[i],bars:h.bars};if(o.ok){hn++;hv+=(o.dir===trend?.5:0)+(o.side===trend?.5:0);}return o;});
+ const htf=hn?hv/hn:.5;let flips=0;for(let j=Math.max(1,i-19);j<=i;j++)if(dir[j]!==dir[j-1])flips++;const chop=clamp((flips-3)/9,0,1);
+ // A wave that is fading loses strength fast: each bar against it removes 12% (floor 35%).
+ const strength=Math.round(100*(.3*mag+.2*cons+.25*price+.15*htf+.1*(1-chop))*(building?1:Math.max(.35,1-.12*Math.max(1,fadeBars))));
+ const div=trend!==0&&wvDivergence(R,i,-trend),T=trend>0?"UP":"DOWN";
+ let verdict,vcls;
+ if(!trend){verdict="AT ZERO · UNDECIDED";vcls="wt";}
+ else if(chop>=.6&&mag<.45){verdict="CHOP · NO CLEAR TREND";vcls="wt";}
+ else if(!building){verdict=fadeBars>=2?`${T}TREND FADING`:`${T}TREND PAUSING`;vcls="wt";}
+ else if(strength>=65){verdict=`STRONG ${T}TREND`;vcls=trend>0?"up":"dn";}
+ else if(strength>=45){verdict=`MODERATE ${T}TREND`;vcls=trend>0?"up":"dn";}
+ else{verdict="WEAK · FALSE-TREND RISK";vcls="wt";}
+ if(building&&cons>=.8)notes.push(`${Math.round(cons*5)} of the last 5 wave bars push ${trend>0?"up":"down"}`);
+ if(!building&&trend)warn.push(`Wave is still ${trend>0?"above":"below"} zero (${T}), but the last ${fadeBars} bar${fadeBars===1?"":"s"} turned ${trend>0?"red":"green"} — momentum is leaving`);
+ if(price>=.6)notes.push(`Candles are moving in a clean line with the wave (fit ${Math.round(lr.r2*100)}%)`);
+ else if(price===0&&trend)warn.push("Candles are moving against the wave — momentum not confirmed by price");
+ hl.forEach(h=>{if(!h.ok)return;if(h.dir===trend&&h.side===trend)notes.push(`${wvTfName(h.tf)} wave agrees`);else if(h.dir!==trend&&h.side!==trend)warn.push(`${wvTfName(h.tf)} wave points the other way`);});
+ if(div)warn.push(trend>0?"Divergence: price made a higher high but the wave peak is lower — the up move is weakening":"Divergence: price made a lower low but the wave low is shallower — the down move is weakening");
+ if(chop>=.6)warn.push(`Choppy: ${flips} colour flips in the last 20 bars — false signals are common here`);
+ if(mag<.25)warn.push("Wave is small next to recent waves — moves this size often reverse");
+ let forming=null;if(n-1>ce&&Number.isFinite(ao[n-1])){const fd=Math.sign(ao[n-1]-ao[ce]);forming={dir:fd,turning:fd!==0&&fd!==dir[ce],crossing:Math.sign(ao[n-1])!==Math.sign(ao[ce])};}
+ return{trend,building,phase,verdict,vcls,strength,mag,cons,price,chop,flips,htf:hl,div,forming,notes,warn,fadeBars};
+}
+function calcWave(rows){
+ const n=rows.length,F=Math.max(1,WV.fast|0),S=Math.max(F+1,WV.slow|0);if(n<S+12)return{ready:false,n,need:S+12};
+ const last=n-1,ce=rows[last].time+tf>nowS()?last-1:last;
+ const key=[pair,tf,n,rows[0].time,rows[last].time,rows[last].close,rows[last].high,rows[last].low,ce,F,S,WV.smooth,WV.confirm,WV.minRun].join("|");
+ if(WAVE_MEMO&&WAVE_MEMO.key===key)return WAVE_MEMO.R;
+ const hl=rows.map(c=>(c.high+c.low)/2),f=wvSma(hl,F),s=wvSma(hl,S),ao=f.map((v,i)=>v-s[i]),atr=wvAtr(rows,14),aoN=ao.map((v,i)=>atr[i]>0&&Number.isFinite(v)?v/atr[i]:NaN);
+ const line=wvEma(ao,Math.max(1,WV.smooth|0)),dir=new Array(n).fill(0),side=ao.map(v=>Number.isFinite(v)?Math.sign(v):0);
+ for(let i=1;i<n;i++){if(!Number.isFinite(ao[i])||!Number.isFinite(ao[i-1]))continue;dir[i]=ao[i]>ao[i-1]?1:ao[i]<ao[i-1]?-1:dir[i-1];}
+ const dAbs=ao.map((v,i)=>i&&Number.isFinite(v)&&Number.isFinite(ao[i-1])&&atr[i]>0?Math.abs(v-ao[i-1])/atr[i]:NaN);
+ const htfs=wvHtfList().map(h=>({tf:h,...wvHtf(rows,h,F,S)}));
+ // Rolling mean of |AO/ATR| (50 bars) → bright bar = stronger than usual, faded bar = weaker than usual.
+ const avgN=new Array(n).fill(NaN);{let s2=0,c2=0;const q=[];for(let i=0;i<n;i++){const v=Math.abs(aoN[i]);if(Number.isFinite(v)){q.push(v);s2+=v;c2++;}else q.push(null);if(q.length>50){const o=q.shift();if(o!=null){s2-=o;c2--;}}avgN[i]=c2?s2/c2:NaN;}}
+ const R={ready:true,key,rows,n,ce,ao,aoN,line,dir,side,atr,dAbs,htfs,avgN,signals:[]};
+ const conf=Math.max(1,Math.min(3,WV.confirm|0)),minRun=Math.max(1,WV.minRun|0),first=S+4,lastSig={"1":-99,"-1":-99};
+ for(let i=first;i<=ce;i++){
+  if(!Number.isFinite(ao[i])||!Number.isFinite(ao[i-1]))continue;let d=0,type="";
+  if(ao[i-1]<=0&&ao[i]>0){d=1;type="ZERO CROSS";}else if(ao[i-1]>=0&&ao[i]<0){d=-1;type="ZERO CROSS";}
+  else{const nd=dir[i];let okc=nd!==0;for(let k=0;k<conf&&okc;k++)if(dir[i-k]!==nd)okc=false;
+   if(okc&&dir[i-conf]===-nd){let run=0;for(let j=i-conf;j>=first-3&&dir[j]===-nd;j--)run++;
+    if(run>=minRun){d=nd;type=d<0?(ao[i]>0?"WAVE TOP":"RALLY FAIL"):(ao[i]<0?"WAVE BOTTOM":"DIP END");}}}
+  if(!d||i-lastSig[d]<=2)continue;lastSig[d]=i;R.signals.push(wvGrade(R,i,d,type));
+ }
+ R.stats=wvBacktest(R);R.live=wvLive(R);WAVE_MEMO={key,R};return R;
+}
+const wvPass=s=>WV.show==="strong"?s.cls==="STRONG":WV.show==="normal"?s.cls!=="WEAK":true;
+function wvMarkers(){const R=WAVE_LAST;if(!IND.wave||!R||!R.ready||!candles.length)return[];const t0=candles[0].time;
+ return R.signals.filter(s=>s.time>=t0&&wvPass(s)).map(s=>({time:s.time,position:s.d>0?"belowBar":"aboveBar",shape:s.d>0?"arrowUp":"arrowDown",
+  color:s.cls==="STRONG"?(s.d>0?"#22e66b":"#ff3b4e"):s.cls==="NORMAL"?(s.d>0?"#86efac":"#fca5a5"):"rgba(148,163,184,.6)",
+  text:`🌊${s.d>0?"BUY":"SELL"}${s.cls==="WEAK"?"?":""} ${s.score}`}));}
+function renderWave(){
+ if(!candles.length)return;
+ const rows=memRows.length&&memRows.at(-1).time===candles.at(-1).time?memRows:candles,R=calcWave(rows);WAVE_LAST=R;
+ if(!R.ready){waveHistS.setData([]);waveLineS.setData([]);wvPanel(R);return;}
+ const t0=candles[0].time,dg=Math.min(10,digits()+1),pf={type:"price",precision:dg,minMove:10**-dg},H=[],Ln=[];
+ waveHistS.applyOptions({priceFormat:pf});waveLineS.applyOptions({priceFormat:pf});
+ for(let i=0;i<R.n;i++){const t=R.rows[i].time;if(t<t0||!Number.isFinite(R.ao[i]))continue;const up=R.dir[i]>0,strong=!(Math.abs(R.aoN[i])<R.avgN[i]);
+  H.push({time:t,value:R.ao[i],color:up?(strong?"#22e66b":"rgba(34,230,107,.45)"):(strong?"#ff3b4e":"rgba(255,59,78,.45)")});
+  if(Number.isFinite(R.line[i]))Ln.push({time:t,value:R.line[i]});}
+ waveHistS.setData(H);waveLineS.setData(Ln);
+ // Fresh signal on the candle that just closed → sound, card flash, optional paper trade.
+ const s=R.signals.at(-1);
+ if(s&&s.i===R.ce){const k=`${pair}|${tf}|${s.time}|${s.d}`;
+  if(WAVE_ALERT_KEY!==k){WAVE_ALERT_KEY=k;const age=nowS()-(s.time+tf);
+   if(age>=0&&age<Math.max(6,tf*.5)&&wvPass(s)){const tr=wvTrust(R,s);
+    if(WV.sound&&s.cls!=="WEAK"&&tr.tag!=="LOSING HERE"){beep(s.d>0?988:523,.14);setTimeout(()=>beep(s.d>0?1319:392,.16),170);}
+    const card=$("waveCard");if(card){card.classList.remove("fire","buy","sell");void card.offsetWidth;card.classList.add("fire",s.d>0?"buy":"sell");setTimeout(()=>card.classList.remove("fire"),5000);}
+    if(WV.paper&&s.cls!=="WEAK"&&tr.tag!=="LOSING HERE"&&typeof openSignal==="function")openSignal({key:"wave|"+k,dir:s.d,price:candles.at(-1).close,src:"wave",mode:"wave",score:s.score,why:`🌊 ${s.type} · ${s.cls} · ${s.why.concat(s.flags).join("; ")}`});
+   }}}
+ wvPanel(R);
+}
+function wvPanel(R){
+ const set=(id,v,c)=>{const e=$(id);if(!e)return;e.textContent=v;if(c!==undefined)e.className=c;},bar=(id,v)=>{const e=$(id);if(e)e.style.width=Math.round(clamp(v||0,0,1)*100)+"%";};
+ const uk=(R&&R.key||"x")+"|"+WV.exp+"|"+WV.show;if(uk===WAVE_UI_KEY&&Date.now()-WAVE_UI_AT<1000)return;WAVE_UI_KEY=uk;WAVE_UI_AT=Date.now();
+ set("wvSub",`AO ${WV.fast}/${WV.slow} · ${TF[tf]} candles · ${A[pair].n}`);
+ if(!R||!R.ready||!R.live){const msg=R&&!R.ready?`NEEDS ${R.need} CANDLES (${R.n} LOADED)`:"WAITING FOR CANDLES";
+  set("wvPhase",msg,"wv-phase wt");set("wvVerdict","—","wv-verdict wt");["wvStrB","wvMagB","wvConsB","wvPriceB","wvChopB"].forEach(id=>bar(id,0));["wvStrV","wvMagV","wvConsV","wvPriceV","wvChopV"].forEach(id=>set(id,"—"));
+  set("spWv","—","");set("spWvS","—");set("spWvNote",msg.toLowerCase());return;}
+ const L=R.live,cl=v=>v>0?"up":v<0?"dn":"wt",pc=v=>Math.round(v*100)+"%";
+ set("wvPhase",(L.trend>0?"▲ ":L.trend<0?"▼ ":"")+L.phase,"wv-phase "+(L.building?cl(L.trend):"wt"));
+ set("wvVerdict",L.verdict,"wv-verdict "+L.vcls);
+ bar("wvStrB",L.strength/100);set("wvStrV",L.strength+"/100");bar("wvMagB",L.mag);set("wvMagV",pc(L.mag));
+ bar("wvConsB",L.cons);set("wvConsV",`${Math.round(L.cons*5)}/5`);bar("wvPriceB",L.price);set("wvPriceV",pc(L.price));bar("wvChopB",L.chop);set("wvChopV",`${L.flips} flips`);
+ const chip=(name,ok,d,sd,extra="")=>!ok?`<span title="needs more history">${name} · needs history${extra}</span>`:`<span class="${sd>0&&d>0?"u":sd<0&&d<0?"d":""}">${name} ${sd>0?"▲":"▼"} ${d===sd?"building":"fading"}</span>`;
+ $("wvTfs").innerHTML=chip(`${TF[tf]} (chart)`,true,R.dir[R.ce],R.side[R.ce])+L.htf.map(h=>chip(wvTfName(h.tf),h.ok,h.dir,h.side,h.ok?"":` (${h.bars}/${WV.slow})`)).join("");
+ const F=L.forming;$("wvLiveBar").innerHTML=F?`<b>Forming candle:</b> wave ${F.dir>0?"rising":F.dir<0?"falling":"flat"}${F.crossing?" and <b>crossing zero</b>":F.turning?` — <b>${F.dir>0?"turning green":"turning red"}</b>`:""}. Not confirmed until the candle closes.`:"Waiting for the next candle to open.";
+ const s=R.signals.at(-1);
+ if(s){const ago=R.ce-s.i,tr=wvTrust(R,s),act=ago<WV.exp;
+  $("wvSig").className="wv-sig "+(act?(s.d>0?"buy":"sell"):"old");
+  set("wvSigDir",`${s.d>0?"▲ BUY / CALL":"▼ SELL / PUT"} · ${s.type}`,s.d>0?"up2":"dn2");
+  set("wvSigAge",act?"FRESH · ENTER ON THIS CANDLE":`${ago} candle${ago===1?"":"s"} ago`);
+  set("wvSigMeta",`${s.cls} · score ${s.score}/100 · closed ${hm(s.time)} at ${fx(s.price)}${s.flags.length?" · ⚠ "+s.flags.join("; "):""}${s.why.length?" · ✓ "+s.why.join("; "):""}`);
+  $("wvTrust").innerHTML=`<span class="${tr.cls}">${tr.tag}</span> · ${escapeHtml(tr.txt)}`;}
+ else{$("wvSig").className="wv-sig old";set("wvSigDir","No wave signal yet","");set("wvSigAge","—");set("wvSigMeta","Waiting for a wave turn or a zero cross on a closed candle.");$("wvTrust").innerHTML="";}
+ $("wvWhy").innerHTML=L.notes.map(x=>`<li>${escapeHtml(x)}</li>`).join("")+L.warn.map(x=>`<li class="neg">⚠ ${escapeHtml(x)}</li>`).join("");
+ const be=1/(1+PAYOUT),cell=(a,h)=>{const o=a&&a[h];const nn=o?o.w+o.l:0;if(!nn)return`<td class="r${h===WV.exp?" sel":""}">—</td>`;const p=o.w/nn;return`<td class="r${h===WV.exp?" sel":""}"><b class="${p>=be?"up2":"dn2"}">${Math.round(p*100)}%</b> <small class="note">${nn}</small></td>`;};
+ $("wvTest").innerHTML=`<thead><tr><th>Signal</th><th class="r${WV.exp===1?" sel":""}">1 candle</th><th class="r${WV.exp===2?" sel":""}">2 candles</th><th class="r${WV.exp===3?" sel":""}">3 candles</th></tr></thead><tbody>`+
+  ["STRONG","NORMAL","WEAK","ALL","WAVE TOP","WAVE BOTTOM","RALLY FAIL","DIP END","ZERO CROSS"].map(k=>`<tr><td>${k==="WEAK"?"WEAK (false-trend risk)":k}</td>${[1,2,3].map(h=>cell(R.stats[k],h)).join("")}</tr>`).join("")+
+  `<tr><td colspan="4" class="note">${R.signals.length} signals replayed on ${R.n} ${TF[tf]} candles · win % then count · break-even ${(be*100).toFixed(1)}% at ${Math.round(PAYOUT*100)}% payout</td></tr></tbody>`;
+ set("spWv",(L.trend>0?"▲ ":L.trend<0?"▼ ":"")+L.verdict,L.vcls==="up"?"up2":L.vcls==="dn"?"dn2":"wt");set("spWvS",`${L.strength}/100`);
+ set("spWvNote",`${L.phase.toLowerCase()}${s?` · last ${s.cls} ${s.d>0?"BUY":"SELL"} ${R.ce-s.i===0?"now":(R.ce-s.i)+" ago"}`:""}`);
+}
+function wvSummary(){const R=WAVE_LAST;if(!R||!R.ready||!R.live)return null;const L=R.live,s=R.signals.at(-1);
+ return{indicator:`Momentum Wave (AO ${WV.fast}/${WV.slow})`,phase:L.phase,verdict:L.verdict,strength:L.strength,warnings:L.warn,higherTimeframes:L.htf.filter(h=>h.ok).map(h=>({tf:wvTfName(h.tf),wave:h.side>0?"above 0":"below 0",moving:h.dir>0?"rising":"falling"})),
+  lastSignal:s?{dir:s.d>0?"BUY":"SELL",type:s.type,grade:s.cls,score:s.score,candlesAgo:R.ce-s.i,trust:wvTrust(R,s).txt}:null};}
+function wvResetUi(){WAVE_LAST=null;WAVE_UI_KEY="";try{waveHistS.setData([]);waveLineS.setData([]);}catch(_){}try{wvPanel(null);}catch(_){}}
+function wvUiInit(){
+ const num=(id,min,max,def)=>{const v=Math.round(Number($(id).value));return Number.isFinite(v)?clamp(v,min,max):def;};
+ const fill=()=>{$("wvFast").value=WV.fast;$("wvSlow").value=WV.slow;$("wvSmooth").value=WV.smooth;$("wvConfirm").value=String(WV.confirm);$("wvMinRun").value=WV.minRun;$("wvShow").value=WV.show;$("wvExp").value=String(WV.exp);
+  $("wvSound").setAttribute("aria-pressed",WV.sound);const p=$("wvPaper");p.classList.toggle("on",WV.paper);p.setAttribute("aria-pressed",WV.paper);p.textContent=WV.paper?"Paper-track ON":"Paper-track OFF";};
+ const apply=()=>{WV.fast=num("wvFast",1,50,5);WV.slow=Math.max(WV.fast+1,num("wvSlow",5,200,34));WV.smooth=num("wvSmooth",1,20,3);WV.confirm=num("wvConfirm",1,3,1);WV.minRun=num("wvMinRun",1,20,3);WV.show=$("wvShow").value;WV.exp=num("wvExp",1,3,1);
+  wvSave();fill();WAVE_MEMO=null;WAVE_UI_KEY="";renderCandles();};
+ fill();["wvFast","wvSlow","wvSmooth","wvConfirm","wvMinRun","wvShow","wvExp"].forEach(id=>$(id).addEventListener("change",apply));
+ $("wvSound").onclick=()=>{WV.sound=!WV.sound;wvSave();fill();if(WV.sound)beep(880,.1);};
+ $("wvPaper").onclick=()=>{WV.paper=!WV.paper;wvSave();fill();};
+ $("wvReset").onclick=()=>{WV={...WV_DEFAULT,sound:WV.sound,paper:WV.paper};wvSave();fill();WAVE_MEMO=null;WAVE_UI_KEY="";renderCandles();};
+ wvPanel(null);
+}
+// ===================== /MOMENTUM WAVE =====================
+
 function paint(full){if(!candles.length)return ind;const I=calc(candles),T=candles.map(x=>x.time);
  const pts=(arr,f=v=>v)=>arr.map((v,i)=>v==null||!Number.isFinite(f(v))?null:{time:T[i],value:f(v)}).filter(Boolean);
  // Whitespace points ({time} only) break the line, so the green line never joins across a red stretch
@@ -2108,7 +2391,7 @@ function paint(full){if(!candles.length)return ind;const I=calc(candles),T=candl
  const sets=[[superUpS,upPts],[superDnS,dnPts],[rsiS,pts(I.rsi)],[wrS,pts(I.wr)],[aroonUpS,pts(I.aroon.up)],[aroonDownS,pts(I.aroon.down)],[stochKS,pts(I.stoch.k)],[stochDS,pts(I.stoch.d)]];
  sets.forEach(([series,data])=>{if(full)series.setData(data);else if(data.length)series.update(data[data.length-1]);});
  {const lastDir=I.supertrend.direction.at(-1);superUpS.applyOptions({lastValueVisible:lastDir>0});superDnS.applyOptions({lastValueVisible:lastDir<0});}
- const TSA_R=renderTrendSpeed(candles,full);paintFractals();return I;
+ const TSA_R=renderTrendSpeed(candles,full);try{renderWave();}catch(e){console.error(e);}paintFractals();return I;
 }
 // Fractal arrows: red ▼ above a fractal high, green ▲ below a fractal low. Faded = pending period-5 confirmation.
 const fracMarkers=typeof LW.createSeriesMarkers==="function"?LW.createSeriesMarkers(cs,[]):null;
@@ -2128,7 +2411,8 @@ function paintFractals(){
  const have=new Set(candles.map(c=>c.time));
  (typeof JOURNAL!=="undefined"?JOURNAL:[]).forEach(j=>{if(j.pair!==pair||j.tf!==tf)return;const t=Math.floor(j.t/tf)*tf;if(!have.has(t))return;
   const r=j.res==="Win"?" ✓":j.res==="Loss"?" ✕":j.res==="Pending"?" …":"";
-  m.push({time:t,position:j.dir>0?"belowBar":"aboveBar",color:j.res==="Loss"?"#f5b942":j.dir>0?"#22e66b":"#ff3b4e",shape:"circle",text:`${j.src==="instant"?"⚡":j.src==="radar"?"R·":""}${j.dir>0?"CALL":"PUT"}${r}`});});
+  m.push({time:t,position:j.dir>0?"belowBar":"aboveBar",color:j.res==="Loss"?"#f5b942":j.dir>0?"#22e66b":"#ff3b4e",shape:"circle",text:`${j.src==="instant"?"⚡":j.src==="radar"?"R·":j.src==="wave"?"🌊":""}${j.dir>0?"CALL":"PUT"}${r}`});});
+ try{m.push(...wvMarkers());}catch(e){}
  m.sort((a,b)=>a.time-b.time);try{fracMarkers.setMarkers(m);}catch(e){}
 }
 function digits(){const d=A[pair].d;if(Number.isFinite(d))return d;const p=Math.abs(candles.at(-1)?.close||memRows.at(-1)?.close||0);if(!p)return 5;return p>=1000?2:p>=10?4:p>=1?5:Math.min(10,Math.max(5,Math.ceil(-Math.log10(p))+4));}
@@ -2946,7 +3230,7 @@ function drawStats(){
  addB(`${A[pair].n} · ${TF[tf]}`,done.filter(j=>j.pair===pair&&j.tf===tf));
  addB("⚡ Instant · score ≥ 70",done.filter(j=>j.src==="instant"&&j.score>=70));
  addB("⚡ Instant · AI ≥ 60%",done.filter(j=>j.src==="instant"&&j.aiP>=.6));
- addB("🛰 Trend Radar signals",done.filter(j=>j.src==="radar"));addB("Q-Trend signals",done.filter(j=>j.mode==="qtrend"));addB("Q-Trend STRONG",done.filter(j=>j.mode==="qtrend"&&/STRONG/.test(j.why||"")));addB("CALL signals",done.filter(j=>j.dir>0));addB("PUT signals",done.filter(j=>j.dir<0));
+ addB("🛰 Trend Radar signals",done.filter(j=>j.src==="radar"));addB("🌊 Momentum Wave signals",done.filter(j=>j.src==="wave"));addB("Q-Trend signals",done.filter(j=>j.mode==="qtrend"));addB("Q-Trend STRONG",done.filter(j=>j.mode==="qtrend"&&/STRONG/.test(j.why||"")));addB("CALL signals",done.filter(j=>j.dir>0));addB("PUT signals",done.filter(j=>j.dir<0));
  const hrs={};done.forEach(j=>{const h=new Date(j.t*1000).getHours();(hrs[h]=hrs[h]||[]).push(j);});
  const bestH=Object.entries(hrs).filter(([,a])=>a.length>=5).map(([h,a])=>[h,jrPct(a)]).sort((x,y)=>y[1].p-x[1].p)[0];
  if(bestH)rowsB.push(`<tr><td>Best hour (${String(bestH[0]).padStart(2,"0")}:00 local)</td><td class="r">${bestH[1].n}</td><td class="r up2">${bestH[1].p}%</td></tr>`);
@@ -3544,7 +3828,7 @@ function summarizeFC(f){return{direction:f.dir>0?"UP":f.dir<0?"DOWN":"WAIT",evid
  qtrend:f.qt?{settings:qtSummaryText(),trend:f.qt.trend>0?"BUY":"SELL",ageCandles:f.qt.age,line:f.qt.line,buyIfCloseAbove:f.qt.nextUp,sellIfCloseBelow:f.qt.nextDn,lastSignal:f.qt.lastSig?{dir:f.qt.lastSig.dir>0?"BUY":"SELL",strong:f.qt.lastSig.strong,candlesAgo:f.qt.lastSig.ago}:null}:null,
  qtrendSignalScore:f.qtScore?{score:f.qtScore.score,blocked:f.qtScore.blocked,memory:f.qtScore.mem}:null};}
 
-async function runDeepScan(){const signalRows=getSignalRows();if(deepBusy||signalRows.length<8)return;deepBusy=true;$("deep").disabled=true;$("deep").textContent="CLAUDE ANALYZING…";try{const recent=signalRows.slice(-40),formationBrain={direction:$("formationDir").textContent,summary:$("formationSummary").textContent,pattern:$("formationType").textContent,samples:Number($("formationSamples").textContent)||0,wickPressure:$("formationWicks").textContent,priorMovement:$("formationMomentum").textContent,method:"Nearest historical analogs of the last 3 completed candles; informational estimate, not calibrated probability."},body={symbol:A[pair].symbol,pair,market:"POCKET OPTION OTC",scanTimeframe:TF[tf],forecast:"next candle",price:recent.at(-1).close,formationBrain,fourCandleScan:FC?summarizeFC(FC):null,recentCandles:recent.map(({time,open,high,low,close})=>({time,open,high,low,close}))};const res=await fetch(ENDPOINTS.claude,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await res.json().catch(()=>({error:"Claude returned invalid JSON"}));if(!res.ok)throw new Error(j.error||`Claude endpoint HTTP ${res.status}`);const result=j.deepScan||j.analysis||j;const textOut=typeof result==="string"?result:JSON.stringify(result,null,2);$("aiDet").hidden=false;$("aiDet").open=true;$("aiDet").querySelector("summary").textContent="Claude deep scan";$("aiBody").innerHTML=`<div style="white-space:pre-wrap">${escapeHtml(textOut)}</div>`;}catch(e){$("aiDet").hidden=false;$("aiDet").open=true;$("aiBody").innerHTML=`<div class="dn2">${escapeHtml(e.message)}. Check the Claude Netlify function and API key.</div>`;}finally{deepBusy=false;$("deep").disabled=false;$("deep").textContent="◎ OPTIONAL CLAUDE DEEP SCAN";}}
+async function runDeepScan(){const signalRows=getSignalRows();if(deepBusy||signalRows.length<8)return;deepBusy=true;$("deep").disabled=true;$("deep").textContent="CLAUDE ANALYZING…";try{const recent=signalRows.slice(-40),formationBrain={direction:$("formationDir").textContent,summary:$("formationSummary").textContent,pattern:$("formationType").textContent,samples:Number($("formationSamples").textContent)||0,wickPressure:$("formationWicks").textContent,priorMovement:$("formationMomentum").textContent,method:"Nearest historical analogs of the last 3 completed candles; informational estimate, not calibrated probability."},body={symbol:A[pair].symbol,pair,market:"POCKET OPTION OTC",scanTimeframe:TF[tf],forecast:"next candle",price:recent.at(-1).close,formationBrain,fourCandleScan:FC?summarizeFC(FC):null,momentumWave:(typeof wvSummary==="function"?wvSummary():null),recentCandles:recent.map(({time,open,high,low,close})=>({time,open,high,low,close}))};const res=await fetch(ENDPOINTS.claude,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await res.json().catch(()=>({error:"Claude returned invalid JSON"}));if(!res.ok)throw new Error(j.error||`Claude endpoint HTTP ${res.status}`);const result=j.deepScan||j.analysis||j;const textOut=typeof result==="string"?result:JSON.stringify(result,null,2);$("aiDet").hidden=false;$("aiDet").open=true;$("aiDet").querySelector("summary").textContent="Claude deep scan";$("aiBody").innerHTML=`<div style="white-space:pre-wrap">${escapeHtml(textOut)}</div>`;}catch(e){$("aiDet").hidden=false;$("aiDet").open=true;$("aiBody").innerHTML=`<div class="dn2">${escapeHtml(e.message)}. Check the Claude Netlify function and API key.</div>`;}finally{deepBusy=false;$("deep").disabled=false;$("deep").textContent="◎ OPTIONAL CLAUDE DEEP SCAN";}}
 function tick(){try{axTick();}catch(e){console.error(e);}updateDataAudit();try{renderGuide();}catch(e){console.error(e);}try{updateSide();}catch(e){console.error(e);}if(Math.floor(nowS())%5===0){try{renderFM();}catch(e){console.error(e);}}try{renderRadar();}catch(e){}if(feedOk&&lastFeedAt&&Date.now()-lastFeedAt>45000){feedOk=false;setFeedState(false,"OTC DATA · STALE");setStatus("No fresh provider update received for 45 seconds; confirmed scans are blocked","bad");}const now=Math.floor(nowS()),r=tfLeft(now),mmss=fmtLeft(r);$("timer").textContent=`${TF[tf]} SIGNAL · ${mmss}`;$("cnt").textContent=mmss;updateAlertOverlay();if(now%2===0){try{renderIntel();}catch(e){}}if(now%15===0)updateSyncNote();$("cbar").style.width=((tf-r)/tf*100)+"%";$("clk").textContent=tzTxt(tzMin)+" "+tzClock(nowS());try{evaluateEarlySignal();}catch(e){}try{ngClock(now,r);}catch(e){console.error(e);}
  settleJournal();if(now%2===0)renderActive();$("hold").textContent=holdLabel();
  const lc=candles.at(-1),fc=$("fc"),wrap=$("chart").parentElement;
@@ -3561,7 +3845,7 @@ function fill(sel){const opt=([k,v])=>`<option value="${k}">${v.n}</option>`;sel
 function clearChartForSelection(){
  // A finger-drag on the price axis turns autoscale OFF, and Lightweight Charts keeps it off across pairs — the
  // new pair's candles were then drawn off-screen (e.g. axis stuck at 1.09 while GBP/USD trades at 1.26). Reset it.
- try{cs.setData([]);[superUpS,superDnS,zigzagS,rsiS,wrS,aroonUpS,aroonDownS,stochKS,stochDS,tsaLineS,tsaHistS,qtLineS].forEach(series=>series.setData([]));cs.priceScale().applyOptions({autoScale:true});chart.timeScale().fitContent();}catch(e){}
+ try{cs.setData([]);[superUpS,superDnS,zigzagS,rsiS,wrS,aroonUpS,aroonDownS,stochKS,stochDS,tsaLineS,tsaHistS,qtLineS,waveHistS,waveLineS].forEach(series=>series.setData([]));WAVE_MEMO=null;wvResetUi();cs.priceScale().applyOptions({autoScale:true});chart.timeScale().fitContent();}catch(e){}
 }
 function resetScan({reloadHistory=true,keepStream=false}={}){gapFetchN=0;gapFetchAt=Date.now();FC=null;sig=null;feedOk=false;lastFeedAt=0;historyLoaded=false;if(!keepStream){tickBuf=[];tickSec=new Map();clockSamples=[];clockOffset=0;lastTickAt=0;}smartHoldS=null;if(feedAbortController){try{feedAbortController.abort();}catch(e){}}radarTrail=[];RADAR=null;$("rTrail").setAttribute("points","");$("rAlert").style.display="none";$("dnaT").innerHTML='<tbody><tr><td class="note">No scan yet</td></tr></tbody>';$("dnaSvg").innerHTML="";$("dnaSub").textContent="";$("dnaMom").textContent="Momentum read appears after the first scan.";$("dnaPats").innerHTML='<span class="note">No scan yet</span>';$("plBody").innerHTML='<tr><td colspan="4" class="note">No scan yet</td></tr>';$("slState").textContent="WAITING FOR SCAN";$("slState").className="slstate wt";$("slGrade").textContent="—";$("slGrade").className="slgrade C";$("slSvg").innerHTML="";$("slChecks").innerHTML="";$("slQ").style.width=$("slC").style.width="0%";$("slQv").textContent=$("slCv").textContent="—";$("slRP").innerHTML='<span class="tag">REVERSE PSYCHOLOGY</span>No sketchy candles yet.';lastFormationKey=0;earlyReset();chartTraps=[];candles=[];memRows=[];clearChartForSelection();applyPriceLines();lastAutoStamp=0;lastFormingTime=0;formingMarkerUntil=0;needFit=true;engines("");
  if(reloadHistory&&!keepStream)closeLiveStream();
@@ -3832,6 +4116,7 @@ function computeConfluence(){
  v("Tick/candle pressure",RADAR&&RADAR.ready?(RADAR.buy>=.56?1:RADAR.buy<=.44?-1:0):0);
  {const fm=fmCurrent();v("Candle memory",fm&&fm.verdict.v==="GOOD BUY"?1:fm&&fm.verdict.v==="GOOD SELL"?-1:0);}
  {const ps=[...detectPatterns(candles,ce),...detectPatterns(candles,ce-1)].reduce((a,p)=>a+p.dir*p.str,0);v("Candle patterns",Math.abs(ps)>=.5?Math.sign(ps):0);}
+ {const L=WAVE_LAST&&WAVE_LAST.ready?WAVE_LAST.live:null;v("Momentum Wave",L&&L.building&&L.strength>=45?L.trend:0);}
  const score=votes.reduce((a,x)=>a+x.v,0),voting=votes.filter(x=>x.v).length,rb=RADAR&&RADAR.ready?RADAR.buy:null,conf=score/votes.length;
  const buy=clamp(rb==null?.5+conf/2:.55*rb+.45*(.5+conf/2),0,1);
  return{votes,score,voting,total:votes.length,buy,radar:rb};
@@ -3851,7 +4136,7 @@ function updateSide(){
  const fm=fmCurrent();if(fm){set("spFm",fm.verdict.v,fm.verdict.cls);set("spFmN",fm.r?`${fm.r.n} seen`:"new");
   set("spFmNote",fmLabel(fm.key)+(fm.r&&fm.r.n?` · next ↑${Math.round(fm.r.up/fm.r.n*100)}% ↓${Math.round(fm.r.dn/fm.r.n*100)}%${fm.r.bo>=4?` · fakeouts ${Math.round(fm.r.fk/fm.r.bo*100)}%`:""}`:""));}
  const p=JOURNAL.find(j=>j.res==="Pending"&&j.pair===pair);let txt="WAIT",cls="",note="No active signal.";
- if(p){txt=`${p.dir>0?"▲ CALL":"▼ PUT"} · ${Math.max(0,Math.round(p.exp-nowS()))}s`;cls=p.dir>0?"buy":"sell";note=`${p.mode==="qtrend"?"Q-Trend":p.src==="radar"?"🛰 Trend Radar":p.src==="instant"?"⚡ instant":"ZigZag"} · entry ${fx(p.entry)} · expires ${tzClock(p.exp)}`;}
+ if(p){txt=`${p.dir>0?"▲ CALL":"▼ PUT"} · ${Math.max(0,Math.round(p.exp-nowS()))}s`;cls=p.dir>0?"buy":"sell";note=`${p.src==="wave"?"🌊 Momentum Wave":p.mode==="qtrend"?"Q-Trend":p.src==="radar"?"🛰 Trend Radar":p.src==="instant"?"⚡ instant":"ZigZag"} · entry ${fx(p.entry)} · expires ${tzClock(p.exp)}`;}
  else if(FC&&FC.pair===pair&&FC.tf===tf){txt=FC.dir>0?"▲ CALL":FC.dir<0?"▼ PUT":"WAIT";cls=FC.dir>0?"buy":FC.dir<0?"sell":"";note=FC.dir?`last scan · grade ${FC.grade} · ${FC.conf}/100`:(FC.waitWhy[0]?FC.waitWhy[0].slice(0,160):"waiting for the next closed candle");}
  set("spSig",txt,cls==="buy"?"up2":cls==="sell"?"dn2":"wt");set("spSigNote",note);set("spSigT",p?"ACTIVE":"LAST SCAN");
  const box=$("spSigBox");if(box)box.className="sp-box sp-sig sp-full "+cls;set("fsSig",txt,"fssig "+(cls==="buy"?"up2":cls==="sell"?"dn2":"wt"));
@@ -4744,7 +5029,7 @@ function axUiInit(){
  const r=$("piRetrain");if(r)r.onclick=()=>{AX.trainedCe=-1e9;AX.native={};AX.ctxKey="";r.textContent="↻ Retraining…";setTimeout(()=>{r.textContent="↻ Retrain now";},4000);};}
 axUiInit();
 
-buildTfUi();applyIndicatorVisibility();qtUiInit();visInit();setFeedState(false,"OTC FEED: CONNECTING");renderPatternGuide();resetScan();renderAI();updateDataAudit();setInterval(tick,1000);tick();
+buildTfUi();wvUiInit();applyIndicatorVisibility();qtUiInit();visInit();setFeedState(false,"OTC FEED: CONNECTING");renderPatternGuide();resetScan();renderAI();updateDataAudit();setInterval(tick,1000);tick();
 </script>
 </body>
 </html>
