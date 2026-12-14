@@ -642,6 +642,120 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
 .cpi-dragtag{position:absolute;z-index:9;transform:translateX(-50%);pointer-events:none;background:rgba(4,24,34,.95);border:1px solid #22d3ee;border-radius:8px;padding:3px 8px;font:800 11px Inter,system-ui,sans-serif;color:#cffafe;white-space:nowrap}
 @media(hover:none){.cpi-h{width:44px;height:44px;margin:-22px 0 0 -22px}.cpi-h i{width:14px;height:14px}.cpi-h-n i,.cpi-h-s i{width:28px;height:9px}.cpi-h-e i,.cpi-h-w i{width:9px;height:28px}}
 </style>
+<style id="vpi-style">
+/* ===== VISUAL PATTERN INTELLIGENCE (beside the chart) ===== */
+.vpi [hidden],.vpi-modal[hidden]{display:none!important}
+.vpi{--vc:#22d3ee;position:relative;background:linear-gradient(180deg,#081639,#040b1e)!important;border:1px solid rgba(34,211,238,.85)!important;box-shadow:0 0 14px rgba(34,211,238,.24),inset 0 0 22px rgba(34,211,238,.06);padding:8px 9px 9px!important;scroll-margin-top:8px}
+.vpi[data-st=early],.vpi[data-st=imm]{--vc:#f5b942}.vpi[data-st=up]{--vc:#22e66b}.vpi[data-st=dn]{--vc:#ff3b4e}.vpi[data-st=inv],.vpi[data-st=late]{--vc:#8da0c8}
+.vpi[data-st=up]{border-color:rgba(34,230,107,.85)!important;box-shadow:0 0 18px rgba(34,230,107,.3),inset 0 0 22px rgba(34,230,107,.07)}
+.vpi[data-st=dn]{border-color:rgba(255,59,78,.85)!important;box-shadow:0 0 18px rgba(255,59,78,.3),inset 0 0 22px rgba(255,59,78,.07)}
+.vpi.vpi-new{animation:vpiFlash 2.4s ease-out 1}
+.vpi-hd{display:flex;align-items:center;gap:5px;font:800 8.6px/1.2 Inter,system-ui,sans-serif;letter-spacing:.05em;color:#a5f3fc}
+.vpi-ttl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vpi.vpi-new .vpi-ttl{color:#fff;text-shadow:0 0 8px var(--vc)}
+.vpi-led{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:var(--vc);box-shadow:0 0 8px var(--vc);animation:vpiPulse 1.6s ease-in-out infinite}
+.vpi[data-st=imm] .vpi-led{animation-duration:.6s}.vpi[data-st=inv] .vpi-led,.vpi[data-st=late] .vpi-led{animation:none;opacity:.6}
+.vpi-tf{flex:none;border:1px solid rgba(34,211,238,.5);border-radius:6px;padding:1px 5px;color:#cffafe;font-weight:800;font-size:9.5px;letter-spacing:.04em}
+.vpi-min{flex:none;width:24px;height:22px;border-radius:7px;border:1px solid rgba(34,211,238,.55);background:#06122a;color:#cffafe;cursor:pointer;font:900 13px/1 Inter,system-ui,sans-serif;padding:0;touch-action:manipulation}
+.vpi-mini{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:11px;min-width:0}
+.vpi-mini b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.vpi-mini em{font-style:normal;font:800 11px Orbitron,sans-serif;color:var(--warn)}.vpi-mini em.call{color:var(--up)}.vpi-mini em.put{color:var(--dn)}
+.vpi-scan-t{color:#9fb0d8}
+.vpi-xp{font-size:12px}
+.vpi-wait{display:grid;grid-template-columns:62px minmax(0,1fr);gap:6px;align-items:start;margin-top:6px;border:1px solid rgba(34,211,238,.45);border-radius:9px;padding:6px 7px;background:rgba(34,211,238,.07)}
+.vpi-wait span{font:900 8.5px/1.45 Inter,system-ui,sans-serif;letter-spacing:.07em;color:#67e8f9}
+.vpi-wait p{margin:0;font-size:11px;line-height:1.35;font-weight:700;color:#fff;overflow-wrap:anywhere}
+.vpi-wait.call{border-color:rgba(34,230,107,.8);background:rgba(34,230,107,.1)}.vpi-wait.call span{color:#9cffc4}
+.vpi-wait.put{border-color:rgba(255,59,78,.8);background:rgba(255,59,78,.1)}.vpi-wait.put span{color:#ffb0b9}
+.vpi-wait.inv{border-color:rgba(141,160,200,.5);background:rgba(141,160,200,.07)}.vpi-wait.inv span{color:#9fb0d8}
+.vpi-scan{margin-top:7px;font-size:11px;color:#9fb0d8;line-height:1.35}
+.vpi-sweep{position:relative;height:3px;border-radius:2px;background:#0d1a3a;overflow:hidden;margin-bottom:6px}
+.vpi-sweep i{position:absolute;top:0;bottom:0;left:-30%;width:30%;background:linear-gradient(90deg,transparent,#22d3ee,transparent);animation:vpiSweep 1.8s linear infinite}
+.vpi-top{display:flex;align-items:flex-start;gap:8px;margin-top:6px}
+.vpi-nm{flex:1;min-width:0}
+.vpi-nm b{display:block;font:900 13.5px/1.15 Inter,system-ui,sans-serif;color:#fff;overflow-wrap:anywhere}
+.vpi-nm small{display:block;font-size:10px;color:#8da0c8;margin-top:2px;line-height:1.3}
+.vpi-sig{flex:none;min-width:58px;text-align:center;font:800 15px/1.1 Orbitron,sans-serif;letter-spacing:.04em;border-radius:9px;padding:6px 7px;border:1px solid var(--ln);background:#050b1c;color:var(--warn)}
+.vpi-sig.call{color:var(--up);border-color:rgba(34,230,107,.85);box-shadow:0 0 12px rgba(34,230,107,.4)}
+.vpi-sig.put{color:var(--dn);border-color:rgba(255,59,78,.85);box-shadow:0 0 12px rgba(255,59,78,.4)}
+.vpi-st{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:6px;font-size:10px}
+.vpi-chip{display:inline-block;font-weight:900;font-size:9.5px;letter-spacing:.06em;border-radius:6px;padding:2px 6px;background:#14203d;color:#a5f3fc;white-space:nowrap}
+.vpi-chip.early,.vpi-chip.imm{background:#3a2d06;color:#fde68a}.vpi-chip.up{background:#0b3a22;color:#9cffc4}.vpi-chip.dn{background:#3a0b14;color:#ffb0b9}.vpi-chip.inv,.vpi-chip.late{background:#1b2236;color:#9fb0d8}
+.vpi-chip.imm{animation:vpiSoft 1.2s ease-in-out infinite}
+.vpi-cd{color:#a5f3fc;font-weight:700;font-size:10px;font-variant-numeric:tabular-nums}
+.vpi-sec{margin-top:7px}
+.vpi-cap{display:flex;justify-content:space-between;gap:6px;font:800 8.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.11em;color:#7dd3fc;margin-bottom:3px}
+.vpi-cap span:last-child{color:#8da0c8;text-align:right}
+.vpi-svg svg{display:block;width:100%;height:auto;font-family:Inter,system-ui,sans-serif;border-radius:7px;border:1px solid rgba(34,211,238,.22)}
+.vpi-pr{margin-top:6px}
+.vpi-prh{display:flex;justify-content:space-between;gap:6px;font:800 9px Inter,system-ui,sans-serif;letter-spacing:.09em;color:#7dd3fc}
+.vpi-prh b.up,.vpi-prl .up{color:var(--up)}.vpi-prh b.dn,.vpi-prl .dn{color:var(--dn)}.vpi-prh b.wt{color:var(--warn)}
+.vpi-bar{display:flex;height:7px;border-radius:4px;overflow:hidden;background:#14203d;margin-top:4px}
+.vpi-bar i{display:block;background:linear-gradient(90deg,#15803d,#22e66b);transition:width .5s}.vpi-bar em{display:block;background:linear-gradient(90deg,#ff3b4e,#991b1b);transition:width .5s}
+.vpi-prl{display:flex;justify-content:space-between;font-size:9.5px;font-weight:800;margin-top:2px}
+.vpi-why{display:block;color:#8da0c8;font-size:10px;line-height:1.35;margin-top:2px}
+.vpi-rows{margin-top:6px}
+.vpi-rows div{display:grid;grid-template-columns:54px minmax(0,1fr);gap:6px;padding:4px 0;border-top:1px solid rgba(90,120,255,.14)}
+.vpi-rows span{font:900 8.5px/1.5 Inter,system-ui,sans-serif;letter-spacing:.08em;color:#7dd3fc}
+.vpi-rows p{margin:0;font-size:10.5px;line-height:1.35;color:#dbe4ff;overflow-wrap:anywhere}
+.vpi-rows div.on span,.vpi-rows div.on p{color:#fde68a}
+.vpi-rows div.call p{color:#9cffc4;font-weight:800}.vpi-rows div.put p{color:#ffb0b9;font-weight:800}
+.vpi-alt{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.vpi-alt small{width:100%;font:800 8.5px Inter,system-ui,sans-serif;letter-spacing:.1em;color:#7dd3fc}
+.vpi-alt button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;background:#081430;border:1px solid rgba(90,120,255,.35);border-radius:8px;padding:4px 7px;font:800 10px/1.15 Inter,system-ui,sans-serif;color:#dbe4ff;cursor:pointer;text-align:left;touch-action:manipulation}
+.vpi-alt button i{font-style:normal;font-size:8.5px;color:#8da0c8;letter-spacing:.05em}
+.vpi-alt button.early,.vpi-alt button.imm{border-color:rgba(245,185,66,.6)}.vpi-alt button.up{border-color:rgba(34,230,107,.6)}.vpi-alt button.dn{border-color:rgba(255,59,78,.6)}
+.vpi-alt button.auto{justify-content:center;color:#a5f3fc;border-color:rgba(34,211,238,.6)}
+.vpi-exp{display:block;width:100%;margin-top:8px;padding:8px 10px;border-radius:10px;border:1px solid #22d3ee;background:linear-gradient(180deg,rgba(34,211,238,.24),rgba(34,211,238,.07));color:#ecfeff;font:800 11.5px Inter,system-ui,sans-serif;letter-spacing:.08em;cursor:pointer;box-shadow:0 0 12px rgba(34,211,238,.35);touch-action:manipulation}
+.vpi-exp:hover,.vpi-min:hover{background:rgba(34,211,238,.28)}
+.vpi-exp:focus-visible,.vpi-min:focus-visible,.vpi-alt button:focus-visible,.vpi-x:focus-visible,.vpi-lib button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.vpi.min{padding-bottom:7px!important}
+.vpi-ping{animation:vpiPing 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.vpi-warn{animation:vpiWarn 1.4s ease-in-out infinite}
+.vpi-live-c{animation:vpiPulse 1.4s ease-in-out infinite}
+/* expanded view */
+html.vpi-lock,html.vpi-lock body{overflow:hidden}
+.vpi-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-start;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 10px) calc(env(safe-area-inset-right,0px) + 8px) calc(env(safe-area-inset-bottom,0px) + 10px) calc(env(safe-area-inset-left,0px) + 8px);background:rgba(2,5,14,.8);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);overflow:auto;overscroll-behavior:contain}
+.vpi-modal[hidden]{display:none}
+.vpi-mbox{position:relative;width:min(1140px,100%);background:linear-gradient(180deg,#081639,#040b1e);border:1px solid #22d3ee;border-radius:16px;box-shadow:0 0 40px rgba(34,211,238,.3),inset 0 0 40px rgba(34,211,238,.05);padding:12px 14px 14px;outline:none}
+.vpi-mhd{display:flex;align-items:flex-start;gap:10px}
+.vpi-mtl{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.vpi-mtl small{display:flex;align-items:center;gap:6px;font:800 10px Inter,system-ui,sans-serif;letter-spacing:.12em;color:#a5f3fc}
+.vpi-mtl small .vpi-led{--vc:#22d3ee}
+.vpi-mtl b{font:900 20px/1.15 Inter,system-ui,sans-serif;color:#fff}
+.vpi-mtl span{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.vpi-mhd .vpi-sig{font-size:20px;min-width:84px;padding:9px 10px}
+.vpi-x{flex:none;width:38px;height:38px;border-radius:10px;border:1px solid rgba(34,211,238,.6);background:#06122a;color:#fff;font-size:17px;cursor:pointer}
+.vpi-lib{display:flex;gap:5px;margin:10px 0;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.vpi-lib button{flex:none;background:#081430;border:1px solid rgba(90,120,255,.3);border-radius:999px;padding:5px 10px;font:700 11px Inter,system-ui,sans-serif;color:#c4d0f0;cursor:pointer;white-space:nowrap}
+.vpi-lib button.det{border-color:rgba(245,185,66,.7);color:#fde68a}
+.vpi-lib button.on{border-color:#22d3ee;background:rgba(34,211,238,.16);color:#fff;box-shadow:0 0 10px rgba(34,211,238,.35)}
+.vpi-mgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.vpi-mgrid h4{display:flex;justify-content:space-between;gap:8px;margin:0 0 5px;font:900 10.5px Inter,system-ui,sans-serif;letter-spacing:.1em;color:#7dd3fc}
+.vpi-mgrid h4 small{font-weight:700;letter-spacing:.03em;color:#8da0c8;text-align:right}
+.vpi-ex{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}
+.vpi-card{border:1px solid rgba(90,120,255,.25);border-radius:12px;padding:9px 11px;background:rgba(4,10,24,.62);min-width:0}
+.vpi-card h5{margin:0 0 5px;font:900 10.5px Inter,system-ui,sans-serif;letter-spacing:.1em;color:#7dd3fc}
+.vpi-card p{margin:0 0 4px;font-size:12.5px;line-height:1.45;color:#b8c6ee}
+.vpi-card p.live{color:#fff;font-weight:700}
+.vpi-card.on{border-color:rgba(245,185,66,.8);box-shadow:0 0 14px rgba(245,185,66,.18)}.vpi-card.on h5,.vpi-card.on p.live{color:#fde68a}
+.vpi-card.sig.call{border-color:rgba(34,230,107,.8)}.vpi-card.sig.put{border-color:rgba(255,59,78,.8)}
+.vpi-bigsig{font:800 28px Orbitron,sans-serif;letter-spacing:.05em;color:var(--warn);margin:2px 0 6px}
+.vpi-card.sig.call .vpi-bigsig{color:var(--up)}.vpi-card.sig.put .vpi-bigsig{color:var(--dn)}
+.vpi-src{font-size:11px!important;color:#8da0c8!important}
+.vpi-card .vpi-why{font-size:11.5px;margin:4px 0 6px}
+.vpi-foot{margin-top:10px;font-size:11.5px;line-height:1.45;color:#8da0c8}
+@media(min-width:880px){.vpi-mgrid{grid-template-columns:1fr 1fr}.vpi-ex{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:600px) and (max-width:879px){.vpi-ex{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.vpi-mtl b{font-size:17px}.vpi-mhd .vpi-sig{font-size:16px;min-width:66px}}
+@keyframes vpiPulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes vpiSoft{0%,100%{opacity:1}50%{opacity:.62}}
+@keyframes vpiSweep{0%{left:-30%}100%{left:100%}}
+@keyframes vpiFlash{0%{box-shadow:0 0 0 rgba(34,211,238,0)}18%{box-shadow:0 0 30px rgba(34,211,238,.85),inset 0 0 30px rgba(34,211,238,.25)}100%{box-shadow:0 0 14px rgba(34,211,238,.24),inset 0 0 22px rgba(34,211,238,.06)}}
+@keyframes vpiPing{0%{opacity:.8;transform:scale(.8)}100%{opacity:0;transform:scale(1.7)}}
+@keyframes vpiWarn{0%,100%{opacity:1}50%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.vpi-led,.vpi-sweep i,.vpi.vpi-new,.vpi-ping,.vpi-warn,.vpi-live-c,.vpi-chip.imm{animation:none}.vpi-ping{display:none}}
+</style>
 </head>
 <body>
 <header>
@@ -675,6 +789,7 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
       <div class="ck" id="en_dna">Candle DNA Analyzer</div>
       <div class="ck" id="en_pat">Candle Pattern Recognizer</div>
       <div class="ck" id="en_cpi">◈ Auto Chart Pattern Intelligence · 13 formations</div>
+      <div class="ck" id="en_vpi">◈ Visual Pattern Intelligence · 22 picture guides</div>
       <div class="ck" id="en_mem">Pattern Memory Match</div>
       <div class="ck" id="en_fake">Fakeout &amp; Trap Detector</div>
       <div class="ck" id="en_wick">Wick &amp; S/R Rejection Scan</div>
@@ -6574,6 +6689,1052 @@ setInterval(() => { try { updateClock(); if (candles.length && lastClosedIdx() !
 window.CPI_STATE = ST;   // for diagnostics / tests
 render();
 if (candles.length) recompute(true);
+})();
+</script>
+<script id="vpi-ui">
+/*! APEXSCAN PRO · VISUAL PATTERN INTELLIGENCE (VPI) v1.0
+ * A picture of the detected chart pattern beside the live chart: a reference illustration of the formation and a
+ * live miniature drawn from the chart's own candles, with a plain-language read (what you are seeing, buyer vs
+ * seller pressure, what to watch, early warning, confirmation, entry, invalidation, CALL / PUT / WAIT).
+ * Read-only add-on: it reads window.CPI_STATE / CPIEngine (Auto Chart Pattern Intelligence) and AX.ctx (Chart
+ * Pattern Scanner) and never writes to them, so scanning, chart drawing and signal generation are unchanged.
+ * Illustrations are inline SVG generated here — no images and no network.
+ */
+(function () {
+"use strict";
+const side = document.getElementById("sidePanel");
+if (!side || document.getElementById("vpiBox")) return;
+// ===================== 1 · VISUAL DEFINITIONS (one per pattern) =====================
+// Coordinates are a 0–100 grid: x = time (left → right), y = price (0 bottom → 100 top).
+// Each definition lists the swing path (wick tips at turning points), its trendlines, which line breaks,
+// where the early warning sits and the structure labels. Candles, the breakout point, the confirmation
+// close, the entry area and the expected-move arrows are derived from that geometry by the renderer,
+// so every picture is drawn from its own shape and none is reused for another pattern.
+const LN = (x1, y1, x2, y2) => ({ x1, y1, x2, y2, at: x => y1 + (y2 - y1) * (x - x1) / ((x2 - x1) || 1) });
+const COL = { up: "#22e66b", dn: "#ff3b4e", res: "#ff7b8c", sup: "#4ade80", neck: "#fbbf24", pole: "#a78bfa", stop: "#94a3b8", cy: "#22d3ee", warn: "#f5b942", txt: "#e6eeff", mu: "#8da0c8" };
+
+function mirrorSpec(s, lab) {
+  const fy = y => 100 - y, sw = { res: "sup", sup: "res" };
+  const o = Object.assign({}, s, {
+    path: s.path.map(([x, y]) => [x, fy(y)]),
+    lines: s.lines.map(l => Object.assign({}, l, { L: LN(l.L.x1, fy(l.L.y1), l.L.x2, fy(l.L.y2)), role: sw[l.role] || l.role })),
+    tags: (s.tags || []).map(t => Object.assign({}, t, { at: Array.isArray(t.at) ? [t.at[0], fy(t.at[1])] : t.at, pos: t.pos === "above" ? "below" : t.pos === "below" ? "above" : t.pos })),
+    bounce: s.bounce ? { from: [s.bounce.from[0], fy(s.bounce.from[1])], to: [s.bounce.to[0], fy(s.bounce.to[1])] } : null
+  });
+  if (lab) {
+    o.lines = o.lines.map((l, k) => Object.assign({}, l, lab.lines && lab.lines[k] ? lab.lines[k] : {}));
+    if (lab.tags) o.tags = o.tags.map((t, k) => Object.assign({}, t, { t: lab.tags[k] != null ? lab.tags[k] : t.t }));
+    if (lab.earlyLbl) o.earlyLbl = lab.earlyLbl;
+    if (lab.bounceLbl && o.bounce) o.bounce.label = lab.bounceLbl;
+  }
+  return o;
+}
+
+// ---- geometry for each formation ----
+const SPEC = {};
+{ // Ascending triangle: flat resistance, rising support
+  const R = LN(10, 72, 84, 72), S = LN(6, 24, 84, 68.7);
+  SPEC.atc = { mode: "break", brk: 0, path: [[2, 37], [6, S.at(6)], [16, 72], [28, S.at(28)], [40, 72], [52, S.at(52)], [62, 72], [68, S.at(68)], [80, 88]],
+    lines: [{ L: R, role: "res", label: "Flat resistance", short: "Flat res.", from: 12, to: 66 }, { L: S, role: "sup", label: "Rising support", short: "Rising sup.", from: 6, to: 70 }],
+    early: 7, earlyLbl: "Higher low · squeeze", tags: [] };
+}
+{ // Ascending triangle (expanding): rising resistance, flat support
+  const R = LN(12, 52, 84, 82), S = LN(4, 30, 84, 30);
+  SPEC.ate = { mode: "break", brk: 0, path: [[2, 41], [6, 30], [14, R.at(14)], [26, 30], [38, R.at(38)], [50, 30], [62, R.at(62)], [70, 30.5], [86, 93]],
+    lines: [{ L: R, role: "res", label: "Rising resistance", short: "Rising res.", from: 14, to: 66 }, { L: S, role: "sup", label: "Flat support", short: "Flat sup.", from: 6, to: 72 }],
+    early: 7, earlyLbl: "Floor holds", tags: [] };
+}
+SPEC.dtc = mirrorSpec(SPEC.atc, { lines: [{ label: "Flat support", short: "Flat sup." }, { label: "Falling resistance", short: "Falling res." }], earlyLbl: "Lower high · squeeze" });
+SPEC.dte = mirrorSpec(SPEC.ate, { lines: [{ label: "Falling support", short: "Falling sup." }, { label: "Flat resistance", short: "Flat res." }], earlyLbl: "Ceiling holds" });
+{ // Symmetrical (converging) triangle
+  const R = LN(6, 84, 86, 52), S = LN(4, 16, 86, 50);
+  SPEC.ct = { mode: "split", path: [[2, 60], [8, R.at(8)], [18, S.at(18)], [30, R.at(30)], [42, S.at(42)], [54, R.at(54)], [64, S.at(64)], [71, 53]],
+    lines: [{ L: R, role: "res", label: "Lower highs", short: "Lower highs", from: 8, to: 66 }, { L: S, role: "sup", label: "Higher lows", short: "Higher lows", from: 6, to: 66 }],
+    early: 6, earlyLbl: "Coiling to apex", tags: [{ at: [87, 51], t: "Apex", pos: "right" }], ghostX: 76 };
+}
+{ // Diverging (expanding) triangle
+  const R = LN(8, 60, 80, 86), S = LN(4, 40, 80, 12);
+  SPEC.dt = { mode: "split", path: [[2, 50], [10, R.at(10)], [20, S.at(20)], [32, R.at(32)], [44, S.at(44)], [56, R.at(56)], [68, S.at(68)], [74, 46]],
+    lines: [{ L: R, role: "res", label: "Higher highs", short: "Higher highs", from: 10, to: 70 }, { L: S, role: "sup", label: "Lower lows", short: "Lower lows", from: 6, to: 70 }],
+    early: 6, earlyLbl: "Swings widening", tags: [], ghostX: 79 };
+}
+{ // Ascending channel
+  const S = LN(4, 10, 82, 59.3), R = LN(4, 40, 82, 89.3);
+  SPEC.ac = { mode: "split", channel: true, path: [[2, 20], [6, S.at(6)], [18, R.at(18)], [30, S.at(30)], [44, R.at(44)], [56, S.at(56)], [68, R.at(68)], [77, S.at(77) + 1.5]],
+    lines: [{ L: R, role: "res", label: "Rising resistance", short: "Upper line", from: 6, to: 72 }, { L: S, role: "sup", label: "Rising support", short: "Lower line", from: 6, to: 72 }],
+    early: 6, earlyLbl: "Resistance rejection", tags: [], ghostX: 82, bounce: { from: [77.5, 58], to: [86, 70], label: "Support reaction" } };
+}
+SPEC.dc = mirrorSpec(SPEC.ac, { lines: [{ label: "Falling support", short: "Lower line" }, { label: "Falling resistance", short: "Upper line" }], earlyLbl: "Support reaction", bounceLbl: "Resistance rejection" });
+{ // Rectangle consolidation
+  const R = LN(6, 72, 84, 72), S = LN(6, 32, 84, 32);
+  SPEC.rc = { mode: "split", path: [[2, 50], [8, 72], [20, 32], [32, 72], [44, 32], [56, 72], [66, 32], [73, 53]],
+    lines: [{ L: R, role: "res", label: "Flat ceiling", short: "Ceiling", from: 8, to: 70 }, { L: S, role: "sup", label: "Flat floor", short: "Floor", from: 8, to: 70 }],
+    early: 6, earlyLbl: "Floor tested again", tags: [{ at: [37, 52], t: "Range", pos: "center" }], ghostX: 78 };
+}
+{ // Rising wedge (contracting): both lines up, support steeper
+  const S = LN(4, 10, 76, 66), R = LN(10, 42, 76, 76);
+  SPEC.rwc = { mode: "break", brk: 1, path: [[2, 17], [5, S.at(5)], [14, R.at(14)], [26, S.at(26)], [38, R.at(38)], [50, S.at(50)], [62, R.at(62) - 2.6], [79, 36]],
+    lines: [{ L: R, role: "res", label: "Rising resistance", short: "Upper line", from: 12, to: 64 }, { L: S, role: "sup", label: "Steeper rising support", short: "Lower line", from: 5, to: 66 }],
+    early: 6, earlyLbl: "Push fails", tags: [] };
+}
+{ // Rising wedge (expanding): both lines up, resistance steeper
+  const S = LN(4, 16, 80, 41.3), R = LN(10, 36, 70, 84);
+  SPEC.rwe = { mode: "break", brk: 1, path: [[2, 23], [5, S.at(5)], [12, R.at(12)], [24, S.at(24)], [38, R.at(38)], [50, S.at(50)], [62, R.at(62)], [81, 21]],
+    lines: [{ L: R, role: "res", label: "Steep rising highs", short: "Upper line", from: 12, to: 64 }, { L: S, role: "sup", label: "Slow rising lows", short: "Lower line", from: 5, to: 72 }],
+    early: 6, earlyLbl: "Overextended high", tags: [] };
+}
+SPEC.fwc = mirrorSpec(SPEC.rwc, { lines: [{ label: "Falling support", short: "Lower line" }, { label: "Steeper falling resistance", short: "Upper line" }], earlyLbl: "Drop fails" });
+SPEC.fwe = mirrorSpec(SPEC.rwe, { lines: [{ label: "Steep falling lows", short: "Lower line" }, { label: "Slow falling highs", short: "Upper line" }], earlyLbl: "Overextended low" });
+{ // Double top
+  const N = LN(30, 48, 86, 48), T = LN(16, 80, 60, 80);
+  SPEC.dtop = { mode: "break", brk: 0, path: [[2, 22], [20, 80], [36, 48], [52, 79], [73, 24]],
+    lines: [{ L: N, role: "neck", label: "Neckline", short: "Neckline", from: 30, to: 60 }, { L: T, role: "res", label: "Twin highs", short: "Twin highs", from: 16, to: 58, thin: true }],
+    early: 3, earlyLbl: "Rejected again", tags: [{ at: 1, t: "Top 1", pos: "above" }, { at: 3, t: "Top 2", pos: "above" }] };
+}
+SPEC.dbot = mirrorSpec(SPEC.dtop, { lines: [{ label: "Neckline", short: "Neckline" }, { label: "Twin lows", short: "Twin lows" }], tags: ["Bottom 1", "Bottom 2"], earlyLbl: "Held again" });
+{ // Head and shoulders
+  const N = LN(26, 44, 86, 46);
+  SPEC.hs = { mode: "break", brk: 0, path: [[2, 22], [14, 66], [26, N.at(26)], [40, 88], [54, N.at(54)], [64, 66], [81, 21]],
+    lines: [{ L: N, role: "neck", label: "Neckline", short: "Neckline", from: 24, to: 66 }],
+    early: 5, earlyLbl: "Lower high", tags: [{ at: 1, t: "L. shoulder", pos: "above" }, { at: 3, t: "Head", pos: "above" }, { at: 5, t: "R. shoulder", pos: "above" }] };
+}
+SPEC.ihs = mirrorSpec(SPEC.hs, { lines: [{ label: "Neckline", short: "Neckline" }], tags: ["L. shoulder", "Head", "R. shoulder"], earlyLbl: "Higher low" });
+{ // Bull flag: steep pole, then a small channel drifting against it
+  const P = LN(4, 14, 28, 80), R = LN(28, 80, 66, 63.4), S = LN(28, 66, 66, 49.4);
+  SPEC.bflag = { mode: "break", brk: 1, step: 2.2, path: [[1, 19], [4, 14], [28, 80], [34, S.at(34)], [40, R.at(40)], [46, S.at(46)], [52, R.at(52)], [58, S.at(58)], [74, 92]],
+    lines: [{ L: P, role: "pole", label: "Pole", short: "Pole", from: 4, to: 28 }, { L: R, role: "res", label: "Flag top", short: "Flag top", from: 28, to: 60 }, { L: S, role: "sup", label: "Flag bottom", short: "Flag bot.", from: 32, to: 60 }],
+    early: 7, earlyLbl: "Shallow dip", tags: [{ at: [44, 72], t: "Flag", pos: "center" }], poleLen: 66 };
+}
+SPEC.sflag = mirrorSpec(SPEC.bflag, { lines: [{ label: "Pole", short: "Pole" }, { label: "Flag bottom", short: "Flag bot." }, { label: "Flag top", short: "Flag top" }], tags: ["Flag"], earlyLbl: "Weak bounce" });
+SPEC.sflag.brk = 1;
+{ // Bullish pennant: steep pole, then a tiny symmetrical triangle
+  const P = LN(4, 14, 28, 80), R = LN(28, 80, 60, 65.1), S = LN(32, 60, 60, 64.3);
+  SPEC.bpen = { mode: "break", brk: 1, step: 1.8, path: [[1, 19], [4, 14], [28, 80], [32, 60], [38, R.at(38)], [44, S.at(44)], [49, R.at(49)], [53, S.at(53)], [70, 92]],
+    lines: [{ L: P, role: "pole", label: "Pole", short: "Pole", from: 4, to: 28 }, { L: R, role: "res", label: "Pennant top", short: "Top", from: 28, to: 55 }, { L: S, role: "sup", label: "Pennant bottom", short: "Bottom", from: 32, to: 55 }],
+    early: 7, earlyLbl: "Tight coil", tags: [{ at: [41, 56], t: "Pennant", pos: "center" }], poleLen: 66 };
+}
+SPEC.spen = mirrorSpec(SPEC.bpen, { lines: [{ label: "Pole", short: "Pole" }, { label: "Pennant bottom", short: "Bottom" }, { label: "Pennant top", short: "Top" }], tags: ["Pennant"], earlyLbl: "Tight coil" });
+SPEC.spen.brk = 1;
+{ // Cup and handle
+  const R = LN(4, 74.5, 86, 74.5);
+  SPEC.cup = { mode: "break", brk: 0, path: [[1, 60], [6, 74.5], [12, 57], [18, 42], [24, 33], [31, 29], [38, 33], [44, 42], [50, 57], [56, 74], [62, 63], [66, 69], [77, 90]],
+    lines: [{ L: R, role: "res", label: "Rim (resistance)", short: "Rim", from: 6, to: 64 }],
+    early: 10, earlyLbl: "Shallow handle", tags: [{ at: [31, 36], t: "Cup", pos: "center" }, { at: [62, 59], t: "Handle", pos: "center" }], poleLen: 30 };
+}
+
+// ---- meta + plain-language teaching text for each pattern ----
+// kind: what the formation usually is · bias: textbook direction (+1 up, -1 down, 0 either) · both: engine trades either side
+const VDEF = {
+  atc: { name: "Ascending Triangle", fam: "Triangle", kind: "Bullish breakout", bias: 1, both: true,
+    see: "Sellers keep defending the same price ceiling (flat resistance), but every dip is bought higher than the last (rising support). Price is being squeezed up into that ceiling.",
+    pressure: "Buyers are stronger: they keep stepping in at higher prices while sellers only hold one level, and each retest weakens that ceiling.",
+    watch: "Price pressing the flat resistance while the higher lows stay intact.",
+    early: "A new higher low forms and price returns to the ceiling with only small pullbacks — the squeeze is close to its end.",
+    confirm: "A candle CLOSES above the flat resistance. A wick through it is not enough; a weak breakout candle needs a second close above.",
+    entry: "CALL on the candle after the confirming close, or on a retest of the broken ceiling that holds as support.",
+    invalid: "A close below the rising support cancels the bullish setup (the engine then treats it as a breakdown instead)." },
+  ate: { name: "Ascending Triangle (Expanding)", fam: "Triangle", kind: "Bullish, volatile", bias: 1, both: true,
+    see: "Highs climb higher on every swing while the lows keep returning to the same floor, so the range widens upward.",
+    pressure: "Buyers reach new highs, but sellers drag price back to the floor each time — buyers lead while volatility grows.",
+    watch: "Whether the next swing closes above the rising highs or loses the flat floor.",
+    early: "Price returns to the upper line with strong closes — or a rally stalls well below it (momentum fading).",
+    confirm: "A close above the rising resistance confirms the upside; a close below the flat support confirms a breakdown.",
+    entry: "CALL after the close above the upper line; PUT instead if the floor breaks with a close below it.",
+    invalid: "No close outside the lines before the pattern ages out, or a close back inside within 3 candles (false breakout)." },
+  dtc: { name: "Descending Triangle", fam: "Triangle", kind: "Bearish breakdown", bias: -1, both: true,
+    see: "Buyers keep defending the same floor (flat support), but every bounce tops out lower (falling resistance). Price is being squeezed down onto that floor.",
+    pressure: "Sellers are stronger: they sell at lower and lower prices while buyers only defend one level.",
+    watch: "Price pressing the flat support while the lower highs stay intact.",
+    early: "A new lower high forms and price returns to the floor with only weak bounces.",
+    confirm: "A candle CLOSES below the flat support. A weak breakdown candle needs a second close below.",
+    entry: "PUT on the candle after the confirming close, or on a retest of the broken floor that now acts as resistance.",
+    invalid: "A close above the falling resistance cancels the bearish setup." },
+  dte: { name: "Descending Triangle (Expanding)", fam: "Triangle", kind: "Bearish, volatile", bias: -1, both: true,
+    see: "Lows fall lower on every swing while the highs keep returning to the same ceiling, so the range widens downward.",
+    pressure: "Sellers reach new lows, but buyers lift price back to the ceiling each time — sellers lead while volatility grows.",
+    watch: "Whether the next swing closes below the falling lows or clears the flat ceiling.",
+    early: "Bounces stall before the ceiling, or price returns to the lower line with strong red closes.",
+    confirm: "A close below the falling support confirms the downside; a close above the flat resistance confirms an upside break.",
+    entry: "PUT after the close below the lower line; CALL instead if the ceiling breaks with a close above it.",
+    invalid: "No close outside the lines before the pattern ages out, or a close back inside within 3 candles (false breakout)." },
+  ct: { name: "Symmetrical Triangle", fam: "Triangle", kind: "Breakout either way", bias: 0, both: true,
+    see: "Lower highs and higher lows squeeze price toward a point (the apex). Both sides are giving ground — a decision is coming.",
+    pressure: "Balanced: neither side controls yet. Whoever wins the first decisive close outside the triangle usually takes the move.",
+    watch: "Price coiling toward the apex with shrinking candles. Do not guess the direction.",
+    early: "Candles get smaller and price is 50–80% of the way to the apex — the breakout is near.",
+    confirm: "A close above the upper line (CALL) or below the lower line (PUT). Breaks right at the apex are weaker.",
+    entry: "Trade the side that closes out first, on the next candle or on a retest. Never pre-empt the break.",
+    invalid: "Price reaching the apex without a breakout, or a close back inside within 3 candles." },
+  dt: { name: "Diverging Triangle", fam: "Triangle", kind: "Volatile, either way", bias: 0, both: true,
+    see: "Higher highs AND lower lows — every swing is bigger than the last. The market is getting more volatile and less certain.",
+    pressure: "Neither side is in control; both keep overreaching. Breakouts from this shape often fail, so the edge is in waiting.",
+    watch: "A close outside either line that HOLDS — not the first spike.",
+    early: "Swings keep widening and the latest swing stalls before reaching its line (momentum fading).",
+    confirm: "A strong candle CLOSE beyond a line, ideally followed by a second close or a retest that holds.",
+    entry: "Only after a confirmed close outside. A retest entry is safer here than chasing the first break.",
+    invalid: "A close back inside within 3 candles (false breakout), or the pattern ageing out." },
+  ac: { name: "Ascending Channel", fam: "Channel", kind: "Uptrend channel", bias: 1, both: true,
+    see: "Price climbs between two parallel rising lines: buyers lift it off the lower line, sellers cap it at the upper line.",
+    pressure: "Buyers are in control while the higher lows hold, but every test of the upper line meets sellers.",
+    watch: "Reactions at the lines: a bounce from support keeps the trend; a rejection at resistance pulls price back inside.",
+    early: "A rejection wick at one of the lines, or momentum fading on the latest up-swing.",
+    confirm: "A close ABOVE the upper line = breakout (CALL). A close BELOW the lower line = breakdown (PUT).",
+    entry: "Trade only a confirmed close outside the channel, on the next candle or on a retest. Inside the channel, wait.",
+    invalid: "A close back inside within 3 candles cancels the breakout." },
+  dc: { name: "Descending Channel", fam: "Channel", kind: "Downtrend channel", bias: -1, both: true,
+    see: "Price falls between two parallel declining lines: sellers push it down from the upper line, buyers catch it at the lower line.",
+    pressure: "Sellers are in control while the lower highs hold; buyers only react at the bottom line.",
+    watch: "Resistance rejection (trend continues down), support reaction (bounce inside), or a breakout above the upper line.",
+    early: "A rejection wick at the upper line, or selling momentum weakening near support.",
+    confirm: "A close ABOVE the upper line = breakout (CALL). A close BELOW the lower line = breakdown (PUT).",
+    entry: "Trade the confirmed close outside the channel, on the next candle or on a retest. Inside the channel, wait.",
+    invalid: "A close back inside within 3 candles cancels the breakout." },
+  rc: { name: "Rectangle Consolidation", fam: "Channel", kind: "Breakout either way", bias: 0, both: true,
+    see: "Price bounces between a flat ceiling and a flat floor — the market is pausing and building orders.",
+    pressure: "Balanced. Watch which boundary gets tested more often and with stronger candles.",
+    watch: "Repeated tests of one side with smaller pullbacks hint at the break direction.",
+    early: "Candles shrink and price leans on one boundary.",
+    confirm: "A close above the ceiling (CALL) or below the floor (PUT).",
+    entry: "The candle after the confirming close, or a retest of the broken boundary.",
+    invalid: "A close back inside within 3 candles, or no break before the pattern ages out." },
+  rwc: { name: "Rising Wedge", fam: "Wedge", kind: "Bearish reversal", bias: -1, both: false,
+    see: "Price still makes higher highs and higher lows, but the two lines converge — the rally is losing range and speed.",
+    pressure: "Buyers are tiring: each push up gains less while support rises faster. Sellers are waiting under the lower line.",
+    watch: "A close below the rising support line.",
+    early: "An up-swing that fails to reach the upper line, or shrinking green candles near resistance.",
+    confirm: "A candle CLOSES below the lower line. Rising wedges are traded downward only.",
+    entry: "PUT on the candle after the confirming close, or on a retest of the broken support from below.",
+    invalid: "A close above the upper line cancels the bearish wedge." },
+  rwe: { name: "Rising Wedge (Expanding)", fam: "Wedge", kind: "Bearish reversal", bias: -1, both: false,
+    see: "Both lines rise but spread apart: highs jump higher while lows rise slowly — an unstable, overextended climb.",
+    pressure: "Buyers are overreaching; the widening swings show sellers hitting back harder each time.",
+    watch: "A close below the lower rising line.",
+    early: "A new high that quickly reverses (long upper wick), or a sharp drop toward support.",
+    confirm: "A candle CLOSES below the lower line. This wedge is traded downward only.",
+    entry: "PUT after the confirming close, or on a failed retest of the broken line.",
+    invalid: "A close above the upper line cancels it." },
+  fwc: { name: "Falling Wedge", fam: "Wedge", kind: "Bullish reversal", bias: 1, both: false,
+    see: "Price makes lower highs and lower lows, but the two lines converge — the decline is losing range and speed.",
+    pressure: "Sellers are tiring: each push down gains less. Buyers are waiting above the upper line.",
+    watch: "A close above the falling resistance line.",
+    early: "A down-swing that fails to reach the lower line, or shrinking red candles near support.",
+    confirm: "A candle CLOSES above the upper line. Falling wedges are traded upward only.",
+    entry: "CALL on the candle after the confirming close, or on a retest of the broken resistance from above.",
+    invalid: "A close below the lower line cancels the bullish wedge." },
+  fwe: { name: "Falling Wedge (Expanding)", fam: "Wedge", kind: "Bullish reversal", bias: 1, both: false,
+    see: "Both lines fall but spread apart: lows drop faster while highs fall slowly — an overextended sell-off.",
+    pressure: "Sellers are overreaching; the widening swings show buyers hitting back harder each time.",
+    watch: "A close above the upper falling line.",
+    early: "A new low that quickly reverses (long lower wick), or a sharp rally toward resistance.",
+    confirm: "A candle CLOSES above the upper line. This wedge is traded upward only.",
+    entry: "CALL after the confirming close, or on a retest of the broken line that holds.",
+    invalid: "A close below the lower line cancels it." },
+  dtop: { name: "Double Top", fam: "Reversal", kind: "Bearish reversal", bias: -1, both: false,
+    see: "Price hit the same high twice and was rejected both times. The low between the two tops is the neckline.",
+    pressure: "Sellers are winning at the top: buyers could not make a new high on the second attempt.",
+    watch: "A close below the neckline.",
+    early: "Rejection at the second top (upper wick, red close) and price heading back toward the neckline.",
+    confirm: "A candle CLOSES below the neckline.",
+    entry: "PUT after the neckline close, or on a retest of the neckline from below that fails.",
+    invalid: "A close above the tops cancels the pattern (buyers broke out instead)." },
+  dbot: { name: "Double Bottom", fam: "Reversal", kind: "Bullish reversal", bias: 1, both: false,
+    see: "Price hit the same low twice and bounced both times. The high between the two bottoms is the neckline.",
+    pressure: "Buyers are winning at the bottom: sellers could not make a new low on the second attempt.",
+    watch: "A close above the neckline.",
+    early: "A bounce off the second bottom (lower wick, green close) and price heading back toward the neckline.",
+    confirm: "A candle CLOSES above the neckline.",
+    entry: "CALL after the neckline close, or on a retest of the neckline from above that holds.",
+    invalid: "A close below the bottoms cancels the pattern (sellers broke down instead)." },
+  hs: { name: "Head and Shoulders", fam: "Reversal", kind: "Bearish reversal", bias: -1, both: false,
+    see: "Three peaks: a higher middle peak (the head) between two lower ones (the shoulders). The line through the two dips is the neckline.",
+    pressure: "Buyers failed to make a new high at the right shoulder — the uptrend is handing control to sellers.",
+    watch: "A close below the neckline.",
+    early: "A right shoulder forms clearly lower than the head and price turns down toward the neckline.",
+    confirm: "A candle CLOSES below the neckline.",
+    entry: "PUT after the neckline close, or on a failed retest of the neckline from below.",
+    invalid: "A close back above the right-shoulder area cancels it." },
+  ihs: { name: "Inverse Head and Shoulders", fam: "Reversal", kind: "Bullish reversal", bias: 1, both: false,
+    see: "Three dips: a lower middle dip (the head) between two higher ones (the shoulders). The line through the two peaks is the neckline.",
+    pressure: "Sellers failed to make a new low at the right shoulder — the downtrend is handing control to buyers.",
+    watch: "A close above the neckline.",
+    early: "A right shoulder forms clearly higher than the head and price turns up toward the neckline.",
+    confirm: "A candle CLOSES above the neckline.",
+    entry: "CALL after the neckline close, or on a retest of the neckline from above that holds.",
+    invalid: "A close back below the right-shoulder area cancels it." },
+  bflag: { name: "Bull Flag", fam: "Continuation", kind: "Bullish continuation", bias: 1, both: false,
+    see: "A sharp rally (the pole) followed by a small, gently falling channel (the flag). The market is resting, not reversing.",
+    pressure: "Buyers are in control: the pullback is shallow and slow, so sellers cannot undo the pole.",
+    watch: "A close above the flag's upper line.",
+    early: "Pullback candles get smaller and price holds in the upper half of the pole.",
+    confirm: "A candle CLOSES above the flag's upper line.",
+    entry: "CALL on the candle after the confirming close, or on a retest of the flag top.",
+    invalid: "A drop below the flag low (more than half the pole given back) cancels it." },
+  sflag: { name: "Bear Flag", fam: "Continuation", kind: "Bearish continuation", bias: -1, both: false,
+    see: "A sharp drop (the pole) followed by a small, gently rising channel (the flag). The market is resting, not reversing.",
+    pressure: "Sellers are in control: the bounce is shallow and slow, so buyers cannot undo the pole.",
+    watch: "A close below the flag's lower line.",
+    early: "Bounce candles get smaller and price stays in the lower half of the pole.",
+    confirm: "A candle CLOSES below the flag's lower line.",
+    entry: "PUT on the candle after the confirming close, or on a retest of the flag bottom.",
+    invalid: "A rise above the flag high (more than half the pole given back) cancels it." },
+  bpen: { name: "Bullish Pennant", fam: "Continuation", kind: "Bullish continuation", bias: 1, both: true,
+    see: "A sharp rally (the pole) followed by a small symmetrical triangle (the pennant) while price pauses.",
+    pressure: "Buyers are still in control; the tight pause shows sellers cannot push price back.",
+    watch: "A close above the pennant's upper line.",
+    early: "Candles shrink as price nears the pennant tip.",
+    confirm: "A candle CLOSES above the upper line. A close below the lower line is a breakdown instead.",
+    entry: "CALL after the confirming close above; PUT only if it breaks down instead.",
+    invalid: "Reaching the tip without a break, or a close back inside within 3 candles." },
+  spen: { name: "Bearish Pennant", fam: "Continuation", kind: "Bearish continuation", bias: -1, both: true,
+    see: "A sharp drop (the pole) followed by a small symmetrical triangle (the pennant) while price pauses.",
+    pressure: "Sellers are still in control; the tight pause shows buyers cannot lift price back.",
+    watch: "A close below the pennant's lower line.",
+    early: "Candles shrink as price nears the pennant tip.",
+    confirm: "A candle CLOSES below the lower line. A close above the upper line is an upside break instead.",
+    entry: "PUT after the confirming close below; CALL only if it breaks up instead.",
+    invalid: "Reaching the tip without a break, or a close back inside within 3 candles." },
+  cup: { name: "Cup and Handle", fam: "Continuation", kind: "Bullish breakout", bias: 1, both: false,
+    see: "A rounded U-shaped base (the cup) between two similar highs (the rim), then a small dip (the handle).",
+    pressure: "Buyers slowly absorbed the selling through the cup; the shallow handle shows sellers are weak.",
+    watch: "A close above the rim.",
+    early: "The handle dip stays shallow (under half the cup) and price returns to the rim.",
+    confirm: "A candle CLOSES above the rim line.",
+    entry: "CALL after the rim close, or on a retest of the rim that holds.",
+    invalid: "A close below the handle low cancels it." }
+};
+const VORDER = ["atc", "dtc", "ct", "dt", "ate", "dte", "ac", "dc", "rc", "rwc", "fwc", "rwe", "fwe", "dtop", "dbot", "hs", "ihs", "bflag", "sflag", "bpen", "spen", "cup"];
+Object.keys(VDEF).forEach(k => { VDEF[k].id = k; VDEF[k].spec = SPEC[k]; });
+
+// ===================== 2 · REUSABLE ILLUSTRATION COMPONENT =====================
+const r1 = v => Math.round(v * 10) / 10;
+const escX = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function prng(seed) { let a = seed || 1; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+// Deterministic candles that walk the swing path; turning points get a wick that touches the exact point.
+const CANDLE_CACHE = {};
+function genCandles(id, s) {
+  if (CANDLE_CACHE[id]) return CANDLE_CACHE[id];
+  const rnd = prng(hashStr(id)), P = s.path, step = s.step || 2.4, out = [];
+  let prev = P[0][1];
+  for (let k = 1; k < P.length; k++) {
+    const [x0, y0] = P[k - 1], [x1, y1] = P[k], n = Math.max(1, Math.round((x1 - x0) / step));
+    const nxt = P[k + 1], turn = nxt ? Math.sign(y1 - y0) !== Math.sign(nxt[1] - y1) : false, up = y1 >= y0;
+    for (let j = 1; j <= n; j++) {
+      const t = j / n, x = x0 + (x1 - x0) * t, tgt = y0 + (y1 - y0) * t, mv = Math.abs(y1 - y0) / n;
+      const o = prev; let c = tgt + (j === n ? 0 : (rnd() - 0.5) * Math.min(2.4, mv * 0.8 + 0.7)), h, l;
+      const wk = () => 0.25 + rnd() * Math.min(1.4, 0.3 + mv * 0.25);
+      if (j === n && turn) { const pull = Math.min(2.2, 0.8 + mv * 0.3); c = up ? y1 - pull : y1 + pull; h = up ? y1 : Math.max(o, c) + wk(); l = up ? Math.min(o, c) - wk() : y1; }
+      else { if (Math.abs(c - o) < 0.5) c = o + (up ? 0.5 : -0.5); h = Math.max(o, c) + wk(); l = Math.min(o, c) - wk(); }
+      out.push({ x, o, h, l, c, seg: k });
+      prev = c;
+    }
+  }
+  return (CANDLE_CACHE[id] = out);
+}
+
+// Small label placer: tries each candidate spot and skips any that overlaps a placed label.
+function Placer(W, H) { const hard = [], soft = [];
+  const ov = (r, q) => r.x < q.x + q.w + 2 && r.x + r.w + 2 > q.x && r.y < q.y + q.h + 2 && r.y + r.h + 2 > q.y;
+  return {
+    fits(r, loose) { return r.x >= 1 && r.y >= 1 && r.x + r.w <= W - 1 && r.y + r.h <= H - 1 && !hard.some(q => ov(r, q)) && (loose || !soft.some(q => ov(r, q))); },
+    add(r) { hard.push(r); }, block(x, y, w, h) { soft.push({ x, y, w, h }); } }; }
+function chipSvg(pl, cands, text, col, fs, opt) {
+  opt = opt || {};
+  const w = text.length * fs * 0.58 + 8, h = fs + 6;
+  for (let pass = 0; pass < (opt.must ? 2 : 1); pass++) for (const [x, y, al] of cands) {
+    const x0 = al === "center" ? x - w / 2 : al === "right" ? x - w : x, r = { x: x0, y, w, h };
+    if (!pl.fits(r, pass === 1)) continue;
+    pl.add(r);
+    return `<g${opt.cls ? ` class="${opt.cls}"` : ""}><rect x="${r1(x0)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="${r1(h / 2.6)}" fill="${opt.fill || "rgba(4,10,26,.9)"}" stroke="${col}" stroke-width="${opt.sw || .9}"/><text x="${r1(x0 + w / 2)}" y="${r1(y + h / 2 + fs * 0.36)}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${opt.tc || col}">${escX(text)}</text></g>`;
+  }
+  return "";
+}
+function arrowSvg(x0, y0, x1, y1, col, wdt, dash, op) {
+  const a = Math.atan2(y1 - y0, x1 - x0), hl = 4 + wdt * 2.2, hw = 2.4 + wdt * 1.3;
+  const bx = x1 - Math.cos(a) * hl, by = y1 - Math.sin(a) * hl;
+  const p1 = `${r1(bx + Math.sin(a) * hw)},${r1(by - Math.cos(a) * hw)}`, p2 = `${r1(bx - Math.sin(a) * hw)},${r1(by + Math.cos(a) * hw)}`;
+  return `<g opacity="${op == null ? 1 : op}"><line x1="${r1(x0)}" y1="${r1(y0)}" x2="${r1(bx)}" y2="${r1(by)}" stroke="${col}" stroke-width="${wdt}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ""}/><polygon points="${r1(x1)},${r1(y1)} ${p1} ${p2}" fill="${col}"/></g>`;
+}
+function lineCol(role) { return COL[role] || COL.stop; }
+
+// Reference picture of one pattern. opt.big = expanded view (all labels + legend).
+function refSVG(id, opt) {
+  opt = opt || {};
+  const D = VDEF[id], s = D && D.spec; if (!s) return "";
+  const big = !!opt.big, W = big ? 520 : 240, Hh = big ? 300 : 142, fs = big ? 11 : 8.4;
+  const pl0 = 4, pr0 = 4, pt0 = big ? 8 : 6, pb0 = big ? 22 : 6;
+  const X = x => pl0 + x / 100 * (W - pl0 - pr0), Y = y => pt0 + (100 - y) / 100 * (Hh - pt0 - pb0);
+  const cds = genCandles(id, s), step = s.step || 2.4, cw = Math.max(1.6, step / 100 * (W - pl0 - pr0) * 0.62);
+  const P = Placer(W, Hh), o = [];
+  o.push(`<svg class="vpi-ill" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${escX(D.name)} reference illustration" preserveAspectRatio="xMidYMid meet">`);
+  o.push(`<rect x="0" y="0" width="${W}" height="${Hh}" rx="${big ? 10 : 7}" fill="#040a1c"/>`);
+  for (let g = 1; g < 4; g++) o.push(`<line x1="0" x2="${W}" y1="${r1(pt0 + g * (Hh - pt0 - pb0) / 4)}" y2="${r1(pt0 + g * (Hh - pt0 - pb0) / 4)}" stroke="rgba(90,120,255,.09)"/>`);
+  const dir = s.mode === "break" ? Math.sign(s.path[s.path.length - 1][1] - s.path[s.early][1]) || D.bias : 0;
+  const bl = s.mode === "break" ? s.lines[s.brk] : null;
+  // confirmation candle = first candle after the early-warning pivot whose CLOSE is beyond the breakout line
+  let cf = -1;
+  if (bl) { const eSeg = s.early; for (let k = 0; k < cds.length; k++) { const c = cds[k]; if (c.seg <= eSeg) continue; if (dir > 0 ? c.c > bl.L.at(c.x) + 0.6 : c.c < bl.L.at(c.x) - 0.6) { cf = k; break; } } }
+  const lastX = cds[cds.length - 1].x;
+  // trendlines: solid across the formation, dashed beyond
+  s.lines.forEach(l => {
+    const col = lineCol(l.role), ext = l.role === "pole" ? l.to : Math.min(97, Math.max(l.to + 6, s.mode === "split" ? (s.ghostX || lastX) + 7 : lastX + 3));
+    o.push(`<line x1="${r1(X(l.from))}" y1="${r1(Y(l.L.at(l.from)))}" x2="${r1(X(l.to))}" y2="${r1(Y(l.L.at(l.to)))}" stroke="${col}" stroke-width="${l.thin ? (big ? 1.2 : .9) : (big ? 2 : 1.5)}"${l.thin || l.role === "pole" ? ' stroke-dasharray="4 3"' : ""} opacity="${l.thin ? .75 : .95}"/>`);
+    if (l.role !== "pole" && ext > l.to) o.push(`<line x1="${r1(X(l.to))}" y1="${r1(Y(l.L.at(l.to)))}" x2="${r1(X(ext))}" y2="${r1(Y(l.L.at(ext)))}" stroke="${col}" stroke-width="${big ? 1.4 : 1}" stroke-dasharray="5 4" opacity=".7"/>`);
+  });
+  // entry area: shaded band hugging the breakout line just after the confirming close
+  const entryBand = (L, xa, xb, d, faint) => {
+    const hb = big ? 3.2 : 3.6, pts = [[xa, L.at(xa) - hb], [xb, L.at(xb) - hb], [xb, L.at(xb) + hb], [xa, L.at(xa) + hb]].map(([x, y]) => `${r1(X(x))},${r1(Y(y))}`).join(" ");
+    o.push(`<polygon points="${pts}" fill="rgba(34,211,238,${faint ? .1 : .18})" stroke="rgba(34,211,238,${faint ? .45 : .8})" stroke-width=".8" stroke-dasharray="3 2"/>`);
+  };
+  if (bl && cf >= 0) entryBand(bl.L, cds[cf].x + step * 0.5, Math.min(98, cds[cf].x + step * 4.2), dir, false);
+  // candles
+  const cnd = (c, ghost, gd) => {
+    const x = X(c.x), up = c.c >= c.o, col = ghost ? (gd > 0 ? COL.up : COL.dn) : up ? COL.up : COL.dn, y1 = Y(Math.max(c.o, c.c)), y2 = Y(Math.min(c.o, c.c));
+    o.push(`<line x1="${r1(x)}" x2="${r1(x)}" y1="${r1(Y(c.h))}" y2="${r1(Y(c.l))}" stroke="${col}" stroke-width="${big ? 1.1 : .9}"${ghost ? ' stroke-dasharray="2 1.5" opacity=".9"' : ""}/>`);
+    o.push(`<rect x="${r1(x - cw / 2)}" y="${r1(y1)}" width="${r1(cw)}" height="${r1(Math.max(1, y2 - y1))}" fill="${ghost ? "rgba(0,0,0,0)" : col}" stroke="${col}" stroke-width="${ghost ? 1.1 : .4}"${ghost ? ' stroke-dasharray="2.5 1.5"' : ""} opacity="${ghost ? 1 : .92}"/>`);
+  };
+  cds.forEach(c => cnd(c));
+  cds.forEach(c => P.block(X(c.x) - cw / 2, Y(c.h), cw, Math.max(1, Y(c.l) - Y(c.h))));
+  // breakout point + confirmation close
+  const marks = [];
+  const confirmMark = (xc, yc, d, lbl) => {
+    const x = X(xc), y = Y(yc), col = d > 0 ? COL.up : COL.dn;
+    o.push(`<circle cx="${r1(x)}" cy="${r1(y)}" r="${big ? 6.5 : 5}" fill="none" stroke="#fff" stroke-width="${big ? 1.6 : 1.2}"/><circle cx="${r1(x)}" cy="${r1(y)}" r="${big ? 9.5 : 7.4}" fill="none" stroke="${col}" stroke-width="1" opacity=".7" class="vpi-ping"/>`);
+    marks.push(() => chipSvg(P, d > 0 ? [[x + 8, y - fs - 14, "left"], [x - 8, y - fs - 14, "right"], [x + 10, y - 4, "left"], [x - 10, y - fs - 4, "right"]] : [[x + 8, y + 8, "left"], [x - 8, y + 8, "right"], [x + 10, y - 4, "left"], [x - 10, y + 4, "right"]], lbl, col, fs, { tc: "#fff", must: true }));
+  };
+  const burst = (xc, yc, lbl, d) => {
+    const x = X(xc), y = Y(yc), col = d > 0 ? COL.up : COL.dn;
+    o.push(`<g transform="translate(${r1(x)} ${r1(y)})"><path d="M0,-${big ? 7 : 5}L${big ? 2 : 1.5},-${big ? 2 : 1.5}L${big ? 7 : 5},0L${big ? 2 : 1.5},${big ? 2 : 1.5}L0,${big ? 7 : 5}L-${big ? 2 : 1.5},${big ? 2 : 1.5}L-${big ? 7 : 5},0L-${big ? 2 : 1.5},-${big ? 2 : 1.5}Z" fill="${col}" stroke="#fff" stroke-width=".6"/></g>`);
+    if (big) marks.push(() => chipSvg(P, d > 0 ? [[x - 10, y - fs - 10, "right"], [x - 12, y + 4, "right"]] : [[x - 10, y + 6, "right"], [x - 12, y - fs - 8, "right"]], lbl, col, fs - 1));
+  };
+  if (bl && cf >= 0) {
+    // crossing point between the candle before confirmation and the confirming close
+    const a = cds[Math.max(0, cf - 1)], b = cds[cf], fa = a.c - bl.L.at(a.x), fb = b.c - bl.L.at(b.x), t = Math.abs(fa) / ((Math.abs(fa) + Math.abs(fb)) || 1), xc = a.x + (b.x - a.x) * t;
+    burst(xc, bl.L.at(xc), dir > 0 ? "BREAKOUT" : "BREAKDOWN", dir);
+    confirmMark(b.x, b.c, dir, big ? `✓ CLOSE ${dir > 0 ? "ABOVE" : "BELOW"} = CONFIRMED` : `✓ CLOSE ${dir > 0 ? "ABOVE" : "BELOW"}`);
+    const ex = Math.min(97, b.x + step * 2.4), ey = bl.L.at(ex);
+    marks.push(() => chipSvg(P, dir > 0 ? [[X(ex), Y(ey) + 6, "left"], [X(ex) - 4, Y(ey) + 6, "center"], [X(ex), Y(ey) - fs - 12, "left"]] : [[X(ex), Y(ey) - fs - 12, "left"], [X(ex) - 4, Y(ey) - fs - 12, "center"], [X(ex), Y(ey) + 6, "left"]], big ? "ENTRY AREA" : "ENTRY", COL.cy, fs - (big ? 1 : .6), { fill: "rgba(3,22,34,.92)", must: true }));
+  }
+  // bilateral shapes: a ghost confirmation candle beyond each line (either side can confirm)
+  if (s.mode === "split") {
+    const gx = s.ghostX || lastX + 6, R = s.lines.find(l => l.role === "res"), S = s.lines.find(l => l.role === "sup");
+    [[R, 1], [S, -1]].forEach(([l, d]) => {
+      if (!l) return;
+      const lv = l.L.at(gx), o0 = lv - d * 2.2, c0 = lv + d * 6.5, g = { x: gx, o: o0, c: c0, h: d > 0 ? c0 + 1.2 : o0 + .8, l: d > 0 ? o0 - .8 : c0 - 1.2 };
+      cnd(g, true, d);
+      entryBand(l.L, gx + step * 0.6, Math.min(98, gx + step * 3.6), d, true);
+      confirmMark(gx, c0, d, big ? (d > 0 ? "✓ CLOSE ABOVE → CALL" : "✓ CLOSE BELOW → PUT") : (d > 0 ? "✓ CALL" : "✓ PUT"));
+      burst(gx, lv, d > 0 ? "BREAKOUT" : "BREAKDOWN", d);
+      const tx = Math.min(98, gx + 15), ty = Math.max(3, Math.min(97, c0 + d * (big ? 16 : 14)));
+      o.push(arrowSvg(X(gx + 1.6), Y(c0 + d * 1.5), X(tx), Y(ty), d > 0 ? COL.up : COL.dn, big ? 2.4 : 1.8, "", .95));
+    });
+  }
+  // directional shapes: main expected move + faint alternative for patterns the engine trades both ways
+  if (s.mode === "break" && cf >= 0) {
+    const last = cds[cds.length - 1], len = Math.min(s.poleLen || 999, Math.abs(D.bias || dir) * 26), tx = Math.min(98, last.x + 14), ty = Math.max(3, Math.min(97, last.c + dir * Math.max(10, Math.min(len, 22))));
+    o.push(arrowSvg(X(last.x + 1.2), Y(last.c + dir * 1), X(tx), Y(ty), dir > 0 ? COL.up : COL.dn, big ? 2.6 : 2, "", 1));
+    if (big) marks.push(() => chipSvg(P, [[X(tx) - 2, Y(ty) + (dir > 0 ? 4 : -fs - 10), "right"], [X(tx) - 2, Y(ty) + (dir > 0 ? fs + 8 : -2 * fs - 14), "right"]], "Expected move", dir > 0 ? COL.up : COL.dn, fs - 1));
+    if (D.both) {
+      const ol = s.lines.find(l => l.role === (dir > 0 ? "sup" : "res")), ep = s.path[s.early];
+      if (ol) { const xa = ep[0] + 3, ya = ol.L.at(xa) - dir * 2.5; o.push(arrowSvg(X(xa), Y(ya), X(xa + 9), Y(ya - dir * 12), dir > 0 ? COL.dn : COL.up, big ? 1.5 : 1.1, "3 2.5", .55));
+        if (big) marks.push(() => chipSvg(P, [[X(xa + 10), Y(ya - dir * 12) + (dir > 0 ? 2 : -fs - 8), "left"], [X(xa + 4), Y(ya - dir * 14) + (dir > 0 ? 6 : -fs - 12), "center"]], `Alt: close ${dir > 0 ? "below" : "above"} = ${dir > 0 ? "PUT" : "CALL"}`, dir > 0 ? COL.dn : COL.up, fs - 1.5, { sw: .6 })); }
+    }
+  }
+  if (s.bounce) { const b = s.bounce, d = Math.sign(b.to[1] - b.from[1]); o.push(arrowSvg(X(b.from[0]), Y(b.from[1]), X(b.to[0]), Y(b.to[1]), d > 0 ? COL.up : COL.dn, big ? 1.6 : 1.2, "3 2", .8));
+    if (big && b.label) marks.push(() => chipSvg(P, [[X(b.to[0]) + 3, Y(b.to[1]) - (d > 0 ? fs + 8 : -2), "left"], [X(b.to[0]) - 2, Y(b.to[1]) + (d > 0 ? -fs - 12 : 6), "center"]], b.label, d > 0 ? COL.up : COL.dn, fs - 1.5, { sw: .6 })); }
+  // early warning marker on its pivot
+  { const ep = s.path[s.early], nxt = s.path[s.early + 1] || ep, isHigh = ep[1] >= nxt[1] && ep[1] >= (s.path[s.early - 1] || ep)[1];
+    const x = X(ep[0]), y = Y(ep[1]) + (isHigh ? -(big ? 14 : 11) : (big ? 14 : 11)), z = big ? 6 : 4.6;
+    o.push(`<g class="vpi-warn"><polygon points="${r1(x)},${r1(y - z)} ${r1(x - z)},${r1(y + z * .8)} ${r1(x + z)},${r1(y + z * .8)}" fill="${COL.warn}" stroke="#2b1d00" stroke-width=".6"/><text x="${r1(x)}" y="${r1(y + z * .62)}" text-anchor="middle" font-size="${big ? 8 : 6.2}" font-weight="900" fill="#2b1d00">!</text></g>`);
+    P.block(x - z - 1, y - z - 1, 2 * z + 2, 2 * z + 2);
+    marks.splice(0, 0, () => chipSvg(P, isHigh ? [[x, y - z - fs - 9, "center"], [x - z - 3, y - fs / 2 - 3, "right"], [x + z + 3, y - fs / 2 - 3, "left"]] : [[x, y + z + 3, "center"], [x - z - 3, y - fs / 2 - 3, "right"], [x + z + 3, y - fs / 2 - 3, "left"]], big ? `⚠ EARLY WARNING · ${s.earlyLbl}` : `⚠ ${s.earlyLbl}`, COL.warn, fs - (big ? 1 : .6), { must: true })); }
+  // structure tags and line labels
+  const tagMarks = [];
+  (s.tags || []).forEach(t => { const pt = Array.isArray(t.at) ? t.at : s.path[t.at]; const x = X(pt[0]), y = Y(pt[1]);
+    tagMarks.push(() => chipSvg(P, t.pos === "above" ? [[x, y - fs - 10, "center"], [x, y - fs - 18, "center"]] : t.pos === "below" ? [[x, y + 5, "center"], [x, y + 12, "center"]] : t.pos === "right" ? [[x + 3, y - fs / 2 - 3, "left"], [x - 3, y - fs - 8, "right"]] : [[x, y - fs / 2 - 3, "center"]], t.t, "#c7d2fe", fs - .4, { sw: .6, fill: "rgba(10,16,40,.85)", must: true })); });
+  s.lines.forEach(l => { const col = lineCol(l.role), xm = l.role === "pole" ? (l.from + l.to) / 2 : l.from + (l.to - l.from) * 0.42, ym = l.L.at(xm), x = X(xm), y = Y(ym), above = l.role === "res" || (l.role === "neck" && D.bias > 0) || (l.role === "pole" && D.bias < 0);
+    const txt = big ? l.label : l.short;
+    marks.push(() => chipSvg(P, l.role === "pole" ? [[x - 6, y - fs / 2, "right"], [x + 6, y - fs / 2, "left"]] : above ? [[x, y - fs - 10, "center"], [x - 14, y - fs - 10, "center"], [x + 14, y - fs - 10, "center"], [x, y + 5, "center"]] : [[x, y + 5, "center"], [x - 14, y + 5, "center"], [x + 14, y + 5, "center"], [x, y - fs - 10, "center"]], txt, col, fs - .4, { sw: .7, must: big })); });
+  const lbl = tagMarks.concat(marks).map(f => f()).join("");
+  o.push(lbl);
+  if (big) {
+    const ly = Hh - 8, items = [["⚠", COL.warn, "early warning"], ["◎", "#fff", "confirmation close"], ["▭", COL.cy, "entry area"], ["➜", COL.up, "expected move"], ["┄", COL.stop, "line extension / alternative"]];
+    let lx = 8; o.push(`<g font-size="9.5" font-weight="700">`);
+    items.forEach(([g, c, t]) => { o.push(`<text x="${lx}" y="${ly}" fill="${c}">${g}</text><text x="${lx + 12}" y="${ly}" fill="${COL.mu}">${t}</text>`); lx += 18 + t.length * 5.4; });
+    o.push(`</g>`);
+  }
+  o.push(`</svg>`);
+  return o.join("");
+}
+
+// ===================== 3 · LIVE DATA ADAPTERS (read-only) =====================
+// Source A: Auto Chart Pattern Intelligence (window.CPI_STATE + CPIEngine) — the same focus pattern, state and
+//           CALL / PUT / WAIT the ◈ Pattern Intelligence card shows. Nothing is recomputed differently.
+// Source B: Chart Pattern Scanner (AX.ctx.pat[tf]) — double tops / bottoms, head and shoulders, flags, cup.
+// Flags and pennants are also recognised when an engine channel / converging triangle sits right after a steep pole.
+const CPI2V = { atc: "atc", ate: "ate", dtc: "dtc", dte: "dte", ct: "ct", dt: "dt", ac: "ac", dc: "dc", rc: "rc", rwc: "rwc", rwe: "rwe", fwc: "fwc", fwe: "fwe" };
+const AX2V = { dtop: "dtop", dbot: "dbot", hs: "hs", ihs: "ihs", bflag: "bflag", sflag: "sflag", cup: "cup", rwedge: "rwc", fwedge: "fwc", atri: "atc", dtri: "dtc", stri: "ct" };
+const AXROLE = { dtop: ["stop", "neck"], hs: ["stop", "neck"], sflag: ["stop", "sup"], dbot: ["neck", "stop"], ihs: ["neck", "stop"], bflag: ["res", "stop"], cup: ["res", "stop"] };
+const AXTAGS = { dtop: ["Top 1", "", "Top 2"], dbot: ["Bottom 1", "", "Bottom 2"], hs: ["LS", "", "Head", "", "RS"], ihs: ["LS", "", "Head", "", "RS"], cup: ["Rim", "Cup", "Rim", "Handle"], bflag: ["", "Pole top"], sflag: ["", "Pole low"] };
+const AXSHAPE = { dtop: 1, dbot: 1, hs: 1, ihs: 1, cup: 1 };
+const ROLE_NAME = { res: "resistance", sup: "support", neck: "neckline", stop: "invalidation line" };
+const clampV = (v, a, b) => Math.max(a, Math.min(b, v));
+
+function env() {
+  try {
+    if (!Array.isArray(candles)) return null;
+    const fresh = !!(feedOk && lastFeedAt && Date.now() - lastFeedAt < 45000);
+    return { candles, tf, pair, TFN: (typeof TF !== "undefined" && TF[tf]) || tf + "s", fresh };
+  } catch (e) { return null; }
+}
+const fmtP = v => { if (!Number.isFinite(v)) return "—"; try { return fx(v); } catch (e) { return (+v).toFixed(5); } };
+const nowSec = () => { try { return nowS(); } catch (e) { return Date.now() / 1000; } };
+let ATR_CACHE = { k: "", a: null };
+function atrFor(G, ST) {
+  if (ST && ST.atr && ST.atr.length === G.candles.length) return ST.atr;
+  const n = G.candles.length, k = n ? `${n}|${G.candles[0].time}|${G.candles[n - 1].time}|${G.candles[n - 1].close}` : "";
+  if (ATR_CACHE.k !== k) ATR_CACHE = { k, a: n && window.CPIEngine ? window.CPIEngine.atrSeries(G.candles) : null };
+  return ATR_CACHE.a;
+}
+function lastClosed(G) { const n = G.candles.length; if (!n) return -1; return G.candles[n - 1].time + G.tf > nowSec() ? n - 2 : n - 1; }
+
+// The ◈ card's focus, exactly as its own current() picks it (manual box → PO screen → pinned → top ranked).
+function cpiCurrent(G, ST) {
+  const stale = !G.fresh;
+  const wrap = (src, p, ev, extra) => {
+    let action = ev.signal ? ev.signal.action : "WAIT", why = "";
+    if (action !== "WAIT" && stale) { action = "WAIT"; why = "feed is not live — no entry on stale data"; }
+    if (action !== "WAIT" && ev.gap) { action = "WAIT"; why = "a candle is missing inside the pattern"; }
+    return Object.assign({ src, p, ev, action, why }, extra || {});
+  };
+  if (ST.src === "manual" && ST.boxRes) return ST.boxRes.ok ? wrap("manual", ST.boxRes.pat, ST.boxRes.ev) : { src: "manual", p: null };
+  if (ST.src === "screen" && ST.screen) { const f = ST.screen.list[0]; return f ? Object.assign(wrap("screen", f.p, f.ev), { action: "WAIT", why: "screen candles are on a pixel scale — confirm on the live chart" }) : { src: "screen", p: null }; }
+  let f = ST.pinId ? ST.list.find(x => x.p.id === ST.pinId) || null : null;
+  if (!f) f = ST.list[0] || null;
+  return f ? wrap("auto", f.p, f.ev) : { src: "auto", p: null };
+}
+
+// A steep move just before the formation (the pole) turns a channel into a flag and a converging triangle into a pennant.
+function poleOf(p, rows, atr) {
+  const H = p.piv.filter(v => v.type === "H"), L = p.piv.filter(v => v.type === "L"), hits = [];
+  if (!H.length || !L.length) return null;
+  for (const dir of [1, -1]) {
+    const head = p.piv.slice(0, 2).filter(v => v.type === (dir > 0 ? "H" : "L"))[0];
+    if (!head) continue;
+    const top = head.i, a = atr[top] || atr[atr.length - 1];
+    if (!(a > 0) || top < 4) continue;
+    let kb = -1, base = dir > 0 ? Infinity : -Infinity;
+    for (let k = Math.max(0, top - 20); k <= top - 3; k++) { const v = dir > 0 ? rows[k].low : rows[k].high; if (dir > 0 ? v < base : v > base) { base = v; kb = k; } }
+    if (kb < 0) continue;
+    const pole = dir > 0 ? head.price - base : base - head.price, bars = top - kb;
+    if (pole < 3 * a || pole / bars < 0.3 * a || p.height > 0.6 * pole) continue;
+    const deep = dir > 0 ? Math.min(...L.map(v => v.price)) < head.price - 0.6 * pole : Math.max(...H.map(v => v.price)) > head.price + 0.6 * pole;
+    const over = dir > 0 ? Math.max(...H.map(v => v.price)) - head.price : head.price - Math.min(...L.map(v => v.price));
+    if (deep || over > 0.15 * pole) continue;
+    hits.push({ dir, i0: kb, p0: base, i1: top, p1: head.price, size: pole, bars });
+  }
+  return hits.length === 1 ? hits[0] : null;
+}
+
+function fromCpi(c, G, ST) {
+  const E = window.CPIEngine, p = c.p, ev = c.ev, screen = c.src === "screen", rows = screen ? null : G.candles;
+  const atr = rows ? atrFor(G, ST) : null, lc = ST.lc, n = rows ? rows.length : 0;
+  let vid = CPI2V[p.code] || "rc", pole = null;
+  if (rows && atr && /^(ct|ac|dc|rc)$/.test(p.code)) {
+    const pl = poleOf(p, rows, atr);
+    if (pl) {
+      if (p.code === "ct") { vid = pl.dir > 0 ? "bpen" : "spen"; pole = pl; }
+      else if (pl.dir > 0 && p.code !== "ac") { vid = "bflag"; pole = pl; }
+      else if (pl.dir < 0 && p.code !== "dc") { vid = "sflag"; pole = pl; }
+    }
+  }
+  let end = ev.conf ? ev.conf.j + 1 : ev.inv ? ev.inv.j : ev.fail ? ev.fail.j : Math.max(p.i1, Math.min(lc + 4, n + 3));
+  if (Number.isFinite(ev.apex)) end = Math.min(end, ev.apex);
+  const fU = i => E.lineAt(p.U, i), fD = i => E.lineAt(p.D, i), flag = vid !== CPI2V[p.code];
+  return {
+    key: `cpi|${c.src}|${p.id || p.key}`, src: c.src, srcName: c.src === "manual" ? "◈ Manual box" : c.src === "screen" ? "◈ PO screen" : "◈ Auto patterns",
+    engine: p.name, vid, name: flag ? VDEF[vid].name : p.name, cpiId: c.src === "auto" ? p.id : null,
+    bias: flag ? VDEF[vid].bias : p.bias, both: p.both, engBias: pole ? pole.dir : p.bias, state: ev.state, reason: ev.reason, action: c.action, why: c.why,
+    fresh: !!(ev.signal && ev.signal.fresh), lc, fi: ST.fi, e: ev.evalIdx, rows, i0: p.i0, i1: p.i1,
+    lines: [{ f: fU, i0: p.i0, i1: p.i1, end, role: "res" }, { f: fD, i0: p.i0, i1: p.i1, end, role: "sup" }], roles: ["res", "sup"],
+    up: fU, dn: fD, pts: p.piv.map((v, k) => ({ i: v.i, price: v.price, type: v.type, tag: String(k + 1) })), shape: false,
+    pole, conf: ev.conf || null, retest: ev.retest || null, fail: ev.fail || null, inv: ev.inv || null, weak: !ev.conf && ev.brk ? ev.brk : null,
+    early: ev.state === "EARLY WARNING" ? { j: lc, dir: ev.ew } : null, apex: ev.apex, progress: ev.progress, voidAfter: ev.voidAfter,
+    height: p.height, atr: atr ? atr[clampV(lc, 0, atr.length - 1)] : null, mt: ev.mt, score: p.score, gap: !!ev.gap, late: !!ev.late,
+    pokes: ev.pokes ? ev.pokes.length : 0, screen, kind: "cpi", tradeDirs: ev.brk ? [ev.brk.dir] : !p.both ? [p.bias] : pole ? [pole.dir, -pole.dir] : p.bias > 0 ? [1, -1] : p.bias < 0 ? [-1, 1] : [1, -1]
+  };
+}
+
+function axContext(G) { try { const C = AX.ctx; if (C && C.ok && C.pair === G.pair && C.T === G.tf && C.pat && C.pat[G.tf] && C.series && C.series[G.tf]) return C; } catch (e) {} return null; }
+function fromAx(p, G, C, lc, fi, atr, idx) {
+  const T = G.tf, rows = C.series[T].rows, cd = G.candles, n = cd.length;
+  const ci = r => (r != null && rows[r]) ? idx.get(rows[r].time) : undefined;
+  const pts = p.pts.map((v, k) => ({ i: idx.get(v.time), price: v.price, type: v.type, tag: (AXTAGS[p.type] || [])[k] || "" }));
+  if (pts.some(v => v.i == null)) return null;
+  const tOf = k => { const b = Math.floor(k), f = k - b; const t = b < n ? cd[Math.max(0, b)].time : cd[n - 1].time + (b - n + 1) * T; return t + f * T; };
+  const lf = Lx => { const r = rows[Lx.i0]; if (!r) return null; const t0 = r.time; return k => Lx.v0 + Lx.s * ((tOf(k) - t0) / T); };
+  const fU = lf(p.upL), fD = lf(p.dnL); if (!fU || !fD) return null;
+  const vid = AX2V[p.type]; if (!vid) return null;
+  const roles = AXROLE[p.type] || ["res", "sup"], i0 = pts[0].i, i1 = pts[pts.length - 1].i, formed = ci(p.formed);
+  const a = atr ? atr[clampV(lc, 0, atr.length - 1)] : p.height / 3, upName = ROLE_NAME[roles[0]], dnName = ROLE_NAME[roles[1]];
+  let state = "DEVELOPING", reason = "structure holding; price inside the lines", action = "WAIT", why = "", conf = null, inv = null, early = null, fresh = false;
+  if (p.status === "CONFIRMED") {
+    const j = ci(p.brk); if (j == null) return null;
+    conf = { j, dir: p.bdir, close: p.entry, line: p.bdir > 0 ? fU(j) : fD(j) };
+    const ago = lc - j;
+    state = "BREAKOUT CONFIRMED"; reason = `closed ${p.bdir > 0 ? "above the " + upName : "below the " + dnName}`;
+    if (p.late) why = "price was already beyond the line when the pattern completed — no entry";
+    else if (ago === 0) { if (G.fresh) { action = p.bdir > 0 ? "CALL" : "PUT"; fresh = true; } else why = "feed is not live — no entry on stale data"; }
+    else why = `confirmed ${ago} candle${ago === 1 ? "" : "s"} ago — late`;
+  } else if (p.status === "FAILED" || p.status === "EXPIRED") {
+    inv = { j: ci(p.end), why: p.status === "FAILED" ? `closed through the ${p.dir > 0 ? dnName : upName} — the setup failed` : "no breakout before the pattern expired" };
+    state = "INVALIDATED"; reason = inv.why;
+  } else if (lc >= 0) {
+    const c = cd[lc], up = fU(lc), dn = fD(lc), w = Math.max(up - dn, 1e-12), near = x => x <= Math.max(0.18 * w, 0.35 * a);
+    let prev = 0;
+    if (fi >= 0) { const f = cd[fi]; prev = f.close > fU(fi) + 0.1 * a ? 1 : f.close < fD(fi) - 0.1 * a ? -1 : 0; }
+    const want = p.dir, nU = near(up - c.close), nD = near(c.close - dn);
+    if (prev && (want === 0 || prev === want)) { state = "BREAKOUT IMMINENT"; reason = `developing candle is ${prev > 0 ? "above the " + upName : "below the " + dnName} — confirmation needs the close`; }
+    else if ((want > 0 && nU) || (want < 0 && nD) || (want === 0 && (nU || nD))) { state = "BREAKOUT IMMINENT"; reason = `price is pressing the ${(want > 0 || (!want && nU)) ? upName : dnName}`; }
+    else if (formed != null && lc - formed <= 2) {
+      state = "EARLY WARNING"; early = { j: pts[pts.length - 1].i, dir: want };
+      reason = { dtop: "second top confirmed and rejected — watch the neckline", dbot: "second bottom confirmed and held — watch the neckline", hs: "right shoulder confirmed below the head — watch the neckline", ihs: "right shoulder confirmed above the head — watch the neckline", bflag: "flag pullback is holding — watch the flag's upper line", sflag: "flag bounce is stalling — watch the flag's lower line", cup: "handle formed — watch the rim" }[p.type] || "pattern just completed — watch the breakout line";
+    } else if (formed != null && lc - formed < 2) state = "FORMING";
+  }
+  const end = conf ? conf.j + 1 : inv && inv.j != null ? inv.j : Math.max(i1, Math.min(lc + 4, n + 3));
+  let pole = null;
+  if (vid === "bflag" || vid === "sflag") pole = { i0: pts[0].i, p0: pts[0].price, i1: pts[1].i, p1: pts[1].price };
+  const expireIdx = formed != null ? formed + (p.expire - p.formed) : null;
+  return {
+    key: `ax|${p.key}`, src: "scanner", srcName: "🔺 Chart Pattern Scanner", engine: VDEF[vid].name, vid, name: VDEF[vid].name,
+    bias: p.dir, both: p.dir === 0, engBias: p.dir, state, reason, action, why, fresh, lc, fi, e: fi >= 0 ? fi : lc + 1, rows: cd, i0, i1,
+    lines: [{ f: fU, i0: Math.max(i0, ci(p.upL.i0) ?? i0), i1, end, role: roles[0] }, { f: fD, i0: Math.max(i0, ci(p.dnL.i0) ?? i0), i1, end, role: roles[1] }], roles,
+    up: fU, dn: fD, pts, shape: !!AXSHAPE[p.type], pole, conf, retest: null, fail: null, inv, weak: null, early,
+    apex: Infinity, progress: null, expire: expireIdx, height: p.height, atr: a, mt: null, score: Math.round(p.quality * 100), gap: false, late: !!p.late, pokes: 0,
+    screen: false, kind: "ax", tradeDirs: p.dir ? [p.dir] : [1, -1]
+  };
+}
+
+const RANKW = { "BREAKOUT CONFIRMED": 6, "RETEST CONFIRMED": 6, "BREAKOUT IMMINENT": 5, "EARLY WARNING": 4, "DEVELOPING": 3, "FORMING": 2, "INVALIDATED": 0 };
+function rankOf(m) {
+  let r = RANKW[m.state] || 0;
+  if (m.conf && m.lc - (m.retest ? m.retest.j : m.conf.j) > 3) r = 1.5;
+  return r * 1000 + (m.i1 || 0) / 1e4;
+}
+function overlap(a, b) { const lo = Math.max(a.i0, b.i0), hi = Math.min(a.i1, b.i1); return hi <= lo ? 0 : (hi - lo) / Math.max(1, Math.min(a.i1 - a.i0, b.i1 - b.i0)); }
+
+// Collects every pattern on the chart and picks the one to show.
+function collect(G, pin) {
+  const ST = window.CPI_STATE, out = { focus: null, all: [], forced: false };
+  const lc = ST && ST.lc >= 0 ? ST.lc : lastClosed(G), fi = ST ? ST.fi : (lc === G.candles.length - 2 ? G.candles.length - 1 : -1);
+  let cpiFocus = null;
+  if (ST && window.CPIEngine) {
+    const c = cpiCurrent(G, ST);
+    if (c.p) { try { cpiFocus = fromCpi(c, G, ST); out.all.push(cpiFocus); } catch (e) { console.error("VPI", e); } }
+    out.forced = !!cpiFocus && (c.src !== "auto" || !!ST.pinId);
+    if (c.src !== "screen") ST.list.forEach(x => {
+      if (cpiFocus && x.p.id === cpiFocus.cpiId) return;
+      if (x.ev.state === "INVALIDATED") return;
+      if (out.all.filter(m => m.kind === "cpi").length >= 4) return;
+      try { const m = fromCpi(Object.assign({ src: "auto", p: x.p, ev: x.ev }, { action: x.ev.signal.action !== "WAIT" && (!G.fresh || x.ev.gap) ? "WAIT" : x.ev.signal.action, why: "" }), G, ST); out.all.push(m); } catch (e) {}
+    });
+  }
+  const C = axContext(G);
+  if (C && G.candles.length) {
+    const idx = new Map(G.candles.map((c, i) => [c.time, i])), atr = atrFor(G, ST), ce = C.series[G.tf].ce, ax = [];
+    C.pat[G.tf].patterns.forEach(p => {
+      if (p.status === "REPLACED" || !AX2V[p.type]) return;
+      const live = p.status === "FORMING" || (p.status === "CONFIRMED" && ce - p.brk <= 15) || ((p.status === "FAILED" || p.status === "EXPIRED") && ce - p.end <= 6);
+      if (!live) return;
+      try { const m = fromAx(p, G, C, lc, fi, atr, idx); if (m) ax.push(m); } catch (e) {}
+    });
+    ax.sort((a, b) => b.i1 - a.i1);
+    const seen = new Set();
+    ax.forEach(m => {
+      if (seen.has(m.vid)) return; seen.add(m.vid);
+      if (out.all.some(o => o.kind === "cpi" && o.vid.slice(0, 2) === m.vid.slice(0, 2) && overlap(o, m) >= 0.5)) return;   // same formation the engine already tracks
+      out.all.push(m);
+    });
+  }
+  let pick = pin ? out.all.find(m => m.key === pin) : null;
+  if (!pick && out.forced) pick = cpiFocus;
+  if (!pick) out.all.forEach(m => { if (!pick || rankOf(m) > rankOf(pick) + 0.5) pick = m; });
+  // a cancelled formation stays on screen for 25 candles (as on the chart), then the panel goes back to scanning
+  if (pick && pick.state === "INVALIDATED" && pick.key !== pin && !out.forced) {
+    const j = pick.inv && pick.inv.j != null ? pick.inv.j : pick.fail && pick.fail.j != null ? pick.fail.j : null;
+    if (j != null && lc - j > 25) pick = null;
+  }
+  out.focus = pick || null;
+  out.others = out.all.filter(m => m !== out.focus && m.state !== "INVALIDATED").slice(0, 5);
+  return out;
+}
+
+// ===================== 4 · PLAIN-LANGUAGE READ OF THE LIVE PATTERN =====================
+function pressureOf(m) {
+  const R = m.rows, lc = m.lc; if (!R || lc < 3) return null;
+  const a = Math.max(0, Math.max(m.i0, lc - 7)), N = lc - a + 1;
+  let g = 0, net = 0, tot = 0, wl = 0, wu = 0;
+  for (let k = a; k <= lc; k++) { const c = R[k], b = c.close - c.open; if (b > 0) g++; net += b; tot += Math.abs(b); wl += Math.min(c.open, c.close) - c.low; wu += c.high - Math.max(c.open, c.close); }
+  const bodyBias = tot ? net / tot : 0, wick = wl + wu ? (wl - wu) / (wl + wu) : 0;
+  const up = m.up(lc), dn = m.dn(lc), pos = up > dn ? clampV((R[lc].close - dn) / (up - dn), 0, 1) : 0.5;
+  let s = 0; if (m.mt) s = (m.mt.hs || 0) + (m.mt.ls || 0);
+  const buy = clampV(Math.round(50 + 24 * bodyBias + 12 * wick + 8 * (pos - 0.5) * 2 + 3 * s), 3, 97);
+  const why = [`${g} of the last ${N} closed candles were green`];
+  if (Math.abs(bodyBias) >= 0.25) why.push(bodyBias > 0 ? "green bodies outweigh red" : "red bodies outweigh green");
+  if (Math.abs(wick) >= 0.2) why.push(wick > 0 ? "long lower wicks: dips are being bought" : "long upper wicks: rallies are being sold");
+  why.push(`price is in the ${pos >= 0.67 ? "top" : pos <= 0.33 ? "bottom" : "middle"} third of the pattern`);
+  if (m.mt && m.mt.structure) why.push(m.mt.structure.toLowerCase());
+  if (m.mt && m.mt.momentum && m.mt.momentum !== "STEADY") why.push(`swings ${m.mt.momentum.toLowerCase()}`);
+  return { buy, side: buy >= 56 ? "BUYERS STRONGER" : buy <= 44 ? "SELLERS STRONGER" : "BALANCED", why, pos };
+}
+function explain(m, G) {
+  const D = VDEF[m.vid], t = G.TFN, up = m.up(m.e), dn = m.dn(m.e), U = fmtP(up), Dn = fmtP(dn);
+  const nm = d => ROLE_NAME[m.roles[d > 0 ? 0 : 1]] || (d > 0 ? "upper line" : "lower line");
+  const lvl = d => d > 0 ? `above ${U}` : `below ${Dn}`, act = d => d > 0 ? "CALL" : "PUT";
+  const st = m.state, lc = m.lc, dirs = m.tradeDirs, x = {};
+  x.name = m.name; x.engine = m.engine !== m.name ? m.engine : "";
+  x.see = D.see;
+  x.seeLive = m.screen ? "Shape read from the linked PO screen." : `On this chart: ${m.pts.length} swing points across ${Math.max(1, m.i1 - m.i0 + 1)} ${t} candles${m.mt ? " · " + m.mt.structure.toLowerCase() : ""}${m.pole ? ` · pole of ${m.pole.i1 - m.pole.i0} candles before it` : ""}.`;
+  const pr = m.screen ? null : pressureOf(m);
+  x.pressure = D.pressure; x.pr = pr;
+  // what price needs to do next
+  if (st === "INVALIDATED") x.watch = `Setup cancelled — ${m.reason}. Wait for a new formation.`;
+  else if (m.conf && m.action !== "WAIT") x.watch = `${m.action} confirmed on the last ${t} close — the entry window is the next ${t} candle.`;
+  else if (m.conf && lc - (m.retest ? m.retest.j : m.conf.j) === 0 && !m.late) x.watch = `${act(m.conf.dir)} setup confirmed on the last ${t} close, but it is held at WAIT: ${m.why || "the entry conditions are not met"}.`;
+  else if (m.conf) { const ago = lc - (m.retest ? m.retest.j : m.conf.j), L = m.conf.dir > 0 ? up : dn; x.watch = m.late ? `It broke out before the pattern was complete — no chase. Wait for a retest of ${fmtP(L)} or a new formation.` : `Already broke ${m.conf.dir > 0 ? "up" : "down"} ${ago} candle${ago === 1 ? "" : "s"} ago — late. Only a retest of ${fmtP(L)} that closes back ${m.conf.dir > 0 ? "above" : "below"} it is a fresh entry.`; }
+  else if (m.weak) x.watch = `The first close beyond the line was weak — it needs a second ${t} close ${lvl(m.weak.dir)}.`;
+  else if (dirs.length === 1) x.watch = `Wait for a ${t} candle to CLOSE ${lvl(dirs[0])} (the ${nm(dirs[0])}).`;
+  else if (m.engBias) x.watch = `Main: ${t} close ${lvl(dirs[0])} → ${act(dirs[0])}. Alternative: close ${lvl(dirs[1])} → ${act(dirs[1])}.`;
+  else x.watch = `${t} close ${lvl(1)} → CALL · ${t} close ${lvl(-1)} → PUT. The direction is not assumed.`;
+  x.watchStatic = D.watch;
+  // early warning
+  x.earlyOn = st === "EARLY WARNING" || st === "BREAKOUT IMMINENT";
+  x.early = x.earlyOn ? `ACTIVE — ${m.reason}.` : st === "INVALIDATED" ? "—" : m.conf ? "Passed — the breakout already confirmed." : `Not active yet. Look for: ${D.early}`;
+  x.earlyStatic = D.early;
+  // confirmation
+  x.confirm = m.conf ? `Confirmed: a ${t} close ${m.conf.dir > 0 ? "above" : "below"} the line at ${fmtP(m.conf.close)}${m.retest ? " · retest held" : ""}.` : st === "INVALIDATED" ? "—" : dirs.length === 1 ? `A ${t} candle must CLOSE ${lvl(dirs[0])}. A wick beyond it does not count.` : `A ${t} candle must CLOSE ${lvl(1)} (CALL) or ${lvl(-1)} (PUT). Wicks do not count.`;
+  x.confirmStatic = D.confirm;
+  // entry
+  if (st === "INVALIDATED") x.entry = "No entry — the setup is cancelled.";
+  else if (m.action !== "WAIT") x.entry = `${m.action} — enter on the next ${t} candle. Confirming close: ${fmtP(m.conf ? m.conf.close : NaN)}.`;
+  else if (m.conf && lc - (m.retest ? m.retest.j : m.conf.j) === 0 && !m.late) x.entry = `No entry while ${m.why || "the entry conditions are not met"}.`;
+  else if (m.conf) x.entry = m.late ? "No entry: it broke out before the pattern was confirmed. Wait for a retest." : `Late — do not chase. A possible ${act(m.conf.dir)} only on a retest of the broken line that holds.`;
+  else x.entry = `${dirs.length === 1 ? `${act(dirs[0])} only after the confirming close ${lvl(dirs[0])}` : `${act(dirs[0])} after a close ${lvl(dirs[0])} · ${act(dirs[1])} after a close ${lvl(dirs[1])}`}, on the next ${t} candle or on a retest.`;
+  x.entryStatic = D.entry;
+  // invalidation
+  const age = m.kind === "cpi" ? (Number.isFinite(m.apex) ? `apex in ${Math.max(0, Math.round(m.apex - lc))} candles` : m.voidAfter != null ? `void after ${Math.max(0, m.voidAfter - lc)} more candles without a breakout` : "") : m.expire != null ? `expires in ${Math.max(0, m.expire - lc)} candles without a breakout` : "";
+  if (st === "INVALIDATED") x.invalid = `Already invalidated — ${m.reason}.`;
+  else if (m.conf) x.invalid = `A close back ${m.conf.dir > 0 ? "below" : "above"} ${fmtP(m.conf.dir > 0 ? up : dn)} within 3 candles = false breakout.`;
+  else if (dirs.length === 1) x.invalid = `A close ${dirs[0] > 0 ? `below ${Dn}` : `above ${U}`} cancels it${age ? " · " + age : ""}.`;
+  else x.invalid = `A close back inside within 3 candles = false breakout${age ? " · " + age : ""}.`;
+  x.invalidStatic = D.invalid;
+  // signal
+  x.signal = m.action;
+  x.signalWhy = m.action !== "WAIT" ? `${m.conf && m.retest ? "retest" : "breakout"} confirmed on the ${t} close · entry window: next candle` : m.why || (st === "INVALIDATED" ? "setup cancelled" : st === "BREAKOUT IMMINENT" ? "breakout not closed yet — wait for the candle close" : m.conf ? "confirmed earlier — late" : "no confirmed close yet");
+  return x;
+}
+
+// ===================== 5 · LIVE MINIATURE OF THE DETECTED FORMATION =====================
+function liveSVG(m, opt) {
+  opt = opt || {};
+  const big = !!opt.big, W = big ? 520 : 240, H = big ? 300 : 150, fs = big ? 10.5 : 8.2, R = m.rows;
+  const head = (msg) => `<svg class="vpi-ill" viewBox="0 0 ${W} ${H}" role="img" aria-label="Live pattern analysis"><rect width="${W}" height="${H}" rx="${big ? 10 : 7}" fill="#040a1c"/><text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-size="${fs + 1}" font-weight="700" fill="${COL.mu}">${escX(msg)}</text></svg>`;
+  if (!R || !R.length) return head(m.screen ? "Shape read from the PO screen — confirm on the live chart" : "Waiting for candles");
+  const z = R.length - 1, lc = m.lc;
+  let a = Math.max(0, Math.min(m.i0, m.pole ? m.pole.i0 : m.i0) - 3);
+  const cap = big ? 240 : 170; if (z - a + 1 > cap) a = z - cap + 1;
+  const cnt = z - a + 1, g = Math.max(1, Math.ceil(cnt / (big ? 96 : 58))), nb = Math.ceil(cnt / g), base = z - nb * g + 1;
+  const B = [];
+  for (let b = 0; b < nb; b++) {
+    const s = Math.max(a, base + b * g), e = base + b * g + g - 1; if (e < a) continue;
+    let h = -Infinity, l = Infinity; for (let k = s; k <= e; k++) { h = Math.max(h, R[k].high); l = Math.min(l, R[k].low); }
+    B.push({ b, s, e, o: R[s].open, c: R[e].close, h, l, live: e === z && m.fi >= 0 });
+  }
+  const proj = Math.max(5, Math.round(nb * 0.26)), pl = 4, pr = big ? 64 : 46, pt = big ? 18 : 14, pb = big ? 10 : 8;
+  const bw = (W - pl - pr) / (nb + proj), X = i => pl + ((i - base + 0.5) / g) * bw, zEnd = z + proj * g;
+  const vals = [];
+  B.forEach(q => vals.push(q.h, q.l));
+  m.lines.forEach(L => { const s = Math.max(a, L.i0), e = Math.min(zEnd, L.end); if (e >= s) vals.push(L.f(s), L.f(Math.min(e, z + 4 * g))); });
+  if (m.pole) vals.push(m.pole.p0, m.pole.p1);
+  let hi = Math.max(...vals.filter(Number.isFinite)), lo = Math.min(...vals.filter(Number.isFinite));
+  const span = Math.max(hi - lo, 1e-9); hi += span * 0.1; lo -= span * 0.1;
+  const Y = p => pt + (hi - p) / (hi - lo) * (H - pt - pb), Pl = Placer(W, H), o = [], marks = [];
+  const inPlot = y => clampV(y, pt - 2, H - pb + 2);
+  o.push(`<svg class="vpi-ill" viewBox="0 0 ${W} ${H}" role="img" aria-label="Live ${escX(m.name)} on the chart candles" preserveAspectRatio="xMidYMid meet"><defs><clipPath id="vpiClip${big ? "B" : "S"}"><rect x="0" y="${pt - 4}" width="${W - pr + 2}" height="${H - pt - pb + 8}"/></clipPath></defs>`);
+  o.push(`<rect width="${W}" height="${H}" rx="${big ? 10 : 7}" fill="#040a1c"/>`);
+  const xNow = X(z) + bw / 2;
+  o.push(`<rect x="${r1(xNow)}" y="${pt - 4}" width="${r1(W - pr - xNow)}" height="${r1(H - pt - pb + 8)}" fill="rgba(34,211,238,.035)"/>`);
+  for (let k = 1; k < 4; k++) { const y = pt + k * (H - pt - pb) / 4; o.push(`<line x1="0" x2="${W - pr}" y1="${r1(y)}" y2="${r1(y)}" stroke="rgba(90,120,255,.08)"/>`); }
+  o.push(`<line x1="${r1(xNow)}" x2="${r1(xNow)}" y1="${pt - 4}" y2="${H - pb + 4}" stroke="rgba(34,211,238,.35)" stroke-dasharray="2 3"/>`);
+  o.push(`<g clip-path="url(#vpiClip${big ? "B" : "S"})">`);
+  // pole
+  if (m.pole) { o.push(`<line x1="${r1(X(m.pole.i0))}" y1="${r1(Y(m.pole.p0))}" x2="${r1(X(m.pole.i1))}" y2="${r1(Y(m.pole.p1))}" stroke="${COL.pole}" stroke-width="${big ? 2 : 1.5}" stroke-dasharray="5 3"/>`);
+    const px = (X(m.pole.i0) + X(m.pole.i1)) / 2, py = (Y(m.pole.p0) + Y(m.pole.p1)) / 2; marks.push(() => chipSvg(Pl, [[px - 6, py - fs / 2, "right"], [px + 6, py - fs / 2, "left"]], "Pole", COL.pole, fs - .5, { sw: .6, must: true })); }
+  // trendlines: solid inside the formation, dashed ahead
+  const inv = m.state === "INVALIDATED";
+  m.lines.forEach(L => {
+    const col = lineCol(L.role), s = Math.max(a, L.i0), e1 = Math.max(s, L.i1), e2 = Math.min(zEnd, Math.max(e1, L.end));
+    const thin = L.role === "stop";
+    o.push(`<line x1="${r1(X(s))}" y1="${r1(Y(L.f(s)))}" x2="${r1(X(e1))}" y2="${r1(Y(L.f(e1)))}" stroke="${col}" stroke-width="${thin ? 1 : big ? 2 : 1.5}"${thin ? ' stroke-dasharray="3 3"' : ""} opacity="${inv ? .45 : .95}"/>`);
+    if (e2 > e1) o.push(`<line x1="${r1(X(e1))}" y1="${r1(Y(L.f(e1)))}" x2="${r1(X(e2))}" y2="${r1(Y(L.f(e2)))}" stroke="${col}" stroke-width="${big ? 1.3 : 1}" stroke-dasharray="5 4" opacity="${inv ? .35 : .7}"/>`);
+  });
+  // breakout zones where the next close would confirm (unbroken, still valid patterns only)
+  if (!m.conf && !inv && lc >= 0) {
+    const za = lc + 0.5, zb = Math.min(lc + 4.5, Number.isFinite(m.apex) ? Math.max(lc + 1.5, m.apex) : Infinity), ah = m.atr || (hi - lo) / 20;
+    m.tradeDirs.forEach((d, k) => {
+      const f = d > 0 ? m.up : m.dn, hb = Math.max(big ? 3.5 : 2.6, Math.abs(Y(f(za) + 0.15 * ah) - Y(f(za))));
+      const p1 = [X(za), Y(f(za))], p2 = [X(zb), Y(f(zb))], main = k === 0 && (m.engBias !== 0 || m.weak);
+      o.push(`<polygon points="${r1(p1[0])},${r1(p1[1] - hb)} ${r1(p2[0])},${r1(p2[1] - hb)} ${r1(p2[0])},${r1(p2[1] + hb)} ${r1(p1[0])},${r1(p1[1] + hb)}" fill="${d > 0 ? "rgba(34,230,107,.17)" : "rgba(255,59,78,.17)"}" stroke="${d > 0 ? "rgba(34,230,107,.8)" : "rgba(255,59,78,.8)"}" stroke-width=".8" stroke-dasharray="3 2"/>`);
+      const lv = fmtP(f(m.e)), txt = big ? `${d > 0 ? "▲ CALL if close >" : "▼ PUT if close <"} ${lv}` : `${d > 0 ? "CALL >" : "PUT <"} ${lv}`;
+      marks.push(() => chipSvg(Pl, d > 0 ? [[p2[0] + 3, p2[1] - hb - fs - 9, "left"], [p2[0], p2[1] - hb - fs - 9, "right"], [p1[0] - 2, p1[1] - hb - fs - 9, "right"]] : [[p2[0] + 3, p2[1] + hb + 3, "left"], [p2[0], p2[1] + hb + 3, "right"], [p1[0] - 2, p1[1] + hb + 3, "right"]], txt, d > 0 ? COL.up : COL.dn, fs - (main ? .2 : .8), { tc: "#fff", fill: d > 0 ? "rgba(6,30,14,.92)" : "rgba(40,6,14,.92)", must: main }));
+    });
+  }
+  // candles
+  const cw = Math.max(1, bw * 0.62);
+  B.forEach(q => {
+    const x = X(q.s + (q.e - q.s) / 2), up = q.c >= q.o, col = up ? COL.up : COL.dn, y1 = Y(Math.max(q.o, q.c)), y2 = Y(Math.min(q.o, q.c)), inside = q.e >= m.i0 && q.s <= m.i1;
+    o.push(`<line x1="${r1(x)}" x2="${r1(x)}" y1="${r1(Y(q.h))}" y2="${r1(Y(q.l))}" stroke="${col}" stroke-width="${bw > 4 ? 1 : .8}" opacity="${inside || q.e > m.i1 ? 1 : .55}"/>`);
+    o.push(`<rect x="${r1(x - cw / 2)}" y="${r1(y1)}" width="${r1(cw)}" height="${r1(Math.max(.8, y2 - y1))}" fill="${q.live ? "rgba(0,0,0,0)" : col}" stroke="${q.live ? COL.cy : col}" stroke-width="${q.live ? 1.1 : .3}" opacity="${inside || q.e > m.i1 ? .95 : .5}"${q.live ? ' class="vpi-live-c"' : ""}/>`);
+    Pl.block(x - cw / 2, Y(q.h), cw, Math.max(1, Y(q.l) - Y(q.h)));
+  });
+  // shape path through the swing points (double tops, head and shoulders, cup)
+  if (m.shape) o.push(`<polyline points="${m.pts.map(v => `${r1(X(v.i))},${r1(Y(v.price))}`).join(" ")}" fill="none" stroke="${m.bias > 0 ? COL.up : m.bias < 0 ? COL.dn : COL.cy}" stroke-width="${big ? 1.6 : 1.2}" opacity=".7" stroke-linejoin="round"/>`);
+  // pivots
+  m.pts.forEach(v => {
+    const x = X(v.i), y = Y(v.price), isH = v.type === "H";
+    o.push(`<circle cx="${r1(x)}" cy="${r1(y)}" r="${big ? 2.8 : 2.1}" fill="${isH ? COL.res : COL.sup}" stroke="#040a1c" stroke-width=".6"/>`);
+    if (v.tag && (big || m.kind === "ax" || +v.tag <= 9)) marks.push(() => chipSvg(Pl, isH ? [[x, y - fs - 9, "center"], [x, y - fs - 15, "center"]] : [[x, y + 4, "center"], [x, y + 10, "center"]], v.tag, "#c7d2fe", fs - (m.kind === "ax" ? .5 : 1.4), { sw: .5, fill: "rgba(10,16,40,.85)", must: m.kind === "ax" }));
+  });
+  // breakout / retest / failure marks
+  const tri = (j, d, txt, c) => { if (j == null || j < a || j > z) return; const x = X(j), cd = R[j], y = Y(d > 0 ? cd.low : cd.high), s = big ? 6 : 4.6;
+    o.push(d > 0 ? `<polygon points="${r1(x)},${r1(y + 3)} ${r1(x - s)},${r1(y + 3 + s * 1.6)} ${r1(x + s)},${r1(y + 3 + s * 1.6)}" fill="${c}"/>` : `<polygon points="${r1(x)},${r1(y - 3)} ${r1(x - s)},${r1(y - 3 - s * 1.6)} ${r1(x + s)},${r1(y - 3 - s * 1.6)}" fill="${c}"/>`);
+    marks.push(() => chipSvg(Pl, d > 0 ? [[x, y + 5 + s * 1.6, "center"], [x + s + 2, y + 2, "left"]] : [[x, y - 5 - s * 1.6 - fs - 6, "center"], [x + s + 2, y - fs - 6, "left"]], txt, c, fs - .5, { tc: "#fff", must: true })); };
+  if (m.conf) { tri(m.conf.j, m.conf.dir, `✓ ${m.conf.dir > 0 ? "CALL" : "PUT"}${m.late ? " (late)" : ""}`, m.conf.dir > 0 ? COL.up : COL.dn);
+    const cj = m.conf.j; if (cj >= a && cj <= z) o.push(`<circle cx="${r1(X(cj))}" cy="${r1(Y(R[cj].close))}" r="${big ? 6 : 4.5}" fill="none" stroke="#fff" stroke-width="1.1"/>`); }
+  if (m.retest) tri(m.retest.j, m.conf.dir, "RETEST", COL.cy);
+  if (m.fail) tri(m.fail.j, -(m.conf ? m.conf.dir : 1), "✕ FALSE", COL.warn);
+  if (m.weak) tri(m.weak.j, m.weak.dir, "weak close", COL.warn);
+  if (m.early && m.early.j >= a && m.early.j <= z) { const j = m.early.j, d = m.early.dir || 0, cd = R[j], top = d >= 0 ? false : true, x = X(j), y = top ? Y(cd.high) - 10 : Y(cd.low) + 10, s = big ? 5.5 : 4.2;
+    o.push(`<g class="vpi-warn"><polygon points="${r1(x)},${r1(y - s)} ${r1(x - s)},${r1(y + s * .8)} ${r1(x + s)},${r1(y + s * .8)}" fill="${COL.warn}"/><text x="${r1(x)}" y="${r1(y + s * .6)}" text-anchor="middle" font-size="${big ? 7.5 : 5.8}" font-weight="900" fill="#2b1d00">!</text></g>`); }
+  // expected move from the current price (dashed until a close confirms it)
+  const cur = R[z].close, ah = m.atr || span / 10, len = Math.max(2 * ah, Math.min(m.height || span / 2, span * 0.9)), ax0 = xNow + 3, ax1 = Math.min(W - pr - 3, xNow + proj * bw * 0.86);
+  if (!inv) {
+    if (m.conf && (lc - m.conf.j) <= 30) { const d = m.conf.dir; o.push(arrowSvg(ax0, Y(cur), ax1, inPlot(Y(cur + d * len)), d > 0 ? COL.up : COL.dn, big ? 2.4 : 1.8, "", 1)); }
+    else if (!m.conf) m.tradeDirs.forEach((d, k) => { const main = k === 0 && m.engBias !== 0; o.push(arrowSvg(ax0, Y(cur) - d * 2, ax1, inPlot(Y(cur + d * len * (main ? 1 : 0.7))), d > 0 ? COL.up : COL.dn, main ? (big ? 2 : 1.5) : (big ? 1.4 : 1.1), "4 3", main ? .9 : .5)); });
+  }
+  o.push(`</g>`);
+  // current price + line levels in the right margin
+  const yc = Y(cur), lab = (y, txt, col, fill) => { const w = pr - 4, yy = clampV(y - (fs + 6) / 2, 1, H - fs - 7); if (!Pl.fits({ x: W - pr + 2, y: yy, w, h: fs + 6 })) return ""; Pl.add({ x: W - pr + 2, y: yy, w, h: fs + 6 }); return `<rect x="${W - pr + 2}" y="${r1(yy)}" width="${w}" height="${fs + 6}" rx="3" fill="${fill}" stroke="${col}" stroke-width=".8"/><text x="${W - pr + 2 + w / 2}" y="${r1(yy + (fs + 6) / 2 + fs * .36)}" text-anchor="middle" font-size="${fs - .4}" font-weight="800" fill="#fff">${escX(txt)}</text>`; };
+  o.push(`<line x1="${r1(X(Math.max(a, z - 6)))}" x2="${W - pr + 2}" y1="${r1(yc)}" y2="${r1(yc)}" stroke="#e6eeff" stroke-width=".7" stroke-dasharray="2 2" opacity=".75"/>`);
+  o.push(lab(yc, fmtP(cur), COL.cy, "rgba(4,24,34,.95)"));
+  if (!inv) m.lines.forEach(L => { if (L.role === "stop" && !big) return; const v = L.f(m.e); if (!Number.isFinite(v)) return; o.push(lab(Y(v), fmtP(v), lineCol(L.role), "rgba(8,12,28,.92)")); });
+  o.push(marks.map(f => f()).join(""));
+  // header strip
+  o.push(`<text x="7" y="${big ? 13 : 10}" font-size="${fs - .6}" font-weight="800" fill="${COL.mu}" letter-spacing=".06em">LIVE · ${escX(opt.tfn || "")} · ${R.length - a} CANDLES${g > 1 ? ` · ${g}:1` : ""}</text>`);
+  if (inv) o.push(`<rect x="0" y="0" width="${W - pr}" height="${H}" fill="rgba(3,6,15,.5)"/><g transform="translate(${r1((W - pr) / 2)} ${r1(H / 2)}) rotate(-8)"><rect x="${-(big ? 82 : 54)}" y="${-(big ? 14 : 10)}" width="${big ? 164 : 108}" height="${big ? 28 : 20}" rx="4" fill="rgba(40,8,14,.85)" stroke="${COL.dn}" stroke-width="1.4"/><text y="${big ? 5 : 3.5}" text-anchor="middle" font-size="${big ? 14 : 10}" font-weight="900" fill="#ffb0b9" letter-spacing=".12em">INVALIDATED</text></g>`);
+  o.push(`</svg>`);
+  return o.join("");
+}
+
+// ===================== 6 · PANEL BESIDE THE CHART + EXPAND VISUAL =====================
+const KEY = "apex_vpi_v1";
+const UI = { collapsed: false, pin: null, open: false, lib: null, lastKey: "", flashUntil: 0, cpiPinned: null, sig: "", at: 0, lastModel: null, lastG: null };
+try { const p = JSON.parse(localStorage.getItem(KEY) || "{}"); if (typeof p.collapsed === "boolean") UI.collapsed = p.collapsed; } catch (e) {}
+const savePrefs = () => { try { localStorage.setItem(KEY, JSON.stringify({ collapsed: UI.collapsed })); } catch (e) {} };
+const setHTML = (el, h) => { if (el && el._vh !== h) { el.innerHTML = h; el._vh = h; } };
+const setTxt = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
+const STC = s => s === "EARLY WARNING" ? "early" : s === "BREAKOUT IMMINENT" ? "imm" : s === "INVALIDATED" ? "inv" : /CONFIRMED/.test(s) ? "conf" : "form";
+
+const box = document.createElement("div");
+box.className = "sp-box sp-full vpi"; box.id = "vpiBox"; box.dataset.st = "scan";
+box.setAttribute("aria-label", "Visual pattern intelligence");
+box.innerHTML = `
+  <div class="vpi-hd"><i class="vpi-led" aria-hidden="true"></i><span class="vpi-ttl" id="vpiTtl">VISUAL PATTERN INTELLIGENCE</span><button type="button" class="vpi-min vpi-xp" id="vpiExp2" aria-label="Expand visual" title="EXPAND VISUAL" hidden>⤢</button><button type="button" class="vpi-min" id="vpiMin" aria-expanded="true" aria-label="Collapse the visual pattern panel">–</button></div>
+  <div class="vpi-mini" id="vpiMiniRow" hidden></div>
+  <div class="vpi-scan" id="vpiScan"><div class="vpi-sweep"><i></i></div><span id="vpiScanTxt">Scanning for chart patterns…</span></div>
+  <div class="vpi-body" id="vpiBody" hidden>
+    <div class="vpi-top"><div class="vpi-nm"><b id="vpiName">—</b><small id="vpiSub">—</small></div><div class="vpi-sig wait" id="vpiSig" aria-label="Signal">WAIT</div></div>
+    <div class="vpi-st"><span class="vpi-chip" id="vpiState">—</span><span class="vpi-tf" id="vpiTf">—</span><span class="vpi-cd" id="vpiCd"></span></div>
+    <div class="vpi-wait" id="vpiWait"></div>
+    <div class="vpi-sec"><div class="vpi-cap"><span>A · PATTERN REFERENCE</span><span id="vpiKind"></span></div><div class="vpi-svg" id="vpiRef"></div></div>
+    <div class="vpi-sec"><div class="vpi-cap"><span>B · LIVE PATTERN ANALYSIS</span><span id="vpiLiveT"></span></div><div class="vpi-svg" id="vpiLive"></div></div>
+    <div class="vpi-rows" id="vpiRows"></div>
+    <div class="vpi-pr" id="vpiPr"></div>
+    <div class="vpi-alt" id="vpiAlt"></div>
+    <button type="button" class="vpi-exp" id="vpiExp">⤢ EXPAND VISUAL</button>
+  </div>`;
+side.insertBefore(box, side.firstChild);
+const $v = id => document.getElementById(id);
+
+const modal = document.createElement("div");
+modal.className = "vpi-modal"; modal.id = "vpiModal"; modal.hidden = true;
+modal.setAttribute("role", "dialog"); modal.setAttribute("aria-modal", "true"); modal.setAttribute("aria-label", "Visual pattern intelligence — expanded");
+modal.innerHTML = `<div class="vpi-mbox" id="vpiMbox" tabindex="-1">
+  <div class="vpi-mhd"><div class="vpi-mtl"><small><i class="vpi-led" aria-hidden="true"></i> ◈ VISUAL PATTERN INTELLIGENCE</small><b id="vpiMName">—</b><span id="vpiMChips"></span></div><div class="vpi-sig wait" id="vpiMSig">WAIT</div><button type="button" class="vpi-x" id="vpiClose" aria-label="Close the expanded view">✕</button></div>
+  <div class="vpi-lib" id="vpiLib" role="toolbar" aria-label="Pattern library"></div>
+  <div class="vpi-mgrid"><section><h4>A · PATTERN REFERENCE <small id="vpiMRefT"></small></h4><div class="vpi-svg" id="vpiMRef"></div></section><section><h4>B · LIVE PATTERN ANALYSIS <small id="vpiMLiveT"></small></h4><div class="vpi-svg" id="vpiMLive"></div></section></div>
+  <div class="vpi-ex" id="vpiEx"></div>
+  <div class="vpi-foot">Pictures and explanations are drawn from the same detections as the ◈ Pattern Intelligence card and the 🔺 Chart Pattern Scanner; this panel only reads them and never changes scanning or signals. Confirmation is always a candle <b>close</b> beyond the line on the chart's own timeframe. A structure score measures how clean a shape is, not a win chance. Signals and analysis only — nothing is sent to Pocket Option.</div>
+</div>`;
+document.body.appendChild(modal);
+
+function stKey(m) { if (!m) return "scan"; if (m.state === "INVALIDATED") return "inv"; if (m.conf && m.action !== "WAIT") return m.conf.dir > 0 ? "up" : "dn"; if (m.conf) return "late"; return STC(m.state); }
+function sigCls(a) { return a === "CALL" ? "call" : a === "PUT" ? "put" : "wait"; }
+function chipCls(m) { const k = stKey(m); return k === "up" ? "up" : k === "dn" ? "dn" : k; }
+function countdown(G) { try { return `closes in ${fmtLeft(tfLeft(Math.floor(nowSec())))}`; } catch (e) { return ""; } }
+function biasWord(b) { return b > 0 ? "▲ BULLISH" : b < 0 ? "▼ BEARISH" : "◆ EITHER WAY"; }
+
+function pressureHTML(pr, big) {
+  if (!pr) return "";
+  const s = pr.buy, cls = s >= 56 ? "up" : s <= 44 ? "dn" : "wt";
+  return `<div class="vpi-prh"><span>${big ? "LAST 8 CANDLES" : "⚖ BUYER VS SELLER"}</span><b class="${cls}">${pr.side}</b></div><div class="vpi-bar" role="img" aria-label="Buyers ${s}% · sellers ${100 - s}%"><i style="width:${s}%"></i><em style="width:${100 - s}%"></em></div><div class="vpi-prl"><span class="up">Buyers ${s}%</span><span class="dn">Sellers ${100 - s}%</span></div>${big ? `<p class="vpi-why">${escX(pr.why.join(" · "))}</p>` : `<small class="vpi-why">${escX(pr.why.slice(0, 2).join(" · "))}</small>`}`;
+}
+
+function renderPanel(G, col) {
+  const m = col.focus, k = stKey(m);
+  box.dataset.st = k; box.classList.toggle("min", UI.collapsed);
+  setTxt($v("vpiTf"), G.TFN);
+  $v("vpiMin").textContent = UI.collapsed ? "+" : "–"; $v("vpiMin").setAttribute("aria-expanded", String(!UI.collapsed));
+  $v("vpiMin").setAttribute("aria-label", UI.collapsed ? "Expand the visual pattern panel" : "Collapse the visual pattern panel");
+  const flashing = performance.now() < UI.flashUntil;
+  setTxt($v("vpiTtl"), flashing ? "◈ PATTERN DETECTED" : "VISUAL PATTERN INTELLIGENCE");
+  const mini = $v("vpiMiniRow");
+  if (UI.collapsed) { mini.hidden = false; setHTML(mini, m ? `<b>${escX(m.name)}</b><span class="vpi-tf">${escX(G.TFN)}</span><span class="vpi-chip ${chipCls(m)}">${escX(m.state)}</span><em class="${sigCls(m.action)}">${m.action}</em>` : `<span class="vpi-scan-t">scanning ${escX(G.TFN)} candles…</span>`); }
+  else mini.hidden = true;
+  if (!m) {
+    $v("vpiScan").hidden = UI.collapsed; $v("vpiBody").hidden = true; $v("vpiExp2").hidden = true;
+    let why = "";
+    try { const ST = window.CPI_STATE; if (ST && !ST.auto) why = "Auto pattern detection is off in the ◈ Pattern Intelligence card."; } catch (e) {}
+    setTxt($v("vpiScanTxt"), G.candles.length ? (why || `No chart pattern on the ${G.TFN} candles right now. The picture appears here the moment one forms.`) : "Waiting for candles…");
+    return;
+  }
+  $v("vpiScan").hidden = true; $v("vpiBody").hidden = UI.collapsed;
+  if (UI.collapsed) { $v("vpiExp2").hidden = false; return; }
+  const x = explain(m, G), D = VDEF[m.vid];
+  setTxt($v("vpiName"), `${m.name} ${m.bias > 0 ? "▲" : m.bias < 0 ? "▼" : "◆"}`);
+  setTxt($v("vpiSub"), `${m.srcName}${x.engine ? " · engine: " + x.engine : ""}${m.score != null && m.kind === "cpi" ? ` · structure ${m.score}/100` : ""}`);
+  const sg = $v("vpiSig"); setTxt(sg, m.action); sg.className = "vpi-sig " + sigCls(m.action);
+  const sc = $v("vpiState"); setTxt(sc, m.state); sc.className = "vpi-chip " + chipCls(m);
+  setTxt($v("vpiKind"), D.kind.toUpperCase());
+  $v("vpiExp2").hidden = false;
+  setTxt($v("vpiLiveT"), m.screen ? "PO SCREEN" : `${G.TFN} · NOW`);
+  setHTML($v("vpiRef"), refSVG(m.vid));
+  setHTML($v("vpiLive"), liveSVG(m, { tfn: G.TFN }));
+  setHTML($v("vpiPr"), pressureHTML(x.pr, false));
+  setHTML($v("vpiWait"), `<span>${m.state === "INVALIDATED" ? "✕ CANCELLED" : m.conf ? (m.action !== "WAIT" ? "✓ CONFIRMED" : m.lc === (m.retest ? m.retest.j : m.conf.j) && !m.late ? "⏸ ON HOLD" : "◷ LATE") : "◎ WAIT FOR"}</span><p>${escX(x.watch)}</p>`);
+  $v("vpiWait").className = "vpi-wait " + (m.action !== "WAIT" ? sigCls(m.action) : m.state === "INVALIDATED" ? "inv" : "");
+  const rows = [];
+  if (x.earlyOn) rows.push(["⚠ EARLY", x.early.replace(/^ACTIVE — /, ""), "on"]);
+  rows.push(["CANCEL IF", x.invalid, ""], ["SIGNAL", `${x.signal} — ${x.signalWhy}`, sigCls(x.signal)]);
+  setHTML($v("vpiRows"), rows.map(([k2, v, c]) => `<div class="${c}"><span>${k2}</span><p>${escX(v)}</p></div>`).join(""));
+  setHTML($v("vpiAlt"), col.others.length ? `<small>ALSO ON THIS CHART</small>` + col.others.map(o => `<button type="button" data-k="${escX(o.key)}" class="${chipCls(o)}">${escX(o.name)}<i>${escX(o.state)}</i></button>`).join("") + (UI.pin ? `<button type="button" data-k="" class="auto">↺ auto-pick</button>` : "") : (UI.pin ? `<button type="button" data-k="" class="auto">↺ auto-pick</button>` : ""));
+}
+
+function exCard(title, live, stat, on) {
+  return `<div class="vpi-card${on ? " on" : ""}"><h5>${title}</h5>${live ? `<p class="live">${escX(live)}</p>` : ""}${stat ? `<p>${escX(stat)}</p>` : ""}</div>`;
+}
+function renderModal(G, col) {
+  if (!UI.open) return;
+  const m = col.focus, libId = UI.lib || (m ? m.vid : "atc"), D = VDEF[libId], liveMatch = m && m.vid === libId;
+  setHTML($v("vpiLib"), `<button type="button" data-v="" class="${!UI.lib ? "on" : ""}">● LIVE${m ? ": " + escX(m.name) : ""}</button>` + VORDER.map(id => `<button type="button" data-v="${id}" class="${UI.lib === id ? "on" : ""}${m && m.vid === id ? " det" : ""}">${escX(VDEF[id].name)}</button>`).join(""));
+  setTxt($v("vpiMName"), `${D.name} ${D.bias > 0 ? "▲" : D.bias < 0 ? "▼" : "◆"}`);
+  setHTML($v("vpiMChips"), `<span class="vpi-chip">${escX(D.kind.toUpperCase())}</span>` + (liveMatch ? `<span class="vpi-chip ${chipCls(m)}">${escX(m.state)}</span><span class="vpi-chip">${escX(m.srcName)}</span><span class="vpi-cd">${escX(countdown(G))}</span>` : `<span class="vpi-chip">LIBRARY</span>`));
+  const sg = $v("vpiMSig"), act = liveMatch ? m.action : "—"; setTxt(sg, act); sg.className = "vpi-sig " + (liveMatch ? sigCls(m.action) : "wait");
+  setTxt($v("vpiMRefT"), D.kind);
+  setHTML($v("vpiMRef"), refSVG(libId, { big: true }));
+  setTxt($v("vpiMLiveT"), m ? (liveMatch ? `${G.TFN} candles · updating live` : `on the chart now: ${m.name}`) : "");
+  setHTML($v("vpiMLive"), m ? liveSVG(m, { big: true, tfn: G.TFN }) : `<svg class="vpi-ill" viewBox="0 0 520 300"><rect width="520" height="300" rx="10" fill="#040a1c"/><text x="260" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="${COL.mu}">No formation on the ${escX(G.TFN)} chart right now</text></svg>`);
+  let html;
+  if (liveMatch) {
+    const x = explain(m, G);
+    html = [
+      exCard("PATTERN NAME", `${m.name}${x.engine ? ` (engine: ${x.engine})` : ""}`, `${D.fam} · ${D.kind} · ${biasWord(m.bias)}${m.kind === "cpi" && m.score != null ? ` · structure ${m.score}/100` : ""}`),
+      exCard("WHAT YOU ARE SEEING", x.seeLive, x.see),
+      `<div class="vpi-card"><h5>BUYER VS SELLER PRESSURE</h5>${pressureHTML(x.pr, true)}<p>${escX(x.pressure)}</p></div>`,
+      exCard("WHAT TO WATCH", x.watch, x.watchStatic),
+      exCard("EARLY WARNING", x.early, x.earlyOn ? x.earlyStatic : "", x.earlyOn),
+      exCard("CONFIRMATION", x.confirm, x.confirmStatic),
+      exCard("ENTRY GUIDANCE", x.entry, x.entryStatic),
+      exCard("INVALIDATION", x.invalid, x.invalidStatic),
+      `<div class="vpi-card sig ${sigCls(x.signal)}"><h5>SIGNAL</h5><div class="vpi-bigsig">${x.signal}</div><p>${escX(x.signalWhy)}</p><p class="vpi-src">Source: ${escX(m.srcName)}</p></div>`
+    ].join("");
+  } else {
+    html = [
+      exCard("PATTERN NAME", D.name, `${D.fam} · ${D.kind} · ${biasWord(D.bias)}`),
+      exCard("WHAT YOU ARE SEEING", "", D.see), exCard("BUYER VS SELLER PRESSURE", "", D.pressure), exCard("WHAT TO WATCH", "", D.watch),
+      exCard("EARLY WARNING", "", D.early), exCard("CONFIRMATION", "", D.confirm), exCard("ENTRY GUIDANCE", "", D.entry), exCard("INVALIDATION", "", D.invalid),
+      `<div class="vpi-card sig wait"><h5>SIGNAL</h5><div class="vpi-bigsig">WAIT</div><p>This is the library picture. A CALL or PUT only appears when this pattern is detected on the live chart and a candle closes beyond its line.</p></div>`
+    ].join("");
+  }
+  setHTML($v("vpiEx"), html);
+}
+
+function update(force) {
+  if (document.hidden && !force) return;
+  const G = env(); if (!G) return;
+  let col;
+  try { col = collect(G, UI.pin); } catch (e) { console.error("VPI", e); return; }
+  if (UI.pin && !col.all.some(m => m.key === UI.pin)) UI.pin = null;
+  const m = col.focus;
+  if (m && m.key !== UI.lastKey) { UI.flashUntil = performance.now() + 2600; box.classList.remove("vpi-new"); void box.offsetWidth; box.classList.add("vpi-new"); }
+  UI.lastKey = m ? m.key : "";
+  UI.lastModel = m; UI.lastG = G;
+  try { renderPanel(G, col); } catch (e) { console.error("VPI", e); }
+  try { renderModal(G, col); } catch (e) { console.error("VPI", e); }
+}
+// Cheap change check every 300 ms: redraw only when the ◈ engine re-rendered, the scanner context moved,
+// a candle changed, or once a second for the countdown. Runs outside the scanner and signal code paths.
+function tick() {
+  if (document.hidden) return;
+  const G = env(); if (!G) return;
+  let ax = ""; try { ax = AX.ctxKey || ""; } catch (e) {}
+  const ST = window.CPI_STATE, n = G.candles.length, lc = n ? G.candles[n - 1] : null;
+  const sig = [G.pair, G.tf, n, lc ? lc.time : 0, lc ? lc.close : 0, lc ? lc.high : 0, lc ? lc.low : 0, ST ? ST.renderAt : 0, ST ? ST.src : "", ST ? ST.pinId : "", ax, UI.pin, UI.collapsed, UI.open, UI.lib, G.fresh].join("|");
+  const now = performance.now();
+  if (sig !== UI.sig || now - UI.at > 1000) {
+    const changed = sig !== UI.sig; UI.sig = sig; UI.at = now;
+    if (changed || performance.now() < UI.flashUntil + 400) update();
+    else { setTxt($v("vpiCd"), UI.lastModel && !UI.collapsed ? countdown(G) : ""); if (UI.open) update(); }
+  }
+  if (UI.lastModel && !UI.collapsed) setTxt($v("vpiCd"), countdown(G));
+}
+
+// ---------- controls ----------
+$v("vpiMin").onclick = () => { UI.collapsed = !UI.collapsed; savePrefs(); update(true); };
+$v("vpiExp").onclick = () => openModal();
+$v("vpiExp2").onclick = () => openModal();
+$v("vpiAlt").onclick = e => {
+  const b = e.target.closest("button[data-k]"); if (!b) return;
+  const k = b.dataset.k;
+  if (!k) {   // back to auto-pick; release a ◈ focus this panel set
+    UI.pin = null;
+    try { const ST = window.CPI_STATE; if (UI.cpiPinned && ST && ST.pinId === UI.cpiPinned) { const btn = document.querySelector(`#cpiList [data-id="${CSS.escape(UI.cpiPinned)}"]`); if (btn) btn.click(); } } catch (err) {}
+    UI.cpiPinned = null; update(true); return;
+  }
+  UI.pin = k;
+  // a ◈ formation is also focused on the chart through the card's own list button (its own handler does the work)
+  if (k.startsWith("cpi|auto|")) {
+    const id = k.slice(9);
+    try { const ST = window.CPI_STATE; if (ST && ST.pinId !== id) { const btn = document.querySelector(`#cpiList [data-id="${CSS.escape(id)}"]`); if (btn) { btn.click(); UI.cpiPinned = id; } } } catch (err) {}
+  }
+  update(true);
+};
+let lastFocus = null;
+function openModal() { UI.open = true; UI.lib = null; lastFocus = document.activeElement; modal.hidden = false; document.documentElement.classList.add("vpi-lock"); update(true); try { $v("vpiClose").focus({ preventScroll: true }); } catch (e) {} }
+function closeModal() { UI.open = false; modal.hidden = true; document.documentElement.classList.remove("vpi-lock"); try { (lastFocus && lastFocus.isConnected ? lastFocus : $v("vpiExp")).focus({ preventScroll: true }); } catch (e) {} }
+$v("vpiClose").onclick = closeModal;
+modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+$v("vpiLib").onclick = e => { const b = e.target.closest("button[data-v]"); if (!b) return; UI.lib = b.dataset.v || null; update(true); };
+// Escape closes the expanded view first (captured so it does not also leave full-screen or the draw mode)
+window.addEventListener("keydown", e => { if (UI.open && e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); closeModal(); } }, true);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { UI.sig = ""; tick(); } });
+
+setInterval(() => { try { tick(); } catch (e) { console.error("VPI", e); } }, 300);
+window.VPI = { update: () => update(true), library: VDEF, order: VORDER, refSVG, liveSVG, collect: () => { const G = env(); return G ? collect(G, UI.pin) : null; }, state: UI };
+update(true);
+
+try { const en = document.getElementById("en_vpi"); if (en) en.className = "ck ok"; } catch (e) {}
 })();
 </script>
 </body>
