@@ -2143,7 +2143,7 @@ function calcTrendSpeed(rows){
 }
 function renderTrendSpeed(rows,full){
  const R=calcTrendSpeed(rows),last=rows.length-1;
- TSA_LAST=R;tsaLineS.setData(R.trendLine);tsaHistS.setData(R.hist);
+ TSA_LAST=R;if(full!==false){tsaLineS.setData(R.trendLine);tsaHistS.setData(R.hist);}else[[tsaLineS,R.trendLine],[tsaHistS,R.hist]].forEach(([se,d])=>d.slice(-RENDER_TAIL).forEach(p=>{try{se.update(p);}catch(_){}}));
  const latest=R.speed[last]||0,positive=latest>=0,avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,max=a=>a.length?Math.max(...a):null;
  const ba=avg(R.bullW.slice(0,TSA.lookback)),be=avg(R.bearW.slice(0,TSA.lookback)),bm=max(R.bullW.slice(0,TSA.lookback)),bem=R.bearW.length?Math.min(...R.bearW.slice(0,TSA.lookback)):null;
  const ratio=(x,y)=>x!=null&&y!=null&&Math.abs(y)>1e-12?x/Math.abs(y):null;
@@ -2376,20 +2376,23 @@ function wvUiInit(){
 }
 // ===================== /MOMENTUM WAVE =====================
 
+var ZZ_MEMO=new Map();
+function zzMemo(rows,ce){const c=rows[ce],b=rows[ce-1],k=`${pair}|${tf}|${rows[0]?.time}|${ce}|${c?.time}|${c?.open}|${c?.high}|${c?.low}|${c?.close}|${b?.close}`;
+ let r=ZZ_MEMO.get(k);if(!r){r=calcZigZag(rows,ce);if(ZZ_MEMO.size>6)ZZ_MEMO.clear();ZZ_MEMO.set(k,r);}return r;}
 function paint(full){if(!candles.length)return ind;const I=calc(candles),T=candles.map(x=>x.time);
  const pts=(arr,f=v=>v)=>arr.map((v,i)=>v==null||!Number.isFinite(f(v))?null:{time:T[i],value:f(v)}).filter(Boolean);
  // Whitespace points ({time} only) break the line, so the green line never joins across a red stretch
  // (and vice-versa). Exactly like the broker chart: red line ends, green line starts under the flip candle.
  const upPts=I.supertrend.line.map((v,i)=>I.supertrend.direction[i]>0&&Number.isFinite(v)?{time:T[i],value:v}:{time:T[i]});
  const dnPts=I.supertrend.line.map((v,i)=>I.supertrend.direction[i]<0&&Number.isFinite(v)?{time:T[i],value:v}:{time:T[i]});
- const zzForChart=calcZigZag(candles,candles.length-(candles.at(-1).time+tf>nowS()?2:1));
+ const zzForChart=zzMemo(candles,candles.length-(candles.at(-1).time+tf>nowS()?2:1));
  {const zp=zzForChart.pivots.map(x=>({time:x.time,value:x.price})),pd=zzForChart.pending;
   if(pd&&(!zp.length||pd.time>zp.at(-1).time))zp.push({time:pd.time,value:pd.price}); // live leg, like the broker chart
   // Like Pocket Option: the live leg snaps to the forming candle the moment it makes a new extreme.
   const lc=candles.at(-1);if(pd&&lc.time+tf>nowS()&&lc.time>pd.time&&(pd.dir>0?lc.low<pd.price:lc.high>pd.price)){if(zp.length&&zp.at(-1).time===pd.time)zp.pop();zp.push({time:lc.time,value:pd.dir>0?lc.low:lc.high});}
   zigzagS.setData(zp);ZZ_LAST=zzForChart;}
  const sets=[[superUpS,upPts],[superDnS,dnPts],[rsiS,pts(I.rsi)],[wrS,pts(I.wr)],[aroonUpS,pts(I.aroon.up)],[aroonDownS,pts(I.aroon.down)],[stochKS,pts(I.stoch.k)],[stochDS,pts(I.stoch.d)]];
- sets.forEach(([series,data])=>{if(full)series.setData(data);else if(data.length)series.update(data[data.length-1]);});
+ sets.forEach(([series,data])=>{if(full)series.setData(data);else data.slice(-RENDER_TAIL).forEach(p=>{try{series.update(p);}catch(_){}});});
  {const lastDir=I.supertrend.direction.at(-1);superUpS.applyOptions({lastValueVisible:lastDir>0});superDnS.applyOptions({lastValueVisible:lastDir<0});}
  const TSA_R=renderTrendSpeed(candles,full);try{renderWave();}catch(e){console.error(e);}paintFractals();return I;
 }
@@ -2397,15 +2400,15 @@ function paint(full){if(!candles.length)return ind;const I=calc(candles),T=candl
 const fracMarkers=typeof LW.createSeriesMarkers==="function"?LW.createSeriesMarkers(cs,[]):null;
 function paintFractals(){
  if(!fracMarkers||!candles.length)return;
- const ce=candles.at(-1).time+tf>nowS()?candles.length-2:candles.length-1,F=calcFractals(candles,FRACTAL_N,ce),ZZ=calcZigZag(candles,ce),m=[];
+ const ce=candles.at(-1).time+tf>nowS()?candles.length-2:candles.length-1,F=calcFractals(candles,FRACTAL_N,ce),ZZ=zzMemo(candles,ce),m=[];
  // Broker style: RED up-arrow ABOVE the candle = SELL fractal, GREEN down-arrow BELOW the candle = BUY fractal.
  F.bear.forEach(x=>m.push({time:x.time,position:"aboveBar",color:"#ee3a26",shape:"arrowUp"}));
  F.bull.forEach(x=>m.push({time:x.time,position:"belowBar",color:"#9be04a",shape:"arrowDown"}));
  F.pend.forEach(x=>m.push({time:x.time,position:x.dir<0?"aboveBar":"belowBar",color:x.dir<0?"rgba(238,58,38,.45)":"rgba(155,224,74,.45)",shape:x.dir<0?"arrowUp":"arrowDown",text:`${x.right}/${FRACTAL_N}`}));
  // ZigZag signals are drawn on the CONFIRMING candle (where the entry really happens), with their score.
  // Faded = confirmed but below the confidence bar (skipped).
- const zI={rsi:calcRSI(candles),stoch:calcStochastic(candles)};
- if(IND.zigzag&&SIGSRC!=="qtrend")ZZ.signals.forEach((x,idx)=>{const c=candles[x.confirmedAt];if(!c)return;const sc=scoreZigZag(candles,x,ZZ.signals.slice(0,idx),zI).score,ok=ZZ_EVERY_REVERSAL||sc>=ZZ_MIN_SCORE;
+ const zI=IND.zigzag&&SIGSRC!=="qtrend"?{rsi:calcRSI(candles),stoch:calcStochastic(candles)}:null;
+ if(zI)ZZ.signals.forEach((x,idx)=>{const c=candles[x.confirmedAt];if(!c)return;const sc=scoreZigZag(candles,x,ZZ.signals.slice(0,idx),zI).score,ok=ZZ_EVERY_REVERSAL||sc>=ZZ_MIN_SCORE;
   m.push({time:c.time,position:x.dir>0?"belowBar":"aboveBar",color:ok?(x.dir>0?"#9be04a":"#ee3a26"):(x.dir>0?"rgba(155,224,74,.4)":"rgba(238,58,38,.4)"),shape:x.dir>0?"arrowUp":"arrowDown",text:`${ok?(x.dir>0?"CALL":"PUT"):"skip"} ${sc}`});});
  // Journal signals (instant ⚡ and confirmed ✓) with their real result.
  const have=new Set(candles.map(c=>c.time));
@@ -2415,7 +2418,14 @@ function paintFractals(){
  try{m.push(...wvMarkers());}catch(e){}
  m.sort((a,b)=>a.time-b.time);try{fracMarkers.setMarkers(m);}catch(e){}
 }
-function digits(){const d=A[pair].d;if(Number.isFinite(d))return d;const p=Math.abs(candles.at(-1)?.close||memRows.at(-1)?.close||0);if(!p)return 5;return p>=1000?2:p>=10?4:p>=1?5:Math.min(10,Math.max(5,Math.ceil(-Math.log10(p))+4));}
+// FIX: price decimals come from the provider's own candle values (what the feed really quotes), capped at
+// 7 significant digits so float noise never shows. Before this, exotic pairs used a fixed 5 decimals
+// (KES/USD showed 0.00774, USD/ARS showed 5 decimals) and the price scale rounded their candles.
+var FEED_DIGITS=Object.create(null);
+function decimalsOf(v){if(!Number.isFinite(v))return 0;const s=String(v),e=s.match(/e-(\d+)$/);if(e)return +e[1]+((s.split("e")[0].split(".")[1]||"").length);return(s.split(".")[1]||"").length;}
+function sigDigitsCap(p){return p>=1?Math.max(0,7-String(Math.floor(p)).length):Math.min(10,Math.ceil(-Math.log10(p))+6);}
+function learnFeedDigits(pairKey,rows){if(!rows||!rows.length)return;const p=Math.abs(rows.at(-1).close);if(!p)return;let d=0;for(const c of rows.slice(-120))d=Math.max(d,decimalsOf(c.open),decimalsOf(c.high),decimalsOf(c.low),decimalsOf(c.close));FEED_DIGITS[pairKey]=Math.min(d,sigDigitsCap(p));}
+function digits(){const learned=FEED_DIGITS[pair];if(Number.isFinite(learned))return learned;const p=Math.abs(candles.at(-1)?.close||memRows.at(-1)?.close||0);if(p)return p>=1?Math.max(0,6-String(Math.floor(p)).length):Math.min(10,Math.ceil(-Math.log10(p))+5);const d=A[pair].d;return Number.isFinite(d)?d:5;}
 const fx=v=>Number.isFinite(v)?v.toFixed(digits()):"—";
 const hm=t=>{const iso=new Date((t+tzMin*60)*1000).toISOString();return tf>=86400?iso.slice(0,10):tf>=3600?iso.slice(5,16).replace("T"," "):iso.slice(11,tf<60?19:16);};
 const fmtLeft=r=>{const h=Math.floor(r/3600),m=Math.floor(r%3600/60),x=r%60,p=v=>String(v).padStart(2,"0");return h?`${h}:${p(m)}:${p(x)}`:`${p(m)}:${p(x)}`;};
@@ -2464,15 +2474,19 @@ function memMerge(p,rows){const base=memBase[p]||loadMem(p),m=new Map(base.map(c
 function aggregateCandles(src,seconds,base=baseRes,off=0){if(seconds<=base)return src.slice();const out=[];for(const c of src){const bucket=Math.floor((c.time-off)/seconds)*seconds+off,last=out[out.length-1];if(!last||last.time!==bucket)out.push({time:bucket,open:c.open,high:c.high,low:c.low,close:c.close});else{last.high=Math.max(last.high,c.high);last.low=Math.min(last.low,c.low);last.close=c.close;}}return out;}
 function getSignalRows(){return memRows.slice();}
 // Confirmed scans must never consume the currently-forming selected-timeframe candle.
+// FIX (lag): this ran base.some() over ~4000 bars for every closed candle, every second (millions of
+// comparisons). Same rule, now with cached Set lookups.
+var _cbKey="",_cbBase=null,_cbNative=null;
 function selectedCandleHasCompleteBase(c,at=nowS()){
  if(tf<=baseRes)return true;
- const native=htfRows[`${pair}@${tf}`]||[];
- if(native.some(x=>x.time===c.time))return true;
- const base=memBase[storeKey()]||[],bucket=c.time;
- const expected=Math.max(1,Math.round(tf/baseRes));
+ const native=htfRows[`${pair}@${tf}`]||[],base=memBase[storeKey()]||[];
+ const key=`${storeKey()}|${tf}|${base.length}|${base[0]?.time}|${base.at(-1)?.time}|${native.length}|${native.at(-1)?.time}`;
+ if(key!==_cbKey){_cbKey=key;_cbBase=new Set(base.map(x=>x.time));_cbNative=new Set(native.map(x=>x.time));}
+ if(_cbNative.has(c.time))return true;
+ const bucket=c.time,expected=Math.max(1,Math.round(tf/baseRes));
  for(let k=0;k<expected;k++){
   const wanted=bucket+k*baseRes;
-  if(!base.some(x=>x.time===wanted&&x.time+baseRes<=at+0.001))return false;
+  if(!_cbBase.has(wanted)||wanted+baseRes>at+0.001)return false;
  }
  return true;
 }
@@ -2523,7 +2537,37 @@ function contiguousTail(rows,step,max){let i=rows.length-1;while(i>0&&rows.lengt
 // Missing bars in the recent base series (history ended before the live ticks began, or a dropped bar).
 function recentGap(){const b=memBase[storeKey()]||[],s=b.slice(-300);for(let i=1;i<s.length;i++)if(s[i].time-s[i-1].time>baseRes)return true;return false;}
 let gapFetchAt=0,gapFetchN=0;
-function renderCandles(){if(!candles.length)return;const dg=digits();cs.applyOptions({priceFormat:{type:"price",precision:dg,minMove:10**-dg}});const ts=chart.timeScale();let vr=null;try{vr=needFit?null:ts.getVisibleLogicalRange();}catch(e){}const displayRows=chartType==="ha"?heikinAshi(candles):candles;const trendPaint=calcTrendSpeed(candles);renderQTrend();const qtOn=IND.qtrend&&QT.bars&&QTR;cs.setData(displayRows.map((c,i)=>{let col=null;if(qtOn){const qi=QTR.byTime.get(candles[i].time);if(qi!=null)col=QTR.ls[qi]==="B"?QT_BUY:QT_SELL;}if(!col&&TSA.colorCandles)col=trendPaint.trendState[i]>0?"#22e66b":"#ff3b4e";return col?{...c,color:col,wickColor:col,borderColor:col}:c;}));ind=paint(true);try{if(needFit){cs.priceScale().applyOptions({autoScale:true});const n=candles.length,span=Math.min(n,$("chart").clientWidth<600?40:80);ts.setVisibleLogicalRange({from:n-span,to:n+3});needFit=false;}else if(vr)ts.setVisibleLogicalRange(vr);}catch(e){}}
+// FIX (lag/jumping): the whole series used to be replaced and the view forced back twice a second,
+// which fought your finger while panning. Now only the forming/new candle is updated; a full redraw
+// happens only when the data really changes, and it keeps your view (or follows the live edge).
+var RENDERED={sig:"",times:[],rows:[],colors:[]},RENDER_FULL=true,RENDER_TAIL=1,PRICE_FMT_DG=-1;
+function renderCandles(){if(!candles.length)return;
+ const dg=digits();if(dg!==PRICE_FMT_DG){PRICE_FMT_DG=dg;cs.applyOptions({priceFormat:{type:"price",precision:dg,minMove:10**-dg}});}
+ const ts=chart.timeScale(),n=candles.length,prev=RENDERED,pn=prev.times.length;
+ const sig=[pair,tf,chartType,IND.qtrend,QT.bars,TSA.colorCandles,qtSig(),TSA.maxLength,TSA.accel,TSA.collection,TSA.lenMode].join("|");
+ let mode="full";
+ if(!needFit&&prev.sig===sig&&pn&&candles[0].time===prev.times[0]){
+  if(n===pn&&candles[n-1].time===prev.times[pn-1])mode="last";
+  else if(n===pn+1&&candles[n-2].time===prev.times[pn-1])mode="append";
+ }
+ RENDER_FULL=mode==="full";RENDER_TAIL=mode==="append"?2:1;if(RENDER_FULL)ZZ_MEMO.clear();
+ const displayRows=chartType==="ha"?heikinAshi(candles):candles;const trendPaint=calcTrendSpeed(candles);renderQTrend();const qtOn=IND.qtrend&&QT.bars&&QTR;
+ const colors=candles.map((c,i)=>{let col=null;if(qtOn){const qi=QTR.byTime.get(c.time);if(qi!=null)col=QTR.ls[qi]==="B"?QT_BUY:QT_SELL;}if(!col&&TSA.colorCandles)col=trendPaint.trendState[i]>0?"#22e66b":"#ff3b4e";return col;});
+ const barAt=i=>{const c=displayRows[i],col=colors[i];return col?{...c,color:col,wickColor:col,borderColor:col}:c;};
+ if(mode==="full"){
+  let vr=null;try{vr=needFit?null:ts.getVisibleLogicalRange();}catch(e){}
+  cs.setData(candles.map((_,i)=>barAt(i)));ind=paint(true);
+  try{if(needFit){cs.priceScale().applyOptions({autoScale:true});const span=Math.min(n,$("chart").clientWidth<600?40:80);ts.setVisibleLogicalRange({from:n-span,to:n+3});needFit=false;}
+   else if(vr&&pn&&prev.sig.split("|").slice(0,2).join("|")===`${pair}|${tf}`){
+    const ni=candles.findIndex(c=>c.time===prev.times[pn-1]);
+    if(ni>=0){const atEdge=vr.to>=pn-1.5,shift=atEdge?(n-pn):(ni-(pn-1));ts.setVisibleLogicalRange({from:vr.from+shift,to:vr.to+shift});}
+   }}catch(e){}
+ }else{
+  for(let i=Math.max(0,n-RENDER_TAIL);i<n;i++){try{cs.update(barAt(i));}catch(e){}}
+  ind=paint(false);
+ }
+ RENDERED={sig,times:candles.map(c=>c.time),rows:displayRows.slice(),colors};markOverlay();
+}
 // Heikin Ashi is a VIEW only. The engine always reads real OHLC candles.
 function heikinAshi(rows){const out=[];let po=null,pc=null;for(const c of rows){const hc=(c.open+c.high+c.low+c.close)/4,ho=po==null?(c.open+c.close)/2:(po+pc)/2;out.push({time:c.time,open:ho,high:Math.max(c.high,ho,hc),low:Math.min(c.low,ho,hc),close:hc});po=ho;pc=hc;}return out;}
 function spacingOf(rows){if(rows.length<3)return 0;const d=[];for(let i=1;i<rows.length;i++)d.push(rows[i].time-rows[i-1].time);d.sort((a,b)=>a-b);return d[Math.floor(d.length/2)];}
@@ -2602,8 +2646,31 @@ function applyLiveTick(payload){
  if(!changed)return;
  if(base.length>MEM_CAP)base=base.slice(-MEM_CAP);memBase[key]=base;lastTickAt=Date.now();
  if(Date.now()-lastMemSave>30000){lastMemSave=Date.now();saveMem(key,base.slice(0,-1));}
- // Ticks can arrive several times a second; redraw at most twice a second.
- if(!tickRenderTimer)tickRenderTimer=setTimeout(()=>{tickRenderTimer=null;if(storeKey()===key&&!feedBusy)processFeedRows(memBase[key]);},500);
+ // FIX (delay): the candle now moves on the very next frame (cheap update of one bar). The heavy
+ // engines re-run immediately when a new candle opens, otherwise at most once a second.
+ scheduleLiveDraw();
+ if(!tickRenderTimer)tickRenderTimer=setTimeout(()=>{tickRenderTimer=null;if(storeKey()===key&&!feedBusy)processFeedRows(memBase[key]);},1000);
+}
+var liveDrawPending=false;
+function scheduleLiveDraw(){if(liveDrawPending)return;liveDrawPending=true;requestAnimationFrame(()=>{liveDrawPending=false;try{liveDraw();}catch(e){console.error(e);}});}
+function flushFeedRender(){if(tickRenderTimer){clearTimeout(tickRenderTimer);tickRenderTimer=null;}if(!feedBusy)processFeedRows(memBase[storeKey()]);}
+function liveDraw(){
+ if(!historyLoaded||!candles.length||feedBusy||!RENDERED.times.length)return;
+ const base=memBase[storeKey()];if(!base||!base.length)return;
+ const lb=base.at(-1),bucket=Math.floor((lb.time-tfOffset)/tf)*tf+tfOffset,n=candles.length,lc=candles[n-1];
+ if(bucket>lc.time){flushFeedRender();return;}   // a new candle just opened: draw it now, no waiting
+ if(bucket!==lc.time||RENDERED.times[RENDERED.times.length-1]!==lc.time)return;
+ let h=-Infinity,l=Infinity;
+ for(let i=base.length-1;i>=0&&base[i].time>=bucket;i--){if(base[i].high>h)h=base[i].high;if(base[i].low<l)l=base[i].low;}
+ const bar={time:lc.time,open:lc.open,high:Math.max(lc.high,h),low:Math.min(lc.low,l),close:lb.close};
+ candles[n-1]=bar;if(memRows.length&&memRows[memRows.length-1].time===bar.time)memRows[memRows.length-1]=bar;
+ let shown=bar;
+ if(chartType==="ha"){const p=RENDERED.rows[n-2],hc=(bar.open+bar.high+bar.low+bar.close)/4,ho=p?(p.open+p.close)/2:(bar.open+bar.close)/2;shown={time:bar.time,open:ho,high:Math.max(bar.high,ho,hc),low:Math.min(bar.low,ho,hc),close:hc};}
+ const col=RENDERED.colors[n-1];
+ try{cs.update(col?{...shown,color:col,wickColor:col,borderColor:col}:shown);}catch(e){}
+ RENDERED.rows[n-1]=shown;
+ if(!OHLC_HOVER)setOhlc(bar);
+ markOverlay();
 }
 function clearStreamRetry(){if(streamRetryTimer){clearTimeout(streamRetryTimer);streamRetryTimer=null;}}
 function closeLiveStream(){
@@ -3456,7 +3523,13 @@ async function refreshFeed(){
   if(requestId!==feedRequestId||reqPair!==pair||selectedTf!==tf)return;
   baseRes=baseTf;
   feedNote=`${DATA_PROVIDER} · ${got.symbol} · ${TF[baseTf]} history + live ticks → ${TF[selectedTf]}`;
-  processFeedRows(memMerge(storeKey(),got.rows));
+  learnFeedDigits(reqPair,got.rows);
+  // FIX: the REST snapshot lags the live stream. Keep the tick-built close/high/low of the forming
+  // candle instead of letting the older snapshot pull it back (the "jumping" wrong price).
+  const k=storeKey(),liveLast=(memBase[k]||[]).at(-1),liveFresh=lastTickAt&&Date.now()-lastTickAt<20000;
+  const merged=memMerge(k,got.rows),m=merged.at(-1);
+  if(liveFresh&&liveLast&&m&&m!==liveLast&&m.time===liveLast.time)merged[merged.length-1]={time:m.time,open:m.open,high:Math.max(m.high,liveLast.high),low:Math.min(m.low,liveLast.low),close:liveLast.close};
+  processFeedRows(merged);
   updateSyncNote();
  }catch(e){
   if(requestId===feedRequestId&&reqPair===pair&&selectedTf===tf&&e?.name!=="AbortError"){
@@ -3761,7 +3834,16 @@ function drawApexPredator(X,Y,plotW,paneH){
  const live=candles[n-1].time+tf>nowS(),phase=live?"EARLY / PROVISIONAL":"CANDLE-CLOSE READ";
  ox.fillText(`${dir}  ·  ${phase}  ·  VOL ${last.volState}`,plotW-8,y+h+12);ox.restore();
 }
+// FIX (lag): the overlay used to be fully repainted on every animation frame (60x/s), even when nothing
+// moved. Now it repaints while you touch/scroll the chart, when data changes, and once a second otherwise.
+var ovDirty=true,ovLast=0,ovPointer=false;
+function markOverlay(){ovDirty=true;}
+try{const tsx=chart.timeScale();tsx.subscribeVisibleLogicalRangeChange(markOverlay);if(tsx.subscribeSizeChange)tsx.subscribeSizeChange(markOverlay);}catch(e){}
+{const el=$("chart");["pointerdown","touchstart"].forEach(t=>el.addEventListener(t,()=>{ovPointer=true;},{passive:true}));
+ ["pointerup","pointercancel","touchend","touchcancel"].forEach(t=>window.addEventListener(t,()=>{ovPointer=false;markOverlay();},{passive:true}));
+ el.addEventListener("wheel",markOverlay,{passive:true});window.addEventListener("resize",markOverlay);}
 function drawOverlay(){requestAnimationFrame(drawOverlay);if(document.hidden)return;
+ {const t=performance.now();if(!ovDirty&&!ovPointer&&t-ovLast<1000)return;ovDirty=false;ovLast=t;}
  const wrap=ov.parentElement,Wd=wrap.clientWidth,Hd=wrap.clientHeight,dpr=window.devicePixelRatio||1;
  if(ov.width!==Math.round(Wd*dpr)||ov.height!==Math.round(Hd*dpr)){ov.width=Math.round(Wd*dpr);ov.height=Math.round(Hd*dpr);ov.style.width=Wd+"px";ov.style.height=Hd+"px";}
  ox.setTransform(dpr,0,0,dpr,0,0);ox.clearRect(0,0,Wd,Hd);if(!candles.length)return;
@@ -3978,7 +4060,7 @@ function renderQTrend(){
  if(!memRows.length){QTR=null;return;}
  QTR=calcQTrend(memRows,QT);QTR.rows=memRows;QTR.byTime=new Map(memRows.map((c,i)=>[c.time,i]));
  const pts=candles.map(c=>{const i=QTR.byTime.get(c.time);return i==null||!Number.isFinite(QTR.m[i])?{time:c.time}:{time:c.time,value:QTR.m[i],color:QTR.ls[i]==="B"?QT_BUY:QT_SELL};});
- try{qtLineS.setData(pts);}catch(e){}
+ try{if(RENDER_FULL)qtLineS.setData(pts);else pts.slice(-RENDER_TAIL).forEach(p=>{try{qtLineS.update(p);}catch(_){}});}catch(e){}
  const closedEnd=memRows.at(-1).time+tf>nowS()?memRows.length-2:memRows.length-1;
  try{fmLearn(memRows,QTR,closedEnd);}catch(e){console.error(e);}
 }
