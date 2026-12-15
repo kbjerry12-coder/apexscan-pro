@@ -22,7 +22,6 @@ function normalizeCandle(x) {
 
   let time = Number(raw);
 
-  // Normalize seconds, milliseconds, microseconds and nanoseconds.
   if (time >= 1e17) time = Math.floor(time / 1e9);
   else if (time >= 1e14) time = Math.floor(time / 1e6);
   else if (time >= 1e11) time = Math.floor(time / 1e3);
