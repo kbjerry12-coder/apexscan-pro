@@ -2435,10 +2435,10 @@ const tzClock=(t,sec=true)=>new Date((t+tzMin*60)*1000).toISOString().slice(11,s
 // OTC candle timestamps are UTC-normalized. Canonical base resolution is 30s for both scanner timeframes.
 const nowMs=()=>Date.now()+clockOffset,nowS=()=>nowMs()/1000;
 function noteClock(tickMs){const off=tickMs-Date.now();if(!Number.isFinite(off)||Math.abs(off)>120000)return;clockSamples.push(off);if(clockSamples.length>60)clockSamples.shift();const so=[...clockSamples].sort((a,b)=>a-b);clockOffset=so[Math.floor(so.length/2)];}
-const holdSec=()=>hold==="smart"?(smartHoldS||tf):hold==="auto"?tf:hold;
+const holdSec=()=>tf; // all live trade expiries are locked to exactly one candle of the selected chart timeframe
 try{const st=JSON.parse(localStorage.getItem("apex_prefs")||"{}");if(st.chartType)chartType=st.chartType;if(TF[st.tf]&&+st.tf!==86400){tf=+st.tf;baseRes=baseFor(tf);}tzMin=Number.isFinite(+st.tzMin)&&st.tzMin!==null&&st.tzMin!==""&&Math.abs(+st.tzMin)<=840?+st.tzMin:525;hold="auto";}catch(e){hold="auto";} // trade expiry always starts as 1 candle of the selected timeframe
 function savePrefs(){try{localStorage.setItem("apex_prefs",JSON.stringify({tf,chartType,hold,tzMin}));}catch(e){}}
-const holdLabel=()=>{const p=typeof JOURNAL!=="undefined"?JOURNAL.find(j=>j.res==="Pending"&&j.pair===pair):null;return"Hold: "+durTxt(holdSec())+(hold==="smart"?" (smart)":"")+(p?` · ${Math.max(0,Math.round(p.exp-nowS()))}s · expires ${tzClock(p.exp)}`:"");};
+const holdLabel=()=>{const p=typeof JOURNAL!=="undefined"?JOURNAL.find(j=>j.res==="Pending"&&j.pair===pair):null;return"Hold: "+durTxt(tf)+" (1 chart candle)"+(p?` · ${Math.max(0,Math.round(p.exp-nowS()))}s · expires ${tzClock(p.exp)}`:"");};
 const $=id=>document.getElementById(id);
 const LW=LightweightCharts;
 const chart=LW.createChart($("chart"),{autoSize:true,layout:{background:{type:"solid",color:"#050a17"},textColor:"#9fb0d8",fontSize:11},grid:{vertLines:{color:"rgba(70,90,160,.12)"},horzLines:{color:"rgba(70,90,160,.12)"}},rightPriceScale:{borderColor:"#1b2a4a"},timeScale:{borderColor:"#1b2a4a",timeVisible:true,secondsVisible:true,rightOffset:3,lockVisibleTimeRangeOnResize:true}});
@@ -3653,7 +3653,9 @@ let JOURNAL=(()=>{try{const a=JSON.parse(localStorage.getItem(JR_KEY)||"[]");ret
 function saveJournal(){try{localStorage.setItem(JR_KEY,JSON.stringify(JOURNAL.slice(0,1500)));}catch(e){}}
 function openSignal(o){
  if(!o.key||JOURNAL.some(j=>j.key===o.key))return null;
- const t=nowS(),instStart=Number.isFinite(o.stamp)?o.stamp:Math.floor((t-tfOffset)/tf)*tf+tfOffset,hc=o.src==="instant"?Math.max(1,Math.min(3,o.holdCandles|0||1)):1,al=o.src==="instant"?{exp:instStart+tf*hc,hs:instStart+tf*hc-t,next:false}:alignedExpiry(t),hs=Math.round(al.hs);
+ const t=nowS(),instStart=Number.isFinite(o.stamp)?o.stamp:Math.floor((t-tfOffset)/tf)*tf+tfOffset;
+ // Every signal type expires at the close of one candle on the active chart timeframe.
+ const al=o.src==="instant"?{exp:instStart+tf,hs:instStart+tf-t,next:false}:alignedExpiry(t),hs=Math.round(al.hs);
  if(o.src==="instant"&&al.exp<=t)return null; // never open a signal on a candle that has already closed
  const e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),key:o.key,pair,tf,src:o.src,mode:o.mode||null,next:al.next,dir:o.dir,entry:o.price,t:+t.toFixed(1),exp:al.exp,hold:hs,
   stake:+$("amt").value||5,score:o.score??null,aiP:o.aiP!=null?+o.aiP.toFixed(3):null,feats:o.feats?o.feats.map(v=>+(+v).toFixed(3)):null,why:String(o.why||"").slice(0,240),res:"Pending",exit:null,prob:Number.isFinite(o.prob)?+o.prob.toFixed(3):undefined,stamp:o.src==="instant"?instStart:undefined,tier:o.tier||undefined,validity:o.src==="instant"?tf*hc:undefined};
@@ -4386,7 +4388,7 @@ function tick(){try{axTick();}catch(e){console.error(e);}updateDataAudit();try{r
  if(lc&&wrap){const x=chart.timeScale().timeToCoordinate(lc.time),y=cs.priceToCoordinate(lc.close);if(x!=null&&y!=null&&Date.now()<formingMarkerUntil){fc.style.display="block";fc.style.left=Math.max(58,Math.min(wrap.clientWidth-58,x))+"px";fc.style.top=Math.max(8,y-66)+"px";}else fc.style.display="none";}else fc.style.display="none";}
 function buildTfUi(){$("tfs").innerHTML=$("fsTf").innerHTML=Object.entries(TF).map(([v,n])=>+v===86400?`<button data-v="${v}" disabled title="1d candles are not served by the OTCharts Pocket Option OTC feed">1d unavailable</button>`:`<button data-v="${v}"${+v===tf?' class="on"':""}>${n}</button>`).join("");$("tfT").innerHTML=Object.entries(TF).map(([v,n])=>+v===86400?`<option value="${v}" disabled>1d unavailable — OTC feed does not provide daily candles</option>`:`<option value="${v}">${n}</option>`).join("");$("tfT").value=String(tf);
  $("tz").innerHTML=TZS.map(m=>`<option value="${m}">${tzTxt(m)}${m===525?" (broker chart)":""}</option>`).join("");$("tz").value=String(tzMin);
- $("dur").innerHTML=`<option value="smart">Smart hold (momentum + volume)</option><option value="auto">Match time frame (1 candle)</option>`+DURS.map(v=>`<option value="${v}">${durTxt(v)}</option>`).join("");$("dur").value=String(hold);$("ctype").value=chartType;}
+ $("dur").innerHTML=`<option value="auto">Match chart timeframe · 1 candle</option>`;$("dur").value="auto";$("ctype").value=chartType;}
 function updateSyncNote(){const el=$("syncNote");if(!el)return;
  el.innerHTML=`<b>OTC candle sync:</b> Chart <b>${TF[tf]}</b>${chartType==="ha"?" · Heikin Ashi view":" · Candles"}. Instant price-action signals and confirmed scans use the selected <b>${TF[tf]} candles</b>; the Instant engine decides at each new candle open${'${NG.confirm?" + a 3 s confirmation window":" (no added delay)"}'}; its signal expires at that candle's close. `+
   `Chart clock: <b>${tzTxt(tzMin)} ${tzClock(nowS())}</b> (UTC ${new Date(nowMs()).toISOString().slice(11,19)}). The engine runs on UTC; candle boundaries up to 4h are identical in every time zone, so only the displayed time shifts (1d candles follow the feed day boundary). Live ticks correct this device's clock drift.`+(feedNote?` Data: ${feedNote}.`:"")+` Paper hold: ${durTxt(holdSec())}${hold==="auto"?" (1 candle)":hold==="smart"?" (smart)":""}.`;}
@@ -4406,7 +4408,7 @@ function resetScan({reloadHistory=true,keepStream=false}={}){gapFetchN=0;gapFetc
 function setPair(k){if(!A[k])return;fmSave();pair=k;$("pairL").value=$("pairT").value=$("pairF").value=k;resetScan();}
 function setTf(v){v=+v;if(!TF[v]||v===86400)return;fmSave();tf=v;baseRes=baseFor(tf);tfOffset=0;$("tfT").value=String(tf);[...$("tfs").children,...$("fsTf").children].forEach(b=>b.classList.toggle("on",b.dataset.v==v));savePrefs();resetScan({keepStream:true});}
 $("pairL").onchange=$("pairT").onchange=$("pairF").onchange=e=>setPair(e.target.value);$("fsTf").onclick=e=>{const b=e.target.closest("button[data-v]");if(b)setTf(b.dataset.v);};$("tfs").onclick=e=>{const b=e.target.closest("button[data-v]");if(b)setTf(b.dataset.v);};$("tfT").onchange=e=>setTf(e.target.value);$("tz").onchange=e=>{tzMin=+e.target.value;savePrefs();applyChartTz();renderTimeline();if(FC)showForecast();updateSyncNote();};
-$("dur").onchange=e=>{const v=e.target.value;hold=v==="auto"||v==="smart"?v:+v;savePrefs();drawStats();updateSyncNote();};
+$("dur").onchange=e=>{hold="auto";$("dur").value="auto";savePrefs();drawStats();updateSyncNote();};
 $("ctype").onchange=e=>{chartType=e.target.value;savePrefs();renderCandles();updateSyncNote();};
 function applyTsaSettings(){
  const num=(id,min,max,fallback)=>Math.min(max,Math.max(min,Number($(id).value)||fallback));
@@ -5394,11 +5396,12 @@ function axEmit(C,L,now){
  if(AX.lastSigKey===key||AX.ledger.some(e=>e.key===key))return;AX.lastSigKey=key;
  const lat=now-(bt+C.T);if(lat>Math.max(4,.35*C.T)){AX.sigNote=`${L.sig.d>0?"BUY":"SELL"} at ${tzClock(bt+C.T)} not logged: noticed ${lat.toFixed(0)}s after the candle closed (stale)`;return;}
  const active=AX.ledger.find(e=>e.pair===C.pair&&e.tf===C.T&&e.t+e.h*C.T>bt);if(active){AX.sigNote=`signal on ${tzClock(bt+C.T)} not logged: the previous ${active.d>0?"BUY":"SELL"} is still running`;return;}
- const h=L.rec?L.rec.h:3,e={key,pair:C.pair,tf:C.T,t:bt,ts:+now.toFixed(1),lat:+lat.toFixed(2),d:L.sig.d,A:+L.A.toFixed(3),phase:AXPH[L.phase],type:L.rule.type,regime:L.regime&&L.regime.ready?L.regime.name:"—",
+ // The model may evaluate longer research horizons, but an executed trade is always one chart candle.
+ const h=1,e={key,pair:C.pair,tf:C.T,t:bt,ts:+now.toFixed(1),lat:+lat.toFixed(2),d:L.sig.d,A:+L.A.toFixed(3),phase:AXPH[L.phase],type:L.rule.type,regime:L.regime&&L.regime.ready?L.regime.name:"—",
   h,p:L.rec?+L.rec.p.toFixed(3):null,validated:!!L.rec?.validated,thr:L.thr,entry:S[ce].close,feats:L.P?L.P.x.map(v=>+v.toFixed(4)):null,out:{},susp:L.susp,paper:false};
  AX.sigNote="";
  if(AX.paper&&!L.susp&&!JOURNAL.some(j=>j.pair===C.pair&&j.res==="Pending"&&j.src==="radar")){
-  const cur=e.entry,exp=bt+C.T+h*C.T;
+  const cur=e.entry,exp=bt+C.T;
   const j={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),key,pair:C.pair,tf:C.T,src:"radar",mode:"radar",next:false,dir:e.d,entry:cur,t:+now.toFixed(1),exp,hold:Math.round(exp-now),
    stake:+$("amt").value||5,score:e.p!=null?Math.round(e.p*100):null,aiP:e.p,feats:null,why:`Trend Radar ${L.label} · ${e.type} · ${h}-candle expiry${e.validated?" · validated":" · unvalidated"}`.slice(0,240),res:"Pending",exit:null};
   JOURNAL.unshift(j);if(JOURNAL.length>1500)JOURNAL.length=1500;saveJournal();signalAlert(j);drawStats();try{paintFractals();}catch(_){}e.paper=true;}
@@ -5464,7 +5467,8 @@ function axRenderRadar(L,C,now){
  kv.push(["Volatility",`${L.regime&&L.regime.ready?L.regime.name.toLowerCase():"—"} · ATR 5/50 ${Number.isFinite(L.vr)?L.vr.toFixed(2)+"×":"—"}${L.an.ready?` · last candle ${Math.max(L.an.zRange,L.an.zMove).toFixed(1)}σ`:""}`]);
  kv.push(["Structure",L.structure.txt+(L.structure.d&&d&&L.structure.d===d?" ✓ confirms":L.structure.d&&d&&L.structure.d!==d?" ✕ against":"")]);
  if(sg.kind==="confirmed"){kv.push(["Entry timing",el<=.35*L.T?`Enter now: the new candle opened ${el}s ago (${fmtLeft(left)} left in it)`:`Late: ${Math.round(el/L.T*100)}% of the candle has passed. Skip unless price is still near ${fx(C.series[L.T].rows[L.ce].close)}`]);
-  kv.push(["Expiry",rec?`${rec.h} candle${rec.h>1?"s":""} = ${durTxt(rec.h*L.T)} (best estimated edge)`:"3 candles (default — no model yet)"]);
+  kv.push(["Trade expiry",`${L.T} s (1 chart candle)`]);
+  if(rec)kv.push(["Model research horizon",`${rec.h} candle${rec.h>1?"s":""} = ${durTxt(rec.h*L.T)} (analysis only)`]);
   kv.push(["Invalidation",L.inv?`a ${TF[L.T]} close ${d>0?"below":"above"} ${fx(L.inv.v)} (${L.inv.src}), or the top timeframe flipping`:"top timeframe flipping"]);}
  else if(sg.kind==="early")kv.push(["Entry timing",`Not yet. Confirms only if this ${TF[L.T]} candle closes with the same reading (${fmtLeft(left)} left).`]);
  kv.push([live?"Confidence":"If taken now",rec?`${axPct1(rec.p)} estimated win at ${rec.h} candles · ${rec.validated?`<b class="up2">VALIDATED</b>`:`<b class="wt">UNVALIDATED</b>`} · unseen-data test: ${vv&&vv.n?`${vv.w}/${vv.n} won, lower bound ${axPct1(vv.lb)}`:"too few signals"} · break-even ${axPct1(AXBE)}`:AX.train&&!AX.train.ready?`not available: ${escapeHtml(AX.train.why||"training")}`:"model training…"]);
@@ -5483,7 +5487,8 @@ function axRenderProb(){
  $("prSub").textContent=T&&T.ready?`trained ${new Date(T.at).toLocaleTimeString()} · ${T.ds.X.length} setups · ${AX.workerMode}`:T?.why||"waiting";
  if(!T||!T.ready){set("prKv",`<span>Status</span><b>${escapeHtml(T?.why||"collecting history")}</b>`);set("prTab","");set("prCal","");set("prW","");return;}
  const r=T.res,list=L&&L.P?L.P.list:null,rec=L?.rec,thr=axThr(),h3=r.h.find(x=>x.h===3&&x.ok)||r.h.find(x=>x.ok);
- set("prKv",`<span>Recommended expiry</span><b class="${rec&&rec.positive?"up2":"wt"}">${rec?`${rec.h} candles (${durTxt(rec.h*tf)}) · ${axPct1(rec.p)}${rec.validated?" · validated":" · unvalidated"}`:"—"}</b>
+ set("prKv",`<span>Trade expiry · chart sync</span><b class="up2">${tf}s · 1 candle</b>
+ ${rec?`<span>Model research horizon (not trade expiry)</span><b class="${rec.positive?"up2":"wt"}">${rec.h} candles (${durTxt(rec.h*tf)}) · ${axPct1(rec.p)}${rec.validated?" · validated":" · unvalidated"}</b>`:""}
  <span>Current setup</span><b>${L?.rule?.d?(L.rule.d>0?"BUY side":"SELL side"):"—"} · ${L?.sig?.kind==="confirmed"?"rule passes":"rule not passing"}</b>
  <span>Alignment threshold</span><b>${Math.round(thr*100)}%${AX.params[`${pair}|${tf}`]?" (learned)":" (default)"}</b>
  <span>Walk-forward split</span><b>${r.cut} oldest setups train · ${r.n-r.cut} newest test (never seen)</b>
@@ -9407,10 +9412,13 @@ const follower = () => CP.sync.role === "follower" && CP.sync.id;
 let expiryMigrated = false;
 for (const trade of CP.trades) {
   if (!trade || trade.res !== "OPEN" || !Number.isFinite(+trade.entryT)) continue;
-  const tradeTf = trade.tf === 30 || trade.tf === 60 ? trade.tf : CP.tfSel;
-  if (!Number.isFinite(+trade.expT) || trade.expT - trade.entryT > tradeTf + 1) {
+  const tradeTf = Number(trade.tf) === 60 ? 60 : Number(trade.tf) === 30 ? 30 : CP.tfSel;
+  // All open trades are strictly one selected-timeframe duration from their actual entry.
+  // This also repairs legacy records that carried an hour-long expiry.
+  const correctExpiry = +trade.entryT + tradeTf;
+  if (Number(trade.tf) !== tradeTf || !Number.isFinite(+trade.expT) || Math.abs(+trade.expT - correctExpiry) > 1) {
     trade.tf = tradeTf;
-    trade.expT = (Math.floor(trade.entryT / tradeTf) + 1) * tradeTf;
+    trade.expT = correctExpiry;
     expiryMigrated = true;
   }
 }
@@ -9502,6 +9510,8 @@ function limitsBlock() {
 }
 function onDecision(r) {
   if (!r || !r.ok || follower()) return;
+  // The main chart is the single source of truth for pair and timeframe.
+  CP.target = pair; CP.tfSel = tf;
   CP.lastDecision = { pair, tf, r, score: scoreOf(r), at: Date.now() };
   // Expire an older opportunity if its entry window has passed.
   if (CP.opp && ["AUTHORIZED", "CONFIRMING"].includes(CP.opp.state) && nowSec() > CP.opp.deadline) { CP.opp.state = "WINDOW MISSED"; }
@@ -9569,15 +9579,23 @@ function placeDemo(how) {
   // entry price: the new candle's OPEN when entered at the open, otherwise the live price at the moment of entry
   const atOpen = last && last.time === o.openT && nowSec() - o.openT <= 2.5;
   const entry = atOpen ? last.open : livePrice();
-  const t = { id: "T" + Date.now().toString(36), key: o.key, kind: "demo", how, pair: o.pair, name: A[o.pair].n, tf: o.tf, dir: o.dir, amount: +CP.amount, payout: +CP.payout,
-    entry, entryT: nowSec(), expT: o.openT + o.expSec, score: o.score, formation: o.formation, res: "OPEN", pnl: 0, at: Date.now() };
+  const entryT = nowSec(), tradeTf = Number(o.tf) === 60 ? 60 : 30;
+  // Signal is released during the first five seconds of this candle. Expire at THIS candle's
+  // close so the demo/manual trade duration follows the selected chart candle exactly.
+  const expT = Number(o.openT) + tradeTf;
+  const t = { id: "T" + Date.now().toString(36), key: o.key, kind: "demo", how, pair: o.pair, name: A[o.pair].n, tf: tradeTf, dir: o.dir, amount: +CP.amount, payout: +CP.payout,
+    entry, entryT, expT, score: o.score, formation: o.formation, res: "OPEN", pnl: 0, at: Date.now() };
   CP.trades.unshift(t); CP.trades = CP.trades.slice(0, 300); o.state = "TAKEN"; o.tradeId = t.id; save(); render(); pushSync(true);
   return true;
 }
 function logManual() {   // you placed it yourself on Pocket Option: record it, but its WIN/LOSS only counts when YOU enter the broker's result
   const o = CP.opp; if (!o) return;
-  const t = { id: "M" + Date.now().toString(36), key: o.key + "|manual", kind: "manual", how: "you on Pocket Option", pair: o.pair, name: A[o.pair].n, tf: o.tf, dir: o.dir, amount: +CP.amount, payout: +CP.payout,
-    entry: livePrice(), entryT: nowSec(), expT: o.openT + o.expSec, score: o.score, formation: o.formation, res: "OPEN", feedRes: null, pnl: 0, at: Date.now() };
+  const invalid = validNow(); if (invalid) { toast(`Cannot log this trade: ${invalid}`); return; }
+  const entryT = nowSec(), tradeTf = Number(o.tf) === 60 ? 60 : 30;
+  // Keep the manual trade journal on the same candle-close expiry as its chart signal.
+  const expT = Number(o.openT) + tradeTf;
+  const t = { id: "M" + Date.now().toString(36), key: o.key + "|manual", kind: "manual", how: "you on Pocket Option", pair: o.pair, name: A[o.pair].n, tf: tradeTf, dir: o.dir, amount: +CP.amount, payout: +CP.payout,
+    entry: livePrice(), entryT, expT, score: o.score, formation: o.formation, res: "OPEN", feedRes: null, pnl: 0, at: Date.now() };
   CP.trades.unshift(t); o.state = "LOGGED (manual)"; save(); render(); pushSync(true);
 }
 // settle from feed candles: the close of the candle that ends exactly at expiry
@@ -9587,14 +9605,22 @@ async function settle() {
   for (const t of CP.trades) {
     if (t.res !== "OPEN" || now < t.expT + 2 || settling.has(t.id)) continue;
     let close = null;
-    if (t.pair === pair && t.tf === tf) { const c = candles.find(x => x.time === t.expT - tf); if (c && c.time + tf <= now) close = c.close; }
-    if (close == null) {
-      const key = `${t.pair}@30`, mem = (typeof memBase !== "undefined" && memBase[key]) || [], c30 = mem.find(x => x.time === t.expT - 30);
-      if (c30 && t.pair === pair) close = c30.close;
+    const tradeTf = Number(t.tf) === 60 ? 60 : 30;
+    const candleForExpiry = rows => rows.find(x => Math.abs((x.time + tradeTf) - t.expT) < 0.001 && x.time + tradeTf <= now)
+      || rows.find(x => x.time < t.expT && x.time + tradeTf >= t.expT && x.time + tradeTf <= now);
+    if (t.pair === pair && t.tf === tf) { const c = candleForExpiry(candles); if (c) close = c.close; }
+    if (close == null && t.pair === pair) {
+      const key = `${t.pair}@30`, mem = (typeof memBase !== "undefined" && memBase[key]) || [];
+      const rows = tradeTf === 60 ? aggregateCandles(mem, 60, 30, 0) : mem;
+      const c = candleForExpiry(rows); if (c) close = c.close;
     }
     if (close == null && now - t.expT > 8 && navigator.onLine) {
       settling.add(t.id);
-      try { const got = await fetchLiveCandles(30, t.pair); const c30 = got.rows.find(x => x.time === t.expT - 30); if (c30) close = c30.close; } catch (e) {}
+      try {
+        const got = await fetchLiveCandles(30, t.pair);
+        const rows = tradeTf === 60 ? aggregateCandles(got.rows, 60, 30, 0) : got.rows;
+        const c = candleForExpiry(rows); if (c) close = c.close;
+      } catch (e) {}
       settling.delete(t.id);
     }
     if (close == null) { if (now - t.expT > 300) { t.res = t.kind === "manual" ? "OPEN" : "UNVERIFIED"; t.note = "no feed candle at expiry — not counted"; if (t.kind === "manual") t.feedRes = "unavailable"; save(); } continue; }
@@ -9793,21 +9819,21 @@ function render() {
   // Never let an old pair's opportunity keep the side signal panel on the wrong instrument.
   const o = o0 && o0.pair === pair && o0.tf === tf ? o0 : null;
   const showPair = o ? o.pair : ld ? ld.pair : pair;
-  const dir = o && ["CONFIRMING", "WAIT", "BLOCKED"].includes(o.state) ? "WAIT" : o && (o.state === "AUTHORIZED" || o.state === "TAKEN") ? (o.dir > 0 ? "CALL" : "PUT") : ld ? ld.dec : "WAIT";
+  const dir = o && Number(o.dir) !== 0 ? (o.dir > 0 ? "CALL" : "PUT") : ld ? ld.dec : "WAIT";
   const score = o ? o.score : ld ? ld.score : 0;
   setTxt("cmpScore", ld || o ? score : "—"); $c("cmpRing").style.strokeDashoffset = (264 * (1 - Math.max(0, Math.min(100, score)) / 100)).toFixed(1);
   $c("cmpRing").setAttribute("class", "fg " + (dir === "CALL" ? "g" : dir === "PUT" ? "r" : "y"));
-  const panelTf=o?(o.tf||tf):ld?ld.tf:CP.tfSel;
-  setTxt("cmpFlPair", `${A[showPair] ? A[showPair].n : showPair} · ${tfName(panelTf)}`);
+  const panelTf = tf;
+  setTxt("cmpFlPair", `${A[pair] ? A[pair].n : pair} · ${tfName(panelTf)} · CHART SYNC`);
   setTxt("cmpDir", dir === "CALL" ? "▲ CALL" : dir === "PUT" ? "▼ PUT" : "◆ WAIT"); $c("cmpDir").className = "cmp-dir " + (dir === "CALL" ? "call" : dir === "PUT" ? "put" : "wait");
   setTxt("cmpFlForm", (o ? o.formation : ld ? ld.formation : "—") || "—");
-  setTxt("cmpFlMini", `${A[showPair] ? A[showPair].n.replace(" OTC", "") : showPair} · ${dir} · ${ld || o ? score : "—"} · ${$c("cmpCd") ? $c("cmpCd").textContent : ""}`);
+  setTxt("cmpFlMini", `${A[showPair] ? A[showPair].n.replace(" OTC", "") : showPair} · ${dir} · ${o ? o.state : ld ? "LAST SIGNAL" : "SCANNING"} · ${ld || o ? score : "—"} · ${$c("cmpCd") ? $c("cmpCd").textContent : ""}`);
   $c("cmpFlMin").textContent = CP.panelMin ? "+" : "–";
   const price = F && st ? st.price : livePrice(), openTr = (F && st ? st.trades : CP.trades).find(t => t.res === "OPEN");
   const strength = ld && CP.lastDecision && !F ? `${Math.max(CP.lastDecision.r.buy, CP.lastDecision.r.sell)}% ${CP.lastDecision.r.buy >= CP.lastDecision.r.sell ? "buyers" : "sellers"}` : st && st.signal ? `${Math.max(st.signal.buy, st.signal.sell)}%` : "—";
   $c("cmpKv").innerHTML = kv([
     ["Entry price", o && o.state === "TAKEN" && openTr ? fp(openTr.entry) : o && o.state === "AUTHORIZED" ? "next candle open" : "—"], ["Current price", fp(price)],
-    ["Candle", tfName(o?.tf || CP.tfSel)], ["Expiration", o ? `${o.tf || CP.tfSel} s (1 candle)` : `${CP.tfSel} s (1 candle)`], ["Signal strength", strength], ["Market trend", ld && ld.trend ? ld.trend.split(" (")[0] : "—"],
+    ["Candle", tfName(tf)], ["Expiration", `${tf} s (1 chart candle)`], ["Signal strength", strength], ["Market trend", ld && ld.trend ? ld.trend.split(" (")[0] : "—"],
     ["Trade status", o ? o.state + (o.blockWhy ? " — " + o.blockWhy : "") : "SCANNING", o && o.state === "TAKEN" ? "up2" : o && /CANCEL|BLOCK|MISS/.test(o.state) ? "wt" : ""]
   ]);
   // action buttons
@@ -9884,7 +9910,7 @@ APEX_BUS.on("reset", () => {
   // The main chart is the source of truth: all companion selectors and scans follow it.
   CP.target = pair; CP.tfSel = tf; CP.lastDecision = null; CP.scan.at = 0;
   if (CP.opp && ["AUTHORIZED", "CONFIRMING"].includes(CP.opp.state) && (CP.opp.pair !== pair || CP.opp.tf !== tf)) { CP.opp.state = "CANCELLED"; CP.opp.blockWhy = "pair or timeframe changed"; }
-  render();
+  render(); pushSync(true);
 });
 setInterval(() => {
   try {
