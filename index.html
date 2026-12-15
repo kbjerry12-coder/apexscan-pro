@@ -2870,8 +2870,15 @@ function processFeedRows(base){
  memRows=all;candles=view;renderCandles();historyLoaded=true;updateDataAudit();updateFormationForecast();
  const tickAge=lastTickAt?(Date.now()-lastTickAt)/1000:Infinity;
  if(sourceAge>maxAge){setFeedState(false,"OTC DATA · STALE");setStatus(`OTCharts data is stale (${Math.round(sourceAge)}s since the latest ${TF[tf]} bar). Confirmed scans are blocked.`,"bad");return;}
- if(tickAge>45){setFeedState(false,"OTCHARTS · WAITING FOR LIVE TICKS");setStatus("Historical candles loaded, but no recent live OTCharts tick has verified the feed. Confirmed scans are blocked until ticks resume.","busy");return;}
- lastFeedAt=Date.now();setFeedState(true,"OTCHARTS · LIVE");
+ // A fresh REST candle snapshot is valid market data even when the optional SSE tick
+ // stream is unavailable. Previously this branch blocked the entire scanner unless a
+ // tick arrived within 45s, despite successful, current candle-history responses.
+ // Keep the feed usable from fresh provider candles and clearly distinguish polling
+ // from tick-stream mode; stale provider timestamps are still rejected above.
+ lastFeedAt=Date.now();
+ const tickStreamFresh=tickAge<=45;
+ setFeedState(true,tickStreamFresh?"OTCHARTS · LIVE":"OTCHARTS · CANDLE POLL");
+ if(!tickStreamFresh)setStatus(`Fresh ${TF[tf]} candles loaded from OTCharts. Live tick stream is unavailable; chart and completed-candle analysis are using provider candle refreshes.`,"busy");
  try{RADAR=computeRadar();}catch(e){RADAR=null;}
  resolveTimeline();settleJournal();evaluateEarlySignal();if(!AI.busy)setTimeout(()=>aiRebuild().catch(e=>console.error(e)),50); // Early callouts use the forming bar; confirmed scans still use closed bars only.
  const sr=getClosedSignalRows(),si=sr.at(-1); if(auto&&!scanBusy&&si&&si.time!==lastAutoStamp){lastAutoStamp=si.time;doScan("AUTO");}
@@ -3031,7 +3038,7 @@ function updateDataAudit(){
  const set=(id,v)=>{const e=$(id);if(e)e.textContent=v;};
  set("auditMarket",historyLoaded?"OTCharts · Pocket Option OTC":"OTCharts · waiting for history");
  set("auditStream",historyLoaded?`One OTCharts stream · ${TF[baseRes]} base → ${TF[tf]}${tf>=HTF_MIN&&htfRows[htfKey()]?" + native history":""}`:"Waiting for candle history");
- set("auditTick",lastFeedAt?`${Math.max(0,Math.round((Date.now()-lastFeedAt)/1000))}s ago`:(historyLoaded?"No provider update yet":"—"));
+ set("auditTick",lastTickAt&&Date.now()-lastTickAt<45000?`Live tick · ${Math.max(0,Math.round((Date.now()-lastTickAt)/1000))}s ago`:lastFeedAt?`Candle refresh · ${Math.max(0,Math.round((Date.now()-lastFeedAt)/1000))}s ago`:(historyLoaded?"No provider update yet":"—"));
  const ua=navigator.userAgent||"";set("auditDevice",/iphone|ipad|android|mobile/i.test(ua)?"Mobile browser":"Laptop / desktop browser");
  set("auditNetwork",navigator.onLine?"Online":"Offline");
  set("auditPO","Pocket Option orders · not connected · paper only");
@@ -4170,7 +4177,15 @@ function summarizeFC(f){return{direction:f.dir>0?"UP":f.dir<0?"DOWN":"WAIT",evid
  qtrendSignalScore:f.qtScore?{score:f.qtScore.score,blocked:f.qtScore.blocked,memory:f.qtScore.mem}:null};}
 
 async function runDeepScan(){const signalRows=getSignalRows();if(deepBusy||signalRows.length<8)return;deepBusy=true;$("deep").disabled=true;$("deep").textContent="CLAUDE ANALYZING…";try{const recent=signalRows.slice(-40),formationBrain={direction:$("formationDir").textContent,summary:$("formationSummary").textContent,pattern:$("formationType").textContent,samples:Number($("formationSamples").textContent)||0,wickPressure:$("formationWicks").textContent,priorMovement:$("formationMomentum").textContent,method:"Nearest historical analogs of the last 3 completed candles; informational estimate, not calibrated probability."},body={symbol:A[pair].symbol,pair,market:"POCKET OPTION OTC",scanTimeframe:TF[tf],forecast:"next candle",price:recent.at(-1).close,formationBrain,fourCandleScan:FC?summarizeFC(FC):null,momentumWave:(typeof wvSummary==="function"?wvSummary():null),recentCandles:recent.map(({time,open,high,low,close})=>({time,open,high,low,close}))};const res=await fetch(ENDPOINTS.claude,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await res.json().catch(()=>({error:"Claude returned invalid JSON"}));if(!res.ok)throw new Error(j.error||`Claude endpoint HTTP ${res.status}`);const result=j.deepScan||j.analysis||j;const textOut=typeof result==="string"?result:JSON.stringify(result,null,2);$("aiDet").hidden=false;$("aiDet").open=true;$("aiDet").querySelector("summary").textContent="Claude deep scan";$("aiBody").innerHTML=`<div style="white-space:pre-wrap">${escapeHtml(textOut)}</div>`;}catch(e){$("aiDet").hidden=false;$("aiDet").open=true;$("aiBody").innerHTML=`<div class="dn2">${escapeHtml(e.message)}. Check the Claude Netlify function and API key.</div>`;}finally{deepBusy=false;$("deep").disabled=false;$("deep").textContent="◎ OPTIONAL CLAUDE DEEP SCAN";}}
-function tick(){try{axTick();}catch(e){console.error(e);}updateDataAudit();try{renderGuide();}catch(e){console.error(e);}try{updateSide();}catch(e){console.error(e);}if(Math.floor(nowS())%5===0){try{renderFM();}catch(e){console.error(e);}}try{renderRadar();}catch(e){}if(feedOk&&lastFeedAt&&Date.now()-lastFeedAt>45000){feedOk=false;setFeedState(false,"OTC DATA · STALE");setStatus("No fresh provider update received for 45 seconds; confirmed scans are blocked","bad");}const now=Math.floor(nowS()),r=tfLeft(now),mmss=fmtLeft(r);$("timer").textContent=`${TF[tf]} SIGNAL · ${mmss}`;$("cnt").textContent=mmss;updateAlertOverlay();if(now%2===0){try{renderIntel();}catch(e){}}if(now%15===0)updateSyncNote();$("cbar").style.width=((tf-r)/tf*100)+"%";$("clk").textContent=tzTxt(tzMin)+" "+tzClock(nowS());try{evaluateEarlySignal();}catch(e){}try{ngClock(now,r);}catch(e){console.error(e);}
+let fallbackPollAt=0;
+function tick(){try{axTick();}catch(e){console.error(e);}updateDataAudit();try{renderGuide();}catch(e){console.error(e);}try{updateSide();}catch(e){console.error(e);}if(Math.floor(nowS())%5===0){try{renderFM();}catch(e){console.error(e);}}try{renderRadar();}catch(e){}
+  // If the SSE connection is open but OTCharts is not delivering ticks, refresh the
+  // selected 30-second history snapshot periodically. This keeps the chart/data alive
+  // without opening another stream or polling while live ticks are healthy.
+  if((!lastTickAt||Date.now()-lastTickAt>20000)&&!feedBusy&&Date.now()-fallbackPollAt>30000&&navigator.onLine){
+   fallbackPollAt=Date.now();refreshFeed();
+  }
+  if(feedOk&&lastFeedAt&&Date.now()-lastFeedAt>45000){feedOk=false;setFeedState(false,"OTC DATA · STALE");setStatus("No fresh provider update received for 45 seconds; confirmed scans are blocked","bad");}const now=Math.floor(nowS()),r=tfLeft(now),mmss=fmtLeft(r);$("timer").textContent=`${TF[tf]} SIGNAL · ${mmss}`;$("cnt").textContent=mmss;updateAlertOverlay();if(now%2===0){try{renderIntel();}catch(e){}}if(now%15===0)updateSyncNote();$("cbar").style.width=((tf-r)/tf*100)+"%";$("clk").textContent=tzTxt(tzMin)+" "+tzClock(nowS());try{evaluateEarlySignal();}catch(e){}try{ngClock(now,r);}catch(e){console.error(e);}
  settleJournal();if(now%2===0)renderActive();$("hold").textContent=holdLabel();
  const lc=candles.at(-1),fc=$("fc"),wrap=$("chart").parentElement;
  // Do not force autoscale here: doing so overrides manual zoom/vertical scaling.
@@ -4256,14 +4271,15 @@ $("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;[...$("nav"
 window.addEventListener("online",()=>{refreshFeed();});
 window.addEventListener("offline",()=>{setFeedState(false,"NETWORK OFFLINE");setStatus("Network offline · OTC history refresh will resume when internet returns","bad");updateDataAudit();});
 window.addEventListener("pagehide",()=>{const k=storeKey();if(memBase[k])saveMem(k,memBase[k].slice(0,-1));fmSave();});
-// History fallback only when the single live tick stream is not delivering fresh ticks.
-// Avoid polling the candle endpoint while the live stream is healthy.
+// Provider candle polling is the recovery path when the optional tick stream is absent,
+// silent, or disconnected. A healthy tick stream avoids redundant history requests except
+// when a recent candle gap needs repair.
 setInterval(()=>{
  if(document.hidden||feedBusy||!navigator.onLine)return;
  const streamHealthy=liveSource&&liveSource.readyState===EventSource.OPEN&&lastTickAt&&Date.now()-lastTickAt<20000;
  if(!streamHealthy){refreshFeed();return;}
  if(historyLoaded&&gapFetchN<20&&Date.now()-gapFetchAt>30000&&recentGap()){gapFetchAt=Date.now();gapFetchN++;refreshFeed();}
-},15000);
+},10000);
 // Refresh OTC candle history when the page becomes visible again.
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshFeed();});
 // ---------- AI chart vision: prompt + Anthropic call (same text as the edge function) ----------
