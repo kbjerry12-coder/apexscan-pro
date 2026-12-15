@@ -9495,8 +9495,11 @@ function onDecision(r) {
   if (CP.trades.some(x => x.key === key)) return;
   // Wait until the NEW candle has developed for five seconds before publishing a direction.
   // Expiry remains aligned to the close of that selected-timeframe candle.
-  const openT = r.time + tf, readyAt = openT + 5, exSec = tf;
-  CP.opp = { key, pair, tf, dir: d, sourceDir: d, score: sc, formation: r.formation, signalT: r.time, openT, readyAt, deadline: readyAt + winSec(), expSec: exSec, why: r.why, conf: r.conf, state: "CONFIRMING", authorizedAt: null, cancel: r.cancel, lvLow: r.levels.low, lvHigh: r.levels.high };
+  // Use the local wall clock for this short confirmation delay. Candle/feed timestamps can
+  // carry a server offset, so they must never be used to calculate a 5-second UI countdown.
+  const openT = r.time + tf, confirmStartedAtMs = Date.now(), readyAtMs = confirmStartedAtMs + 5000;
+  const readyAt = nowSec() + 5, exSec = tf;
+  CP.opp = { key, pair, tf, dir: d, sourceDir: d, score: sc, formation: r.formation, signalT: r.time, openT, readyAt, readyAtMs, confirmStartedAtMs, deadline: readyAt + winSec(), expSec: exSec, why: r.why, conf: r.conf, state: "CONFIRMING", authorizedAt: null, cancel: r.cancel, lvLow: r.levels.low, lvHigh: r.levels.high };
   const blk = !isFresh() ? "live feed is not fresh (connection-loss protection)" : limitsBlock();
   if (blk) { CP.opp.state = "BLOCKED"; CP.opp.blockWhy = blk; render(); pushSync(true); return; }
   render(); pushSync(true);
@@ -9517,7 +9520,7 @@ function confirmOpeningMove(o) {
 }
 function releaseConfirmedSignal() {
   const o = CP.opp;
-  if (!o || o.state !== "CONFIRMING" || nowSec() < o.readyAt) return;
+  if (!o || o.state !== "CONFIRMING" || (Number.isFinite(o.readyAtMs) ? Date.now() < o.readyAtMs : nowSec() < o.readyAt)) return;
   const check = confirmOpeningMove(o);
   if (!check.dir) {
     o.state = "WAIT"; o.dir = 0; o.blockWhy = check.why;
@@ -9871,7 +9874,16 @@ setInterval(() => {
     // entry countdown synchronised to the live candle clock
     let lbl = "Next candle in", left = typeof tfLeft === "function" ? tfLeft(Math.floor(now)) : 0, span = CP.tfSel;
     const o = F ? st && st.opp : CP.opp;
-    if (o && o.state === "CONFIRMING") { lbl = "Confirming new candle"; left = Math.max(0, Math.ceil(o.readyAt - now)); span = 5; if (!F && left <= 0) releaseConfirmedSignal(); }
+    if (o && o.state === "CONFIRMING") {
+      lbl = "Confirming new candle";
+      // A hard 5-second wall-clock countdown; clamp prevents stale/offset timestamps
+      // from ever displaying minutes or hours in this confirmation state.
+      left = Number.isFinite(o.readyAtMs)
+        ? Math.max(0, Math.min(5, Math.ceil((o.readyAtMs - Date.now()) / 1000)))
+        : Math.max(0, Math.min(5, Math.ceil(o.readyAt - now)));
+      span = 5;
+      if (!F && left <= 0) releaseConfirmedSignal();
+    }
     else if (o && o.state === "AUTHORIZED") { lbl = "Entry window closes in"; left = Math.max(0, Math.ceil(o.deadline - now)); span = Math.max(1, o.deadline - o.readyAt); if (!F && left <= 0) { CP.opp.state = "WINDOW MISSED"; pushSync(true); } }
     else if (F && st && st.candleEnd) { left = Math.max(0, Math.ceil(st.candleEnd - now)); span = st.tf || tf; }
     setTxt("cmpCdL", lbl); setTxt("cmpCd", fmtLeft(Math.max(0, Math.round(left)))); $c("cmpCdB").style.width = Math.max(0, Math.min(100, (1 - left / span) * 100)) + "%";
