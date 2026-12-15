@@ -3439,10 +3439,12 @@ function ngHistory(closed){
 }
 function ngModel(closed){
  const key=ngSig(),rows=ngHistory(closed).slice(-IX_CFG.histMax);
- if(rows.length<IX_CFG.warm+2)return{ready:false,why:`collecting candles (${rows.length}/${IX_CFG.warm+2})`,rows};
+ // The live engine needs only two real completed candles to establish direction.
+ // Longer history improves calibration, but is optional and must never block a live read.
+ if(rows.length<2)return{ready:false,why:`waiting for 2 real completed candles (${rows.length}/2)`,rows};
  let C=NG.cache[key];if(!C||C.first>rows[0].time+tf*200){NG.cache={};C=NG.cache[key]={reads:new Map(),first:rows[0].time};}
- const X=ixIndicators(rows);
- for(let k=IX_CFG.warm;k<rows.length;k++){const t=rows[k].time;if(!C.reads.has(t))C.reads.set(t,ixRead(rows,k,X,tf));}
+ const X=ixIndicators(rows),readStart=Math.max(1,Math.min(IX_CFG.warm,rows.length-1));
+ for(let k=readStart;k<rows.length;k++){const t=rows[k].time;if(!C.reads.has(t))C.reads.set(t,ixRead(rows,k,X,tf));}
  if(C.reads.size>IX_CFG.histMax+200){const keep=new Set(rows.map(r=>r.time));for(const t of C.reads.keys())if(!keep.has(t))C.reads.delete(t);}
  NG.qs=qsPass(rows,C.reads,tf);
  const last=rows.at(-1),eg=edgeGuard().active,off=(IX_CFG.sens[INST.sens]||0)+(eg?5:0),calSig=`${key}|${last.time}|${INST.sens}|${eg}|${NG.mode}|${NG.guard}`;
@@ -3505,15 +3507,16 @@ function ngMidCandle(now,into,closed,fresh){
  if(!fresh||!memRows.length)return;
  const rows=memRows.slice(-400),n=rows.length-1;if(rows[n].time+tf<=now)return;
  try{REGIME=marketRegime(rows,n-1);}catch(e){}
- if(Date.now()-NG.previewAt<1500||closed.length<IX_CFG.warm+2)return;
+ if(Date.now()-NG.previewAt<750||closed.length<1)return;
  NG.previewAt=Date.now();
  const Rr=[...closed.slice(-400),rows[n]];if(Rr.at(-2).time!==rows[n].time-tf){NG.live=null;return;}
  const X=ixIndicators(Rr),k=Rr.length-1,R=ixRead(Rr,k,X,tf);
  qsStep({act:NG.qs&&NG.qs.act?{...NG.qs.act}:null,sigs:null},R);NG.qsLive=R.qtSig&&R.qtSig.strong?R.qsAct:null;NG.qsLiveAct=R.qsAct;
  const S=ixClassify(R),L=ixLean(R);
  NG.live={stamp:rows[n].time,R,S,L};
- const T=S&&NG.calib?NG.calib.tiers[S.tier]:null;
- NG.preview=into>=tf*.5&&S?{stamp:rows[n].time+tf,S,ok:!!T&&!T.paused&&S.score>=T.g&&(S.tier!=="REVERSAL"||NG.mode==="reversal"),thr:T}:null;
+ const T=S?(NG.calib?.tiers?.[S.tier]||{g:Math.max(30,(IX_CFG.def[S.tier]||45)+(IX_CFG.sens[INST.sens]||0)),paused:false,oos:{n:0}}):null;
+ // A live-candle read is provisional and updates while the candle forms; it is not a confirmed trade.
+ NG.preview=S?{stamp:rows[n].time,S,ok:!!T&&!T.paused&&S.score>=T.g&&(S.tier!=="REVERSAL"||NG.mode==="reversal"),thr:T}:null;
 }
 // ---------- performance (journal) ----------
 function ngPerf(){
@@ -3579,7 +3582,7 @@ function ngRender(now,into){
   const momTxt=!R.tsDir?"FLAT":R.tsRising?"INCREASING":R.tsPhase==="FADING"?"FADING":"STEADY";
   const zone=L.dir>=0?(R.res!=null?`${fx(R.res)} (R)`:"—"):(R.sup!=null?`${fx(R.sup)} (S)`:"—");
   ngHtml("ixIntel",ixRow("","Market Structure",structTxt,structTxt.includes("UP")?up:structTxt.includes("DOWN")?dn:"wt")+ixRow("","Momentum",momTxt+(R.tsDir?(R.tsDir>0?" ▲":" ▼"):""),R.tsRising?cl(R.tsDir):"wt")+ixRow("","Bias",L.dir>0?`BULLISH · ${L.up}`:L.dir<0?`BEARISH · ${L.dn}`:"NEUTRAL",cl(L.dir))+ixRow("","Next Zone",zone,"")+ixRow("","Regime",REGIME&&REGIME.ready?REGIME.name:"—",REGIME&&REGIME.ready?REGIME.cls==="up"?up:REGIME.cls==="dn"?dn:"wt":"mu"));
- }else{ngHtml("ixLive",`<div class="note">Engine readings appear once ${IX_CFG.warm+2} closed candles are in.</div>`);ngHtml("ixBrain","");ngHtml("ixIntel","");}
+ }else{ngHtml("ixLive",`<div class="note">Live engine readings start after 1 completed candle plus the forming candle; full history improves calibration but is optional.</div>`);ngHtml("ixBrain","");ngHtml("ixIntel","");}
  // reasons
  let why="";
  if(Aa&&Aa.parts){const d=fired?dir:Aa.lean?Aa.lean.dir:0;
@@ -3591,7 +3594,7 @@ function ngRender(now,into){
  ngHtml("ngWhy",why);
  // next-candle preview
  const pv=NG.preview,pb=$("ngPreview");
- if(pv&&pv.stamp===cur.stamp+tf){pb.hidden=false;pb.className="ix-preview "+(pv.S.dir>0?"up":"dn")+(pv.ok?"":" weak");pb.innerHTML=`<span>NEXT CANDLE · ${tzClock(pv.stamp)}</span><b>${pv.S.dir>0?"▲ CALL":"▼ PUT"} ${IX_TXT[pv.S.tier].toLowerCase()} building · ${pv.S.score}${pv.ok?"":` (needs ${pv.thr?Math.round(pv.thr.g):"—"}${pv.S.tier==="REVERSAL"&&NG.mode!=="reversal"?", alert only":""})`}</b><small>provisional — fires only if the candle closes this way</small>`;}
+ if(pv&&pv.stamp===cur.stamp){pb.hidden=false;pb.className="ix-preview "+(pv.S.dir>0?"up":"dn")+(pv.ok?"":" weak");pb.innerHTML=`<span>LIVE ${TF[tf].toUpperCase()} CANDLE · ${tzClock(pv.stamp)}</span><b>${pv.S.dir>0?"▲ CALL":"▼ PUT"} ${IX_TXT[pv.S.tier].toLowerCase()} · ${pv.S.score}${pv.ok?"":` (needs ${pv.thr?Math.round(pv.thr.g):"—"}${pv.S.tier==="REVERSAL"&&NG.mode!=="reversal"?", alert only":""})`}</b><small>provisional live read — it can change before candle close; not a confirmed entry</small>`;}
  else pb.hidden=true;
  // header pills
  ngSet("ngPair",`${A_n()} · ${TF[tf]}`);
@@ -4014,7 +4017,13 @@ async function doScan(kind,useLive=false){
  if(auditCurrent&&AX.dq.verdict==="UNRELIABLE"){setStatus("Scan blocked — data integrity check failed: "+AX.dq.why[0],"bad");return;}
  let signalRows,f;try{
   signalRows=getClosedSignalRows(scanNow);
-  if(signalRows.length<4)throw new Error(`Need at least 4 completed ${TF[scanTf]} candles for a preliminary scan (have ${signalRows.length})`);
+  if(signalRows.length<4){
+   // This older four-candle pattern engine cannot honestly fabricate missing bars.
+   // Hand the scan to the live Instant engine, which reads the forming candle provisionally.
+   runInstant();
+   setStatus(signalRows.length>=1?`LIVE ${TF[scanTf]} scan active · using the forming candle and available history; directional preview is provisional.`:`LIVE ${TF[scanTf]} scan active · waiting for the first completed candle plus live price updates. No four-candle warm-up is required.`,"busy");
+   return;
+  }
   const tail=signalRows.slice(-4);
   for(let i=1;i<tail.length;i++)if(tail[i].time-tail[i-1].time!==scanTf)
    throw new Error(`Confirmed scan paused — the last four ${TF[scanTf]} candles are not continuous (missing ${TF[scanTf]} bar).`);
@@ -4394,8 +4403,8 @@ function resetScan({reloadHistory=true,keepStream=false}={}){gapFetchN=0;gapFetc
  $("why").innerHTML="<li>Run a scan to see why the engine picks UP, DOWN or WAIT.</li>";$("rec").textContent="Recommendation: —";$("tfLbl").textContent="SELECTED TF SIGNAL";loadTimeline();renderTimeline();renderTrack();setStatus("Loading candles…","busy");
  refreshFeed();if(!keepStream)openLiveStream(pair);updateSyncNote();
  drawStats();try{axReset();}catch(e){console.error(e);}try{if(typeof cpiReset==="function")cpiReset();}catch(e){}APEX_BUS.emit("reset");}
-function setPair(k){fmSave();pair=k;$("pairL").value=$("pairT").value=$("pairF").value=k;resetScan();}
-function setTf(v){fmSave();tf=+v;baseRes=baseFor(tf);tfOffset=0;$("tfT").value=String(tf);[...$("tfs").children,...$("fsTf").children].forEach(b=>b.classList.toggle("on",b.dataset.v==v));savePrefs();resetScan({keepStream:true});}
+function setPair(k){if(!A[k])return;fmSave();pair=k;$("pairL").value=$("pairT").value=$("pairF").value=k;resetScan();}
+function setTf(v){v=+v;if(!TF[v]||v===86400)return;fmSave();tf=v;baseRes=baseFor(tf);tfOffset=0;$("tfT").value=String(tf);[...$("tfs").children,...$("fsTf").children].forEach(b=>b.classList.toggle("on",b.dataset.v==v));savePrefs();resetScan({keepStream:true});}
 $("pairL").onchange=$("pairT").onchange=$("pairF").onchange=e=>setPair(e.target.value);$("fsTf").onclick=e=>{const b=e.target.closest("button[data-v]");if(b)setTf(b.dataset.v);};$("tfs").onclick=e=>{const b=e.target.closest("button[data-v]");if(b)setTf(b.dataset.v);};$("tfT").onchange=e=>setTf(e.target.value);$("tz").onchange=e=>{tzMin=+e.target.value;savePrefs();applyChartTz();renderTimeline();if(FC)showForecast();updateSyncNote();};
 $("dur").onchange=e=>{const v=e.target.value;hold=v==="auto"||v==="smart"?v:+v;savePrefs();drawStats();updateSyncNote();};
 $("ctype").onchange=e=>{chartType=e.target.value;savePrefs();renderCandles();updateSyncNote();};
@@ -9369,6 +9378,9 @@ if (!["signal", "confirm", "auto"].includes(CP.mode)) CP.mode = "signal";
 // phones: the floating panel starts as a slim bar so it never covers the chart (tap – to expand)
 try { if (window.innerWidth <= 720 && localStorage.getItem(KEY + "_mobexp") !== "1") CP.panelMin = true; } catch (e) {}
 if (CP.tfSel !== 30 && CP.tfSel !== 60) CP.tfSel = 30;
+// The chart and companion operate on one selected timeframe, not two independent clocks.
+CP.tfSel = (tf === 30 || tf === 60) ? tf : CP.tfSel;
+CP.target = pair;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ mode: CP.mode, tfSel: CP.tfSel, minConf: CP.minConf, amount: CP.amount, maxTrades: CP.maxTrades, maxDailyLoss: CP.maxDailyLoss, sessionStop: CP.sessionStop, exp: CP.exp, payout: CP.payout, autoSwitch: CP.autoSwitch, windowPct: CP.windowPct, notify: CP.notify, panelMin: CP.panelMin, panelPos: CP.panelPos, trades: CP.trades.slice(0, 300), sync: { id: CP.sync.id, token: CP.sync.token, role: CP.sync.role } })); } catch (e) {} };
 const follower = () => CP.sync.role === "follower" && CP.sync.id;
 
@@ -9430,6 +9442,7 @@ async function fullScan() {
   render(); pushSync(true);
 }
 function selectTarget(pk, fromScan) {
+  if (!A[pk]) return;
   CP.target = pk;
   if (CP.autoSwitch || !fromScan) {
     if (pk !== pair && typeof setPair === "function") setPair(pk);
@@ -9599,6 +9612,7 @@ function runCmd(c) {
   else if (c.type === "skip" && CP.opp && CP.opp.key === c.key) { CP.opp.state = "SKIPPED"; }
   else if (c.type === "stop") emergencyStop();
   else if (c.type === "pair" && A[c.pair]) selectTarget(c.pair, false);
+  else if (c.type === "tf" && (c.tf === 30 || c.tf === 60)) { CP.tfSel = c.tf; if (tf !== c.tf) setTf(c.tf); save(); }
   render();
 }
 async function createSession() {
@@ -9686,6 +9700,7 @@ function render() {
   // card
   setTxt("cmpSub", `${tfName(CP.tfSel)} scanner · ${CP.mode.toUpperCase()} mode${F ? " · following laptop" : CP.sync.role === "leader" ? " · laptop (leader)" : ""}`);
   card.querySelectorAll(".cmp-tf button").forEach(b => b.classList.toggle("on", +b.dataset.tf === CP.tfSel));
+  const pairPicker=$c("cmpPair");if(pairPicker&&pairPicker.value!==(CP.target||pair))pairPicker.value=CP.target||pair;
   const mode = F && R ? R.mode : CP.mode;
   card.querySelectorAll(".cmp-modes button[data-m]").forEach(b => { b.classList.toggle("on", b.dataset.m === mode); b.disabled = F && b.dataset.m === "auto"; });
   const sb = $c("cmpScan"); sb.disabled = CP.scan.busy; sb.classList.toggle("busy", CP.scan.busy); sb.innerHTML = CP.scan.busy ? `<i class="cpi-spin"></i> SCANNING ${CP.scan.done}/${CP.scan.total}` : "⚡ FULL MARKET SCAN";
@@ -9710,14 +9725,18 @@ function render() {
   setTxt("cmpFlW", S2.ses.w); setTxt("cmpFlL", S2.ses.l); setTxt("cmpFlP", money(S2.ses.pnl || 0)); $c("cmpFlP").className = (S2.ses.pnl || 0) >= 0 ? "up2" : "dn2";
   const live = F ? !!(st && Date.now() - CP.sync.last < 8000 && st.fresh) : isFresh();
   setTxt("cmpFlLive", live ? "● LIVE" : "○ OFFLINE"); $c("cmpFlLive").className = "cmp-live " + (live ? "on" : "off");
-  const ld = F ? (st && st.signal) : CP.lastDecision ? { pair: CP.lastDecision.pair, dec: dirWord(CP.lastDecision.r), score: CP.lastDecision.score, formation: CP.lastDecision.r.formation, trend: CP.lastDecision.r.trend.txt, tf: CP.lastDecision.tf } : null;
-  const o = F ? (st && st.opp) : CP.opp;
+  const ld0 = F ? (st && st.signal) : CP.lastDecision ? { pair: CP.lastDecision.pair, dec: dirWord(CP.lastDecision.r), score: CP.lastDecision.score, formation: CP.lastDecision.r.formation, trend: CP.lastDecision.r.trend.txt, tf: CP.lastDecision.tf } : null;
+  const ld = ld0 && ld0.pair === pair && ld0.tf === tf ? ld0 : null;
+  const o0 = F ? (st && st.opp) : CP.opp;
+  // Never let an old pair's opportunity keep the side signal panel on the wrong instrument.
+  const o = o0 && o0.pair === pair && o0.tf === tf ? o0 : null;
   const showPair = o ? o.pair : ld ? ld.pair : pair;
   const dir = o && (o.state === "AUTHORIZED" || o.state === "TAKEN") ? (o.dir > 0 ? "CALL" : "PUT") : ld ? ld.dec : "WAIT";
   const score = o ? o.score : ld ? ld.score : 0;
   setTxt("cmpScore", ld || o ? score : "—"); $c("cmpRing").style.strokeDashoffset = (264 * (1 - Math.max(0, Math.min(100, score)) / 100)).toFixed(1);
   $c("cmpRing").setAttribute("class", "fg " + (dir === "CALL" ? "g" : dir === "PUT" ? "r" : "y"));
-  setTxt("cmpFlPair", `${A[showPair] ? A[showPair].n : showPair} · ${tfName(o ? (o.tf || tf) : ld ? ld.tf : tf)}`);
+  const panelTf=o?(o.tf||tf):ld?ld.tf:CP.tfSel;
+  setTxt("cmpFlPair", `${A[showPair] ? A[showPair].n : showPair} · ${tfName(panelTf)}`);
   setTxt("cmpDir", dir === "CALL" ? "▲ CALL" : dir === "PUT" ? "▼ PUT" : "◆ WAIT"); $c("cmpDir").className = "cmp-dir " + (dir === "CALL" ? "call" : dir === "PUT" ? "put" : "wait");
   setTxt("cmpFlForm", (o ? o.formation : ld ? ld.formation : "—") || "—");
   setTxt("cmpFlMini", `${A[showPair] ? A[showPair].n.replace(" OTC", "") : showPair} · ${dir} · ${ld || o ? score : "—"} · ${$c("cmpCd") ? $c("cmpCd").textContent : ""}`);
@@ -9726,7 +9745,7 @@ function render() {
   const strength = ld && CP.lastDecision && !F ? `${Math.max(CP.lastDecision.r.buy, CP.lastDecision.r.sell)}% ${CP.lastDecision.r.buy >= CP.lastDecision.r.sell ? "buyers" : "sellers"}` : st && st.signal ? `${Math.max(st.signal.buy, st.signal.sell)}%` : "—";
   $c("cmpKv").innerHTML = kv([
     ["Entry price", o && o.state === "TAKEN" && openTr ? fp(openTr.entry) : o && o.state === "AUTHORIZED" ? "next candle open" : "—"], ["Current price", fp(price)],
-    ["Candle", tfName(tf)], ["Expiration", o ? `${o.expSec} s` : "—"], ["Signal strength", strength], ["Market trend", ld && ld.trend ? ld.trend.split(" (")[0] : "—"],
+    ["Candle", tfName(o?.tf || CP.tfSel)], ["Expiration", o ? `${o.expSec} s` : "—"], ["Signal strength", strength], ["Market trend", ld && ld.trend ? ld.trend.split(" (")[0] : "—"],
     ["Trade status", o ? o.state + (o.blockWhy ? " — " + o.blockWhy : "") : "SCANNING", o && o.state === "TAKEN" ? "up2" : o && /CANCEL|BLOCK|MISS/.test(o.state) ? "wt" : ""]
   ]);
   // action buttons
@@ -9760,10 +9779,10 @@ function renderSync() {
 
 // ===================== events =====================
 $c("cmpScan").onclick = () => fullScan();
-card.querySelector(".cmp-tf").onclick = e => { const b = e.target.closest("button[data-tf]"); if (!b) return; CP.tfSel = +b.dataset.tf; CP.scan.at = 0; save(); render(); };
+card.querySelector(".cmp-tf").onclick = e => { const b = e.target.closest("button[data-tf]"); if (!b) return; CP.tfSel = +b.dataset.tf; CP.scan.at = 0; if (follower()) sendCmd({ type: "tf", tf: CP.tfSel }); else if (tf !== CP.tfSel) setTf(CP.tfSel); save(); render(); };
 card.querySelector(".cmp-modes").onclick = e => { const b = e.target.closest("button[data-m]"); if (!b) return; if (follower()) { if (b.dataset.m !== "auto") sendCmd({ type: "mode", mode: b.dataset.m }); return; } setMode(b.dataset.m); };
 $c("cmpStop").onclick = () => { if (follower()) sendCmd({ type: "stop" }); emergencyStop(); };
-$c("cmpPair").onchange = e => { const v = e.target.value; if (!v) return; if (follower()) sendCmd({ type: "pair", pair: v }); else selectTarget(v, false); e.target.value = ""; };
+$c("cmpPair").onchange = e => { const v = e.target.value; if (!v || !A[v]) return; if (follower()) sendCmd({ type: "pair", pair: v }); else selectTarget(v, false); };
 $c("cmpRes").onclick = e => { const r = e.target.closest("tr[data-p]"); if (!r) return; if (follower()) sendCmd({ type: "pair", pair: r.dataset.p }); else selectTarget(r.dataset.p, false); };
 const num = (id, k, min, max) => { $c(id).onchange = e => { const v = +e.target.value; if (Number.isFinite(v)) { CP[k] = Math.min(max, Math.max(min, v)); save(); render(); } }; };
 num("cmpAmt", "amount", 1, 10000); num("cmpPay", "payout", .1, 1); num("cmpMin", "minConf", 40, 95); num("cmpMaxT", "maxTrades", 1, 200); num("cmpMaxL", "maxDailyLoss", 1, 100000); num("cmpSesL", "sessionStop", 1, 100000); num("cmpWin", "windowPct", 5, 60);
@@ -9799,12 +9818,17 @@ $c("cmpSync").addEventListener("click", e => {
 
 // ===================== clocks =====================
 APEX_BUS.on("lciDecision", r => { try { onDecision(r); } catch (e) { console.error("CMP", e); } });
-APEX_BUS.on("reset", () => { if (CP.opp && CP.opp.state === "AUTHORIZED" && CP.opp.pair !== pair) { CP.opp.state = "CANCELLED"; CP.opp.blockWhy = "pair changed"; } render(); });
+APEX_BUS.on("reset", () => {
+  // The main chart is the source of truth: all companion selectors and scans follow it.
+  CP.target = pair; CP.tfSel = tf; CP.lastDecision = null; CP.scan.at = 0;
+  if (CP.opp && CP.opp.state === "AUTHORIZED" && (CP.opp.pair !== pair || CP.opp.tf !== tf)) { CP.opp.state = "CANCELLED"; CP.opp.blockWhy = "pair or timeframe changed"; }
+  render();
+});
 setInterval(() => {
   try {
     const F = follower(), st = CP.sync.remote, now = nowSec();
     // entry countdown synchronised to the live candle clock
-    let lbl = "Next candle in", left = typeof tfLeft === "function" ? tfLeft(Math.floor(now)) : 0, span = tf;
+    let lbl = "Next candle in", left = typeof tfLeft === "function" ? tfLeft(Math.floor(now)) : 0, span = CP.tfSel;
     const o = F ? st && st.opp : CP.opp;
     if (o && o.state === "AUTHORIZED") { lbl = "Entry window closes in"; left = Math.max(0, Math.ceil(o.deadline - now)); span = Math.max(1, o.deadline - o.openT); if (!F && left <= 0) { CP.opp.state = "WINDOW MISSED"; pushSync(true); } }
     else if (F && st && st.candleEnd) { left = Math.max(0, Math.ceil(st.candleEnd - now)); span = st.tf || tf; }
