@@ -40,6 +40,7 @@ export default async function handler(request) {
   }
 
   const incoming = new URL(request.url);
+
   const symbol = (
     incoming.searchParams.get("symbol") || "EURUSD_otc"
   ).trim();
@@ -79,6 +80,7 @@ export default async function handler(request) {
       },
       signal: request.signal
     });
+
   } catch (err) {
     return errorResponse({
       error: "Could not reach OTCharts stream service.",
@@ -91,6 +93,7 @@ export default async function handler(request) {
 
   if (!upstream.ok) {
     const raw = await upstream.text().catch(() => "");
+
     let details;
 
     try {
@@ -146,10 +149,12 @@ export default async function handler(request) {
 
   const reader = upstream.body.getReader();
   const encoder = new TextEncoder();
+
   let stopped = false;
 
   const body = new ReadableStream({
     async start(controller) {
+
       const write = chunk => {
         if (stopped) return false;
 
@@ -161,6 +166,7 @@ export default async function handler(request) {
           );
 
           return true;
+
         } catch {
           stopped = true;
           return false;
@@ -196,6 +202,7 @@ export default async function handler(request) {
 
           if (!write(value)) break;
         }
+
       } catch (err) {
         if (!stopped) {
           write(event("stream_error", {
@@ -207,6 +214,7 @@ export default async function handler(request) {
             retryable: true
           }));
         }
+
       } finally {
         stopped = true;
 
