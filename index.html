@@ -2444,8 +2444,10 @@ const LW=LightweightCharts;
 const chart=LW.createChart($("chart"),{autoSize:true,layout:{background:{type:"solid",color:"#050a17"},textColor:"#9fb0d8",fontSize:11},grid:{vertLines:{color:"rgba(70,90,160,.12)"},horzLines:{color:"rgba(70,90,160,.12)"}},rightPriceScale:{borderColor:"#1b2a4a"},timeScale:{borderColor:"#1b2a4a",timeVisible:true,secondsVisible:true,rightOffset:3,lockVisibleTimeRangeOnResize:true}});
 function applyChartTz(){chart.applyOptions({localization:{timeFormatter:t=>tzClock(+t)+" "+tzTxt(tzMin)},timeScale:{tickMarkFormatter:(t,type)=>{const s=new Date((+t+tzMin*60)*1000).toISOString();return type<=1?s.slice(0,7):type===2?s.slice(5,10):type===3?s.slice(11,16):s.slice(11,19);}}});}
 applyChartTz();
-const cs=chart.addSeries(LW.CandlestickSeries,{upColor:"#22e66b",downColor:"#ff3b4e",borderVisible:false,wickUpColor:"#22e66b",wickDownColor:"#ff3b4e",
- autoscaleInfoProvider:orig=>{const r=orig();const lv=fcLevels();if(!r||!r.priceRange||!lv.length)return r;r.priceRange.minValue=Math.min(r.priceRange.minValue,...lv);r.priceRange.maxValue=Math.max(r.priceRange.maxValue,...lv);return r;}});
+// Price autoscaling must follow real OHLC candles only. Forecast/magnet/zone
+// levels are overlays; allowing distant targets into this range can flatten the
+// live candles into a tiny cluster (especially on mobile).
+const cs=chart.addSeries(LW.CandlestickSeries,{upColor:"#22e66b",downColor:"#ff3b4e",borderVisible:false,wickUpColor:"#22e66b",wickDownColor:"#ff3b4e"});
 const ln=(c,p,w=1)=>chart.addSeries(LW.LineSeries,{color:c,lineWidth:w,priceLineVisible:false,lastValueVisible:false},p);
 const superUpS=ln("#9be04a",0,2),superDnS=ln("#ee3a26",0,2),zigzagS=ln("#ff765e",0,2),rsiS=ln("#ffffff",0,2),wrS=ln("#c084fc",0,2),aroonUpS=ln("#22e66b",0,2),aroonDownS=ln("#ff3b4e",0,2),stochKS=ln("#38bdf8",0,1),stochDS=ln("#f59e0b",0,1);
 const tsaLineS=ln("#22e66b",0,3);
@@ -2936,7 +2938,7 @@ function renderCandles(){if(!candles.length)return;
  if(mode==="full"){
   let vr=null;try{vr=needFit?null:ts.getVisibleLogicalRange();}catch(e){}
   cs.setData(candles.map((_,i)=>barAt(i)));ind=paint(true);
-  try{if(needFit){cs.priceScale().applyOptions({autoScale:true});const span=Math.min(n,$("chart").clientWidth<600?40:80);ts.setVisibleLogicalRange({from:n-span,to:n+3});needFit=false;}
+  try{if(needFit){cs.priceScale().applyOptions({autoScale:true,scaleMargins:{top:0.08,bottom:0.08}});const span=Math.min(n,$("chart").clientWidth<600?40:80);ts.setVisibleLogicalRange({from:n-span,to:n+3});needFit=false;}
    else if(vr&&pn&&prev.sig.split("|").slice(0,2).join("|")===`${pair}|${tf}`){
     const ni=candles.findIndex(c=>c.time===prev.times[pn-1]);
     if(ni>=0){const atEdge=vr.to>=pn-1.5,shift=atEdge?(n-pn):(ni-(pn-1));ts.setVisibleLogicalRange({from:vr.from+shift,to:vr.to+shift});}
@@ -3001,8 +3003,8 @@ function processFeedRows(base){
  // from tick-stream mode; stale provider timestamps are still rejected above.
  lastFeedAt=Date.now();
  const tickStreamFresh=tickAge<=45;
- setFeedState(true,tickStreamFresh?"OTCHARTS · LIVE":"OTCHARTS · CANDLE POLL");
- if(!tickStreamFresh)setStatus(`Fresh ${TF[tf]} candles loaded from OTCharts. Live tick stream is unavailable; chart and completed-candle analysis are using provider candle refreshes.`,"busy");
+ setFeedState(true,tickStreamFresh?"OTCHARTS · LIVE":"OTCHARTS · HISTORY");
+ if(!tickStreamFresh)setStatus(`History loaded from OTCharts. Waiting for live ticks; the stream reconnects automatically. Confirmed scans pause when the feed becomes stale.`,"busy");
  try{RADAR=computeRadar();}catch(e){RADAR=null;}
  resolveTimeline();settleJournal();evaluateEarlySignal();if(!AI.busy)setTimeout(()=>aiRebuild().catch(e=>console.error(e)),50); // Early callouts use the forming bar; confirmed scans still use closed bars only.
  const sr=getClosedSignalRows(),si=sr.at(-1); if(auto&&!scanBusy&&si&&si.time!==lastAutoStamp){lastAutoStamp=si.time;doScan("AUTO");}
@@ -3014,7 +3016,7 @@ function tickList(d){if(Array.isArray(d))return d;if(Array.isArray(d?.ticks))ret
 function tickPrice(x){const num=v=>v==null||v===""?NaN:Number(v);const bid=num(x.bid),ask=num(x.ask);for(const v of [x.price,x.p,x.value,x.last,x.rate,x.quote,x.close,x.c]){const n=num(v);if(Number.isFinite(n)&&n>0)return n;}if(Number.isFinite(bid)&&Number.isFinite(ask))return(bid+ask)/2;if(Number.isFinite(bid))return bid;if(Number.isFinite(ask))return ask;return NaN;}
 function applyLiveTick(payload){
  const want=String(A[pair].symbol).toLowerCase(),key=storeKey();
- let base=memBase[key]||loadMem(key),changed=false;
+ let base=memBase[key]||loadMem(key),changed=false,gapDetected=false;
  for(const x of tickList(payload)){
   if(!x||typeof x!=="object")continue;
   const sym=String(x.symbol??x.s??x.asset??x.instrument??"").toLowerCase();if(sym&&sym!==want)continue; // tick for another pair
@@ -3025,6 +3027,7 @@ function applyLiveTick(payload){
   tickBuf.push({t:Date.now(),p});
   {const s=Math.floor(ms/1000);tickSec.set(s,(tickSec.get(s)||0)+1);if(tickSec.size>1200){const cut=s-900;for(const key of tickSec.keys()){if(key<cut)tickSec.delete(key);else break;}}}
   const sec=ms/1000,bucket=Math.floor(sec/baseRes)*baseRes,last=base.at(-1);
+  if(last&&bucket>last.time+baseRes)gapDetected=true;
   if(last&&last.time===bucket){last.high=Math.max(last.high,p);last.low=Math.min(last.low,p);last.close=p;}
   else if(!last||bucket>last.time)base.push({time:bucket,open:p,high:p,low:p,close:p});
   else continue; // late tick for an older candle: ignore
@@ -3038,6 +3041,11 @@ function applyLiveTick(payload){
  // engines re-run immediately when a new candle opens, otherwise at most once a second.
  scheduleLiveDraw();
  if(!tickRenderTimer)tickRenderTimer=setTimeout(()=>{tickRenderTimer=null;if(storeKey()===key&&!feedBusy)processFeedRows(memBase[key]);},1000);
+ // Repair history only after an actual gap is observed in the live timestamps.
+ if(gapDetected&&gapFetchN<20&&Date.now()-gapFetchAt>30000){
+  gapFetchAt=Date.now();gapFetchN++;
+  setTimeout(()=>{if(storeKey()===key&&!feedBusy&&navigator.onLine)refreshFeed();},250);
+ }
 }
 var liveDrawPending=false;
 function scheduleLiveDraw(){if(liveDrawPending)return;liveDrawPending=true;requestAnimationFrame(()=>{liveDrawPending=false;try{liveDraw();}catch(e){console.error(e);}});}
@@ -3906,8 +3914,16 @@ async function refreshFeed(){
  const reqPair=pair,selectedTf=tf,baseTf=baseFor(tf);
  baseRes=baseTf;
  try{
-  // Do not pin the chart to stale provider-native higher-timeframe candles.
-  // The current 15m/5m/1m candle is aggregated from incoming live base candles.
+  // 30s and 1m share the same 30s base candles. Reuse the current base
+  // history while fresh SSE ticks are arriving instead of spending another
+  // OTCharts history request when the timeframe is toggled.
+  const cacheKey=`${reqPair}@${baseTf}`;
+  const cached=memBase[cacheKey]||loadMem(cacheKey);
+  const streamFresh=lastTickAt>0&&Date.now()-lastTickAt<20000;
+  if(cached.length&&streamFresh){
+   memBase[cacheKey]=cached;baseRes=baseTf;processFeedRows(cached);updateSyncNote();return;
+  }
+  // Load history on demand. The single SSE stream builds the live candle.
   if(selectedTf>=60)htfRows[`${reqPair}@${selectedTf}`]=[];
   const got=await fetchLiveCandles(baseTf,reqPair,controller.signal);
   if(requestId!==feedRequestId||reqPair!==pair||selectedTf!==tf)return;
@@ -4327,7 +4343,7 @@ function fill(sel){const opt=([k,v])=>`<option value="${k}">${v.n}</option>`;sel
 function clearChartForSelection(){
  // A finger-drag on the price axis turns autoscale OFF, and Lightweight Charts keeps it off across pairs — the
  // new pair's candles were then drawn off-screen (e.g. axis stuck at 1.09 while GBP/USD trades at 1.26). Reset it.
- try{cs.setData([]);[superUpS,superDnS,zigzagS,rsiS,wrS,aroonUpS,aroonDownS,stochKS,stochDS,tsaLineS,tsaHistS,qtLineS,waveHistS,waveLineS].forEach(series=>series.setData([]));WAVE_MEMO=null;wvResetUi();cs.priceScale().applyOptions({autoScale:true});chart.timeScale().fitContent();}catch(e){}
+ try{cs.setData([]);[superUpS,superDnS,zigzagS,rsiS,wrS,aroonUpS,aroonDownS,stochKS,stochDS,tsaLineS,tsaHistS,qtLineS,waveHistS,waveLineS].forEach(series=>series.setData([]));WAVE_MEMO=null;wvResetUi();cs.priceScale().applyOptions({autoScale:true,scaleMargins:{top:0.08,bottom:0.08}});chart.timeScale().fitContent();}catch(e){}
 }
 function resetScan({reloadHistory=true,keepStream=false}={}){gapFetchN=0;gapFetchAt=Date.now();FC=null;sig=null;feedOk=false;lastFeedAt=0;historyLoaded=false;if(!keepStream){tickBuf=[];tickSec=new Map();clockSamples=[];clockOffset=0;lastTickAt=0;}smartHoldS=null;if(feedAbortController){try{feedAbortController.abort();}catch(e){}}radarTrail=[];RADAR=null;$("rTrail").setAttribute("points","");$("rAlert").style.display="none";$("dnaT").innerHTML='<tbody><tr><td class="note">No scan yet</td></tr></tbody>';$("dnaSvg").innerHTML="";$("dnaSub").textContent="";$("dnaMom").textContent="Momentum read appears after the first scan.";$("dnaPats").innerHTML='<span class="note">No scan yet</span>';$("plBody").innerHTML='<tr><td colspan="4" class="note">No scan yet</td></tr>';$("slState").textContent="WAITING FOR SCAN";$("slState").className="slstate wt";$("slGrade").textContent="—";$("slGrade").className="slgrade C";$("slSvg").innerHTML="";$("slChecks").innerHTML="";$("slQ").style.width=$("slC").style.width="0%";$("slQv").textContent=$("slCv").textContent="—";$("slRP").innerHTML='<span class="tag">REVERSE PSYCHOLOGY</span>No sketchy candles yet.';lastFormationKey=0;earlyReset();chartTraps=[];candles=[];memRows=[];clearChartForSelection();applyPriceLines();lastAutoStamp=0;lastFormingTime=0;formingMarkerUntil=0;needFit=true;engines("");
  if(reloadHistory&&!keepStream)closeLiveStream();
@@ -4381,7 +4397,7 @@ $("instNotify").onclick=async()=>{
  renderAlertBtn();};
 renderAlertBtn();
 $("aoX").onclick=()=>{$("alertOv").hidden=true;};
-$("fitBtn").onclick=()=>{try{cs.priceScale().applyOptions({autoScale:true});}catch(e){}needFit=true;renderCandles();};
+$("fitBtn").onclick=()=>{try{cs.priceScale().applyOptions({autoScale:true,scaleMargins:{top:0.08,bottom:0.08}});}catch(e){}needFit=true;renderCandles();};
 document.querySelectorAll("[data-indicator]").forEach(el=>el.addEventListener("change",e=>{
  IND[e.currentTarget.dataset.indicator]=e.currentTarget.checked;
  applyIndicatorVisibility();renderCandles();
@@ -4397,17 +4413,14 @@ $("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;[...$("nav"
 window.addEventListener("online",()=>{refreshFeed();});
 window.addEventListener("offline",()=>{setFeedState(false,"NETWORK OFFLINE");setStatus("Network offline · OTC history refresh will resume when internet returns","bad");updateDataAudit();});
 window.addEventListener("pagehide",()=>{const k=storeKey();if(memBase[k])saveMem(k,memBase[k].slice(0,-1));fmSave();});
-// Provider candle polling is the recovery path when the optional tick stream is absent,
-// silent, or disconnected. A healthy tick stream avoids redundant history requests except
-// when a recent candle gap needs repair.
-setInterval(()=>{
- if(document.hidden||feedBusy||!navigator.onLine)return;
- const streamHealthy=liveSource&&liveSource.readyState===EventSource.OPEN&&lastTickAt&&Date.now()-lastTickAt<20000;
- if(!streamHealthy){refreshFeed();return;}
- if(historyLoaded&&gapFetchN<20&&Date.now()-gapFetchAt>30000&&recentGap()){gapFetchAt=Date.now();gapFetchN++;refreshFeed();}
-},10000);
-// Refresh OTC candle history when the page becomes visible again.
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshFeed();});
+// OTCharts history is loaded on demand, not polled. The single SSE stream
+// supplies live candles; history is refreshed only on pair changes, observed
+// timestamp gaps, reconnection from offline, or page resume without fresh ticks.
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden||!navigator.onLine)return;
+ const streamFresh=liveSource&&liveSource.readyState===EventSource.OPEN&&lastTickAt&&Date.now()-lastTickAt<20000;
+ if(!streamFresh)refreshFeed();
+});
 // ---------- AI chart vision: prompt + Anthropic call (same text as the edge function) ----------
 const VIS_SCHEMA=`{"bias":"BUY | SELL | WAIT","confidence":0,"instrument":"as shown","timeframe":"as shown","last_price":"as shown","summary":"2-3 plain sentences","trend":{"direction":"up | down | sideways","strength":"weak | moderate | strong","structure":"e.g. lower highs and lower lows since 14:30"},"candles":[{"name":"pattern or candle type","where":"e.g. last 3 candles","meaning":"what it says about buyers/sellers"}],"levels":{"support":["price or description"],"resistance":["price or description"]},"indicators":[{"name":"indicator seen","reading":"what it shows now"}],"qtrend":{"state":"BUY | SELL | not visible","last_signal":"e.g. STRONG BUY 3 candles ago","notes":""},"fakeout":{"risk":"low | moderate | high","why":""},"plan":{"entry":"condition that must happen before entering","invalidation":"what cancels the idea","expiry":"suggested expiry in candles"},"agrees_with_bot":"yes | no | partly | n/a","web_context":[{"point":"one useful fact from the web","url":"source url"}],"warnings":["anything that limits this read"]}`;
 const VIS_SYSTEM=`You are ApexScan Vision, a senior technical analyst. You receive a screenshot or phone photo of a price chart from a trader who takes short-expiry CALL/PUT trades, and sometimes live data from the trader's own signal bot.
