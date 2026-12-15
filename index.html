@@ -3903,9 +3903,8 @@ function renderRadar(){
 
 async function refreshFeed(){
  if(!navigator.onLine){setFeedState(false,"OTC FEED · OFFLINE");return;}
- // One shared live stream updates the 30-second base candles. Every selected timeframe,
- // including 1m/5m/15m, is built from that same live base series. No separate HTF
- // history request or 120-candle warm-up is required just to display a live candle.
+ // Each selected timeframe gets its OWN native history snapshot. The single 30s
+ // stream remains the live source for the currently-forming higher-timeframe bar.
  const requestId=++feedRequestId;
  if(feedAbortController){try{feedAbortController.abort();}catch(e){}}
  const controller=new AbortController();
@@ -3914,29 +3913,72 @@ async function refreshFeed(){
  const reqPair=pair,selectedTf=tf,baseTf=baseFor(tf);
  baseRes=baseTf;
  try{
-  // 30s and 1m share the same 30s base candles. Reuse the current base
-  // history while fresh SSE ticks are arriving instead of spending another
-  // OTCharts history request when the timeframe is toggled.
   const cacheKey=`${reqPair}@${baseTf}`;
-  const cached=memBase[cacheKey]||loadMem(cacheKey);
+  let baseRows=memBase[cacheKey];
+  if(!Array.isArray(baseRows)||!baseRows.length)baseRows=loadMem(cacheKey);
   const streamFresh=lastTickAt>0&&Date.now()-lastTickAt<20000;
-  if(cached.length&&streamFresh){
-   memBase[cacheKey]=cached;baseRes=baseTf;processFeedRows(cached);updateSyncNote();return;
+  let baseSymbol=A[reqPair].symbol;
+  let baseSpacing=baseTf;
+
+  // Fetch base history only when there is no usable in-memory history or the
+  // live stream is not fresh. Never skip the selected timeframe's native history.
+  if(!baseRows.length||!streamFresh){
+   const gotBase=await fetchLiveCandles(baseTf,reqPair,controller.signal);
+   if(requestId!==feedRequestId||reqPair!==pair||selectedTf!==tf)return;
+   baseSymbol=gotBase.symbol;baseSpacing=gotBase.spacing;
+   learnFeedDigits(reqPair,gotBase.rows);
+   const liveLast=(memBase[cacheKey]||[]).at(-1);
+   const liveFresh=lastTickAt>0&&Date.now()-lastTickAt<20000;
+   baseRows=memMerge(cacheKey,gotBase.rows);
+   const mergedLast=baseRows.at(-1);
+   if(liveFresh&&liveLast&&mergedLast&&mergedLast.time===liveLast.time){
+    baseRows[baseRows.length-1]={
+     time:liveLast.time,
+     open:mergedLast.open,
+     high:Math.max(mergedLast.high,liveLast.high),
+     low:Math.min(mergedLast.low,liveLast.low),
+     close:liveLast.close
+    };
+    memBase[cacheKey]=baseRows;
+   }
+  }else{
+   memBase[cacheKey]=baseRows;
+   learnFeedDigits(reqPair,baseRows);
   }
-  // Load history on demand. The single SSE stream builds the live candle.
-  if(selectedTf>=60)htfRows[`${reqPair}@${selectedTf}`]=[];
-  const got=await fetchLiveCandles(baseTf,reqPair,controller.signal);
+
   if(requestId!==feedRequestId||reqPair!==pair||selectedTf!==tf)return;
-  baseRes=baseTf;
-  feedNote=`${DATA_PROVIDER} · ${got.symbol} · ${TF[baseTf]} history + live ticks → ${TF[selectedTf]}`;
-  learnFeedDigits(reqPair,got.rows);
-  // FIX: the REST snapshot lags the live stream. Keep the tick-built close/high/low of the forming
-  // candle instead of letting the older snapshot pull it back (the "jumping" wrong price).
-  const k=storeKey(),liveLast=(memBase[k]||[]).at(-1),liveFresh=lastTickAt&&Date.now()-lastTickAt<20000;
-  const merged=memMerge(k,got.rows),m=merged.at(-1);
-  if(liveFresh&&liveLast&&m&&m!==liveLast&&m.time===liveLast.time)merged[merged.length-1]={time:m.time,open:m.open,high:Math.max(m.high,liveLast.high),low:Math.min(m.low,liveLast.low),close:liveLast.close};
-  processFeedRows(merged);
+
+  let nativeCount=0,nativeError=null;
+  if(selectedTf>=60){
+   try{
+    // Native selected-timeframe history supplies the complete visible chart.
+    // The 30s stream is used only to keep the current candle moving live.
+    const native=await fetchLiveCandles(selectedTf,reqPair,controller.signal);
+    if(requestId!==feedRequestId||reqPair!==pair||selectedTf!==tf)return;
+    htfRows[`${reqPair}@${selectedTf}`]=native.rows;
+    nativeCount=native.rows.length;
+    learnFeedDigits(reqPair,native.rows);
+   }catch(err){
+    if(err?.name==="AbortError")throw err;
+    nativeError=err;
+    htfRows[`${reqPair}@${selectedTf}`]=[];
+   }
+  }else{
+   delete htfRows[`${reqPair}@${selectedTf}`];
+  }
+
+  if(requestId!==feedRequestId||reqPair!==pair||selectedTf!==tf)return;
+  feedNote=`${DATA_PROVIDER} · ${baseSymbol} · ${TF[baseTf]} live base${selectedTf>=60?` + ${nativeCount} native ${TF[selectedTf]} history candles`:" history"}${streamFresh?" · stream fresh":""}`;
+  processFeedRows(baseRows);
   updateSyncNote();
+
+  if(nativeError){
+   setFeedState(false,"OTC HISTORY · INCOMPLETE");
+   setStatus(`${TF[selectedTf]} native history failed: ${nativeError.message}. Showing available ${TF[baseTf]} data only; higher-timeframe history is incomplete.`, "bad");
+  }else if(selectedTf>=60&&nativeCount===0){
+   setFeedState(false,"OTC HISTORY · EMPTY");
+   setStatus(`OTCharts returned no native ${TF[selectedTf]} history. Chart cannot claim a complete ${TF[selectedTf]} feed.`, "bad");
+  }
  }catch(e){
   if(requestId===feedRequestId&&reqPair===pair&&selectedTf===tf&&e?.name!=="AbortError"){
    setFeedState(false,"OTC DATA · ERROR");
