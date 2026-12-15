@@ -47,14 +47,12 @@ function normalizeCandle(x) {
 }
 
 function findCandleArray(payload) {
-  if (Array.isArray(payload?.candles)) return payload.candles;
-
   const queue = [payload];
   const seen = new Set();
 
   const keys = [
-    "data", "history", "results",
-    "result", "items", "records"
+    "candles", "data", "history", "results", "result",
+    "items", "records", "bars", "ohlc", "payload"
   ];
 
   while (queue.length) {
@@ -64,7 +62,13 @@ function findCandleArray(payload) {
     seen.add(n);
 
     if (Array.isArray(n)) {
-      if (n.slice(0, 10).some(normalizeCandle)) return n;
+      if (n.some(normalizeCandle)) return n;
+
+      for (const item of n) {
+        if (item && typeof item === "object" && !Array.isArray(item)) {
+          queue.push(item);
+        }
+      }
       continue;
     }
 
@@ -258,6 +262,7 @@ export default async function handler(request) {
       candleSource: "otcharts_native_timeframe",
       requestedLimit: limit,
       count: candles.length,
+      historyComplete: candles.length >= limit,
       candles,
       gaps: payload?.gaps ?? null,
       exhausted: payload?.exhausted ?? null,
