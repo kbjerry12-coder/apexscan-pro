@@ -2313,7 +2313,7 @@ const tzClock=(t,sec=true)=>new Date((t+tzMin*60)*1000).toISOString().slice(11,s
 const nowMs=()=>Date.now()+clockOffset,nowS=()=>nowMs()/1000;
 function noteClock(tickMs){const off=tickMs-Date.now();if(!Number.isFinite(off)||Math.abs(off)>120000)return;clockSamples.push(off);if(clockSamples.length>60)clockSamples.shift();const so=[...clockSamples].sort((a,b)=>a-b);clockOffset=so[Math.floor(so.length/2)];}
 const holdSec=()=>hold==="smart"?(smartHoldS||tf):hold==="auto"?tf:hold;
-try{const st=JSON.parse(localStorage.getItem("apex_prefs")||"{}");if(st.chartType)chartType=st.chartType;if(TF[st.tf]&&+st.tf!==86400){tf=+st.tf;baseRes=baseFor(tf);}tzMin=525;hold="auto";}catch(e){hold="auto";} // trade expiry always starts as 1 candle of the selected timeframe
+try{const st=JSON.parse(localStorage.getItem("apex_prefs")||"{}");if(st.chartType)chartType=st.chartType;if(TF[st.tf]&&+st.tf!==86400){tf=+st.tf;baseRes=baseFor(tf);}tzMin=Number.isFinite(+st.tzMin)&&st.tzMin!==null&&st.tzMin!==""&&Math.abs(+st.tzMin)<=840?+st.tzMin:525;hold="auto";}catch(e){hold="auto";} // trade expiry always starts as 1 candle of the selected timeframe
 function savePrefs(){try{localStorage.setItem("apex_prefs",JSON.stringify({tf,chartType,hold,tzMin}));}catch(e){}}
 const holdLabel=()=>{const p=typeof JOURNAL!=="undefined"?JOURNAL.find(j=>j.res==="Pending"&&j.pair===pair):null;return"Hold: "+durTxt(holdSec())+(hold==="smart"?" (smart)":"")+(p?` · ${Math.max(0,Math.round(p.exp-nowS()))}s · expires ${tzClock(p.exp)}`:"");};
 const $=id=>document.getElementById(id);
@@ -2806,7 +2806,10 @@ function renderCandles(){if(!candles.length)return;
  RENDER_FULL=mode==="full";RENDER_TAIL=mode==="append"?2:1;if(RENDER_FULL)ZZ_MEMO.clear();
  const displayRows=chartType==="ha"?heikinAshi(candles):candles;const trendPaint=calcTrendSpeed(candles);renderQTrend();const qtOn=IND.qtrend&&QT.bars&&QTR;
  const colors=candles.map((c,i)=>{let col=null;if(qtOn){const qi=QTR.byTime.get(c.time);if(qi!=null)col=QTR.ls[qi]==="B"?QT_BUY:QT_SELL;}if(!col&&TSA.colorCandles)col=trendPaint.trendState[i]>0?"#22e66b":"#ff3b4e";return col;});
- const barAt=i=>{const c=displayRows[i],col=colors[i];return col?{...c,color:col,wickColor:col,borderColor:col}:c;};
+ // FIX (true candles): every candle keeps its own colour — green when it closed at/above its open, red when below.
+ // Trend colouring no longer repaints candles (it hid real up/down candles); a candle running against the trend
+ // is only drawn dimmer so the trend stays visible without lying about the candle.
+ const barAt=i=>{const c=displayRows[i],col=colors[i],up=c.close>=c.open,real=up?"#22e66b":"#ff3b4e";if(!col)return c;const agree=(col===QT_BUY||col==="#22e66b")===up;const shade=agree?real:(up?"rgba(34,230,107,.45)":"rgba(255,59,78,.45)");return{...c,color:shade,wickColor:real,borderColor:real};};
  if(mode==="full"){
   let vr=null;try{vr=needFit?null:ts.getVisibleLogicalRange();}catch(e){}
   cs.setData(candles.map((_,i)=>barAt(i)));ind=paint(true);
