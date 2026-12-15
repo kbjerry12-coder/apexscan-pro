@@ -6382,7 +6382,7 @@ const ST = {
   box: null, boxRes: null, mode: "idle", drag: null,
   log: [], saved: [], screen: null, sreg: null, sregKey: "", screenAt: 0,
   previewAt: 0, renderAt: 0,
-  done: new Set(), hist: [], boxOn: true, scanning: false, scanN: 0, scanRes: null
+  done: new Set(), hist: [], activeKey: null, boxOn: true, scanning: false, scanN: 0, scanRes: null
 };
 try { const p = JSON.parse(localStorage.getItem(KEY) || "{}"); ["auto", "show", "sound", "boxOn"].forEach(k => { if (typeof p[k] === "boolean") ST[k] = p[k]; }); } catch (e) {}
 try { const a = JSON.parse(localStorage.getItem(KEY + "_log") || "[]"); if (Array.isArray(a)) ST.log = a; } catch (e) {}
@@ -6407,10 +6407,10 @@ const resolvedIdx = ev => Math.min(ev.conf ? ev.conf.j : Infinity, ev.fail ? ev.
 // ---------- v2 · snapshot lock + lifecycle ----------
 // Every registered formation (auto, box or SCAN PATTERN) is a frozen snapshot: original pivot timestamps and prices,
 // both trendlines (anchored to candle timestamps), boundaries, height and the OHLC of every candle inside it.
-// Only its STATUS is updated from the candles that close afterwards. Terminal formations (completed / false
-// breakout / invalidated) stay on the chart for LIFE_GRACE closed candles so the outcome is visible, then they are
-// archived to the history list and removed — they can never be re-registered or influence a new scan.
-const LIFE_GRACE = 3;
+// Only its STATUS is updated from the candles that close afterwards. A failed or invalidated formation is
+// removed from the live chart immediately; successful/completed geometry remains frozen only until replaced.
+// The history log keeps outcomes without leaving stale drawings on the chart.
+const LIFE_GRACE = 0;
 const lockKey = () => `${KEY}_locks_${pair}_${tf}`;
 const histKey = KEY + "_hist";
 try { const a = JSON.parse(localStorage.getItem(histKey) || "[]"); if (Array.isArray(a)) ST.hist = a; } catch (e) { ST.hist = []; }
@@ -6466,34 +6466,47 @@ function archive(x, why) {
 // ---------- auto engine ----------
 function evaluateAll() {
   const lc = ST.lc, fi = ST.fi;
-  if (lc < 0) { ST.list = []; return; }
+  if (lc < 0) { ST.list = []; ST.activeKey = null; return; }
   ST.list = [...ST.reg.values()].map(p => {
     const ev = E.evaluate(p, candles, { lastClosed: lc, forming: fi, atr: ST.atr }); ev.gap = hasGap(p);
     const m = E.monitor(p, ev, candles, { lastClosed: lc, forming: fi, atr: ST.atr });
     ev.lock = m;
     return { p, ev, m };
   });
-  // lifecycle: archive terminal formations once their outcome has been visible for LIFE_GRACE closed candles
-  for (const x of ST.list) if (E.TERMINAL[x.m.status] && x.m.endJ != null && lc - x.m.endJ >= LIFE_GRACE) archive(x);
-  ST.list = ST.list.filter(x => ST.reg.has(x.p.key));
-  if (ST.boxRes && ST.boxRes.ok) {
-    const f = ST.list.find(x => x.p === ST.boxRes.pat);
-    if (f) ST.boxRes.ev = f.ev;
-    else {
-      // archived: keep showing its FINAL outcome in the box (re-anchored by timestamp, never refitted)
-      ST.boxRes.archived = true;
-      const p = ST.boxRes.pat, idxOf = new Map(candles.map((r, i) => [r.time, i]));
-      if (E.remap(p, idxOf)) { const ev = E.evaluate(p, candles, { lastClosed: lc, forming: fi, atr: ST.atr }); ev.gap = hasGap(p); ev.lock = E.monitor(p, ev, candles, { lastClosed: lc, forming: fi, atr: ST.atr }); ev.signal = { action: "WAIT", fresh: false, kind: "" }; ST.boxRes.ev = ev; }
-      else ST.boxRes = { ok: false, reason: "The archived formation has scrolled out of the loaded candles.", nSel: 0, scanNo: ST.boxRes.scanNo };
+  // Failed / invalidated patterns are archived and removed immediately (no grace-period ghost drawings).
+  for (const x of [...ST.list]) {
+    const status = String(x.m.status || "").toUpperCase();
+    if (status === "INVALIDATED" || status === "FALSE BREAKOUT" || status === "FAILED") {
+      archive(x, x.m.why || status.toLowerCase().replace(/_/g, " "));
     }
   }
-  const w = { "BULLISH BREAKOUT CONFIRMED": 6, "BEARISH BREAKOUT CONFIRMED": 6, "BREAKOUT ATTEMPT": 5, "DEVELOPING": 3, "COMPLETED": 0.5, "FALSE BREAKOUT": 0.4, "INVALIDATED": 0.3 };
+  ST.list = ST.list.filter(x => ST.reg.has(x.p.key));
+  const w = { "BULLISH BREAKOUT CONFIRMED": 6, "BEARISH BREAKOUT CONFIRMED": 6, "BREAKOUT ATTEMPT": 5, "DEVELOPING": 3, "COMPLETED": 0.5 };
   const rank = x => {
     let r = w[x.m.status] || 0;
     if (x.ev.conf && lc - x.ev.conf.j > 3 && !E.TERMINAL[x.m.status]) r = 1.5;
     return r * 1000 + x.p.i1 + x.p.score / 100;
   };
   ST.list.sort((a, b) => rank(b) - rank(a));
+
+  // Exactly one active pattern: a newly detected setup takes priority; otherwise keep the current valid lock.
+  let chosen = ST.activeKey ? ST.list.find(x => x.p.key === ST.activeKey) : null;
+  if (!chosen) chosen = ST.list[0] || null;
+  const keepKey = chosen ? chosen.p.key : null;
+  for (const p of [...ST.reg.values()]) {
+    if (p.key === keepKey) continue;
+    ST.reg.delete(p.key);
+    ST.done.add(p.key);
+    if (ST.pinId === p.id) ST.pinId = null;
+  }
+  ST.list = chosen ? [chosen] : [];
+  ST.activeKey = keepKey;
+  if (ST.boxRes && ST.boxRes.ok && (!chosen || ST.boxRes.pat.key !== keepKey)) {
+    ST.boxRes = { ok: false, reason: "This pattern was replaced or invalidated. Waiting for the next valid setup.", nSel: 0, scanNo: ST.boxRes.scanNo };
+    if (ST.src === "manual") ST.src = "auto";
+  }
+  if (ST.boxRes && ST.boxRes.ok && chosen && chosen.p === ST.boxRes.pat) ST.boxRes.ev = chosen.ev;
+  if (ST.reg.size) saveLocks();
 }
 function focusItem() {
   if (ST.pinId) { const f = ST.list.find(x => x.p.id === ST.pinId); if (f) return f; ST.pinId = null; }
@@ -6503,7 +6516,7 @@ function recompute(force) {
   const n = candles.length, lc = lastClosedIdx();
   ST.lc = lc; ST.fi = forming() ? n - 1 : -1;
   const regKey = pair + "|" + tf;
-  if (ST.regKey !== regKey) { ST.reg = new Map(); ST.done = new Set(); ST.regKey = regKey; ST.pinId = null; ST.closedSig = ""; restoreLocks(); }
+  if (ST.regKey !== regKey) { ST.reg = new Map(); ST.done = new Set(); ST.regKey = regKey; ST.activeKey = null; ST.pinId = null; ST.closedSig = ""; restoreLocks(); }
   if (lc < 0) { ST.list = []; render(); return; }
   const sig = [pair, tf, n, candles[0].time, candles[lc].time, candles[lc].open, candles[lc].high, candles[lc].low, candles[lc].close].join("|");
   if (!force && sig === ST.closedSig) { preview(); return; }
@@ -6519,12 +6532,15 @@ function recompute(force) {
   }
   const added = E.register(ST.reg, det ? det.cands : [], candles, ST.atr, lc, { skip: ST.done, onDrop });
   added.forEach(p => {
-    // a formation found by replaying old history that had already finished is history, not a live opportunity
+    // a formation found by replaying old history that had already failed is history, not a live opportunity
     const ev = E.evaluate(p, candles, { lastClosed: lc, atr: ST.atr }), m = E.monitor(p, ev, candles, { lastClosed: lc, atr: ST.atr });
-    if (E.TERMINAL[m.status] && m.endJ != null && lc - m.endJ >= LIFE_GRACE) { ST.reg.delete(p.key); ST.done.add(p.key); return; }
+    const status = String(m.status || "").toUpperCase();
+    if ((status === "INVALIDATED" || status === "FALSE BREAKOUT" || status === "FAILED") || (E.TERMINAL[m.status] && m.endJ != null && lc - m.endJ >= LIFE_GRACE)) { ST.reg.delete(p.key); ST.done.add(p.key); return; }
     lockPattern(p, "auto");
   });
-  // locked formations keep being monitored whether automatic search is on or off
+  const newestAdded = added.filter(p => ST.reg.has(p.key)).sort((a, b) => (b.detT || b.t1 || 0) - (a.detT || a.t1 || 0) || b.i1 - a.i1)[0];
+  if (newestAdded) ST.activeKey = newestAdded.key;
+  // Keep monitoring the one locked setup; any new valid detection replaces it.
   evaluateAll();
   logSignals();
   settleLog();
@@ -6602,7 +6618,7 @@ function scanBox(quiet) {
   } else if (res.ok) {
     // lock the new formation: frozen geometry, monitored from now on, never refitted by later candles
     const p = res.pat; p.src = quiet === "scan" ? "scan" : "manual"; p.key = p.key + "@" + (candles[lc] ? candles[lc].time : 0); p.id = p.key; p.firstDetT = p.detT;
-    ST.reg.set(p.key, p); lockPattern(p, p.src);
+    ST.reg.set(p.key, p); lockPattern(p, p.src); ST.activeKey = p.key;
     const h0 = ST.hist.length;
     evaluateAll();
     const f = ST.list.find(x => x.p === p);
@@ -6620,9 +6636,12 @@ function scanBox(quiet) {
   res.range = R; res.at = Date.now(); res.tf = tf; res.pair = pair; res.hasForming = R.b > lc; res.scanNo = ++ST.scanN;
   res.tStart = ST.box.tStart; res.tEnd = ST.box.tEnd;
   if (res.ok) { res.coverage = (res.pat.i1 - res.pat.i0) / Math.max(1, Math.min(R.b, lc) - R.a); res.ev.gap = hasGap(res.pat); }
-  ST.boxRes = res;               // replaces the previous scan result; earlier locked formations stay monitored
+  if (res.ok && ST.activeKey && res.pat && res.pat.key !== ST.activeKey) {
+    res = { ok: false, reason: "That setup is no longer the active pattern. Scan again for the newest valid setup.", nSel: res.nSel, scanNo: res.scanNo };
+  }
+  ST.boxRes = res;               // one active pattern result only; previous pattern drawings are removed
   ST.scanRes = res;
-  ST.src = "manual";
+  ST.src = res.ok ? "manual" : "auto";
   render(); markOverlay();
   try { if (window.APEX_BUS) APEX_BUS.emit("patternScan", res); } catch (e) {}
 }
@@ -6880,9 +6899,7 @@ window.cpiDraw = function (X, Y, plotW, paneH) {
   }
   if (ST.show) {
     const f = focusItem(), lc = ST.lc;
-    // every locked formation stays on the chart while it is monitored (terminal ones only for their short grace period)
-    const vis = ST.list.filter(x => x !== f && (!ST.boxRes || x.p !== ST.boxRes.pat)).slice(0, 4);
-    vis.forEach(x => drawPattern(x.p, x.ev, { dim: true, label: true }));
+    // Single-active-pattern mode: render only the current frozen setup, never secondary/old formations.
     if (f && !(ST.src === "manual" && ST.boxRes && ST.boxRes.ok && f.p.t0 >= ST.box.tStart && f.p.t1 <= ST.box.tEnd)) drawPattern(f.p, f.ev, { focus: ST.src === "auto", numbers: true });
   }
   drawLog();
@@ -7799,8 +7816,8 @@ function collect(G, pin) {
   if (C && G.candles.length) {
     const idx = new Map(G.candles.map((c, i) => [c.time, i])), atr = atrFor(G, ST), ce = C.series[G.tf].ce, ax = [];
     C.pat[G.tf].patterns.forEach(p => {
-      if (p.status === "REPLACED" || !AX2V[p.type]) return;
-      const live = p.status === "FORMING" || (p.status === "CONFIRMED" && ce - p.brk <= 15) || ((p.status === "FAILED" || p.status === "EXPIRED") && ce - p.end <= 6);
+      if (["REPLACED", "FAILED", "EXPIRED"].includes(p.status) || !AX2V[p.type]) return;
+      const live = p.status === "FORMING" || (p.status === "CONFIRMED" && ce - p.brk <= 15);
       if (!live) return;
       try { const m = fromAx(p, G, C, lc, fi, atr, idx); if (m) ax.push(m); } catch (e) {}
     });
@@ -7814,14 +7831,15 @@ function collect(G, pin) {
   }
   let pick = pin ? out.all.find(m => m.key === pin) : null;
   if (!pick && out.forced) pick = cpiFocus;
-  if (!pick) out.all.forEach(m => { if (!pick || rankOf(m) > rankOf(pick) + 0.5) pick = m; });
-  // a cancelled formation stays on screen for 25 candles (as on the chart), then the panel goes back to scanning
-  if (pick && pick.state === "INVALIDATED" && pick.key !== pin && !out.forced) {
-    const j = pick.inv && pick.inv.j != null ? pick.inv.j : pick.fail && pick.fail.j != null ? pick.fail.j : null;
-    if (j != null && lc - j > 25) pick = null;
+  if (!pick) {
+    const valid = out.all.filter(m => !["INVALIDATED", "FAILED", "EXPIRED", "FALSE BREAKOUT"].includes(String(m.state || "").toUpperCase()));
+    valid.sort((a, b) => (b.i1 - a.i1) || (rankOf(b) - rankOf(a)));
+    pick = valid[0] || null;
   }
+  if (pick && ["INVALIDATED", "FAILED", "EXPIRED", "FALSE BREAKOUT"].includes(String(pick.state || "").toUpperCase())) pick = null;
   out.focus = pick || null;
-  out.others = out.all.filter(m => m !== out.focus && m.state !== "INVALIDATED").slice(0, 5);
+  out.all = pick ? [pick] : [];
+  out.others = [];
   return out;
 }
 
