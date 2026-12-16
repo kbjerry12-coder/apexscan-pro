@@ -885,6 +885,92 @@ html.vpi-lock,html.vpi-lock body{overflow:hidden}
 .rsx-set{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.rsx-set label{display:flex;flex-direction:column;gap:3px;font-size:10px;color:var(--mu);font-weight:700}
 @media(max-width:420px){.rsx-chk{grid-template-columns:1fr}}
 </style>
+<style id="utb-style">
+/* ===== UT BOT SIGNAL ENGINE · FOUR-CANDLE · RSI CYCLE (v13) ===== */
+:root{--utb-buy:#22e66b;--utb-sell:#ff3b4e;--utb-skip:#f5c542;--utb-pred:#3b9bff;--utb-rsi:#b46cff}
+#instCard{order:0}#rciCard{order:1}
+.utb{position:relative;border-color:rgba(34,211,238,.55);background:radial-gradient(520px 240px at 30% 0,rgba(34,230,107,.12),transparent 70%),radial-gradient(420px 220px at 100% 0,rgba(59,155,255,.14),transparent 70%),linear-gradient(180deg,#07122a,#040814)}
+.utb.fire.buy{animation:utbFireB 1.2s ease-out 2}.utb.fire.sell{animation:utbFireS 1.2s ease-out 2}
+@keyframes utbFireB{0%{box-shadow:0 0 0 0 rgba(34,230,107,.75)}100%{box-shadow:0 0 0 18px rgba(34,230,107,0)}}
+@keyframes utbFireS{0%{box-shadow:0 0 0 0 rgba(255,59,78,.75)}100%{box-shadow:0 0 0 18px rgba(255,59,78,0)}}
+.utb-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.utb-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.utb-brand b{font:800 18px Orbitron,Inter,sans-serif;letter-spacing:.02em}.utb-brand b i{font-style:normal;color:var(--cy)}
+.utb-brand small{display:block;font-size:10px;letter-spacing:.12em;color:#8fd8ff}
+.utb-pills{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.utb-pill{border:1px solid var(--ln);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;letter-spacing:.04em;background:rgba(8,14,32,.8)}
+.utb-pill.ok{border-color:rgba(34,230,107,.6);color:#9df5be}.utb-pill.bad{border-color:rgba(255,59,78,.7);color:#ff9aa5}
+.utb-main{display:grid;gap:10px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media(max-width:640px){.utb-main{grid-template-columns:1fr}}
+.utb-hero{border-radius:14px;padding:14px;border:1px solid var(--ln);background:rgba(6,10,26,.75);text-align:center;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.utb-hero.buy{border-color:var(--utb-buy);background:linear-gradient(180deg,rgba(34,230,107,.20),rgba(6,10,26,.85));box-shadow:0 0 24px rgba(34,230,107,.25)}
+.utb-hero.sell{border-color:var(--utb-sell);background:linear-gradient(180deg,rgba(255,59,78,.20),rgba(6,10,26,.85));box-shadow:0 0 24px rgba(255,59,78,.25)}
+.utb-hero.skip{border-color:var(--utb-skip);background:linear-gradient(180deg,rgba(245,197,66,.18),rgba(6,10,26,.85))}
+.utb-kind{font-size:11px;font-weight:800;letter-spacing:.12em;color:#b8c6ee}
+.utb-dir{font:900 38px/1.05 Orbitron,Inter,sans-serif;letter-spacing:.03em}
+.utb-hero.buy .utb-dir{color:var(--utb-buy)}.utb-hero.sell .utb-dir{color:var(--utb-sell)}.utb-hero.skip .utb-dir{color:var(--utb-skip)}.utb-hero.wait .utb-dir{color:#c7d2f0}
+.utb-dur{font-size:13px;font-weight:700;color:#dbe4ff}
+.utb-cd{display:grid;gap:3px;justify-items:center}.utb-cd small{font-size:10px;letter-spacing:.12em;color:var(--mu);font-weight:800}
+.utb-cd b{font:800 26px Orbitron,Inter,monospace}
+.utb-cbar{width:100%;height:5px;border-radius:5px;background:#0d1630;overflow:hidden}.utb-cbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--vio));transition:width .9s linear}
+.utb-hero.buy .utb-cbar i{background:var(--utb-buy)}.utb-hero.sell .utb-cbar i{background:var(--utb-sell)}
+.utb-meta{font-size:11.5px;color:var(--mu)}
+.utb-side{display:flex;flex-direction:column;gap:8px;min-width:0}
+.utb-outs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.utb-out{border:1px solid var(--ln);border-radius:10px;padding:8px 6px;text-align:center;opacity:.5;background:rgba(6,10,26,.7);display:flex;flex-direction:column;line-height:1.15}
+.utb-out b{font:900 15px Orbitron,Inter,sans-serif}.utb-out span{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:#c2cdee}
+.utb-out.buy b{color:var(--utb-buy)}.utb-out.sell b{color:var(--utb-sell)}.utb-out.skip{grid-column:1/-1}.utb-out.skip b{color:var(--utb-skip)}
+.utb-out.on{opacity:1;box-shadow:0 0 16px currentColor}.utb-out.buy.on{border-color:var(--utb-buy);color:rgba(34,230,107,.55);background:rgba(34,230,107,.14)}
+.utb-out.sell.on{border-color:var(--utb-sell);color:rgba(255,59,78,.55);background:rgba(255,59,78,.14)}.utb-out.skip.on{border-color:var(--utb-skip);color:rgba(245,197,66,.5);background:rgba(245,197,66,.14)}
+.utb-scan{width:100%;border:1px solid rgba(34,211,238,.8);border-radius:12px;padding:13px 10px;font:900 17px Orbitron,Inter,sans-serif;letter-spacing:.08em;color:#e8fbff;cursor:pointer;background:linear-gradient(180deg,rgba(34,211,238,.32),rgba(59,155,255,.12));box-shadow:0 0 18px rgba(34,211,238,.35)}
+.utb-scan small{display:block;font:700 10px Inter,sans-serif;letter-spacing:.06em;color:#a9e9f7;margin-top:3px}
+.utb-scan:active{transform:scale(.98)}.utb-scan[disabled]{opacity:.55}
+.utb-scanout{border:1px dashed rgba(34,211,238,.55);border-radius:10px;padding:8px 10px;font-size:12.5px;background:rgba(6,18,32,.7)}
+.utb-scanout b.up2,.utb-scanout b.dn2,.utb-scanout b.wt{font-size:14px}
+.utb-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-top:10px}
+.utb-kv>div{border:1px solid rgba(90,120,255,.22);border-radius:10px;padding:7px 9px;background:rgba(6,10,26,.6);min-width:0}
+.utb-kv small{display:block;font-size:10px;letter-spacing:.08em;color:var(--mu);font-weight:800;text-transform:uppercase}
+.utb-kv b{display:block;font-size:13.5px;overflow-wrap:anywhere}.utb-kv .pred b{color:#9ccbff}.utb-kv .pred{border-color:rgba(59,155,255,.45)}.utb-kv .rsi b{color:#d6b4ff}.utb-kv .rsi{border-color:rgba(180,108,255,.45)}
+.utb-kv .skipk{border-color:rgba(245,197,66,.6)}.utb-kv .skipk b{color:var(--utb-skip)}
+.utb-why li.skipr{color:#ffe08a}
+.utb-fc{margin-top:10px;border:1px solid rgba(59,155,255,.55);border-radius:12px;padding:10px;background:linear-gradient(180deg,rgba(59,155,255,.12),rgba(6,10,26,.7))}
+.utb-fch{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:800;letter-spacing:.1em;color:#9ccbff;margin-bottom:6px}
+.utb-fch b{font-size:13px;letter-spacing:.04em}.utb-fc .bull{color:var(--utb-buy)}.utb-fc .bear{color:var(--utb-sell)}.utb-fc .neu{color:#c7d2f0}
+.utb-fcg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;font-size:12px}
+.utb-fcg ul{margin:3px 0 0;padding-left:16px}.utb-fcg h5{margin:0;font-size:10.5px;letter-spacing:.1em;color:#9ccbff}
+.utb-fcc{display:flex;gap:4px;margin:4px 0}.utb-fcc i{flex:1;height:22px;border-radius:4px;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font:800 9.5px Inter;font-style:normal}
+.utb-fcc i.u{background:rgba(34,230,107,.22);color:#aef7c8}.utb-fcc i.d{background:rgba(255,59,78,.22);color:#ffb3bc}.utb-fcc i.n{background:rgba(160,170,190,.18)}
+.utb-cfgg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:8px}
+.utb-cfgg label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:800;letter-spacing:.05em;color:#b8c6ee}
+.utb-cfgg select,.utb-cfgg input{padding:8px 10px;font-size:14px}
+.utb-chk{flex-direction:row!important;align-items:center;gap:8px!important}.utb-chk input{width:20px;height:20px;padding:0}
+.utb-step{display:flex;gap:4px}.utb-step input{text-align:center}.utb-step button{width:40px;flex:none;border:1px solid var(--ln);border-radius:10px;background:#0a1226;font-weight:900;cursor:pointer}
+.utb-perf{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px}
+.utb-perf>div{border:1px solid rgba(90,120,255,.25);border-radius:10px;padding:7px 9px;background:rgba(6,10,26,.6)}
+.utb-perf small{display:block;font-size:10px;color:var(--mu);font-weight:800;letter-spacing:.06em}.utb-perf b{font-size:17px}.utb-perf span{display:block;font-size:10.5px;color:var(--mu)}
+.utb-tag{display:inline-block;border-radius:6px;padding:1px 6px;font-size:10px;font-weight:800;border:1px solid currentColor;margin-left:4px}
+.utb-tag.sk{color:var(--utb-skip)}.utb-tag.ib{color:#8fd8ff}.utb-tag.rp{color:#ff9aa5}
+.sp-box.utb-sp{border-color:rgba(34,211,238,.6)}.sp-box.utb-sp.buy{border-color:var(--utb-buy);background:rgba(34,230,107,.1)}.sp-box.utb-sp.sell{border-color:var(--utb-sell);background:rgba(255,59,78,.1)}.sp-box.utb-sp.skip{border-color:var(--utb-skip);background:rgba(245,197,66,.08)}
+/* RSI cycle card */
+.rci{border-color:rgba(180,108,255,.6);background:radial-gradient(480px 220px at 0 0,rgba(180,108,255,.16),transparent 70%),linear-gradient(180deg,#0c0a26,#050614)}
+.rci h3{color:#e7d6ff}
+.rci-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rci-box{border-radius:12px;padding:10px;border:1px solid rgba(180,108,255,.4);background:rgba(18,10,40,.7);min-width:0}
+.rci-box small{font-size:11px;font-weight:800;letter-spacing:.12em;color:#cbb3ff}
+.rci-box>b{display:block;font:800 30px Orbitron,Inter,monospace;color:#fff;margin:2px 0}
+.rci-tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:800}
+.rci-box.h2l .rci-tag{background:rgba(255,59,78,.16);color:#ff9aa5}.rci-box.l2h .rci-tag{background:rgba(34,230,107,.14);color:#9df5be}
+.rci-mini{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;font-size:11.5px;margin-top:6px}.rci-mini span{color:var(--mu)}.rci-mini b{text-align:right}
+.rci-cur{margin-top:10px;border:1px solid rgba(180,108,255,.45);border-radius:12px;padding:10px;background:rgba(18,10,40,.55)}
+.rci-curh{font-size:12px;font-weight:800;letter-spacing:.1em;color:#d6b4ff;display:flex;justify-content:space-between;gap:8px;margin-bottom:4px}
+.rci-row{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid rgba(180,108,255,.12);font-size:13px}.rci-row:last-child{border-bottom:0}
+.rci-row span{color:var(--mu)}.rci-row b{text-align:right}
+.rci-t td,.rci-t th{font-size:11.5px}.rci-t tr.on td{background:rgba(180,108,255,.12)}
+@media(max-width:420px){.utb-dir{font-size:30px}.rci-box>b{font-size:24px}.utb-outs{gap:4px}.utb-out b{font-size:13px}}
+/* chart toolbar: long timeframe option text no longer pushes the page wider than a phone screen */
+.tb select{max-width:100%;min-width:0}
+@media(prefers-reduced-motion:reduce){.utb.fire.buy,.utb.fire.sell{animation:none}}
+</style>
 </head>
 <body>
 <header>
@@ -893,7 +979,7 @@ html.vpi-lock,html.vpi-lock body{overflow:hidden}
     <div><b>APEXSCAN <i>PRO</i></b><small>EXTREME INTELLIGENCE SIGNAL BOT</small></div>
   </div>
   <div class="hr"><span class="pill" id="feedBadge"><span class="dot"></span>OTC FEED: CONNECTING</span><span class="pill" id="clk">UTC --:--:--</span></div>
-  <nav id="nav"><button class="on" data-go="top">⌂ Dashboard</button><button data-go="waveCard">🌊 Wave</button><button data-go="trCard">🛰 Radar</button><button data-go="patCard">🔺 Patterns</button><button data-go="cpiCard">◈ Chart Patterns AI</button><button data-go="probCard">🎲 Probability</button><button data-go="dataCard">🧪 Data</button><button data-go="piCard">📈 Performance</button><button data-go="visionCard">📷 Vision</button><button data-go="scrCard">🖥 PO Screen</button><button data-go="fmCard">🧬 Memory</button><button data-go="guideCard">🎯 Entry</button><button data-go="instCard">⚡ Instant</button><button data-go="intelCard">🧠 Intel</button><button data-go="jrCard">Journal</button><button data-go="aiCard">AI Engine</button><button data-go="tlCard">Scan History</button><button data-go="pmCard">Pattern Memory</button><button data-go="slCard">Straight-Line</button><button data-go="radarCard">Momentum Radar</button><button data-go="dnaCard">Candle DNA</button><button data-go="plCard">Pattern Library</button><button data-go="fkCard">Fakeout Library</button><button data-go="perfCard">Paper Trade</button></nav>
+  <nav id="nav"><button class="on" data-go="top">⌂ Dashboard</button><button data-go="instCard">📶 UT Bot</button><button data-go="rciCard">⏱ RSI Cycle</button><button data-go="waveCard">🌊 Wave</button><button data-go="trCard">🛰 Radar</button><button data-go="patCard">🔺 Patterns</button><button data-go="cpiCard">◈ Chart Patterns AI</button><button data-go="probCard">🎲 Probability</button><button data-go="dataCard">🧪 Data</button><button data-go="piCard">📈 Performance</button><button data-go="visionCard">📷 Vision</button><button data-go="scrCard">🖥 PO Screen</button><button data-go="fmCard">🧬 Memory</button><button data-go="guideCard">🎯 Entry</button><button data-go="instCard">⚡ Instant</button><button data-go="intelCard">🧠 Intel</button><button data-go="jrCard">Journal</button><button data-go="aiCard">AI Engine</button><button data-go="tlCard">Scan History</button><button data-go="pmCard">Pattern Memory</button><button data-go="slCard">Straight-Line</button><button data-go="radarCard">Momentum Radar</button><button data-go="dnaCard">Candle DNA</button><button data-go="plCard">Pattern Library</button><button data-go="fkCard">Fakeout Library</button><button data-go="perfCard">Paper Trade</button></nav>
 </header>
 
 <main class="app" id="top">
@@ -935,7 +1021,7 @@ html.vpi-lock,html.vpi-lock body{overflow:hidden}
       <div class="ck" id="en_rp">Reverse-Psychology Check</div>
       <div class="ck" id="en_mag">Magnet &amp; Reaction Zone</div>
       <div class="ck" id="en_ai">Internal Direction Engine</div>
-      <div class="ck" id="en_inst">⚡ Instant Signal v10 · Supertrend + Trend Speed lead</div>
+      <div class="ck" id="en_inst">📶 UT Bot Signal Engine · ATR trailing stop</div>
       <div class="ck" id="en_learn">AI Learning Engine</div>
     </section>
     <section class="card wr" id="cWr">
@@ -946,58 +1032,62 @@ html.vpi-lock,html.vpi-lock body{overflow:hidden}
   </div>
 
   <div class="col center">
-    <section class="card ix" id="instCard" aria-live="polite">
-      <div class="ix-top">
-        <div class="ix-brand"><svg width="40" height="40" viewBox="0 0 46 46" aria-hidden="true"><defs><linearGradient id="ixg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M23 5 6 41h8l9-19 9 19h8z" fill="none" stroke="url(#ixg)" stroke-width="4" stroke-linejoin="round"/><path d="M16 33h14" stroke="url(#ixg)" stroke-width="4"/></svg>
-          <div><b>INSTANT <i>TRADE SIGNAL</i></b><small>SUPERTREND LEAD · TREND SPEED ENGINE · v10</small></div></div>
-        <div class="ix-pills"><span class="ix-pill" id="ngPair">—</span><span class="ix-pill ok" id="ngFeed">LIVE</span><span class="ix-pill cal" id="ngCal">calibrating</span><button class="sw" id="instSound" aria-pressed="true" aria-label="Sound and vibration on signal"></button></div>
+    <section class="card utb" id="instCard" aria-live="polite">
+      <div class="utb-top">
+        <div class="utb-brand"><svg width="38" height="38" viewBox="0 0 46 46" aria-hidden="true"><defs><linearGradient id="utbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22e66b"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M5 31 15 21l8 7 17-18" fill="none" stroke="url(#utbg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 39h36" stroke="#3a4a75" stroke-width="3" stroke-linecap="round"/></svg>
+          <div><b>UT BOT <i>SIGNAL ENGINE</i></b><small id="utbSubT">ATR TRAILING STOP · HEIKIN ASHI · SENSITIVITY 1 · ATR 10</small></div></div>
+        <div class="utb-pills"><span class="utb-pill" id="utbPair">—</span><span class="utb-pill" id="utbFeed">FEED —</span><button class="sw" id="instSound" aria-pressed="true" aria-label="Sound and vibration on signal"></button></div>
       </div>
-      <div class="ix-grid">
-        <div class="ix-col ix-l">
-          <div class="ix-box">
-            <div class="ix-lb">◆ PAIR (OTC)</div><select id="ixPair" aria-label="OTC pair for instant signals"></select>
-            <div class="ix-lb">◆ TIMEFRAME</div><div class="ix-seg" id="ixTf"><button type="button" data-v="30">30s</button><button type="button" data-v="60">1m</button></div><small class="ix-hint" id="ixTfHint"></small>
-            <div class="ix-lb">TRADE MODE</div><div class="ix-seg ix-mode" id="ixMode"><button type="button" data-m="standard">Standard</button><button type="button" data-m="reversal">Reversal</button><button type="button" data-m="smart">Smart Hold</button></div>
-          </div>
-          <div class="ix-box"><h4>🧠 BOT BRAIN STATUS</h4><div id="ixBrain"></div></div>
+      <div class="utb-main">
+        <div class="utb-hero wait" id="utbHero">
+          <div class="utb-kind" id="utbKind">STARTING</div>
+          <div class="utb-dir" id="utbDir">WAIT</div>
+          <div class="utb-dur" id="utbDur">Watching for a UT Bot crossover</div>
+          <div class="utb-cd"><small id="utbCdL">NEXT CANDLE IN</small><b id="utbCd">--:--</b><div class="utb-cbar"><i id="utbCbar"></i></div></div>
+          <div class="utb-meta" id="utbMeta">—</div>
         </div>
-        <div class="ix-col ix-c">
-          <div class="ix-banner">INSTANT TRADE SIGNAL</div>
-          <div class="ix-hero wait" id="ngHero"><div class="ix-arrow" id="ixArrow"></div><div class="ix-dir" id="ngDir">WAIT</div></div>
-          <div class="ix-status" id="ngTier">STARTING</div>
-          <div class="ix-sub" id="ngSub">Supertrend and Trend Speed lead every signal.</div>
-          <div class="ix-rings">
-            <div class="ix-ring e" id="ixRingE"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" id="ixRingEf" cx="50" cy="50" r="44"/></svg><div><small id="ixEntL">NEXT SIGNAL IN</small><b id="ixEntV">00:00</b></div></div>
-            <svg class="ix-logo" viewBox="0 0 46 46" aria-hidden="true"><path d="M23 5 6 41h8l9-19 9 19h8z" fill="none" stroke="url(#ixg)" stroke-width="4" stroke-linejoin="round"/><path d="M16 33h14" stroke="url(#ixg)" stroke-width="4"/></svg>
-            <div class="ix-ring x" id="ixRingX"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" id="ixRingXf" cx="50" cy="50" r="44"/></svg><div><small id="ixExpL">EXPIRY</small><b id="ixExpV">—</b></div></div>
+        <div class="utb-side">
+          <div class="utb-outs" id="utbOuts" role="list" aria-label="Signal outcomes">
+            <div class="utb-out buy" data-o="BUY|LONG" role="listitem"><b>BUY</b><span>LONG</span></div>
+            <div class="utb-out buy" data-o="BUY|SHORT" role="listitem"><b>BUY</b><span>SHORT</span></div>
+            <div class="utb-out sell" data-o="SELL|LONG" role="listitem"><b>SELL</b><span>LONG</span></div>
+            <div class="utb-out sell" data-o="SELL|SHORT" role="listitem"><b>SELL</b><span>SHORT</span></div>
+            <div class="utb-out skip" data-o="SKIP" role="listitem"><b>SKIP</b><span>TRADE</span></div>
           </div>
-          <div class="ix-str"><div class="ix-strh"><span>⌖ SIGNAL STRENGTH</span><b class="ix-strv" id="ixStrV">—</b></div><div class="ix-segs" id="ixSegs"></div><small id="ixStrS">confluence of the 8 engines · not a win probability</small></div>
-          <div class="ix-tiles" id="ixTiles">
-            <div class="ix-tile t-qstrong" data-t="QSTRONG"><i>💪</i>Q-TREND STRONG</div>
-            <div class="ix-tile t-fade" data-t="FADE"><i>〰</i>STRONG FADED</div>
-            <div class="ix-tile t-early" data-t="EARLY"><i>📡</i>EARLY SIGNAL</div>
-            <div class="ix-tile t-confirmed" data-t="CONFIRMED"><i>✓</i>CONFIRMED SIGNAL</div>
-            <div class="ix-tile t-reversal" data-t="REVERSAL"><i>⟲</i>REVERSAL ALERT</div>
-            <div class="ix-tile t-continuation" data-t="CONTINUATION"><i>»</i>CONTINUATION</div>
-          </div>
-        </div>
-        <div class="ix-col ix-r">
-          <div class="ix-box"><h4>LIVE ENGINE ANALYSIS</h4><div id="ixLive"></div></div>
-          <div class="ix-box"><h4>◎ MARKET INTELLIGENCE</h4><div id="ixIntel"></div></div>
+          <button class="utb-scan" id="utbScan" type="button">⌖ SCAN <small>pair · timeframe · UT state now</small></button>
+          <div class="utb-scanout" id="utbScanOut" hidden></div>
         </div>
       </div>
-      <div class="iactive" id="instActive" hidden></div>
-      <div class="ix-preview" id="ngPreview" hidden></div>
-      <ul class="ireasons ng-why" id="ngWhy"></ul>
-      <div class="lbl">PERFORMANCE · SETTLED AT EXPIRY FROM THE LIVE FEED</div>
-      <div class="ix-perf" id="ngPerf"></div>
-      <details class="ng-det" open><summary>History test by signal type (walk-forward, this pair)</summary><div id="ngBreak"></div></details>
-      <details class="ng-det"><summary>Recent signals</summary><table class="t"><thead><tr><th>Candle</th><th>Signal</th><th class="r">Entry → Exit</th><th class="r">Result</th></tr></thead><tbody id="ngHist"></tbody></table></details>
-      <div class="irow">Sensitivity <select id="instSens" aria-label="Instant signal sensitivity"><option value="aggressive">Aggressive · lower thresholds</option><option value="balanced">Balanced</option><option value="strict">Strict · higher thresholds</option></select></div>
-      <div class="irow"><button class="mini" id="ngConfirm" type="button" aria-pressed="false">3s confirmation OFF</button><button class="mini" id="ixGuard" type="button" aria-pressed="true">🛡 History guard ON</button><button class="mini" id="instNotify">🔔 Turn on alerts</button></div>
+      <div class="utb-kv" id="utbKv"></div>
+      <ul class="ireasons utb-why" id="utbWhy"></ul>
+      <div class="utb-fc" id="utbFc"><div class="utb-fch"><span>▣ FOUR-CANDLE STRUCTURE</span><b id="utbFcDir">—</b></div><div id="utbFcBody" class="note">Waiting for 4 completed candles.</div></div>
+      <details class="ng-det utb-cfg" id="utbCfg"><summary>UT BOT SETTINGS · <span id="utbCfgSum">—</span></summary>
+        <div class="utb-cfgg">
+          <label>Sensitivity<span class="utb-step"><button type="button" data-step="sens" data-d="-1" aria-label="Decrease sensitivity">−</button><input id="utbSens" type="number" min="0.1" max="10" step="0.1" inputmode="decimal"><button type="button" data-step="sens" data-d="1" aria-label="Increase sensitivity">+</button></span></label>
+          <label>ATR period<span class="utb-step"><button type="button" data-step="atr" data-d="-1" aria-label="Decrease ATR period">−</button><input id="utbAtr" type="number" min="1" max="200" step="1" inputmode="numeric"><button type="button" data-step="atr" data-d="1" aria-label="Increase ATR period">+</button></span></label>
+          <label class="utb-chk"><input type="checkbox" id="utbHa"> Heikin Ashi candle signals</label>
+          <label>Timeframe<select id="utbHtf"></select></label>
+          <label>Higher-TF line<select id="utbHtfLine"><option value="stepped">Stepped</option><option value="smooth">Smooth</option></select></label>
+          <label>Signal trigger<select id="utbTrig"><option value="close">Candle close · confirmed</option><option value="intrabar">Intrabar · developing (+ confirm at close)</option></select></label>
+          <label>SHORT duration<select id="utbShort"></select></label>
+          <label>LONG duration<select id="utbLong"></select></label>
+          <label>Duration choice<select id="utbDurMode"><option value="auto">Auto · LONG only in a clean, expanding trend</option><option value="short">Always SHORT</option><option value="long">Always LONG</option></select></label>
+          <label class="utb-chk"><input type="checkbox" id="utbShowLine"> Trailing-stop line on chart</label>
+          <label class="utb-chk"><input type="checkbox" id="utbShowMk"> BUY / SELL markers on chart</label>
+          <label class="utb-chk"><input type="checkbox" id="utbShowBox"> Four-candle box on chart</label>
+        </div>
+        <div class="irow"><button class="mini" id="utbDefaults" type="button">Reset to 1 · 10 · Heikin Ashi</button></div>
+      </details>
+      <div class="lbl">PERFORMANCE · EVERY UT BOT SIGNAL, SETTLED AT ITS OWN EXPIRY</div>
+      <div class="utb-perf" id="utbPerf"></div>
+      <details class="ng-det"><summary>Performance breakdown (pair · timeframe · ATR settings · Heikin Ashi · trigger)</summary><div id="utbBreak"></div></details>
+      <details class="ng-det"><summary>History test on loaded candles (this pair · timeframe · settings)</summary><div id="utbBt"></div></details>
+      <details class="ng-det"><summary>Signal log</summary><table class="t"><thead><tr><th>Candle</th><th>Signal</th><th class="r">Entry → Exit</th><th class="r">Result</th></tr></thead><tbody id="utbLog"></tbody></table>
+        <div class="irow"><button class="mini" id="utbCsv" type="button">⬇ Export CSV</button><button class="mini" id="utbClear" type="button">Reset UT log</button></div></details>
+      <div class="irow"><button class="mini" id="instNotify" type="button">🔔 Turn on alerts</button></div>
       <div class="note" id="alertHint" hidden></div>
-      <div class="ix-ticker"><span class="ix-live"><i></i>LIVE SCAN ACTIVE</span><span>SUPERTREND LEAD</span><span>TREND SPEED ENGINE</span><span>REAL-TIME OTC</span><span id="ixTick">—</span></div>
-      <div class="note">One signal per candle, decided at the candle open from closed candles. <b>Supertrend and Trend Speed must agree</b> before anything fires (Early signals are the one exception: Trend Speed has already turned and price is within 0.6 ATR of the Supertrend flip). ZigZag, Fractal, RSI, DeMarker, Williams %R and S/R only add or remove strength. <b>Q-Trend STRONG</b> labels on the chart are checked against Supertrend + Trend Speed: a validated STRONG shows at full colour and fires a signal the next candle; a STRONG the leaders do not back is drawn faded from the start; and when a validated STRONG loses strength it fades away, a grey WEAK tag marks the candle, and a STRONG FADED signal goes the other way. <b>Standard</b> trades Q-Trend Strong, Strong Faded, Confirmed, Continuation and Early; <b>Reversal</b> also trades Reversal setups; <b>Smart Hold</b> stretches expiry to 2–3 candles when Trend Speed is strong. Each signal type is replayed on this pair's history: its minimum score is chosen on older candles and tested on newer ones, and the <b>history guard</b> pauses a type that lost there. Signal strength is confluence, not a win chance — the test table shows real hit rates. Signals only; no orders are placed and past results do not guarantee future ones.</div>
+      <div class="iactive" id="instActive" hidden></div>
+      <div class="note">BUY / SELL = a UT Bot crossover of the ATR trailing stop (exact port of UT Bot Alerts). LONG / SHORT = how long the trade is held, set in candles of the chart timeframe. SKIP = the crossover happened but the data or market conditions were not reliable enough. Win rates are measured, never assumed — they are not a promise about the next trade. Not financial advice.</div>
     </section>
     <section class="card" id="cChart">
       <div class="tb">
@@ -1017,6 +1107,7 @@ html.vpi-lock,html.vpi-lock body{overflow:hidden}
         <div class="cw"><div id="chart"></div><canvas id="ov"></canvas><div id="fc">FORMING<br>CANDLE<br>(NEW)<br>↓</div><button class="fsbtn" id="fsBtn" type="button" aria-label="Full screen chart">⛶</button><div class="ohlc" id="ohlc">—</div></div>
         <aside class="side" id="sidePanel" aria-label="Live buy and sell power">
           <div class="sp-tiles"><div class="sp-t"><small>Closes in</small><b id="spCd">00:00</b></div><div class="sp-t"><small>Payout</small><b class="up2" id="spPay">92%</b></div><div class="sp-t"><small>Breakeven</small><b class="wt" id="spBe">52.1%</b></div></div>
+          <div class="sp-box sp-full utb-sp wait" id="spUtBox"><div class="sp-h"><span>UT BOT SIGNAL</span><span id="spUtT">—</span></div><b id="spUt" class="wt">WAIT</b><small class="sp-note" id="spUtNote">—</small></div>
           <div class="sp-box sp-full"><div class="sp-h"><span>BUY POWER</span><span>SELL POWER</span></div><div class="sp-pw"><b class="up2" id="spBuy">—</b><b class="dn2" id="spSell">—</b></div><div class="sp-split"><i id="spBuyBar"></i><i id="spSellBar"></i></div><small class="sp-note" id="spPwNote">waiting for candles</small></div>
           <div class="sp-box sp-full"><div class="sp-h"><span>CONFLUENCE</span><span id="spVoting">— voting</span></div><div class="sp-conf"><b id="spConf">—</b></div><div class="sp-rail"><i id="spKnob"></i></div><div class="sp-votes" id="spVotes"></div></div>
           <div class="sp-box"><div class="sp-h"><span>Q-TREND</span><span id="spQtAge">—</span></div><b id="spQt">—</b><small class="sp-note" id="spQtNote">—</small></div>
@@ -1086,6 +1177,28 @@ html.vpi-lock,html.vpi-lock body{overflow:hidden}
         <div class="eleft"><div class="etitle">LIVE EARLY-SIGNAL ENGINE</div><div class="edir wait" id="earlyDir">WAIT · MONITORING</div><div class="emeta" id="earlyMeta">Watching for a developing ZigZag swing high or low.</div></div>
         <div class="badge" id="earlyConf">CONFLUENCE 0/5</div>
       </div>
+    </section>
+    <section class="card rci" id="rciCard" aria-live="polite">
+      <h3>⏱ RSI CYCLE INTELLIGENCE <small id="rciSub">waiting for candles</small></h3>
+      <div class="rci-pair">
+        <div class="rci-box h2l"><small>HIGH → LOW</small><b id="rciH2lAvg">—</b><span class="rci-tag">average transition</span><div class="rci-mini" id="rciH2l"></div></div>
+        <div class="rci-box l2h"><small>LOW → HIGH</small><b id="rciL2hAvg">—</b><span class="rci-tag">average transition</span><div class="rci-mini" id="rciL2h"></div></div>
+      </div>
+      <div class="rci-cur"><div class="rci-curh">CURRENT CYCLE <span id="rciCurTf">—</span></div><div id="rciCur"></div></div>
+      <div class="lbl">EVERY TIMEFRAME KEEPS ITS OWN HISTORY · THIS PAIR</div>
+      <table class="t rci-t"><thead><tr><th>TF</th><th>H→L avg · med</th><th>L→H avg · med</th><th class="r">Cycles</th><th>Now</th></tr></thead><tbody id="rciTfs"></tbody></table>
+      <div class="note" id="rciAcc"></div>
+      <div class="irow"><button class="mini" id="rciLoad" type="button">⬇ Load 30s · 1m · 5m · 15m history (4 requests)</button><button class="mini" id="rciReset" type="button">Reset cycle history</button></div>
+      <details class="ng-det"><summary>RSI cycle settings</summary>
+        <div class="utb-cfgg">
+          <label>Overbought<input id="rciOb" type="number" min="55" max="95" step="1"></label>
+          <label>Oversold<input id="rciOs" type="number" min="5" max="45" step="1"></label>
+          <label>RSI period<input id="rciPer" type="number" min="2" max="50" step="1"></label>
+          <label>Re-arm distance<input id="rciRearm" type="number" min="1" max="30" step="1"></label>
+        </div>
+        <div class="note">A HIGH → LOW timer starts on the closed candle where RSI crosses up into overbought and stops on the closed candle where it crosses down into oversold (LOW → HIGH mirrors it). Staying in a zone never restarts the timer; a new crossing restarts it only after RSI moved the re-arm distance back out. A gap in the candles cancels the running cycle.</div>
+      </details>
+      <div class="note">Estimates are probability windows built from this pair's completed cycles on the same timeframe that lasted longer than the time already elapsed, weighted toward recent cycles and similar volatility. <b>RSI can stay overbought or oversold for a long time in a strong trend — an elapsed estimate is never a reversal signal.</b></div>
     </section>
     <section class="card cpi" id="cpiCard" aria-live="polite">
       <h3>◈ PATTERN INTELLIGENCE <small id="cpiSub">auto chart patterns</small><button class="sw" id="cpiAutoSw" aria-pressed="true" aria-label="Auto chart pattern detection on or off"></button></h3>
@@ -3238,7 +3351,7 @@ const tickVol=t=>{let s=0;if(tf>1200){for(const[x,v]of tickSec)if(x>=t&&x<t+tf)s
 function evaluateEarlySignal(){try{runInstant();}catch(e){console.error(e);}}
 // v9: the Instant Trade Signal is now the next-candle engine below (one clock, one signal per candle).
 // The old candle-colour rule (GREEN → PUT, RED → CALL) and the per-candle 'market pulse' fallback were removed.
-function runInstant(){ngRun();}
+function runInstant(){try{if(window.UTB)UTB.run(false);}catch(e){console.error(e);}} // v13: UT Bot Signal Engine replaces the v10 instant engine
 function renderActive(){
  const el=$("instActive"),p=JOURNAL.find(j=>j.res==="Pending"&&j.pair===pair&&j.tf===tf&&j.src==="instant");
  if(!p){el.hidden=true;return;}
@@ -4328,6 +4441,7 @@ function drawOverlay(){requestAnimationFrame(drawOverlay);if(document.hidden)ret
  try{if(typeof cpiDraw==="function")cpiDraw(X,Y,plotW,paneH);}catch(e){console.error(e);}
  try{if(typeof scbDraw==="function")scbDraw(X,Y,plotW,paneH);}catch(e){console.error(e);}
  try{if(typeof msDraw==="function")msDraw(X,Y,plotW,paneH);}catch(e){console.error(e);}
+ try{if(typeof utbDraw==="function")utbDraw(X,Y,plotW,paneH,hw);}catch(e){console.error(e);}
  try{drawApexPredator(X,Y,plotW,paneH);}catch(e){}
  // all detected traps (small markers)
  chartTraps.forEach(t=>{if(scanSet.has(t.time))return;const x=X(t.time),y=Y(t.price);if(x==null||y==null)return;const col=t.dir<0?"#ff3b4e":"#22e66b",yy=t.dir<0?y-7:y+7;ox.fillStyle=col;ox.beginPath();if(t.dir<0){ox.moveTo(x,yy+4);ox.lineTo(x-4,yy-3);ox.lineTo(x+4,yy-3);}else{ox.moveTo(x,yy-4);ox.lineTo(x-4,yy+3);ox.lineTo(x+4,yy+3);}ox.fill();});
@@ -4335,22 +4449,19 @@ function drawOverlay(){requestAnimationFrame(drawOverlay);if(document.hidden)ret
  const xs=f.scanTimes.map(X);if(xs.some(v=>v==null)){ox.restore();return;}
  const hi=Math.max(...f.win.map(c=>c.high)),lo=Math.min(...f.win.map(c=>c.low)),yT=Y(hi),yB=Y(lo);if(yT==null||yB==null){ox.restore();return;}
  const x0=xs[0]-hw-7,x1=xs[3]+hw+7,y0=yT-12,y1=yB+34;
- ox.shadowColor="rgba(34,211,238,.8)";ox.shadowBlur=14;ox.strokeStyle="rgba(34,211,238,.95)";ox.lineWidth=1.6;ox.fillStyle="rgba(34,211,238,.08)";ox.beginPath();ox.roundRect(x0,y0,x1-x0,y1-y0,8);ox.fill();ox.stroke();ox.shadowBlur=0;
+ // v13: the old 4-candle scan box is no longer drawn — the Four-Candle Structure Predictor draws the single prediction box.
  placed.push({x0,y:y0,w:x1-x0,h:y1-y0});
  // magnet path + reaction zone
  const idx4=candles.findIndex(c=>c.time===f.scanTimes[3]);
  if(idx4>=0&&f.magnet&&f.zone){const xa=ts.logicalToCoordinate(idx4),ya=Y(f.win[3].close),xb=ts.logicalToCoordinate(idx4+3),yb=Y(f.magnet.target);
   if(xa!=null&&xb!=null&&ya!=null&&yb!=null){const col=f.dir>0?"#22e66b":"#ff3b4e",zt=Y(f.zone.hi),zb=Y(f.zone.lo);
-   if(zt!=null&&zb!=null){ox.fillStyle="rgba(255,70,140,.15)";ox.strokeStyle="rgba(255,90,154,.8)";ox.setLineDash([5,4]);ox.lineWidth=1;ox.beginPath();ox.rect(xb-14,zt,plotW-xb+14,Math.max(4,zb-zt));ox.fill();ox.stroke();ox.setLineDash([]);
-    placed.push({x0:xb-14,y:zt,w:plotW-xb+14,h:Math.max(4,zb-zt)});
-    const zt2=`Reaction zone\n${fx(f.zone.lo)} – ${fx(f.zone.hi)}`,zh=measure(zt2).h;placePill(f.dir>0?[[plotW-4,zt-zh-4,"right"],[plotW-4,zb+4,"right"],[xb-20,zt-zh-4,"right"]]:[[plotW-4,zb+4,"right"],[plotW-4,zt-zh-4,"right"],[xb-20,zb+4,"right"]],zt2,"rgba(255,90,154,.9)","rgba(40,6,22,.92)","#fff",false);}
+   // v13: reaction-zone box removed from the chart (support/resistance-style box)
    ox.shadowColor=col;ox.shadowBlur=12;ox.strokeStyle=col;ox.lineWidth=3;ox.beginPath();ox.moveTo(xa,ya);const mx=(xa+xb)/2;ox.bezierCurveTo(mx,ya,mx,yb,xb,yb);ox.stroke();ox.shadowBlur=0;
    ox.beginPath();ox.arc(xb,yb,7,0,7);ox.fillStyle="#fff";ox.fill();ox.lineWidth=3;ox.strokeStyle="#c084fc";ox.stroke();
    // stall / reversal hint
    ox.strokeStyle="#ff3b4e";ox.lineWidth=2;ox.setLineDash([4,4]);ox.beginPath();const rx=xb+34,ry=yb+(f.dir>0?38:-38);ox.moveTo(xb+6,yb);ox.quadraticCurveTo(xb+26,yb,rx,ry);ox.stroke();ox.setLineDash([]);arrowHead(rx,ry,Math.atan2(ry-yb,rx-xb-26),"#ff3b4e");
    const mt=`Magnet target\n${fx(f.magnet.target)}`,mh=measure(mt).h,up=f.dir>0;placePill(up?[[xb-10,yb-mh-10,"right"],[xb,yb-mh-12,"center"],[xb-12,yb+12,"right"],[xb-12,yb+mh+20,"right"],[xb-12,yb-mh*2-16,"right"],[xa-10,ya-mh-14,"right"]]:[[xb-10,yb+10,"right"],[xb,yb+12,"center"],[xb-12,yb-mh-12,"right"],[xb-12,yb+mh+20,"right"],[xa-10,ya+14,"right"]],mt,"#c084fc","rgba(26,10,48,.92)","#fff");}}
- else if(idx4>=0&&f.zones){const xa=ts.logicalToCoordinate(idx4+1);if(xa!=null)[["up","Resistance"],["dn","Support"]].forEach(([k,n])=>{const z=f.zones[k],a=Y(z.hi),b=Y(z.lo);if(a==null||b==null)return;ox.fillStyle=k==="up"?"rgba(255,70,140,.12)":"rgba(34,230,107,.10)";ox.fillRect(xa,a,plotW-xa,Math.max(3,b-a));ox.fillStyle=k==="up"?"#ff8fbf":"#7dffb0";ox.font="700 10px Inter,system-ui";ox.textBaseline="bottom";ox.fillText(`${n} ${fx(z.lo)}–${fx(z.hi)}`,xa+4,k==="up"?a-2:b+12);});}
- const cr=clamp(bs*.45,3,8);xs.forEach((x,i)=>{ox.beginPath();ox.arc(x,yB+20,cr,0,7);ox.fillStyle="#08122a";ox.fill();ox.strokeStyle="#e6f6ff";ox.lineWidth=1.4;ox.stroke();if(cr<5)return;ox.fillStyle="#fff";ox.font=`800 ${Math.round(cr*1.25)}px Inter,system-ui`;ox.textAlign="center";ox.textBaseline="middle";ox.fillText(String(i+1),x,yB+20.5);ox.textAlign="left";});
+ // v13: support / resistance boxes removed from the chart
  // big trap labels for scanned candles
  const groups=[];f.traps.forEach(t=>{let g=groups.find(g=>g.label===t.label);if(!g)groups.push(g={label:t.label,dir:t.dir,items:[]});g.items.push(t);});
  const upG=groups.filter(g=>g.dir<0),dnG=groups.filter(g=>g.dir>0);
@@ -4365,7 +4476,6 @@ function drawOverlay(){requestAnimationFrame(drawOverlay);if(document.hidden)ret
  if(f.tq&&f.tq.dir&&f.straightMode){const i0=candles.findIndex(c=>c.time===f.tq.start);if(i0>=0){const n=f.tq.N,xa=ts.logicalToCoordinate(i0),xb=ts.logicalToCoordinate(i0+n+1),ya=Y(f.tq.lr.icpt),yb=Y(f.tq.lr.icpt+f.tq.lr.slope*(n+1));
   if([xa,xb,ya,yb].every(v=>v!=null)){const col=f.tq.ok?(f.tq.dir>0?"rgba(34,230,107,.85)":"rgba(255,59,78,.85)"):"rgba(245,185,66,.6)";ox.strokeStyle=col;ox.lineWidth=2;ox.setLineDash(f.tq.ok?[]:[6,5]);ox.beginPath();ox.moveTo(xa,ya);ox.lineTo(xb,yb);ox.stroke();ox.setLineDash([]);
    placePill([[xa,ya+(f.tq.dir>0?10:-28),"left"],[xa,ya-28,"left"]],f.tq.ok?`STRAIGHT LINE · ${f.tq.quality}`:f.tq.state,col,"rgba(8,12,28,.92)","#fff",false);}}}
- placePill([[x0,y0-24,"left"],[x0,y1+6,"left"],[x0-8,y0,"right"],[x1+8,y1-22,"left"]],"BOT CANDLE SCAN · 4","rgba(34,211,238,.9)","rgba(6,22,34,.92)","#bff4ff",false);
  // candle-pattern label(s) completing inside the scan
  const pats=f.patWin.filter(p=>p.end>=f.s);if(pats.length){const pd=Math.sign(pats.reduce((s,p)=>s+p.dir*p.str,0))||pats.at(-1).dir,txt=pats.slice(-2).map(p=>`${p.dir>0?"▲":"▼"} ${p.name}`).join("\n");
   placePill([[x1+10,y0+(pd>0?y1-y0-30:0),"left"],[x1+10,y0,"left"],[x0-10,y1-30,"right"],[(x0+x1)/2,y1+42,"center"],[(x0+x1)/2,y0-58,"center"]],txt,"#c084fc",pd>0?"rgba(6,30,14,.92)":"rgba(40,6,14,.92)","#fff",false);}
@@ -4395,7 +4505,7 @@ function tick(){try{axTick();}catch(e){console.error(e);}updateDataAudit();try{r
   if((!lastTickAt||Date.now()-lastTickAt>20000)&&!feedBusy&&Date.now()-fallbackPollAt>30000&&navigator.onLine){
    fallbackPollAt=Date.now();refreshFeed();
   }
-  if(feedOk&&lastFeedAt&&Date.now()-lastFeedAt>45000){feedOk=false;setFeedState(false,"OTC DATA · STALE");setStatus("No fresh provider update received for 45 seconds; confirmed scans are blocked","bad");}const now=Math.floor(nowS()),r=tfLeft(now),mmss=fmtLeft(r);$("timer").textContent=`${TF[tf]} SIGNAL · ${mmss}`;$("cnt").textContent=mmss;updateAlertOverlay();if(now%2===0){try{renderIntel();}catch(e){}}if(now%15===0)updateSyncNote();$("cbar").style.width=((tf-r)/tf*100)+"%";$("clk").textContent=tzTxt(tzMin)+" "+tzClock(nowS());try{evaluateEarlySignal();}catch(e){}try{ngClock(now,r);}catch(e){console.error(e);}
+  if(feedOk&&lastFeedAt&&Date.now()-lastFeedAt>45000){feedOk=false;setFeedState(false,"OTC DATA · STALE");setStatus("No fresh provider update received for 45 seconds; confirmed scans are blocked","bad");}const now=Math.floor(nowS()),r=tfLeft(now),mmss=fmtLeft(r);$("timer").textContent=`${TF[tf]} SIGNAL · ${mmss}`;$("cnt").textContent=mmss;updateAlertOverlay();if(now%2===0){try{renderIntel();}catch(e){}}if(now%15===0)updateSyncNote();$("cbar").style.width=((tf-r)/tf*100)+"%";$("clk").textContent=tzTxt(tzMin)+" "+tzClock(nowS());try{evaluateEarlySignal();}catch(e){}
  settleJournal();if(now%2===0)renderActive();$("hold").textContent=holdLabel();
  const lc=candles.at(-1),fc=$("fc"),wrap=$("chart").parentElement;
  // Do not force autoscale here: doing so overrides manual zoom/vertical scaling.
@@ -4405,7 +4515,7 @@ function buildTfUi(){$("tfs").innerHTML=$("fsTf").innerHTML=Object.entries(TF).m
  $("tz").innerHTML=TZS.map(m=>`<option value="${m}">${tzTxt(m)}${m===525?" (broker chart)":""}</option>`).join("");$("tz").value=String(tzMin);
  $("dur").innerHTML=`<option value="auto">Match chart timeframe · 1 candle</option>`;$("dur").value="auto";$("ctype").value=chartType;}
 function updateSyncNote(){const el=$("syncNote");if(!el)return;
- el.innerHTML=`<b>OTC candle sync:</b> Chart <b>${TF[tf]}</b>${chartType==="ha"?" · Heikin Ashi view":" · Candles"}. Instant price-action signals and confirmed scans use the selected <b>${TF[tf]} candles</b>; the Instant engine decides at each new candle open${'${NG.confirm?" + a 3 s confirmation window":" (no added delay)"}'}; its signal expires at that candle's close. `+
+ el.innerHTML=`<b>OTC candle sync:</b> Chart <b>${TF[tf]}</b>${chartType==="ha"?" · Heikin Ashi view":" · Candles"}. Instant price-action signals and confirmed scans use the selected <b>${TF[tf]} candles</b>; the UT Bot engine signals on each UT crossover (candle close, or intrabar if enabled)${'${NG.confirm?" + a 3 s confirmation window":" (no added delay)"}'}; its signal expires at that candle's close. `+
   `Chart clock: <b>${tzTxt(tzMin)} ${tzClock(nowS())}</b> (UTC ${new Date(nowMs()).toISOString().slice(11,19)}). The engine runs on UTC; candle boundaries up to 4h are identical in every time zone, so only the displayed time shifts (1d candles follow the feed day boundary). Live ticks correct this device's clock drift.`+(feedNote?` Data: ${feedNote}.`:"")+` Paper hold: ${durTxt(holdSec())}${hold==="auto"?" (1 candle)":hold==="smart"?" (smart)":""}.`;}
 function fill(sel){const opt=([k,v])=>`<option value="${k}">${v.n}</option>`;sel.innerHTML=`<optgroup label="POCKET OPTION OTC PAIRS">${Object.entries(A).map(opt).join("")}</optgroup>`;}fill($("pairL"));fill($("pairT"));fill($("pairF"));
 function clearChartForSelection(){
@@ -4447,11 +4557,11 @@ $("slMode").setAttribute("aria-pressed",straightMode);
 $("slMode").onclick=e=>{straightMode=!straightMode;e.currentTarget.setAttribute("aria-pressed",straightMode);try{localStorage.setItem("apex_straight",straightMode?"1":"0");}catch(_){}
  if(feedOk&&!scanBusy){lastAutoStamp=candles.at(-1)?.time||0;doScan("MANUAL");}};
 $("scan4").onclick=()=>doScan("MANUAL");
-$("instSens").value=INST.sens;
-{const b=$("ngConfirm"),paint=()=>{b.classList.toggle("on",NG.confirm);b.setAttribute("aria-pressed",NG.confirm);b.textContent=NG.confirm?"3s confirmation ON":"3s confirmation OFF";};paint();
+if($("instSens"))$("instSens").value=INST.sens;
+if($("ngConfirm")){const b=$("ngConfirm"),paint=()=>{b.classList.toggle("on",NG.confirm);b.setAttribute("aria-pressed",NG.confirm);b.textContent=NG.confirm?"3s confirmation ON":"3s confirmation OFF";};paint();
  b.onclick=()=>{NG.confirm=!NG.confirm;ngSavePrefs();paint();updateSyncNote();};}
 $("instSound").setAttribute("aria-pressed",INST.sound);
-$("instSens").onchange=e=>{INST.sens=e.target.value;saveInstPrefs();NG.calibSig="";aiTrain();try{runInstant();}catch(_){}};
+if($("instSens"))$("instSens").onchange=e=>{INST.sens=e.target.value;saveInstPrefs();NG.calibSig="";aiTrain();try{runInstant();}catch(_){}};
 $("instSound").onclick=e=>{INST.sound=!INST.sound;e.currentTarget.setAttribute("aria-pressed",INST.sound);saveInstPrefs();if(INST.sound)beep(880,.1);};
 $("instNotify").onclick=async()=>{
  ALERT.on=!ALERT.on;try{localStorage.setItem("apex_alert",ALERT.on?"1":"0");}catch(e){}
@@ -10576,7 +10686,7 @@ panel.innerHTML = `
   <table class="t rsx-t"><thead><tr><th>TF</th><th>High→low</th><th>Low→high</th><th>Median</th><th>Fast / slow</th></tr></thead><tbody id="rsxTfT"></tbody></table>
   <div class="lci-note">Hold window = middle half (25th–75th percentile) of completed cycles for this timeframe. Information only — it does not change the trade expiry (1 chart candle) and RSI is not guaranteed to reach the opposite zone.</div></section>
 <section class="lci-card"><div class="lci-cap"><span>E · MARKET STRUCTURE</span><span id="rsxMsT">—</span></div><div id="rsxMs"></div>
-  <div class="rsx-tg"><label><input type="checkbox" id="rsxShSr"> S/R zones on chart</label><label><input type="checkbox" id="rsxShOb"> order blocks</label><label><input type="checkbox" id="rsxShFv"> FVGs</label></div></section>
+  <div class="lci-note">Zones, order blocks and FVGs are listed here only — their chart boxes were removed.</div></section>
 <details class="lci-card lci-det"><summary>F · Performance & learning (stored outcomes)</summary><div id="rsxPerf"></div></details>
 <details class="lci-card lci-det"><summary>Settings · RSI levels</summary><div class="rsx-set"><label>Overbought<input type="number" id="rsxOb" min="55" max="95" step="1"></label><label>Oversold<input type="number" id="rsxOs" min="5" max="45" step="1"></label><label>Period<input type="number" value="9" disabled></label></div><div class="lci-note">RSI period is fixed at 9 (Wilder). Changing the levels keeps separate cycle statistics for each level set.</div></details>
 <div class="lci-foot">RSI candles are RSI values (open = previous close's RSI, high/low = RSI at the candle's high/low), not price. Confidence numbers are confluence scores, not win probabilities. Not financial advice.</div>`;
@@ -10730,30 +10840,12 @@ function render() {
 }
 
 // ===================== main-chart overlay: zones, order blocks, FVGs =====================
-window.msDraw = function (Xf, Yf, plotW, paneH) {
-  if (!L.ms || !L.rows || (!S.show.sr && !S.show.ob && !S.show.fvg)) return;
-  const xOf = t => { const x = Xf(t); return x == null ? 0 : x; }, box = (t0, t1, lo, hi, fill, stroke, dash, label, lc) => {
-    const x0 = Math.max(0, xOf(t0)), x1 = t1 == null ? plotW : Math.min(plotW, Xf(t1) ?? plotW), y0 = Yf(hi), y1 = Yf(lo);
-    if (y0 == null || y1 == null || x1 <= x0) return; const h = Math.max(2, y1 - y0);
-    ox.save(); ox.fillStyle = fill; ox.fillRect(x0, y0, x1 - x0, h); ox.strokeStyle = stroke; ox.lineWidth = 1; ox.setLineDash(dash); ox.strokeRect(x0, y0, x1 - x0, h); ox.restore();
-    if (label) { ox.font = "800 9.5px Inter,system-ui"; const w = ox.measureText(label).width + 8; ox.fillStyle = "rgba(5,12,27,.85)"; ox.fillRect(x1 - w - 2, y0 + 1, w, 13); ox.fillStyle = lc || stroke; ox.fillText(label, x1 - w + 2, y0 + 11); }
-  };
-  if (S.show.sr) L.ms.zones.forEach(z => {
-    const col = z.broken ? "rgba(160,170,190,.7)" : z.role === "SUPPORT" ? "rgba(34,230,107,.75)" : "rgba(255,90,120,.75)";
-    box(z.firstT, null, z.lo, z.hi, z.broken ? "rgba(160,170,190,.05)" : z.role === "SUPPORT" ? "rgba(34,230,107,.07)" : "rgba(255,59,78,.07)", col, z.broken ? [4, 4] : [], `${z.broken ? "BROKEN " : ""}${z.role === "SUPPORT" ? "S" : "R"} ${z.strength}${z.flipped ? " ⇄" : ""}`);
-  });
-  if (S.show.ob) L.ob.blocks.forEach(b => {
-    const dead = b.state === "INVALIDATED", col = dead ? "rgba(160,170,190,.6)" : b.dir > 0 ? "rgba(34,230,107,.9)" : "rgba(255,59,78,.9)";
-    box(b.t, dead && L.rows[b.endI] ? L.rows[b.endI].time : null, b.lo, b.hi, dead ? "rgba(160,170,190,.06)" : b.dir > 0 ? "rgba(34,230,107,.16)" : "rgba(255,59,78,.16)", col, dead ? [3, 3] : [], `${b.dir > 0 ? "BULL" : "BEAR"} OB${b.state === "MITIGATED" ? " · mitigated" : dead ? " · invalid" : ""}`);
-  });
-  if (S.show.fvg) L.fvg.gaps.slice(0, 3).forEach(g => box(g.t, null, g.lo, g.hi, g.dir > 0 ? "rgba(34,211,238,.10)" : "rgba(167,139,250,.12)", g.dir > 0 ? "rgba(34,211,238,.7)" : "rgba(167,139,250,.75)", [2, 3], `FVG ${Math.round(g.fill * 100)}%`));
-};
+window.msDraw = function () { /* v13: S/R zone, order-block and FVG boxes are no longer drawn on the chart. The zones are still calculated and listed in panel E. */ };
 
 // ===================== controls + wiring =====================
-const setV = () => { $r("rsxOb").value = S.cfg.ob; $r("rsxOs").value = S.cfg.os; $r("rsxShSr").checked = S.show.sr; $r("rsxShOb").checked = S.show.ob; $r("rsxShFv").checked = S.show.fvg; };
+const setV = () => { $r("rsxOb").value = S.cfg.ob; $r("rsxOs").value = S.cfg.os; };
 const lvl = () => { const ob = +$r("rsxOb").value, os = +$r("rsxOs").value; if (ob >= 55 && ob <= 95 && os >= 5 && os <= 45 && ob - os >= 20) { S.cfg.ob = ob; S.cfg.os = os; save(); runClosed(true); runLive(); render(); markOverlay(); } else setV(); };
 $r("rsxOb").onchange = lvl; $r("rsxOs").onchange = lvl;
-[["rsxShSr", "sr"], ["rsxShOb", "ob"], ["rsxShFv", "fvg"]].forEach(([id, k]) => { $r(id).onchange = e => { S.show[k] = e.target.checked; save(); markOverlay(); }; });
 setV();
 let liveAt = 0;
 APEX_BUS.on("candles", () => { try { const ch = runClosed(false); runLive(); render(); if (ch) markOverlay(); } catch (e) { console.error("RSIX", e); } });
@@ -10765,6 +10857,904 @@ window.addEventListener("resize", () => render());
 window.RSIX_STATE = L; window.RSIX_STORE = S; window.RSIX_API = { runClosed, runLive, render, series };
 try { runClosed(true); runLive(); } catch (e) {}
 render();
+})();
+</script>
+<script id="utbot-core">
+(function (root) {
+"use strict";
+// =====================================================================================================
+// UTBCORE · pure calculations (no DOM, no globals) shared by the UT Bot Signal Engine, the Four-Candle
+// Structure Predictor and the RSI Cycle Intelligence timer. Every function reads only the rows it is given.
+// =====================================================================================================
+const EPS = 1e-12;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const isNum = Number.isFinite;
+
+// Pine ta.atr(n): RMA of the true range, seeded with the SMA of the first n true ranges.
+function rmaATR(rows, n) {
+  n = Math.max(1, Math.floor(n));
+  const out = new Array(rows.length).fill(NaN);
+  let sum = 0, prev = NaN;
+  for (let i = 0; i < rows.length; i++) {
+    const c = rows[i];
+    const tr = i === 0 ? c.high - c.low
+      : Math.max(c.high - c.low, Math.abs(c.high - rows[i - 1].close), Math.abs(c.low - rows[i - 1].close));
+    if (i < n) { sum += tr; if (i === n - 1) { prev = sum / n; out[i] = prev; } }
+    else { prev = (prev * (n - 1) + tr) / n; out[i] = prev; }
+  }
+  return out;
+}
+
+// Heikin Ashi close = (O+H+L+C)/4 of the real candle — the only HA value UT Bot reads (src = HA close).
+const haClose = c => (c.open + c.high + c.low + c.close) / 4;
+
+// UT Bot Alerts (QuantNomad) — exact port of the Pine logic:
+//   nLoss = a * atr(c);  src = HA close when h = true, else close
+//   stop := src>stop[1] and src[1]>stop[1] ? max(stop[1], src-nLoss)
+//         : src<stop[1] and src[1]<stop[1] ? min(stop[1], src+nLoss)
+//         : src>stop[1] ? src-nLoss : src+nLoss            (stop[1] is nz()'d to 0)
+//   buy  = src > stop and crossover(src, stop)   · sell = src < stop and crossover(stop, src)
+function utCalc(rows, sens, atrN, useHA) {
+  const n = rows.length, a = +sens;
+  const src = rows.map(c => useHA ? haClose(c) : c.close);
+  const atr = rmaATR(rows, atrN);
+  const stop = new Array(n).fill(NaN), pos = new Array(n).fill(0), sig = new Array(n).fill(0);
+  for (let i = 0; i < n; i++) {
+    if (!isNum(atr[i])) { pos[i] = i ? pos[i - 1] : 0; continue; }          // nLoss is na → stop is na
+    const nLoss = a * atr[i], p = isNum(stop[i - 1]) ? stop[i - 1] : 0, s = src[i], s1 = i ? src[i - 1] : NaN;
+    if (s > p && s1 > p) stop[i] = Math.max(p, s - nLoss);
+    else if (s < p && s1 < p) stop[i] = Math.min(p, s + nLoss);
+    else stop[i] = s > p ? s - nLoss : s + nLoss;
+    pos[i] = s1 < p && s > p ? 1 : s1 > p && s < p ? -1 : (i ? pos[i - 1] : 0);
+    if (i && isNum(stop[i - 1])) {                                         // crossover() is false against na
+      const above = s > stop[i] && s1 <= stop[i - 1];
+      const below = stop[i] > s && stop[i - 1] <= s1;
+      if (s > stop[i] && above) sig[i] = 1;
+      else if (s < stop[i] && below) sig[i] = -1;
+    }
+  }
+  return { src, atr, stop, pos, sig };
+}
+
+// Bucket candles into a higher timeframe (UTC-aligned, plus an optional offset). `n` = source candles in the
+// bucket, `complete` = the bucket holds every source candle it should.
+function aggregate(rows, H, step, off = 0) {
+  const out = [], need = Math.max(1, Math.round(H / step));
+  for (const c of rows) {
+    const b = Math.floor((c.time - off) / H) * H + off, last = out[out.length - 1];
+    if (!last || last.time !== b) out.push({ time: b, open: c.open, high: c.high, low: c.low, close: c.close, n: 1 });
+    else { last.high = Math.max(last.high, c.high); last.low = Math.min(last.low, c.low); last.close = c.close; last.n++; }
+  }
+  out.forEach(b => { b.complete = b.n >= need; });
+  return out;
+}
+
+function efficiency(rows, i, n) {
+  if (i - n < 0) return NaN;
+  let path = 0; for (let j = i - n + 1; j <= i; j++) path += Math.abs(rows[j].close - rows[j - 1].close);
+  return path > EPS ? Math.abs(rows[i].close - rows[i - n].close) / path : 0;
+}
+
+// Reliability of a UT Bot crossover at index i (data up to i only). Hard problems always SKIP; two or more
+// soft problems SKIP. Nothing here changes the UT Bot direction — it only decides trade / skip and duration.
+function assess(rows, U, i, dir, o) {
+  o = Object.assign({ step: 60, stale: false, fcDir: 0, atrN: 10, durMode: "auto", atr50: null }, o || {});
+  const hard = [], soft = [], info = [], c = rows[i], A = U.atr[i];
+  const atr50 = o.atr50 || rmaATR(rows, 50);
+  if (o.stale) hard.push("live feed is not fresh — no trade on unverified data");
+  if (!isNum(A) || A <= 0) hard.push("ATR not ready yet");
+  // stale / missing candles inside the ATR window
+  let gaps = 0; for (let j = Math.max(1, i - o.atrN - 5); j <= i; j++) if (rows[j].time - rows[j - 1].time !== o.step) gaps++;
+  if (gaps) hard.push(`${gaps} missing or irregular candle${gaps > 1 ? "s" : ""} in the last ${o.atrN + 5}`);
+  // volatility rank (ATR percentile over the last 200 candles)
+  let le = 0, cnt = 0;
+  for (let j = Math.max(0, i - 199); j <= i; j++) if (isNum(U.atr[j])) { cnt++; if (U.atr[j] <= A) le++; }
+  const rank = cnt >= 50 ? le / cnt : NaN;
+  if (isNum(rank)) {
+    if (rank >= 0.97) hard.push(`volatility spike — ATR in the top ${Math.max(1, Math.round((1 - rank) * 100))}% of the last ${cnt} candles`);
+    else if (rank <= 0.03) hard.push(`dead market — ATR in the bottom 3% of the last ${cnt} candles`);
+  } else info.push("volatility rank needs 50+ candles");
+  // whipsaw: UT crossovers in the previous 20 candles
+  let flips = 0; for (let j = Math.max(0, i - 20); j < i; j++) if (U.sig[j]) flips++;
+  if (flips >= 4) hard.push(`UT Bot flipped ${flips} times in the previous 20 candles (whipsaw)`);
+  // consolidation
+  const er = efficiency(rows, i, 10);
+  let hi = -Infinity, lo = Infinity; for (let j = Math.max(0, i - 19); j <= i; j++) { hi = Math.max(hi, rows[j].high); lo = Math.min(lo, rows[j].low); }
+  const rangeAtr = A > 0 ? (hi - lo) / A : NaN;
+  if (isNum(er) && er < 0.2 && rangeAtr < 4) soft.push(`consolidation — efficiency ${er.toFixed(2)}, 20-candle range ${rangeAtr.toFixed(1)} ATR`);
+  // wick rejection on the signal candle (real OHLC)
+  const rg = Math.max(c.high - c.low, EPS), up = (c.high - Math.max(c.open, c.close)) / rg, dn = (Math.min(c.open, c.close) - c.low) / rg;
+  if (dir > 0 && up >= 0.55) soft.push(`upper-wick rejection on the signal candle (${Math.round(up * 100)}% of its range)`);
+  if (dir < 0 && dn >= 0.55) soft.push(`lower-wick rejection on the signal candle (${Math.round(dn * 100)}% of its range)`);
+  // strong opposing momentum: the real candle closed hard against the signal
+  const body = c.close - c.open;
+  if (A > 0 && body * dir < 0 && Math.abs(body) >= 0.6 * A) soft.push(`signal candle closed ${dir > 0 ? "red" : "green"} with a ${(Math.abs(body) / A).toFixed(1)} ATR body against the signal`);
+  // marginal cross
+  const margin = A > 0 ? Math.abs(U.src[i] - U.stop[i]) / A : NaN;
+  if (isNum(margin) && margin < 0.05) soft.push(`price crossed the stop by only ${margin.toFixed(2)} ATR`);
+  // conflicting structure (shown explicitly — it never flips the UT direction)
+  if (o.fcDir && o.fcDir === -dir) soft.push(`four-candle structure leans ${o.fcDir > 0 ? "BULLISH" : "BEARISH"} (conflict)`);
+  const skip = hard.length > 0 || soft.length >= 2;
+  const volRatio = A > 0 && isNum(atr50[i]) ? A / atr50[i] : NaN;
+  const strong = isNum(er) && er >= 0.4 && isNum(volRatio) && volRatio >= 1 && soft.length === 0;
+  const durType = o.durMode === "long" ? "LONG" : o.durMode === "short" ? "SHORT" : strong ? "LONG" : "SHORT";
+  return { hard, soft, info, skip, durType, metrics: { er: isNum(er) ? +er.toFixed(3) : null, volRank: isNum(rank) ? +rank.toFixed(3) : null, volRatio: isNum(volRatio) ? +volRatio.toFixed(3) : null, margin: isNum(margin) ? +margin.toFixed(3) : null, flips, rangeAtr: isNum(rangeAtr) ? +rangeAtr.toFixed(2) : null } };
+}
+
+// =================================== FOUR-CANDLE STRUCTURE ===================================
+const FC_TH = 1.6;
+function fourCandle(rows, k, atr) {
+  if (k < 3 || !rows[k]) return null;
+  const w = rows.slice(k - 3, k + 1);
+  let A = atr && isNum(atr[k]) && atr[k] > 0 ? atr[k] : w.reduce((s, c) => s + (c.high - c.low), 0) / 4;
+  A = Math.max(A, EPS);
+  const P = w.map(c => {
+    const rg = Math.max(c.high - c.low, EPS), body = c.close - c.open;
+    return { o: c.open, h: c.high, l: c.low, c: c.close, rg, body, abs: Math.abs(body), dir: body > 0 ? 1 : body < 0 ? -1 : 0,
+      upper: c.high - Math.max(c.open, c.close), lower: Math.min(c.open, c.close) - c.low, rel: rg / A };
+  });
+  const B = [], S = [], tags = [];
+  let bull = 0, bear = 0;
+  const add = (d, pts, txt) => { if (d > 0) { bull += pts; B.push(txt); } else { bear += pts; S.push(txt); } };
+  let hh = 0, lh = 0, hl = 0, ll = 0;
+  for (let i = 1; i < 4; i++) { if (P[i].h > P[i - 1].h) hh++; else if (P[i].h < P[i - 1].h) lh++; if (P[i].l > P[i - 1].l) hl++; else if (P[i].l < P[i - 1].l) ll++; }
+  if (hl >= 2) add(1, 0.5 * hl, `${hl} higher lows — buyers defending previous support`);
+  if (hh >= 2) add(1, 0.4 * hh, `${hh} higher highs`);
+  if (lh >= 2) add(-1, 0.4 * lh, `${lh} lower highs — sellers capping each bounce`);
+  if (ll >= 2) add(-1, 0.5 * ll, `${ll} lower lows`);
+  const gU = P.filter(p => p.dir > 0).length, gD = P.filter(p => p.dir < 0).length;
+  if (gU >= 3) add(1, 0.8, `${gU} of 4 candles bullish`);
+  if (gD >= 3) add(-1, 0.8, `${gD} of 4 candles bearish`);
+  const net = (P[3].c - P[0].o) / A;
+  if (net >= 0.6) add(1, Math.min(1.5, net * 0.8), `net move +${net.toFixed(2)} ATR across the 4 candles`);
+  if (net <= -0.6) add(-1, Math.min(1.5, -net * 0.8), `net move ${net.toFixed(2)} ATR across the 4 candles`);
+  // momentum change: bodies of the last 3 candles
+  const md = Math.sign(net);
+  if (md && P[3].dir === md && P[2].dir === md && P[3].abs > P[2].abs * 1.1) add(md, 0.6, `increasing ${md > 0 ? "bullish" : "bearish"} momentum (latest body larger)`);
+  if (md && P[1].dir === md && P[2].dir === md && P[3].abs < P[2].abs * 0.6 && P[2].abs < P[1].abs) add(-md, 0.5, `${md > 0 ? "bullish" : "bearish"} momentum fading (shrinking bodies)`);
+  // rejection
+  const rej = (p, wgt, lbl) => {
+    if (p.lower >= 0.5 * p.rg && p.lower >= 2 * p.abs) add(1, wgt, `lower-wick rejection on ${lbl}`);
+    if (p.upper >= 0.5 * p.rg && p.upper >= 2 * p.abs) add(-1, wgt, `upper-wick rejection on ${lbl}`);
+  };
+  rej(P[3], 1.0, "the latest candle"); rej(P[2], 0.5, "candle 3");
+  // engulfing
+  if (P[3].dir > 0 && P[2].dir < 0 && P[3].c >= P[2].o && P[3].o <= P[2].c && P[3].abs > P[2].abs) add(1, 1.2, "bullish engulfing on the latest candle");
+  if (P[3].dir < 0 && P[2].dir > 0 && P[3].c <= P[2].o && P[3].o >= P[2].c && P[3].abs > P[2].abs) add(-1, 1.2, "bearish engulfing on the latest candle");
+  // breakout attempts against the first three candles
+  const pH = Math.max(P[0].h, P[1].h, P[2].h), pL = Math.min(P[0].l, P[1].l, P[2].l);
+  let breakout = 0;
+  if (P[3].c > pH) { add(1, 1.0, "closed above the 3-candle high (breakout)"); breakout = 1; }
+  else if (P[3].h > pH && P[3].upper >= 0.4 * P[3].rg) { add(-1, 0.8, "failed breakout above the 3-candle high"); tags.push("failed breakout up"); }
+  if (P[3].c < pL) { add(-1, 1.0, "closed below the 3-candle low (breakdown)"); breakout = -1; }
+  else if (P[3].l < pL && P[3].lower >= 0.4 * P[3].rg) { add(1, 0.8, "failed breakdown below the 3-candle low"); tags.push("failed breakdown"); }
+  // consolidation
+  const H = Math.max(...P.map(p => p.h)), L = Math.min(...P.map(p => p.l));
+  const meanBody = P.reduce((s, p) => s + p.abs, 0) / 4;
+  const cons = (H - L) / A < 1.6 && meanBody / A < 0.35;
+  if (cons) tags.push("consolidation");
+  const score = +(bull - bear).toFixed(2);
+  const side = Math.sign(score), items = side > 0 ? B.length : S.length;
+  let dir = Math.abs(score) >= FC_TH && items >= 2 ? side : 0;
+  if (cons && !breakout) dir = 0;
+  const fmt = v => v;
+  const reversal = dir > 0 ? [`a close below the 4-candle low (${fmt(L)}) invalidates the bullish read`, "a bearish engulfing or upper-wick rejection near the high would signal a turn"]
+    : dir < 0 ? [`a close above the 4-candle high (${fmt(H)}) invalidates the bearish read`, "a bullish engulfing or lower-wick rejection near the low would signal a turn"]
+    : [`a close outside the 4-candle range (${fmt(L)} – ${fmt(H)}) is needed for a direction`];
+  return { k, times: w.map(c => c.time), hi: H, lo: L, dir, score, bull: +bull.toFixed(2), bear: +bear.toFixed(2), B, S, reversal, cons, breakout, tags,
+    struct: { hh, lh, hl, ll, gU, gD, net: +net.toFixed(2) }, candles: P.map(p => ({ dir: p.dir, body: +(p.abs / A).toFixed(2), upper: +(p.upper / p.rg).toFixed(2), lower: +(p.lower / p.rg).toFixed(2), rel: +p.rel.toFixed(2) })) };
+}
+const fcBand = s => Math.abs(s) >= 3 ? "strong" : "moderate";
+// Walk-forward record of how every past four-candle call was followed by the next candle (data before `upto`).
+function fourCandleCalib(rows, atr, upto) {
+  const st = {}, add = (key, win) => { const o = st[key] || (st[key] = { n: 0, w: 0 }); o.n++; if (win) o.w++; };
+  let neutral = 0, total = 0;
+  for (let k = 20; k < upto && k + 1 < rows.length; k++) {
+    const f = fourCandle(rows, k, atr); if (!f) continue; total++;
+    const nx = rows[k + 1], od = nx.close > nx.open ? 1 : nx.close < nx.open ? -1 : 0;
+    if (!f.dir) { neutral++; continue; }
+    if (!od) continue;
+    add(`${f.dir}|${fcBand(f.score)}`, od === f.dir); add(`${f.dir}|all`, od === f.dir); add("all", od === f.dir);
+  }
+  return { st, neutral, total };
+}
+
+// =================================== RSI CYCLES ===================================
+// A HIGH→LOW cycle starts on the closed candle where RSI CROSSES UP INTO the overbought zone and ends on the
+// closed candle where RSI CROSSES DOWN INTO the oversold zone (LOW→HIGH mirrors it). Staying inside a zone never
+// restarts the timer. A new crossing into the same zone restarts it only after RSI moved `rearm` points back
+// out (the earlier attempt is stored as aborted). Completing one direction starts the other on the same candle.
+// A data gap cancels the running cycle. Times are candle CLOSE times (time + step).
+function rsiCycles(rows, step, rsi, cfg) {
+  cfg = Object.assign({ ob: 70, os: 30, rearm: 10 }, cfg || {});
+  const done = [], aborted = [], atr = rmaATR(rows, 14);
+  let cur = null;
+  const T = i => rows[i].time + step;
+  const vol = i => isNum(atr[i]) && rows[i].close ? atr[i] / Math.abs(rows[i].close) : NaN;
+  const start = (kind, i) => ({ kind, startI: i, startT: T(i), startRsi: rsi[i], vol: vol(i), armed: false });
+  for (let i = 1; i < rows.length; i++) {
+    const v = rsi[i], p = rsi[i - 1];
+    if (!isNum(v) || !isNum(p)) continue;
+    if (rows[i].time - rows[i - 1].time !== step) { if (cur) aborted.push(Object.assign({}, cur, { endT: T(i - 1), why: "data gap" })); cur = null; continue; }
+    const upOB = p < cfg.ob && v >= cfg.ob, dnOS = p > cfg.os && v <= cfg.os;
+    if (cur) {
+      if (cur.kind === "H2L" && v <= cfg.ob - cfg.rearm) cur.armed = true;
+      if (cur.kind === "L2H" && v >= cfg.os + cfg.rearm) cur.armed = true;
+    }
+    if (upOB) {
+      if (cur && cur.kind === "L2H") { done.push(fin(cur, i, v)); cur = start("H2L", i); }
+      else if (cur && cur.kind === "H2L") { if (cur.armed) { aborted.push(Object.assign({}, cur, { endT: T(i), why: "returned to overbought before reaching oversold" })); cur = start("H2L", i); } }
+      else cur = start("H2L", i);
+    } else if (dnOS) {
+      if (cur && cur.kind === "H2L") { done.push(fin(cur, i, v)); cur = start("L2H", i); }
+      else if (cur && cur.kind === "L2H") { if (cur.armed) { aborted.push(Object.assign({}, cur, { endT: T(i), why: "returned to oversold before reaching overbought" })); cur = start("L2H", i); } }
+      else cur = start("L2H", i);
+    }
+  }
+  function fin(c, i, v) { return { kind: c.kind, startT: c.startT, endT: T(i), dur: T(i) - c.startT, candles: i - c.startI, startRsi: +c.startRsi.toFixed(2), endRsi: +v.toFixed(2), vol: isNum(c.vol) ? +c.vol.toPrecision(4) : null }; }
+  return { done, aborted, active: cur ? { kind: cur.kind, startT: cur.startT, startI: cur.startI, startRsi: +cur.startRsi.toFixed(2), vol: isNum(cur.vol) ? +cur.vol.toPrecision(4) : null, armed: cur.armed } : null };
+}
+function wQuant(pairs, q) {               // pairs: [value, weight]
+  const s = pairs.filter(p => isNum(p[0]) && p[1] > 0).sort((a, b) => a[0] - b[0]);
+  if (!s.length) return NaN;
+  const tot = s.reduce((x, p) => x + p[1], 0), m = []; let acc = 0;
+  for (const p of s) { m.push((acc + p[1] / 2) / tot); acc += p[1]; }      // weighted mid-rank of every value
+  if (q <= m[0]) return s[0][0];
+  for (let i = 1; i < s.length; i++) if (q <= m[i]) return s[i - 1][0] + (s[i][0] - s[i - 1][0]) * (q - m[i - 1]) / Math.max(m[i] - m[i - 1], EPS);
+  return s[s.length - 1][0];
+}
+function median(a) { if (!a.length) return NaN; const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+function cycleStats(cycles, kind, roll = 100) {
+  const c = cycles.filter(x => x.kind === kind).sort((a, b) => a.endT - b.endT).slice(-roll), d = c.map(x => x.dur);
+  if (!d.length) return { n: 0 };
+  return { n: d.length, avg: d.reduce((a, b) => a + b, 0) / d.length, med: median(d), min: Math.min(...d), max: Math.max(...d), last: c[c.length - 1].dur, lastEnd: c[c.length - 1].endT };
+}
+// Probability window for the cycle in progress: the past cycles of the same direction that lasted LONGER than the
+// time already elapsed (survivors), weighted toward recent cycles and toward cycles that started in similar volatility.
+function cycleEstimate(cycles, kind, elapsed, volNow, roll = 100, minHist = 5, minSurv = 3) {
+  const c = cycles.filter(x => x.kind === kind).sort((a, b) => b.endT - a.endT).slice(0, roll);
+  if (c.length < minHist) return { ok: false, why: `needs ${minHist} completed ${kind === "H2L" ? "HIGH→LOW" : "LOW→HIGH"} cycles (have ${c.length})`, nAll: c.length };
+  const surv = [];
+  c.forEach((x, r) => {
+    if (!(x.dur > elapsed)) return;
+    let w = Math.pow(0.98, r);
+    if (isNum(volNow) && volNow > 0 && isNum(x.vol) && x.vol > 0) { const z = Math.log(x.vol / volNow) / 0.4; w *= Math.exp(-z * z / 2); }
+    surv.push([x.dur, Math.max(w, 1e-6)]);
+  });
+  if (surv.length < minSurv) return { ok: false, why: `only ${surv.length} of ${c.length} past cycles lasted longer than the current ${Math.round(elapsed)} s — outside recorded history`, nAll: c.length, nSurv: surv.length };
+  const q = p => Math.max(elapsed, wQuant(surv, p));
+  const total = q(0.5);
+  return { ok: true, total, remaining: Math.max(0, total - elapsed), lo50: q(0.25), hi50: q(0.75), lo80: q(0.1), hi80: q(0.9), nAll: c.length, nSurv: surv.length };
+}
+function wilson(w, n, z = 1.96) { if (!n) return null; const p = w / n, d = 1 + z * z / n, c = p + z * z / (2 * n), r = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)); return (c - r) / d; }
+
+root.UTBCORE = { rmaATR, haClose, utCalc, aggregate, efficiency, assess, fourCandle, fourCandleCalib, fcBand, FC_TH, rsiCycles, cycleStats, cycleEstimate, wQuant, median, wilson, clamp };
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script id="utbot-engine">
+(function () {
+"use strict";
+// =====================================================================================================
+// APEXSCAN PRO · UT BOT SIGNAL ENGINE + FOUR-CANDLE STRUCTURE PREDICTOR + RSI CYCLE INTELLIGENCE (v13)
+// Reads ONLY the app's existing candle pipeline (memRows / getClosedSignalRows / memBase for the selected pair)
+// and its APEX_BUS events. No new stream, no polling loop against the provider, no extra subscriptions.
+// =====================================================================================================
+const K = window.UTBCORE;
+if (!K || typeof memRows === "undefined" || !window.APEX_BUS || !document.getElementById("utbHero")) return;
+const $u = id => document.getElementById(id);
+const esc = s => escapeHtml(String(s == null ? "" : s));
+const p2 = v => String(v).padStart(2, "0");
+const clockOf = s => { if (!Number.isFinite(s)) return "—"; s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h ? `${h}:${p2(m)}:${p2(x)}` : `${p2(m)}:${p2(x)}`; };
+const tfName = v => TF[v] || `${v}s`;
+const pct = v => v == null || !Number.isFinite(v) ? "—" : Math.round(v * 100) + "%";
+const setT = (id, v, cls) => { const e = $u(id); if (!e) return; const s = String(v); if (e.textContent !== s) e.textContent = s; if (cls !== undefined && e.className !== cls) e.className = cls; };
+const setH = (id, h) => { const e = $u(id); if (e && e.dataset.k !== h) { e.innerHTML = h; e.dataset.k = h; } };
+const pairName = p => (A[p] && A[p].n) || p;
+const BE = 1 / (1 + PAYOUT);
+
+// ------------------------------------------------ settings ------------------------------------------------
+const CFG_KEY = "apex_utb_cfg_v1", LED_KEY = "apex_utb_ledger_v1";
+const DEF = { sens: 1, atr: 10, ha: true, htf: "chart", htfLine: "stepped", trigger: "close", shortN: 1, longN: 3, durMode: "auto", showLine: true, showMk: true, showBox: true };
+let CFG = Object.assign({}, DEF);
+try { Object.assign(CFG, JSON.parse(localStorage.getItem(CFG_KEY) || "{}")); } catch (e) {}
+function sanitize() {
+  CFG.sens = Math.round(Math.min(10, Math.max(0.1, +CFG.sens || 1)) * 10) / 10;
+  CFG.atr = Math.round(Math.min(200, Math.max(1, +CFG.atr || 10)));
+  CFG.shortN = Math.round(Math.min(30, Math.max(1, +CFG.shortN || 1)));
+  CFG.longN = Math.round(Math.min(60, Math.max(CFG.shortN + 1, +CFG.longN || 3)));
+  if (!["close", "intrabar"].includes(CFG.trigger)) CFG.trigger = "close";
+  if (!["auto", "short", "long"].includes(CFG.durMode)) CFG.durMode = "auto";
+  if (!["stepped", "smooth"].includes(CFG.htfLine)) CFG.htfLine = "stepped";
+  CFG.ha = !!CFG.ha;
+}
+sanitize();
+const saveCfg = () => { try { localStorage.setItem(CFG_KEY, JSON.stringify(CFG)); } catch (e) {} };
+let LED = [];
+try { const a = JSON.parse(localStorage.getItem(LED_KEY) || "[]"); if (Array.isArray(a)) LED = a; } catch (e) {}
+const saveLed = () => { try { localStorage.setItem(LED_KEY, JSON.stringify(LED.slice(0, 2000))); } catch (e) {} };
+
+// effective UT source timeframe: "Same as chart" or a higher multiple of the chart timeframe
+function htfChoices() { return Object.keys(TF).map(Number).filter(v => v > tf && v % tf === 0 && v <= 3600 && v / tf <= 60); }
+function effH() { if (CFG.htf === "chart") return tf; const H = +CFG.htf; return htfChoices().includes(H) ? H : tf; }
+
+// ------------------------------------------------ state ------------------------------------------------
+const ST = { key: "", lineSig: "", H: tf, R: null, U: null, atr50: null, rowsC: null, chartRows: null, forming: null, formR: -1, kR: -1,
+  fc: null, fcCal: null, fcKey: "", bt: null, btKey: "", err: "waiting for candles", missed: new Set(), note: "", scan: null, lastSkip: null };
+const fresh = () => !!(feedOk && lastTickAt && Date.now() - lastTickAt < 20000 && lastFeedAt && Date.now() - lastFeedAt < 45000);
+const livePrice = () => { const t = tickBuf.at(-1); if (t && Date.now() - t.t < 3000) return t.p; const r = memRows.at(-1); return r ? r.close : NaN; };
+const sigKey = t => `${pair}|${tf}|${ST.H}|${t}|UTB`;
+const lateCut = () => Math.max(3, Math.min(10, tf * 0.1));
+
+// trailing-stop line on the main price pane (display only — signals never read it back)
+const utLineS = chart.addSeries(LW.LineSeries, { color: "#22e66b", lineWidth: 2, priceLineVisible: false, lastValueVisible: true, crosshairMarkerVisible: false, title: "UT stop", lineType: 0 }, 0);
+
+// ------------------------------------------------ calculation ------------------------------------------------
+function compute() {
+  const now = nowS();
+  if (!historyLoaded || !candles.length || memRows.length < 2) { ST.err = "waiting for candles"; return false; }
+  for (let j = memRows.length - 1; j >= Math.max(1, memRows.length - 6); j--) if (memRows[j].time - memRows[j - 1].time < tf) { ST.err = "timeframe switch in progress — waiting for the new candles"; return false; }
+  let rowsC;
+  try { rowsC = getClosedSignalRows(now); } catch (e) { ST.err = e.message; return false; }
+  if (rowsC.length < 3) { ST.err = `${rowsC.length} completed ${tfName(tf)} candles — waiting for more`; return false; }
+  const last = memRows.at(-1);
+  const forming = last && last.time + tf > now && last.time === rowsC.at(-1).time + tf ? last : null;
+  const chartRows = forming ? rowsC.concat([forming]) : rowsC;
+  const H = effH(), L = chartRows.at(-1);
+  const key = [pair, tf, H, CFG.sens, CFG.atr, CFG.ha, chartRows.length, chartRows[0].time, L.time, L.open, L.high, L.low, L.close, forming ? 1 : 0].join("|");
+  if (key === ST.key) return true;
+  ST.key = key; ST.err = ""; ST.rowsC = rowsC; ST.chartRows = chartRows; ST.forming = forming; ST.H = H;
+  let R, formR = -1;
+  if (H === tf) { R = chartRows; formR = forming ? R.length - 1 : -1; }
+  else {
+    R = K.aggregate(chartRows, H, tf, tfOffset || 0);
+    if (R.length && R.at(-1).time + H > now) formR = R.length - 1;
+  }
+  ST.R = R; ST.formR = formR; ST.kR = formR >= 0 ? R.length - 2 : R.length - 1;
+  ST.U = K.utCalc(R, CFG.sens, CFG.atr, CFG.ha);
+  ST.atr50 = K.rmaATR(R, 50);
+  // four-candle structure: exactly the last four COMPLETED chart candles
+  const kC = rowsC.length - 1, fk = `${pair}|${tf}|${rowsC.length}|${rowsC[0].time}|${rowsC[kC].time}|${rowsC[kC].close}`;
+  if (fk !== ST.fcKey) {
+    ST.fcKey = fk;
+    const at = K.rmaATR(rowsC, 14);
+    ST.fc = kC >= 3 ? K.fourCandle(rowsC, kC, at) : null;
+    ST.fcCal = K.fourCandleCalib(rowsC, at, kC);
+    try { markOverlay(); } catch (e) {}
+  }
+  return true;
+}
+// chart candle that carries a UT-source candle (the chart candle in which that source candle closes)
+function chartTimeOf(i) {
+  const R = ST.R; if (ST.H === tf) return R[i].time;
+  if (i === ST.formR) return ST.chartRows.at(-1).time;
+  return R[i].time + ST.H - tf;
+}
+function lineData() {
+  const U = ST.U, R = ST.R, rows = ST.chartRows, H = ST.H; if (!U) return [];
+  const col = p => p > 0 ? "#22e66b" : p < 0 ? "#ff3b4e" : "#8da0c8";
+  if (H === tf) return R.map((c, i) => Number.isFinite(U.stop[i]) ? { time: c.time, value: U.stop[i], color: col(U.pos[i]) } : { time: c.time });
+  // higher timeframe: the value of the last COMPLETED source candle at each chart candle's close (causal, "stepped");
+  // the forming chart candle shows the developing source candle. "Smooth" interpolates between completions (display only).
+  const doneAt = [];
+  for (let i = 0; i < R.length; i++) if (i !== ST.formR && Number.isFinite(U.stop[i])) doneAt.push({ t: R[i].time + H, v: U.stop[i], p: U.pos[i] });
+  const out = []; let q = -1;
+  rows.forEach((c, j) => {
+    const close = c.time + tf;
+    while (q + 1 < doneAt.length && doneAt[q + 1].t <= close) q++;
+    let v = q >= 0 ? doneAt[q].v : NaN, p = q >= 0 ? doneAt[q].p : 0;
+    if (j === rows.length - 1 && ST.forming && ST.formR >= 0 && Number.isFinite(U.stop[ST.formR])) { v = U.stop[ST.formR]; p = U.pos[ST.formR]; }
+    else if (CFG.htfLine === "smooth" && q >= 0 && q + 1 < doneAt.length) { const a = doneAt[q], b = doneAt[q + 1], span = b.t - a.t; v = a.v + (b.v - a.v) * Math.min(1, (close - a.t) / Math.max(span, 1)); }
+    out.push(Number.isFinite(v) ? { time: c.time, value: v, color: col(p) } : { time: c.time });
+  });
+  return out;
+}
+function updateLine() {
+  if (!CFG.showLine || !ST.U) { if (ST.lineSig !== "off") { try { utLineS.setData([]); } catch (e) {} ST.lineSig = "off"; } return; }
+  const c = ST.rowsC, sig = [pair, tf, ST.H, CFG.sens, CFG.atr, CFG.ha, CFG.htfLine, c.length, c[0].time, c.at(-1).time, c.at(-1).close, !!ST.forming].join("|");
+  const data = lineData();
+  try {
+    utLineS.applyOptions({ lineType: ST.H !== tf && CFG.htfLine === "stepped" ? 1 : 0, color: (data.at(-1) && data.at(-1).color) || "#22e66b" });
+    if (sig !== ST.lineSig) { utLineS.setData(data); ST.lineSig = sig; }
+    else if (data.length) utLineS.update(data.at(-1));
+  } catch (e) { ST.lineSig = ""; }
+}
+
+// ------------------------------------------------ signals ------------------------------------------------
+function assessAt(i, d) {
+  const R = ST.R, a = K.assess(R, ST.U, i, d, { step: ST.H, stale: !fresh(), fcDir: ST.fc ? ST.fc.dir : 0, atrN: CFG.atr, durMode: CFG.durMode, atr50: ST.atr50 });
+  if (ST.H !== tf && i !== ST.formR && R[i].complete === false) { a.hard.push(`the ${tfName(ST.H)} candle is incomplete (missing ${tfName(tf)} candles)`); a.skip = true; }
+  return a;
+}
+function fire(d, trigger, i) {
+  const now = nowS(), R = ST.R, U = ST.U, a = assessAt(i, d);
+  const price = livePrice();
+  if (!Number.isFinite(price)) { a.hard.push("no live price for the entry"); a.skip = true; }
+  const n = a.durType === "LONG" ? CFG.longN : CFG.shortN, hold = n * tf;
+  const closeT = R[i].time + ST.H;
+  const start = trigger === "CLOSE" ? closeT : now;          // candle-close signals keep the chart's candle grid
+  const e = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), key: sigKey(R[i].time), src: "utbot", pair, tf, H: ST.H, dir: d,
+    trigger, state: trigger === "INTRABAR" ? "DEVELOPING" : "CONFIRMED", final: trigger !== "INTRABAR", candleT: R[i].time, chartT: chartTimeOf(i),
+    t: +now.toFixed(1), entry: Number.isFinite(price) ? price : null, exp: start + hold, holdN: n, hold, durType: a.durType,
+    skip: a.skip, hard: a.hard, soft: a.soft, m: a.metrics, sens: CFG.sens, atr: CFG.atr, ha: CFG.ha, durMode: CFG.durMode,
+    stop: Number.isFinite(U.stop[i]) ? U.stop[i] : null, fc: ST.fc ? { dir: ST.fc.dir, score: ST.fc.score } : null, rsi: RCI.summary(), res: "Pending", exit: null };
+  LED.unshift(e); if (LED.length > 2000) LED.length = 2000; saveLed();
+  if (e.skip) ST.lastSkip = e;
+  alertSig(e);
+  try { markOverlay(); } catch (_) {}
+  return e;
+}
+function evaluate() {
+  const now = nowS(), U = ST.U, R = ST.R; if (!U || !R || ST.kR < 1) return;
+  let ch = false;
+  // intrabar signals: confirm or flag as repainted once their candle has closed
+  for (const e of LED) {
+    if (e.pair !== pair || e.tf !== tf || e.H !== ST.H || e.final || e.trigger !== "INTRABAR") continue;
+    const i = R.findIndex(r => r.time === e.candleT);
+    if (i < 0 || i === ST.formR || i > ST.kR) continue;
+    e.final = true; e.state = U.sig[i] === e.dir ? "CONFIRMED" : "REPAINTED"; ch = true;
+  }
+  // confirmed candle-close crossover
+  const kR = ST.kR, d = U.sig[kR];
+  if (d) {
+    const key = sigKey(R[kR].time), closeT = R[kR].time + ST.H, ex = LED.find(x => x.key === key);
+    const settled = now - closeT >= 1 || (memRows.at(-1) && memRows.at(-1).time >= closeT);      // last ticks of the candle are in
+    if (!ex && settled) {
+      if (now - closeT <= lateCut()) fire(d, "CLOSE", kR);
+      else if (!ST.missed.has(key)) { ST.missed.add(key); ST.note = `${d > 0 ? "BUY" : "SELL"} crossover at the ${tzClock(closeT)} close was ${Math.round(now - closeT)} s old when the data arrived (limit ${lateCut()} s) — not traded. Use SCAN to take it manually.`; }
+    }
+  }
+  // developing intrabar crossover
+  if (CFG.trigger === "intrabar" && ST.formR >= 0) {
+    const d2 = U.sig[ST.formR];
+    if (d2 && !LED.some(x => x.key === sigKey(R[ST.formR].time))) fire(d2, "INTRABAR", ST.formR);
+  }
+  if (ch) saveLed();
+}
+function settle() {
+  const now = nowS(); let ch = false;
+  for (const e of LED) {
+    if (e.res !== "Pending" || now < e.exp + 0.5) continue;
+    if (!Number.isFinite(e.entry)) { e.res = "Unverified"; e.why = "no entry price"; ch = true; continue; }
+    if (e.pair !== pair) { if (now > e.exp + 120) { e.res = "Unverified"; e.why = "pair changed before expiry — exit price was not observed"; ch = true; } continue; }
+    const px = priceAt(e.exp);
+    if (!px) { if (now > e.exp + 300) { e.res = "Unverified"; e.why = "no feed price at expiry"; ch = true; } continue; }
+    e.exit = px.p; e.exitSrc = px.src; const mv = (px.p - e.entry) * e.dir; e.res = mv > 0 ? "Win" : mv < 0 ? "Loss" : "Tie"; ch = true;
+    if (!e.skip && INST.sound) beep(e.res === "Win" ? 1320 : 220, .12);
+  }
+  if (ch) { saveLed(); try { markOverlay(); } catch (_) {} }
+}
+let titleT = null;
+function alertSig(e) {
+  const card = $u("instCard");
+  if (card) { card.classList.remove("fire", "buy", "sell"); void card.offsetWidth; if (!e.skip) card.classList.add("fire", e.dir > 0 ? "buy" : "sell"); }
+  if (e.skip) { if (INST.sound) beep(440, .08); return; }
+  if (INST.sound) { beep(e.dir > 0 ? 988 : 523, .16); setTimeout(() => beep(e.dir > 0 ? 1319 : 392, .2), 190); try { navigator.vibrate && navigator.vibrate([180, 80, 180]); } catch (_) {} }
+  const lbl = `${e.dir > 0 ? "▲ BUY" : "▼ SELL"} ${e.durType} · ${pairName(e.pair)}`;
+  try { if (ALERT.on && document.hidden && "Notification" in window && Notification.permission === "granted") new Notification(lbl, { body: `UT Bot ${e.trigger === "INTRABAR" ? "intrabar (developing)" : "candle close"} · entry ${fx(e.entry)} · expires ${tzClock(e.exp)}`, tag: e.key }); } catch (_) {}
+  clearInterval(titleT); let f = 0; const base = "ApexScan Pro";
+  titleT = setInterval(() => { document.title = f++ % 2 ? base : lbl; if (f > 12) { clearInterval(titleT); document.title = base; } }, 700);
+}
+
+// ------------------------------------------------ manual SCAN ------------------------------------------------
+function scan() {
+  const btn = $u("utbScan"); if (btn) { btn.disabled = true; setTimeout(() => { btn.disabled = false; }, 900); }
+  ST.key = "";
+  if (!compute()) { ST.scan = { cls: "wt", html: `<b class="wt">SCAN BLOCKED</b> · ${esc(ST.err)}` }; render(true); return; }
+  evaluate(); settle();
+  const now = nowS(), U = ST.U, R = ST.R, kR = ST.kR, cands = [];
+  if (ST.formR >= 0 && U.sig[ST.formR]) cands.push({ i: ST.formR, trig: "INTRABAR" });
+  if (U.sig[kR]) cands.push({ i: kR, trig: "SCAN" });
+  for (const c of cands) {
+    const key = sigKey(R[c.i].time), ex = LED.find(x => x.key === key);
+    if (ex) { ST.scan = { html: `<b class="${ex.skip ? "wt" : ex.dir > 0 ? "up2" : "dn2"}">${esc(label(ex))}</b> already issued for the ${tzClock(R[c.i].time)} candle (${ex.trigger === "INTRABAR" ? "intrabar" : ex.trigger === "SCAN" ? "manual scan" : "candle close"}) — duplicate blocked.` }; render(true); return; }
+    const e = fire(U.sig[c.i], c.trig, c.i);
+    ST.scan = { html: `<b class="${e.skip ? "wt" : e.dir > 0 ? "up2" : "dn2"}">SCAN → ${esc(label(e))}</b> · ${c.trig === "INTRABAR" ? "developing crossover on the forming candle" : `crossover on the ${tzClock(R[c.i].time)} candle, entered ${Math.round(now - (R[c.i].time + ST.H))} s after its close`}${e.skip ? ` · ${esc([...e.hard, ...e.soft].join("; "))}` : ""}` };
+    render(true); return;
+  }
+  const i0 = ST.formR >= 0 ? ST.formR : kR, p = U.pos[i0]; let j = -1; for (let i = kR; i >= 0; i--) if (U.sig[i]) { j = i; break; }
+  const a = assessAt(kR, p || 1);
+  ST.scan = { html: `<b class="wt">NO NEW CROSSOVER · WAIT</b> · ${esc(pairName(pair))} ${tfName(tf)}: UT is ${p > 0 ? "BULLISH" : p < 0 ? "BEARISH" : "neutral"}${j >= 0 ? ` since the ${U.sig[j] > 0 ? "BUY" : "SELL"} at ${tzClock(chartTimeOf(j))} (${kR - j} candle${kR - j === 1 ? "" : "s"} ago)` : ""}; trailing stop ${fx(U.stop[i0])}. Conditions now: ${a.skip ? "would SKIP — " + esc([...a.hard, ...a.soft].join("; ")) : "reliable"}.` };
+  render(true);
+}
+const label = e => e.skip ? `SKIP (${e.dir > 0 ? "BUY" : "SELL"} ${e.durType})` : `${e.dir > 0 ? "BUY" : "SELL"} ${e.durType}`;
+
+// ------------------------------------------------ history test (loaded candles, current settings) ------------------------------------------------
+function backtest() {
+  const R = ST.R, U = ST.U, rows = ST.rowsC; if (!R || !U) return null;
+  const key = [ST.key.split("|").slice(0, 6).join("|"), CFG.shortN, CFG.longN, CFG.durMode, rows.length, rows.at(-1).time].join("|");
+  if (key === ST.btKey) return ST.bt;
+  const idx = new Map(rows.map((c, i) => [c.time, i])), z = () => ({ w: 0, n: 0 });
+  const S = { taken: z(), skipped: z(), short: z(), long: z(), takenBuy: z(), takenSell: z(), takenLong: z(), takenShort: z(), total: 0, skipN: 0 };
+  const add = (o, win) => { o.n++; if (win) o.w++; };
+  const at50 = ST.atr50;
+  for (let i = CFG.atr + 2; i <= ST.kR; i++) {
+    const d = U.sig[i]; if (!d) continue;
+    const ci = idx.get(ST.H === tf ? R[i].time : R[i].time + ST.H - tf); if (ci == null) continue;
+    const a = K.assess(R, U, i, d, { step: ST.H, atrN: CFG.atr, durMode: CFG.durMode, atr50: at50 });
+    S.total++; if (a.skip) S.skipN++;
+    const res = n => { const x = rows[ci + n]; if (!x) return null; const mv = (x.close - rows[ci].close) * d; return mv === 0 ? null : mv > 0; };
+    const rs = res(CFG.shortN), rl = res(CFG.longN), chosen = a.durType === "LONG" ? rl : rs;
+    if (rs != null) add(S.short, rs); if (rl != null) add(S.long, rl);
+    if (chosen == null) continue;
+    if (a.skip) add(S.skipped, chosen);
+    else { add(S.taken, chosen); add(d > 0 ? S.takenBuy : S.takenSell, chosen); add(a.durType === "LONG" ? S.takenLong : S.takenShort, chosen); }
+  }
+  S.candles = rows.length; ST.bt = S; ST.btKey = key; return S;
+}
+
+// ------------------------------------------------ performance ------------------------------------------------
+function wl(a) { const w = a.filter(e => e.res === "Win").length, l = a.filter(e => e.res === "Loss").length, n = w + l; return { w, l, n, p: n ? w / n : null, lb: n ? K.wilson(w, n) : null }; }
+function perfHtml() {
+  const traded = LED.filter(e => !e.skip), skips = LED.filter(e => e.skip), o = wl(traded), sk = wl(skips);
+  const cnt = f => traded.filter(f).length;
+  const tile = (k, v, s, cls) => `<div><small>${k}</small><b class="${cls || ""}">${v}</b><span>${s || ""}</span></div>`;
+  return tile("Total signals", LED.length, `${traded.length} traded · ${LED.filter(e => e.res === "Pending").length} pending`)
+    + tile("BUY · SELL", `${cnt(e => e.dir > 0)} · ${cnt(e => e.dir < 0)}`, "traded signals")
+    + tile("LONG · SHORT", `${cnt(e => e.durType === "LONG")} · ${cnt(e => e.durType === "SHORT")}`, "traded signals")
+    + tile("SKIP decisions", skips.length, sk.n ? `would have won ${pct(sk.p)} (${sk.w}-${sk.l})` : "outcome tracked, not counted", "wt")
+    + tile("Wins · Losses", `${o.w} · ${o.l}`, `${LED.filter(e => !e.skip && e.res === "Tie").length} ties · ${LED.filter(e => !e.skip && e.res === "Unverified").length} unverified (not counted)`)
+    + tile("Win rate", o.n ? pct(o.p) : "—", o.n ? `95% low ${pct(o.lb)} · break-even ${pct(BE)}` : `break-even ${pct(BE)} at ${Math.round(PAYOUT * 100)}% payout`, o.n ? (o.p >= BE ? "up2" : "dn2") : "");
+}
+function breakHtml() {
+  const traded = LED.filter(e => !e.skip);
+  const row = (lbl, a) => { const o = wl(a); return a.length ? `<tr><td>${esc(lbl)}</td><td class="r">${a.length}</td><td class="r">${o.w}-${o.l}</td><td class="r ${o.n ? (o.p >= BE ? "up2" : "dn2") : ""}">${o.n ? pct(o.p) : "—"}</td><td class="r">${o.n ? pct(o.lb) : "—"}</td></tr>` : ""; };
+  const group = (title, keyf, lblf) => { const m = new Map(); traded.forEach(e => { const k = keyf(e); if (!m.has(k)) m.set(k, []); m.get(k).push(e); }); return `<tr class="utb-gh"><td colspan="5"><b>${title}</b></td></tr>` + [...m.entries()].map(([k, a]) => row(lblf ? lblf(k) : k, a)).join(""); };
+  const html = group("Direction × duration", e => `${e.dir > 0 ? "BUY" : "SELL"} ${e.durType}`)
+    + group("Pair", e => e.pair, pairName) + group("Timeframe", e => e.tf, k => tfName(+k))
+    + group("ATR settings", e => `Sensitivity ${e.sens} · ATR ${e.atr}`) + group("Heikin Ashi", e => e.ha ? "Heikin Ashi ON" : "Heikin Ashi OFF")
+    + group("Trigger", e => e.trigger === "INTRABAR" ? `Intrabar · ${e.state.toLowerCase()}` : e.trigger === "SCAN" ? "Manual scan" : "Candle close");
+  const sk = LED.filter(e => e.skip), so = wl(sk);
+  return traded.length ? `<table class="t"><thead><tr><th>Group</th><th class="r">Signals</th><th class="r">W-L</th><th class="r">Win %</th><th class="r">95% low</th></tr></thead><tbody>${html}</tbody></table><div class="note">SKIP decisions: ${sk.length}${so.n ? ` · if they had been traded: ${so.w}-${so.l} (${pct(so.p)})` : ""}. Ties, unverified and pending trades are never counted as wins.</div>` : `<div class="note">No traded UT Bot signals settled yet. Every signal is settled at its own expiry from the live feed.</div>`;
+}
+function btHtml() {
+  const S = backtest(); if (!S) return `<div class="note">Waiting for candles.</div>`;
+  const r = (lbl, o) => `<tr><td>${lbl}</td><td class="r">${o.n}</td><td class="r ${o.n ? (o.w / o.n >= BE ? "up2" : "dn2") : ""}">${o.n ? pct(o.w / o.n) : "—"}</td><td class="r">${o.n ? pct(K.wilson(o.w, o.n)) : "—"}</td></tr>`;
+  return `<table class="t"><thead><tr><th>Replayed signals</th><th class="r">n</th><th class="r">Win %</th><th class="r">95% low</th></tr></thead><tbody>
+    ${r("Traded (passed the reliability check)", S.taken)}${r("· BUY", S.takenBuy)}${r("· SELL", S.takenSell)}${r("· LONG", S.takenLong)}${r("· SHORT", S.takenShort)}
+    ${r("Skipped by the reliability check", S.skipped)}${r(`Every crossover at SHORT (${CFG.shortN} candle${CFG.shortN > 1 ? "s" : ""})`, S.short)}${r(`Every crossover at LONG (${CFG.longN} candles)`, S.long)}</tbody></table>
+    <div class="note">${S.total} UT crossovers in the ${S.candles} loaded ${tfName(tf)} candles (${esc(pairName(pair))}, sensitivity ${CFG.sens}, ATR ${CFG.atr}, Heikin Ashi ${CFG.ha ? "ON" : "OFF"}${ST.H !== tf ? `, UT on ${tfName(ST.H)}` : ""}). Entry = signal candle close, exit = close ${CFG.shortN}/${CFG.longN} candles later; ties excluded. Replays use candle closes, so they do not include intrabar entries or the four-candle conflict check. A small sample is noisy — read the 95% low bound, not just the win %.</div>`;
+}
+
+// ------------------------------------------------ rendering ------------------------------------------------
+function activeSig() { return LED.find(e => e.pair === pair && e.tf === tf && e.res === "Pending" && !e.skip) || null; }
+function fcText(f) {
+  if (!f) return { dir: "—", cls: "neu", conf: "" };
+  const name = f.dir > 0 ? "BULLISH" : f.dir < 0 ? "BEARISH" : "NEUTRAL / UNCERTAIN";
+  let conf = "";
+  if (f.dir) {
+    const o = ST.fcCal && ST.fcCal.st[`${f.dir}|${K.fcBand(f.score)}`];
+    conf = o && o.n >= 30 ? `${pct(o.w / o.n)} of ${o.n} past ${K.fcBand(f.score)} ${name.toLowerCase()} calls on this chart were followed by a ${f.dir > 0 ? "green" : "red"} candle (95% low ${pct(K.wilson(o.w, o.n))})`
+      : `confidence not shown — only ${o ? o.n : 0} comparable past calls on this chart (needs 30)`;
+  } else conf = "no direction — structure is unclear";
+  return { dir: name, cls: f.dir > 0 ? "bull" : f.dir < 0 ? "bear" : "neu", conf };
+}
+function renderFc() {
+  const f = ST.fc, t = fcText(f);
+  setT("utbFcDir", t.dir, t.cls);
+  if (!f) { setH("utbFcBody", `<div class="note">Waiting for 4 completed candles.</div>`); return; }
+  const s = f.struct, li = a => a.length ? a.map(x => `<li>${esc(x)}</li>`).join("") : "<li>none</li>";
+  const expl = `${s.hh} higher high${s.hh === 1 ? "" : "s"} · ${s.lh} lower high${s.lh === 1 ? "" : "s"} · ${s.hl} higher low${s.hl === 1 ? "" : "s"} · ${s.ll} lower low${s.ll === 1 ? "" : "s"} · ${s.gU} green / ${s.gD} red · net ${s.net > 0 ? "+" : ""}${s.net} ATR${f.cons ? " · consolidation" : ""}${f.tags.filter(x => x !== "consolidation").map(x => " · " + x).join("")}`;
+  setH("utbFcBody", `<div class="utb-fcc">${f.candles.map((c, i) => `<i class="${c.dir > 0 ? "u" : c.dir < 0 ? "d" : "n"}" title="body ${c.body} ATR · upper wick ${Math.round(c.upper * 100)}% · lower wick ${Math.round(c.lower * 100)}% · size ${c.rel} ATR">${i + 1}·${c.body}</i>`).join("")}</div>
+    <div class="note" style="margin:2px 0 6px">${esc(tzClock(f.times[0]))} → ${esc(tzClock(f.times[3] + tf))} · range ${fx(f.lo)} – ${fx(f.hi)} · bull ${f.bull} vs bear ${f.bear} (score ${f.score > 0 ? "+" : ""}${f.score})</div>
+    <div class="note" style="margin:0 0 6px"><b>Structure:</b> ${esc(expl)}<br><b>Confidence:</b> ${esc(t.conf)}</div>
+    <div class="utb-fcg"><div><h5>BULLISH EVIDENCE</h5><ul>${li(f.B)}</ul></div><div><h5>BEARISH EVIDENCE</h5><ul>${li(f.S)}</ul></div><div><h5>POTENTIAL REVERSAL CONDITIONS</h5><ul>${li(f.reversal.map(x => x.replace(/(\d+\.\d{6,})/g, m => fx(+m))))}</ul></div></div>
+    <div class="note">Supporting read of the next candle only — it never changes the UT Bot direction. Next-candle prediction is uncertain by nature.</div>`);
+}
+let lastHeroSec = -1;
+function render(force) {
+  const now = nowS(), sec = Math.floor(now);
+  if (!force && sec === lastHeroSec) return; lastHeroSec = sec;
+  const f = fresh(), act = activeSig(), U = ST.U, R = ST.R, H = ST.H;
+  setT("utbPair", `${pairName(pair)} · ${tfName(tf)}`);
+  setT("utbFeed", f ? "LIVE FEED" : "FEED NOT LIVE", "utb-pill " + (f ? "ok" : "bad"));
+  setT("utbSubT", `ATR TRAILING STOP · ${CFG.ha ? "HEIKIN ASHI" : "CLOSE"} · SENSITIVITY ${CFG.sens} · ATR ${CFG.atr}${H !== tf ? ` · UT ON ${tfName(H)}` : ""}`);
+  setT("utbCfgSum", `${CFG.sens} · ${CFG.atr} · HA ${CFG.ha ? "ON" : "OFF"} · ${H === tf ? "same as chart" : tfName(H) + " " + CFG.htfLine} · ${CFG.trigger === "close" ? "candle close" : "intrabar"} · S ${CFG.shortN} / L ${CFG.longN}`);
+  const tleft = tfLeft(sec), into = tf - tleft;
+  const iU = U ? (ST.formR >= 0 ? ST.formR : ST.kR) : -1, pos = U && iU >= 0 ? U.pos[iU] : 0;
+  let heroCls = "wait", kind, dir, dur, cdL, cdV, bar, meta, out = "";
+  const skipRecent = ST.lastSkip && ST.lastSkip.pair === pair && ST.lastSkip.tf === tf && now - ST.lastSkip.t < Math.max(tf, 30) ? ST.lastSkip : null;
+  if (act) {
+    heroCls = act.dir > 0 ? "buy" : "sell"; out = `${act.dir > 0 ? "BUY" : "SELL"}|${act.durType}`;
+    kind = `UT BOT · ${act.trigger === "INTRABAR" ? (act.state === "DEVELOPING" ? "INTRABAR · DEVELOPING" : act.state === "REPAINTED" ? "INTRABAR · REPAINTED AT CLOSE" : "INTRABAR · CONFIRMED AT CLOSE") : act.trigger === "SCAN" ? "MANUAL SCAN" : "CANDLE-CLOSE · CONFIRMED"}`;
+    dir = `${act.dir > 0 ? "BUY" : "SELL"} ${act.durType}`;
+    dur = `${act.durType} · ${act.holdN} × ${tfName(tf)} = ${durTxt(act.hold)}`;
+    const left = Math.max(0, act.exp - now); cdL = "EXPIRES IN"; cdV = clockOf(left); bar = 1 - left / act.hold;
+    const cur = livePrice(), win = Number.isFinite(cur) && Number.isFinite(act.entry) ? (cur - act.entry) * act.dir : null;
+    meta = `Entry ${fx(act.entry)} · ${tzClock(act.t)} → ${tzClock(act.exp)} · now ${fx(cur)}${win == null ? "" : win > 0 ? " · in profit" : win < 0 ? " · against" : " · flat"}`;
+  } else if (skipRecent) {
+    heroCls = "skip"; out = "SKIP"; kind = `UT ${skipRecent.dir > 0 ? "BUY" : "SELL"} CROSSOVER · NOT RELIABLE`; dir = "SKIP TRADE";
+    dur = [...skipRecent.hard, ...skipRecent.soft][0] || "conditions unreliable"; cdL = "NEXT CANDLE IN"; cdV = clockOf(tleft); bar = into / tf;
+    meta = `${[...skipRecent.hard, ...skipRecent.soft].length} issue(s) · outcome still tracked for the SKIP statistics`;
+  } else {
+    kind = ST.err ? "WAITING" : `MONITORING · UT ${pos > 0 ? "BULLISH" : pos < 0 ? "BEARISH" : "—"}`; dir = "WAIT";
+    dur = ST.err ? ST.err : U ? `Stop ${fx(U.stop[iU])} · ${pos > 0 ? "SELL on a cross below it" : "BUY on a cross above it"}` : "Watching for a UT Bot crossover";
+    cdL = "NEXT CANDLE IN"; cdV = clockOf(tleft); bar = into / tf;
+    const last = LED.find(e => e.pair === pair && e.tf === tf);
+    meta = last ? `Last: ${label(last)} at ${tzClock(last.t)} · ${last.res}` : "No UT Bot signal on this pair and timeframe yet";
+  }
+  const hero = $u("utbHero"); if (hero && hero.className !== "utb-hero " + heroCls) hero.className = "utb-hero " + heroCls;
+  setT("utbKind", kind); setT("utbDir", dir); setT("utbDur", dur); setT("utbCdL", cdL); setT("utbCd", cdV); setT("utbMeta", meta);
+  const cb = $u("utbCbar"); if (cb) cb.style.width = (Math.max(0, Math.min(1, bar)) * 100).toFixed(1) + "%";
+  [...($u("utbOuts") ? $u("utbOuts").children : [])].forEach(t => { const c = "utb-out " + t.className.split(" ")[1] + (t.dataset.o === out ? " on" : ""); if (t.className !== c) t.className = c; });
+  // key/value panel
+  const ref = act || skipRecent;
+  const rel = ref ? (ref.skip ? `SKIP · ${ref.hard.length + ref.soft.length} issue(s)` : ref.soft.length ? `RELIABLE · ${ref.soft.length} warning` : "RELIABLE") : U && ST.kR > 0 ? (() => { const a = assessAt(ST.kR, pos || 1); return a.skip ? `conditions now: would SKIP` : `conditions now: OK${a.soft.length ? " · " + a.soft.length + " warning" : ""}`; })() : "—";
+  const fct = fcText(ST.fc), bt = backtest();
+  const btTxt = bt && bt.taken.n >= 20 ? `${pct(bt.taken.w / bt.taken.n)} of ${bt.taken.n} (95% low ${pct(K.wilson(bt.taken.w, bt.taken.n))})` : bt ? `not enough replayed signals (${bt.taken.n}; needs 20)` : "—";
+  const kv = (k, v, cls) => `<div class="${cls || ""}"><small>${k}</small><b>${esc(v)}</b></div>`;
+  setH("utbKv", [
+    kv("UT Bot direction", U ? `${pos > 0 ? "BULLISH ▲" : pos < 0 ? "BEARISH ▼" : "—"} · stop ${fx(U.stop[iU])}` : "—"),
+    kv("Trade duration", act ? `${act.durType} · ${durTxt(act.hold)}` : `SHORT ${durTxt(CFG.shortN * tf)} · LONG ${durTxt(CFG.longN * tf)}`),
+    kv("Timeframe", `${tfName(tf)} chart${H !== tf ? ` · UT on ${tfName(H)} (${CFG.htfLine})` : " · UT same as chart"}`),
+    kv("Entry price", act ? fx(act.entry) : "—"),
+    kv("Expiration", act ? `${clockOf(act.exp - now)} · at ${tzClock(act.exp)}` : "—"),
+    kv("Signal type", act ? (act.trigger === "INTRABAR" ? `Intrabar · ${act.state.toLowerCase()}` : act.trigger === "SCAN" ? "Manual scan" : "Candle close · confirmed") : CFG.trigger === "intrabar" ? "Intrabar + close" : "Candle close"),
+    kv("Reliability", rel, ref && ref.skip ? "skipk" : ""),
+    kv("Four-candle prediction", fct.dir, "pred"),
+    kv("RSI cycle", RCI.summary() || "—", "rsi"),
+    kv("History test · traded", btTxt)
+  ].join(""));
+  // reasons
+  let why = "";
+  if (ref) { why += ref.hard.map(x => `<li class="neg skipr">⛔ ${esc(x)}</li>`).join("") + ref.soft.map(x => `<li class="${ref.skip ? "neg skipr" : "neg"}">⚠ ${esc(x)}</li>`).join(""); if (!ref.hard.length && !ref.soft.length) why += `<li>✓ no reliability issues at the crossover (efficiency ${ref.m && ref.m.er != null ? ref.m.er : "—"}, ATR rank ${ref.m && ref.m.volRank != null ? pct(ref.m.volRank) : "—"})</li>`; if (ref.durType) why += `<li class="ng-meta">${ref.durType === "LONG" ? "LONG: clean trend (efficiency ≥ 0.40) with expanding ATR and no warnings" : CFG.durMode === "short" ? "SHORT: forced by the duration setting" : "SHORT: the trend was not clean or expanding enough for LONG"}</li>`; }
+  if (ST.note) why += `<li class="ng-meta">${esc(ST.note)}</li>`;
+  if (!why) why = `<li class="ng-meta">${esc(ST.err || "UT Bot direction is the primary signal. The four-candle read and the RSI cycle timer are shown beside it and never override it.")}</li>`;
+  setH("utbWhy", why);
+  // scan output
+  const so = $u("utbScanOut"); if (so) { if (ST.scan) { so.hidden = false; if (so.dataset.k !== ST.scan.html) { so.innerHTML = ST.scan.html; so.dataset.k = ST.scan.html; } } else so.hidden = true; }
+  renderFc();
+  // side panel next to the chart
+  const sp = $u("spUtBox");
+  if (sp) {
+    const c = "sp-box sp-full utb-sp " + heroCls; if (sp.className !== c) sp.className = c;
+    setT("spUt", dir, heroCls === "buy" ? "up2" : heroCls === "sell" ? "dn2" : "wt");
+    setT("spUtT", act ? clockOf(act.exp - now) : cdV);
+    setT("spUtNote", act ? `${act.trigger === "INTRABAR" ? "intrabar" : "close"} · entry ${fx(act.entry)} · exp ${tzClock(act.exp)} · 4-candle ${fct.dir.split(" ")[0]}` : `${U ? `UT ${pos > 0 ? "bullish" : pos < 0 ? "bearish" : "—"} · stop ${fx(U.stop[iU])}` : esc(ST.err)} · 4-candle ${fct.dir.split(" ")[0]}`);
+  }
+  const en = $u("en_inst"); if (en) { const c = "ck " + (act ? "ok" : U ? "run" : ""); if (en.className !== c && !en.querySelector("span")) en.className = c; }
+  if (force || sec % 3 === 0) { setH("utbPerf", perfHtml()); setH("utbBreak", breakHtml()); setH("utbBt", btHtml()); renderLog(); }
+}
+function renderLog() {
+  const rows = LED.slice(0, 30).map(e => `<tr><td>${tzClock(e.candleT)}<br><small class="note">${esc(pairName(e.pair))} ${tfName(e.tf)}${e.H !== e.tf ? " · UT " + tfName(e.H) : ""}</small></td><td><b class="${e.skip ? "wt" : e.dir > 0 ? "up2" : "dn2"}">${esc(label(e))}</b>${e.trigger === "INTRABAR" ? `<span class="utb-tag ${e.state === "REPAINTED" ? "rp" : "ib"}">${e.state === "DEVELOPING" ? "INTRABAR" : e.state}</span>` : e.trigger === "SCAN" ? `<span class="utb-tag ib">SCAN</span>` : ""}<br><small class="note">${durTxt(e.hold)} · S${e.sens} ATR${e.atr} ${e.ha ? "HA" : ""}</small></td><td class="r">${Number.isFinite(e.entry) ? fx(e.entry) : "—"}<br><small class="note">→ ${Number.isFinite(e.exit) ? fx(e.exit) : "…"}</small></td><td class="r"><b class="${e.res === "Win" ? "W" : e.res === "Loss" ? "Lo" : "P"}">${esc(e.res)}</b>${e.skip ? "<br><small class='note'>not counted</small>" : ""}</td></tr>`).join("");
+  setH("utbLog", rows || `<tr><td colspan="4" class="note">No UT Bot signals yet.</td></tr>`);
+}
+
+// ------------------------------------------------ chart overlay: markers + four-candle box ------------------------------------------------
+function tag(x, y, d, txt, col, dev) {
+  ox.save(); ox.font = "800 10px Inter,system-ui,sans-serif";
+  const w = ox.measureText(txt).width + 10, h = 15, ty = d > 0 ? y + 6 : y - 6, by = d > 0 ? ty + 5 : ty - 5 - h;
+  ox.globalAlpha = dev ? .6 : 1; ox.fillStyle = col; ox.beginPath();
+  if (d > 0) { ox.moveTo(x, ty); ox.lineTo(x - 5, ty + 5); ox.lineTo(x + 5, ty + 5); } else { ox.moveTo(x, ty); ox.lineTo(x - 5, ty - 5); ox.lineTo(x + 5, ty - 5); }
+  ox.fill(); ox.beginPath(); ox.roundRect(x - w / 2, by, w, h, 3); ox.fill();
+  if (dev) { ox.setLineDash([3, 2]); ox.strokeStyle = "#fff"; ox.lineWidth = 1; ox.stroke(); ox.setLineDash([]); }
+  ox.fillStyle = "#fff"; ox.textAlign = "center"; ox.textBaseline = "middle"; ox.fillText(txt, x, by + h / 2 + .5); ox.restore();
+  try { placed.push({ x0: x - w / 2, y: by, w, h }); } catch (_) {}
+}
+window.utbDraw = function (X, Y, plotW, paneH, hw) {
+  if (!ST.U || !ST.R || !ST.chartRows) return;
+  hw = hw || 4;
+  const R = ST.R, U = ST.U, H = ST.H, byT = new Map(ST.chartRows.map(c => [c.time, c]));
+  if (CFG.showMk) {
+    const led = new Map(LED.filter(e => e.pair === pair && e.tf === tf && e.H === H).map(e => [e.candleT, e]));
+    for (let i = Math.max(1, R.length - 500); i < R.length; i++) {
+      const d = U.sig[i]; if (!d) continue;
+      const ct = chartTimeOf(i), c = byT.get(ct); if (!c) continue;
+      const x = X(ct); if (x == null || x < -40 || x > plotW + 40) continue;
+      const y = Y(d > 0 ? c.low : c.high); if (y == null) continue;
+      const e = led.get(R[i].time), dev = i === ST.formR;
+      let txt = d > 0 ? "Buy" : "Sell";
+      if (e) { txt = e.skip ? "SKIP" : `${d > 0 ? "BUY" : "SELL"} ${e.durType}`; if (e.res === "Win") txt += " ✓"; else if (e.res === "Loss") txt += " ✕"; }
+      if (dev) txt += "?";
+      tag(x, y, d, txt, e && e.skip ? "#c9a227" : d > 0 ? "#16a34a" : "#dc2626", dev);
+    }
+  }
+  const f = ST.fc;
+  if (CFG.showBox && f) {
+    const xs = f.times.map(t => X(t)); if (xs.some(v => v == null)) return;
+    const yT = Y(f.hi), yB = Y(f.lo); if (yT == null || yB == null) return;
+    const x0 = Math.min(...xs) - hw - 5, x1 = Math.max(...xs) + hw + 5, y0 = yT - 7, y1 = yB + 7;
+    ox.save(); ox.strokeStyle = "rgba(59,155,255,.95)"; ox.fillStyle = "rgba(59,155,255,.08)"; ox.lineWidth = 1.6; ox.shadowColor = "rgba(59,155,255,.7)"; ox.shadowBlur = 10;
+    ox.beginPath(); ox.roundRect(x0, y0, x1 - x0, y1 - y0, 6); ox.fill(); ox.stroke(); ox.restore();
+    const dx = xs.length > 1 ? xs[3] - xs[2] : 8, nx = xs[3] + dx, yc = Y(ST.rowsC.at(-1).close);
+    if (yc != null && nx < plotW + 20) {
+      ox.save(); const col = f.dir > 0 ? "#22e66b" : f.dir < 0 ? "#ff3b4e" : "#9fb0d8"; ox.strokeStyle = col; ox.fillStyle = col; ox.lineWidth = 2; ox.setLineDash([4, 3]);
+      ox.beginPath(); ox.arc(nx, yc, 3, 0, 7); ox.fill();
+      if (f.dir) { const ty = yc - f.dir * 22; ox.beginPath(); ox.moveTo(nx, yc); ox.lineTo(nx, ty); ox.stroke(); ox.setLineDash([]); ox.beginPath(); ox.moveTo(nx, ty - f.dir * 6); ox.lineTo(nx - 5, ty); ox.lineTo(nx + 5, ty); ox.fill(); }
+      else { ox.setLineDash([]); ox.font = "900 12px Inter,system-ui"; ox.textAlign = "center"; ox.fillText("?", nx, yc - 10); }
+      ox.restore();
+    }
+    const lbl = `▣ 4-CANDLE · ${f.dir > 0 ? "BULLISH ▲" : f.dir < 0 ? "BEARISH ▼" : "NEUTRAL"}`;
+    try { placePill([[x0, y0 - 22, "left"], [x0, y1 + 4, "left"], [x1, y0 - 22, "right"]], lbl, "rgba(59,155,255,.95)", "rgba(6,18,40,.92)", "#cfe6ff", false); } catch (_) {}
+  }
+};
+
+// ================================================ RSI CYCLE INTELLIGENCE ================================================
+const RCI = (() => {
+  const KEY = "apex_rci_v1", TFS = [30, 60, 300, 900];
+  const S = { cfg: { ob: 70, os: 30, period: typeof RSI_PERIOD !== "undefined" ? RSI_PERIOD : 9, rearm: 10 }, store: {} };
+  try { const p = JSON.parse(localStorage.getItem(KEY) || "{}"); if (p.cfg) Object.assign(S.cfg, p.cfg); if (p.store && typeof p.store === "object") S.store = p.store; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  const L = {}, N = {}; let loading = false, loadMsg = "";
+  const cfgSig = () => `${S.cfg.period}|${S.cfg.ob}|${S.cfg.os}|${S.cfg.rearm}`;
+  const skey = (p, T) => `${p}|${T}|${cfgSig()}`;
+  const list = () => [...new Set(TFS.concat([tf]))].sort((a, b) => a - b);
+  function rowsFor(T) {
+    const now = nowS();
+    if (T === tf) { try { return getClosedSignalRows(now); } catch (e) { return []; } }
+    const b = baseRes, base = memBase[storeKey()] || [];
+    let rows = T >= b && T % b === 0 ? K.aggregate(base, T, b, 0).filter(c => c.complete && c.time + T <= now).map(c => ({ time: c.time, open: c.open, high: c.high, low: c.low, close: c.close })) : [];
+    const nat = N[`${pair}@${T}`];
+    if (nat && nat.length) { const m = new Map(nat.filter(c => c.time + T <= now).map(c => [c.time, c])); rows.forEach(c => m.set(c.time, c)); rows = [...m.values()].sort((a, b) => a.time - b.time); }
+    return rows;
+  }
+  function merge(T, done) {
+    const k = skey(pair, T), st = S.store[k] || (S.store[k] = { c: [] });
+    const fresh = done.filter(c => !st.c.some(x => x.startT === c.startT || (x.kind === c.kind && x.endT === c.endT))).sort((a, b) => a.startT - b.startT);
+    for (const c of fresh) {                       // walk-forward: the estimate the timer would have shown when this cycle started
+      const e = K.cycleEstimate(st.c.filter(x => x.endT <= c.startT), c.kind, 0, c.vol);
+      if (e.ok) c.est = { med: Math.round(e.total), lo50: Math.round(e.lo50), hi50: Math.round(e.hi50), lo80: Math.round(e.lo80), hi80: Math.round(e.hi80) };
+      st.c.push(c);
+    }
+    if (fresh.length) { st.c.sort((a, b) => a.startT - b.startT); if (st.c.length > 300) st.c = st.c.slice(-300); save(); }
+  }
+  function update(force) {
+    for (const T of list()) {
+      const rows = rowsFor(T), last = rows.at(-1), k = `${pair}|${T}|${rows.length}|${last ? last.time : 0}|${cfgSig()}`;
+      if (!force && L[T] && L[T].k === k) continue;
+      if (rows.length < S.cfg.period + 3) { L[T] = { k, err: `${rows.length} closed ${tfName(T)} candles${T < baseRes ? " (cannot be built from this chart's base candles)" : ""}`, active: null, n: rows.length }; continue; }
+      const rsi = calcRSI(rows, S.cfg.period), res = K.rsiCycles(rows, T, rsi, S.cfg), at = K.rmaATR(rows, 14);
+      merge(T, res.done);
+      L[T] = { k, err: "", active: res.active, rsi: rsi.at(-1), n: rows.length, lastT: last.time, vol: Number.isFinite(at.at(-1)) ? at.at(-1) / Math.abs(last.close) : NaN };
+    }
+  }
+  const cycles = T => (S.store[skey(pair, T)] || { c: [] }).c;
+  function liveRsi() { try { const r = memRows.slice(-300); const v = calcRSI(r, S.cfg.period).at(-1); return Number.isFinite(v) ? v : null; } catch (e) { return null; } }
+  function current(T) {
+    const l = L[T]; if (!l) return null; const now = nowS();
+    if (!l.active) return { none: true, l };
+    const a = l.active, el = Math.max(0, now - a.startT), e = K.cycleEstimate(cycles(T), a.kind, el, l.vol);
+    return { a, el, e, l };
+  }
+  function summary() {
+    const c = current(tf); if (!c) return "";
+    if (c.none) return c.l.err ? c.l.err : `no active cycle · RSI ${Number.isFinite(c.l.rsi) ? c.l.rsi.toFixed(1) : "—"}`;
+    const k = c.a.kind === "H2L" ? "HIGH→LOW" : "LOW→HIGH";
+    return `${k} · ${clockOf(c.el)} elapsed${c.e.ok ? ` · ~${clockOf(c.e.lo50 - c.el)}–${clockOf(c.e.hi50 - c.el)} more (50%)` : " · no estimate yet"}`;
+  }
+  const dur = s => Number.isFinite(s) ? clockOf(s) : "—";
+  function render() {
+    const now = nowS(), T = tf, st = { H2L: K.cycleStats(cycles(T), "H2L"), L2H: K.cycleStats(cycles(T), "L2H") };
+    setT("rciSub", `${pairName(pair)} · ${tfName(T)} · RSI ${S.cfg.period} · ${S.cfg.ob} / ${S.cfg.os}${loadMsg ? " · " + loadMsg : ""}`);
+    [["H2L", "rciH2lAvg", "rciH2l"], ["L2H", "rciL2hAvg", "rciL2h"]].forEach(([k, a, b]) => {
+      const s = st[k]; setT(a, s.n ? dur(s.avg) : "—");
+      setH(b, s.n ? `<span>Median</span><b>${dur(s.med)}</b><span>Fastest</span><b>${dur(s.min)}</b><span>Slowest</span><b>${dur(s.max)}</b><span>Last completed</span><b>${dur(s.last)}</b><span>Cycles</span><b>${s.n}</b>`
+        : `<span>Cycles</span><b>0</b><span>Status</span><b>no completed cycle yet</b>`);
+    });
+    const c = current(T), lr = liveRsi(), row = (k, v) => `<div class="rci-row"><span>${k}</span><b>${esc(v)}</b></div>`;
+    setT("rciCurTf", tfName(T));
+    let h = row("Current RSI", `${lr != null ? lr.toFixed(1) + " live (forming candle)" : "—"}${c && c.l && Number.isFinite(c.l.rsi) ? " · " + c.l.rsi.toFixed(1) + " at last close" : ""}`);
+    if (!c) h += row("Status", "waiting for candles");
+    else if (c.none) h += row("Cycle direction", c.l.err || "NONE — RSI has not crossed into a zone since the data began") ;
+    else {
+      const k = c.a.kind === "H2L" ? "HIGH → LOW" : "LOW → HIGH";
+      h += row("Cycle direction", `${k} (RSI ${c.a.kind === "H2L" ? "reached " + S.cfg.ob + ", heading for " + S.cfg.os : "reached " + S.cfg.os + ", heading for " + S.cfg.ob})`)
+        + row("Cycle started", `${tzClock(c.a.startT)} · RSI ${c.a.startRsi}`) + row("Elapsed time", clockOf(c.el));
+      if (c.e.ok) {
+        h += row("Estimated remaining", `${clockOf(c.e.remaining)} (median) · 50%: ${clockOf(c.e.lo50 - c.el)}–${clockOf(c.e.hi50 - c.el)}`)
+          + row("Estimated total duration", `${clockOf(c.e.total)} · 80% range ${clockOf(c.e.lo80)}–${clockOf(c.e.hi80)}`)
+          + row("Expected transition window", `${tzClock(c.a.startT + c.e.lo50)} – ${tzClock(c.a.startT + c.e.hi50)} (50%) · ${tzClock(c.a.startT + c.e.lo80)} – ${tzClock(c.a.startT + c.e.hi80)} (80%)`)
+          + row("Built from", `${c.e.nSurv} of ${c.e.nAll} past cycles that lasted longer than ${clockOf(c.el)}`);
+      } else h += row("Estimate", c.e.why);
+    }
+    setH("rciCur", h);
+    setH("rciTfs", list().map(t => {
+      const cs = cycles(t), a = K.cycleStats(cs, "H2L"), b = K.cycleStats(cs, "L2H"), l = L[t], cu = current(t);
+      const now2 = cu && !cu.none ? `${cu.a.kind === "H2L" ? "H→L" : "L→H"} ${clockOf(cu.el)}` : l && l.err ? "<small>" + esc(l.err) + "</small>" : "—";
+      return `<tr class="${t === tf ? "on" : ""}"><td>${tfName(t)}</td><td>${a.n ? dur(a.avg) + " · " + dur(a.med) : "—"} <small>(${a.n || 0})</small></td><td>${b.n ? dur(b.avg) + " · " + dur(b.med) : "—"} <small>(${b.n || 0})</small></td><td class="r">${cs.length}</td><td>${now2}</td></tr>`;
+    }).join(""));
+    const ev = cycles(T).filter(x => x.est);
+    if (ev.length) {
+      const h50 = ev.filter(x => x.dur >= x.est.lo50 && x.dur <= x.est.hi50).length, h80 = ev.filter(x => x.dur >= x.est.lo80 && x.dur <= x.est.hi80).length;
+      const err = K.median(ev.map(x => Math.abs(x.dur - x.est.med)));
+      setH("rciAcc", `<b>Historical accuracy of the time estimate (${tfName(T)}, walk-forward):</b> the 50% window held the actual end in ${h50} of ${ev.length} cycles (${pct(h50 / ev.length)}, ideal ≈ 50%), the 80% window in ${h80} of ${ev.length} (${pct(h80 / ev.length)}, ideal ≈ 80%); typical miss of the median estimate ${clockOf(err)}.`);
+    } else setH("rciAcc", `Accuracy of the time estimates appears once ${tfName(T)} has ${5} completed cycles of a direction before a new one starts.`);
+    const set = (id, v) => { const e = $u(id); if (e && document.activeElement !== e) e.value = v; };
+    set("rciOb", S.cfg.ob); set("rciOs", S.cfg.os); set("rciPer", S.cfg.period); set("rciRearm", S.cfg.rearm);
+  }
+  async function loadHistory() {
+    if (loading) return; loading = true; const p0 = pair, btn = $u("rciLoad"); if (btn) btn.disabled = true;
+    let ok = 0;
+    for (const T of TFS) {
+      if (pair !== p0) break;
+      loadMsg = `loading ${tfName(T)}…`; render();
+      try { const r = await fetchLiveCandles(T, p0); if (pair === p0) { N[`${p0}@${T}`] = r.rows; ok++; } } catch (e) { loadMsg = `${tfName(T)}: ${e.message}`; }
+    }
+    loading = false; if (btn) btn.disabled = false; loadMsg = ok ? `history loaded for ${ok} timeframe${ok > 1 ? "s" : ""}` : loadMsg;
+    update(true); render();
+  }
+  function applyCfg() {
+    const ob = +$u("rciOb").value, os = +$u("rciOs").value, per = Math.round(+$u("rciPer").value), re = Math.round(+$u("rciRearm").value);
+    if (ob >= 55 && ob <= 95 && os >= 5 && os <= 45 && ob - os >= 20 && per >= 2 && per <= 50 && re >= 1 && re <= 30) { Object.assign(S.cfg, { ob, os, period: per, rearm: re }); save(); update(true); render(); }
+    else render();
+  }
+  let resetArm = false;
+  function reset() {
+    const b = $u("rciReset");
+    if (!resetArm) { resetArm = true; if (b) b.textContent = "Tap again to erase cycle history"; setTimeout(() => { resetArm = false; if (b) b.textContent = "Reset cycle history"; }, 4000); return; }
+    resetArm = false; S.store = {}; save(); Object.keys(L).forEach(k => delete L[k]); if (b) b.textContent = "Reset cycle history"; update(true); render();
+  }
+  function onReset() { Object.keys(L).forEach(k => delete L[k]); loadMsg = ""; }
+  return { update, render, summary, loadHistory, applyCfg, reset, onReset, S, L };
+})();
+
+// ------------------------------------------------ controls ------------------------------------------------
+function fillSelects() {
+  const h = $u("utbHtf"); if (h) { const opts = [`<option value="chart">Same as chart (${tfName(tf)})</option>`].concat(htfChoices().map(v => `<option value="${v}">${tfName(v)}</option>`)); h.innerHTML = opts.join(""); h.value = String(effH() === tf ? "chart" : effH()); }
+  const mk = (id, max, v) => { const s = $u(id); if (!s) return; let o = ""; for (let n = 1; n <= max; n++) o += `<option value="${n}">${n} candle${n > 1 ? "s" : ""} · ${durTxt(n * tf)}</option>`; s.innerHTML = o; s.value = String(v); };
+  mk("utbShort", 10, CFG.shortN); mk("utbLong", 30, CFG.longN);
+}
+function paintCfg() {
+  const v = (id, x) => { const e = $u(id); if (!e) return; if (e.type === "checkbox") e.checked = !!x; else if (document.activeElement !== e) e.value = String(x); };
+  v("utbSens", CFG.sens); v("utbAtr", CFG.atr); v("utbHa", CFG.ha); v("utbHtfLine", CFG.htfLine); v("utbTrig", CFG.trigger); v("utbDurMode", CFG.durMode);
+  v("utbShowLine", CFG.showLine); v("utbShowMk", CFG.showMk); v("utbShowBox", CFG.showBox); fillSelects();
+}
+function cfgChanged() { sanitize(); saveCfg(); ST.key = ""; ST.lineSig = ""; ST.btKey = ""; paintCfg(); run(true); try { markOverlay(); } catch (_) {} }
+function wire() {
+  const on = (id, ev, f) => { const e = $u(id); if (e) e.addEventListener(ev, f); };
+  on("utbSens", "change", e => { CFG.sens = +e.target.value; cfgChanged(); });
+  on("utbAtr", "change", e => { CFG.atr = +e.target.value; cfgChanged(); });
+  document.querySelectorAll("#utbCfg [data-step]").forEach(b => b.addEventListener("click", () => { const k = b.dataset.step, d = +b.dataset.d; CFG[k] = k === "sens" ? Math.round((CFG.sens + d * (CFG.sens < 1 || (CFG.sens === 1 && d < 0) ? 0.1 : 0.5)) * 10) / 10 : CFG.atr + d; cfgChanged(); }));
+  on("utbHa", "change", e => { CFG.ha = e.target.checked; cfgChanged(); });
+  on("utbHtf", "change", e => { CFG.htf = e.target.value; cfgChanged(); });
+  on("utbHtfLine", "change", e => { CFG.htfLine = e.target.value; cfgChanged(); });
+  on("utbTrig", "change", e => { CFG.trigger = e.target.value; cfgChanged(); });
+  on("utbShort", "change", e => { CFG.shortN = +e.target.value; if (CFG.longN <= CFG.shortN) CFG.longN = CFG.shortN + 1; cfgChanged(); });
+  on("utbLong", "change", e => { CFG.longN = +e.target.value; if (CFG.longN <= CFG.shortN) CFG.shortN = Math.max(1, CFG.longN - 1); cfgChanged(); });
+  on("utbDurMode", "change", e => { CFG.durMode = e.target.value; cfgChanged(); });
+  on("utbShowLine", "change", e => { CFG.showLine = e.target.checked; cfgChanged(); });
+  on("utbShowMk", "change", e => { CFG.showMk = e.target.checked; cfgChanged(); });
+  on("utbShowBox", "change", e => { CFG.showBox = e.target.checked; cfgChanged(); });
+  on("utbDefaults", "click", () => { CFG = Object.assign({}, DEF); cfgChanged(); });
+  on("utbScan", "click", scan);
+  on("utbCsv", "click", () => {
+    const head = ["time_utc", "pair", "timeframe", "ut_timeframe", "signal", "duration", "hold_sec", "trigger", "state", "entry", "exit", "expiry_utc", "result", "sensitivity", "atr", "heikin_ashi", "skip_reasons"];
+    const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const lines = [head.join(",")].concat(LED.map(e => [new Date(e.t * 1000).toISOString(), pairName(e.pair), tfName(e.tf), tfName(e.H), e.skip ? "SKIP " + (e.dir > 0 ? "BUY" : "SELL") : e.dir > 0 ? "BUY" : "SELL", e.durType, e.hold, e.trigger, e.state, e.entry, e.exit ?? "", new Date(e.exp * 1000).toISOString(), e.res, e.sens, e.atr, e.ha ? "on" : "off", [...e.hard, ...e.soft].join("; ")].map(q).join(",")));
+    const blob = new Blob([lines.join("\n")], { type: "text/csv" }), a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `apexscan-utbot-${new Date().toISOString().slice(0, 10)}.csv`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+  let clr = false;
+  on("utbClear", "click", e => { if (!clr) { clr = true; e.target.textContent = "Tap again to erase the UT log"; setTimeout(() => { clr = false; e.target.textContent = "Reset UT log"; }, 4000); return; } clr = false; LED = []; saveLed(); e.target.textContent = "Reset UT log"; render(true); try { markOverlay(); } catch (_) {} });
+  ["rciOb", "rciOs", "rciPer", "rciRearm"].forEach(id => on(id, "change", RCI.applyCfg));
+  on("rciLoad", "click", RCI.loadHistory); on("rciReset", "click", RCI.reset);
+}
+
+// ------------------------------------------------ main loop (driven by the existing feed) ------------------------------------------------
+let busy = false, lastTf = tf, lastRci = 0;
+function run(force) {
+  if (busy) return; busy = true;
+  try {
+    if (lastTf !== tf) { lastTf = tf; fillSelects(); }
+    if (compute()) { evaluate(); updateLine(); }
+    settle();
+    const t = performance.now(); if (force || t - lastRci > 900) { lastRci = t; RCI.update(false); RCI.render(); }
+    render(!!force);
+  } catch (e) { console.error("UTB", e); }
+  finally { busy = false; }
+}
+function onReset() {
+  ST.key = ""; ST.lineSig = ""; ST.fcKey = ""; ST.btKey = ""; ST.fc = null; ST.fcCal = null; ST.U = null; ST.R = null; ST.rowsC = null; ST.chartRows = null;
+  ST.forming = null; ST.formR = -1; ST.kR = -1; ST.err = "loading candles"; ST.missed.clear(); ST.note = ""; ST.scan = null; ST.lastSkip = null;
+  try { utLineS.setData([]); } catch (e) {} RCI.onReset(); fillSelects(); render(true);
+}
+let liveAt = 0;
+APEX_BUS.on("candles", () => run(false));
+APEX_BUS.on("live", () => { const t = performance.now(); if (t - liveAt < 200) return; liveAt = t; run(false); });
+APEX_BUS.on("reset", onReset);
+setInterval(() => run(false), 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) run(true); });
+paintCfg(); wire();
+window.UTB = { run, scan, render, state: ST, cfg: () => CFG, ledger: () => LED, rci: RCI, lineSeries: utLineS };
+run(true);
 })();
 </script>
 </body>
