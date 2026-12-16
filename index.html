@@ -776,7 +776,7 @@ html.vpi-lock,html.vpi-lock body{overflow:hidden}
 .rc-tabs{display:flex;gap:6px}
 .rc-tabs button{flex:1;font:800 11px Inter,system-ui;letter-spacing:.06em;padding:8px 6px;border-radius:10px;border:1px solid var(--ln);background:#0a1328;color:#9fb0d8;cursor:pointer}
 .rc-tabs button.on{border-color:#22d3ee;color:#e6fbff;background:linear-gradient(180deg,rgba(34,211,238,.22),rgba(34,211,238,.06));box-shadow:0 0 12px rgba(34,211,238,.3)}
-.rcol[data-tab="lci"] .side{display:none}.rcol[data-tab="side"] .lci{display:none}
+.rcol[data-tab="lci"] .side,.rcol[data-tab="lci"] .rsx,.rcol[data-tab="side"] .rsx,.rcol[data-tab="rsi"] .side,.rcol[data-tab="rsi"] .lci{display:none}.rcol[data-tab="side"] .lci{display:none}
 .lci{display:flex;flex-direction:column;gap:8px;min-width:0;padding:8px;border-radius:14px;border:1px solid rgba(34,211,238,.55);background:radial-gradient(500px 220px at 50% -20%,rgba(34,211,238,.12),transparent 70%),linear-gradient(180deg,#071533,#040a1c);box-shadow:0 0 22px rgba(34,211,238,.16),inset 0 0 24px rgba(34,211,238,.05)}
 .lci-hd{display:flex;align-items:center;gap:7px;font:900 11px Orbitron,Inter,sans-serif;letter-spacing:.08em;color:#e6fbff}
 .lci-hd b{flex:1;min-width:0}
@@ -870,6 +870,20 @@ html.vpi-lock,html.vpi-lock body{overflow:hidden}
 .cmp-mon{margin-top:10px;border-top:1px solid rgba(34,211,238,.25);padding-top:8px}.cmp-monh{display:flex;justify-content:space-between;font:800 9.5px Inter,system-ui;letter-spacing:.1em;color:#7dd3fc}
 @media(max-width:720px){.cmp-fl{left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);width:auto;max-height:46vh;overflow:auto}.cmp-modes{grid-template-columns:1fr 1fr 1fr}.cmp-stop{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){.cpi-spin{animation:none}.lci-bar i,.cmp-ring .fg,.cmp-cdb i{transition:none}}
+</style>
+<style id="v12-style">
+/* ===== v12 · RSI candle intelligence panel (same terminal design as Candle Intel) ===== */
+.rsx{display:flex;flex-direction:column;gap:8px;min-width:0;padding:8px;border-radius:14px;border:1px solid rgba(167,139,250,.6);background:radial-gradient(500px 220px at 50% -20%,rgba(139,92,246,.16),transparent 70%),linear-gradient(180deg,#0a1336,#040a1c);box-shadow:0 0 22px rgba(139,92,246,.18),inset 0 0 24px rgba(34,211,238,.05)}
+.rsx .lci-card{border-color:rgba(34,211,238,.3)}
+.rsx-cv{height:170px}
+.rsx-chk{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px}
+.rsx-c{border:1px solid rgba(90,120,255,.2);border-radius:8px;padding:5px 7px;background:#060d22;min-width:0}
+.rsx-c b{display:block;font-size:11px}.rsx-c small{display:block;font-size:9.5px;color:var(--mu);line-height:1.3;overflow-wrap:anywhere}
+.rsx-c.ok{border-color:rgba(34,230,107,.55)}.rsx-c.ok b{color:#bbf7d0}.rsx-c.no b{color:#fca5a5}.rsx-c.dev{border-color:rgba(245,185,66,.6)}.rsx-c.dev b{color:#fde68a}
+.rsx-t{margin-top:6px}.rsx-t th,.rsx-t td{font-size:9.8px;padding:3px 4px}.rsx-t tr.on td{background:rgba(139,92,246,.14)}
+.rsx-tg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:10.5px;color:#cfe3ff;font-weight:700}.rsx-tg label{display:flex;gap:5px;align-items:center}
+.rsx-set{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.rsx-set label{display:flex;flex-direction:column;gap:3px;font-size:10px;color:var(--mu);font-weight:700}
+@media(max-width:420px){.rsx-chk{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -3658,7 +3672,7 @@ function openSignal(o){
  const al=o.src==="instant"?{exp:instStart+tf,hs:instStart+tf-t,next:false}:alignedExpiry(t),hs=Math.round(al.hs);
  if(o.src==="instant"&&al.exp<=t)return null; // never open a signal on a candle that has already closed
  const e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),key:o.key,pair,tf,src:o.src,mode:o.mode||null,next:al.next,dir:o.dir,entry:o.price,t:+t.toFixed(1),exp:al.exp,hold:hs,
-  stake:+$("amt").value||5,score:o.score??null,aiP:o.aiP!=null?+o.aiP.toFixed(3):null,feats:o.feats?o.feats.map(v=>+(+v).toFixed(3)):null,why:String(o.why||"").slice(0,240),res:"Pending",exit:null,prob:Number.isFinite(o.prob)?+o.prob.toFixed(3):undefined,stamp:o.src==="instant"?instStart:undefined,tier:o.tier||undefined,validity:o.src==="instant"?tf*hc:undefined};
+  stake:+$("amt").value||5,score:o.score??null,aiP:o.aiP!=null?+o.aiP.toFixed(3):null,feats:o.feats?o.feats.map(v=>+(+v).toFixed(3)):null,why:String(o.why||"").slice(0,240),res:"Pending",exit:null,prob:Number.isFinite(o.prob)?+o.prob.toFixed(3):undefined,stamp:o.src==="instant"?instStart:undefined,tier:o.tier||undefined,validity:o.src==="instant"?tf:undefined}; // one chart candle (was tf*hc — hc no longer exists after the 1-candle expiry change)
  JOURNAL.unshift(e);if(JOURNAL.length>1500)JOURNAL.length=1500;saveJournal();signalAlert(e);drawStats();try{paintFractals();}catch(_){}
  return e;
 }
@@ -4313,6 +4327,7 @@ function drawOverlay(){requestAnimationFrame(drawOverlay);if(document.hidden)ret
  drawQT(X,Y,plotW);try{qsDrawFades(X,Y,plotW);}catch(e){}try{axDrawPatterns(X,Y,plotW);}catch(e){}
  try{if(typeof cpiDraw==="function")cpiDraw(X,Y,plotW,paneH);}catch(e){console.error(e);}
  try{if(typeof scbDraw==="function")scbDraw(X,Y,plotW,paneH);}catch(e){console.error(e);}
+ try{if(typeof msDraw==="function")msDraw(X,Y,plotW,paneH);}catch(e){console.error(e);}
  try{drawApexPredator(X,Y,plotW,paneH);}catch(e){}
  // all detected traps (small markers)
  chartTraps.forEach(t=>{if(scanSet.has(t.time))return;const x=X(t.time),y=Y(t.price);if(x==null||y==null)return;const col=t.dir<0?"#ff3b4e":"#22e66b",yy=t.dir<0?y-7:y+7;ox.fillStyle=col;ox.beginPath();if(t.dir<0){ox.moveTo(x,yy+4);ox.lineTo(x-4,yy-3);ox.lineTo(x+4,yy-3);}else{ox.moveTo(x,yy-4);ox.lineTo(x-4,yy+3);ox.lineTo(x+4,yy+3);}ox.fill();});
@@ -9014,7 +9029,7 @@ tabs.innerHTML = `<button type="button" role="tab" data-t="lci" class="on" aria-
 const panel = document.createElement("aside"); panel.className = "lci"; panel.id = "lciPanel"; panel.setAttribute("aria-label", "Live candlestick intelligence");
 rcol.append(tabs, panel, side);
 const UI = { tab: "lci" };
-try { const t = localStorage.getItem("apex_rc_tab"); if (t === "side" || t === "lci") UI.tab = t; } catch (e) {}
+try { const t = localStorage.getItem("apex_rc_tab"); if (t === "side" || t === "lci" || t === "rsi") UI.tab = t; } catch (e) {}
 function setTab(t) { UI.tab = t; rcol.dataset.tab = t; tabs.querySelectorAll("button").forEach(b => { const on = b.dataset.t === t; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); }); try { localStorage.setItem("apex_rc_tab", t); } catch (e) {} if (t === "lci") requestAnimationFrame(drawMini); }
 tabs.onclick = e => { const b = e.target.closest("button[data-t]"); if (b) setTab(b.dataset.t); };
 
@@ -9936,6 +9951,819 @@ setInterval(() => {
   } catch (e) { console.error("CMP", e); }
 }, 1000);
 window.CMP_STATE = CP; window.CMP_API = { fullScan, onDecision, placeDemo, emergencyStop, setMode, selectTarget, settle, scoreOf, publicState, runCmd };
+render();
+})();
+</script>
+<script id="rsix-core">
+(function (root) {
+"use strict";
+const EPS = 1e-12, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const median = a => { if (!a.length) return NaN; const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const quant = (a, q) => { if (!a.length) return NaN; const s = [...a].sort((x, y) => x - y), p = (s.length - 1) * q, lo = Math.floor(p), hi = Math.ceil(p); return s[lo] + (s[hi] - s[lo]) * (p - lo); };
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : NaN;
+function atrSeries(rows, n = 14) {
+  const o = new Float64Array(rows.length); let a = 0;
+  for (let k = 0; k < rows.length; k++) {
+    const c = rows[k], tr = k ? Math.max(c.high - c.low, Math.abs(c.high - rows[k - 1].close), Math.abs(c.low - rows[k - 1].close)) : c.high - c.low;
+    a = k < n ? (a * k + tr) / (k + 1) : (a * (n - 1) + tr) / n; o[k] = a > 0 ? a : (k ? o[k - 1] : Math.max(Math.abs(c.close) * 1e-6, EPS));
+  }
+  return o;
+}
+
+
+root.RSIX = root.RSIX || {};
+root.RSIX.util = { EPS, clamp, median, quant, mean, atrSeries };
+})(window);
+</script>
+<script id="rsi-candle-engine">
+(function (root) {
+"use strict";
+const X = root.RSIX, { EPS, clamp, median, quant, mean, atrSeries } = X.util;
+// =====================================================================================================
+// RCE · RSI CANDLE ENGINE
+// Candle i: OPEN = RSI at the previous close · CLOSE = RSI at this close · HIGH / LOW = the RSI that this
+// candle's high / low would have produced as a close (same Wilder averages). These are RSI values, not prices.
+// =====================================================================================================
+const RCE = { DEF: { period: 9, ob: 70, os: 30, mid: 50, near: 5 } };
+RCE.build = function (rows, period) {
+  period = Math.max(2, Math.floor(period || 9));
+  const n = rows.length, out = new Array(n).fill(null);
+  if (n <= period + 1) return out;
+  let ag = 0, al = 0;
+  for (let i = 1; i <= period; i++) { const d = rows[i].close - rows[i - 1].close; ag += Math.max(0, d); al += Math.max(0, -d); }
+  ag /= period; al /= period;
+  const val = (g, l) => l === 0 ? (g === 0 ? 50 : 100) : g === 0 ? 0 : 100 - 100 / (1 + g / l);
+  let prev = val(ag, al);
+  for (let i = period + 1; i < n; i++) {
+    const pc = rows[i - 1].close, at = p => val((ag * (period - 1) + Math.max(0, p - pc)) / period, (al * (period - 1) + Math.max(0, pc - p)) / period);
+    const c = at(rows[i].close), h = at(rows[i].high), l = at(rows[i].low);
+    out[i] = { time: rows[i].time, open: prev, close: c, high: Math.max(h, prev, c), low: Math.min(l, prev, c), dir: c > prev ? 1 : c < prev ? -1 : 0 };
+    const d = rows[i].close - pc; ag = (ag * (period - 1) + Math.max(0, d)) / period; al = (al * (period - 1) + Math.max(0, -d)) / period; prev = c;
+  }
+  return out;
+};
+RCE.zone = (v, cfg) => v >= cfg.ob ? "OVERBOUGHT" : v <= cfg.os ? "OVERSOLD" : "NEUTRAL";
+// regular divergence between price swings and RSI swings in the last `look` candles (pivot width 2)
+RCE.divergence = function (rows, rc, k, look = 30) {
+  const H = [], L = [];
+  for (let i = Math.max(2, k - look); i <= k - 2; i++) {
+    if (!rc[i]) continue;
+    const r = rows[i];
+    if (r.high >= rows[i - 1].high && r.high >= rows[i - 2].high && r.high > rows[i + 1].high && r.high > rows[i + 2].high) H.push(i);
+    if (r.low <= rows[i - 1].low && r.low <= rows[i - 2].low && r.low < rows[i + 1].low && r.low < rows[i + 2].low) L.push(i);
+  }
+  const out = { bull: false, bear: false };
+  if (L.length >= 2) { const a = L[L.length - 2], b = L[L.length - 1]; if (rows[b].low < rows[a].low && rc[b].low > rc[a].low + 1) out.bull = { a, b }; }
+  if (H.length >= 2) { const a = H[H.length - 2], b = H[H.length - 1]; if (rows[b].high > rows[a].high && rc[b].high < rc[a].high - 1) out.bear = { a, b }; }
+  return out;
+};
+RCE.read = function (rows, rc, k, cfg) {
+  cfg = Object.assign({}, RCE.DEF, cfg || {});
+  const c = rc[k]; if (!c) return null;
+  const last = j => rc[k - j] ? rc[k - j].close : NaN;
+  const slope = (last(0) - last(3)) / 3, body = c.close - c.open, pBody = rc[k - 1] ? rc[k - 1].close - rc[k - 1].open : 0;
+  let min6 = Infinity, max6 = -Infinity; for (let j = 0; j < 8 && rc[k - j]; j++) { min6 = Math.min(min6, rc[k - j].close); max6 = Math.max(max6, rc[k - j].close); }
+  const zone = RCE.zone(c.close, cfg), div = RCE.divergence(rows, rc, k);
+  let mom = "NEUTRAL", side = 0, why = "";
+  if (c.close <= cfg.os + cfg.near || min6 <= cfg.os) {
+    if (body > 0 && c.close - min6 >= 3) { mom = "RECOVERING"; side = 1; why = `RSI up ${(c.close - min6).toFixed(1)} pts from its low ${min6.toFixed(1)}`; }
+    else if (body < 0 && pBody < 0 && Math.abs(body) >= Math.abs(pBody) * .85 && slope < -1) { mom = "STRONG"; side = -1; why = "red RSI candles still expanding downward"; }
+    else { mom = "WEAKENING"; side = -1; why = div.bull ? "bullish divergence: price lower low, RSI higher low" : body >= 0 ? "bearish push stalled (RSI candle not red)" : "red RSI candles shrinking"; }
+  } else if (c.close >= cfg.ob - cfg.near || max6 >= cfg.ob) {
+    if (body < 0 && max6 - c.close >= 3) { mom = "WEAKENING"; side = 1; why = `RSI down ${(max6 - c.close).toFixed(1)} pts from its high ${max6.toFixed(1)}`; }
+    else if (body > 0 && pBody > 0 && body >= pBody * .85 && slope > 1) { mom = "STRONG"; side = 1; why = "green RSI candles still expanding upward"; }
+    else { mom = "WEAKENING"; side = 1; why = div.bear ? "bearish divergence: price higher high, RSI lower high" : body <= 0 ? "bullish push stalled (RSI candle not green)" : "green RSI candles shrinking"; }
+  } else {
+    mom = Math.abs(slope) >= 3 ? "STRONG" : "NEUTRAL"; side = Math.sign(slope); why = `RSI ${slope >= 0 ? "rising" : "falling"} ${Math.abs(slope).toFixed(1)} pts / candle`;
+  }
+  return { value: c.close, candle: c, dir: c.dir, body, zone, slope, trend: slope > .8 ? "RISING" : slope < -.8 ? "FALLING" : "FLAT",
+    strength: Math.round(clamp(Math.abs(slope) * 8 + Math.abs(body) * 3, 0, 100)), mom, momSide: side, momWhy: why, min8: min6, max8: max6, div };
+};
+
+
+X.RCE = RCE;
+})(window);
+</script>
+<script id="rsi-cycle-tracker">
+(function (root) {
+"use strict";
+const X = root.RSIX, { EPS, clamp, median, quant, mean, atrSeries } = X.util;
+const RCE = X.RCE;
+// =====================================================================================================
+// RCT · RSI CYCLE TRACKER
+// A cycle is anchored when RSI CLOSES inside an extreme zone (entry time recorded) and keeps the extreme value
+// while it stays there. The extreme is CONFIRMED once RSI pulls back `confirm` points or leaves the zone.
+// High→low completes when RSI closes at/under OVERSOLD (low→high: at/over OVERBOUGHT).
+// Small wobbles never reset the timer: a new anchor only starts if RSI left the zone by more than `hyst`
+// points and then came back — the earlier attempt is stored as an INCOMPLETE cycle.
+// =====================================================================================================
+const RCT = { DEF: { hyst: 10, confirm: 4, timeout: 240 } };
+RCT.replay = function (rc, k, tf, cfg) {
+  cfg = Object.assign({}, RCE.DEF, RCT.DEF, cfg || {});
+  const done = [], inc = [], conf = [];
+  const T = i => rc[i].time + tf;                          // RSI close time = candle close time
+  let H = null, L = null;                                  // H: anchored at overbought (high→low), L: at oversold
+  const newA = (i, z) => ({ dir: z === "OB" ? -1 : 1, enterI: i, enterT: T(i), extV: rc[i].close, extI: i, extT: T(i), confirmed: false, confI: null, left: false, farthest: rc[i].close });
+  for (let i = 0; i <= k; i++) {
+    const c = rc[i]; if (!c) continue; const v = c.close;
+    // ---- high→low tracker ----
+    if (v >= cfg.ob) {
+      if (!H) H = newA(i, "OB");
+      else if (H.left && H.farthest <= cfg.ob - cfg.hyst) { inc.push(Object.assign({}, H, { endI: i, endT: T(i), why: "returned to overbought before reaching oversold" })); H = newA(i, "OB"); }
+      else { H.left = false; if (v > H.extV) { H.extV = v; H.extI = i; H.extT = T(i); H.confirmed = false; } }
+    } else if (H) {
+      H.left = true; H.farthest = Math.min(H.farthest, v);
+      if (!H.confirmed && (H.extV - v >= cfg.confirm || v < cfg.ob)) { H.confirmed = true; H.confI = i; conf.push({ dir: -1, i: H.extI, t: H.extT, v: H.extV }); }
+      if (v <= cfg.os) { done.push(mk(H, i, T(i), v)); H = null; }
+      else if (i - H.enterI > cfg.timeout) { inc.push(Object.assign({}, H, { endI: i, endT: T(i), why: `no oversold within ${cfg.timeout} candles` })); H = null; }
+    }
+    // ---- low→high tracker ----
+    if (v <= cfg.os) {
+      if (!L) L = newA(i, "OS");
+      else if (L.left && L.farthest >= cfg.os + cfg.hyst) { inc.push(Object.assign({}, L, { endI: i, endT: T(i), why: "returned to oversold before reaching overbought" })); L = newA(i, "OS"); }
+      else { L.left = false; if (v < L.extV) { L.extV = v; L.extI = i; L.extT = T(i); L.confirmed = false; } }
+    } else if (L) {
+      L.left = true; L.farthest = Math.max(L.farthest, v);
+      if (!L.confirmed && (v - L.extV >= cfg.confirm || v > cfg.os)) { L.confirmed = true; L.confI = i; conf.push({ dir: 1, i: L.extI, t: L.extT, v: L.extV }); }
+      if (v >= cfg.ob) { done.push(mk(L, i, T(i), v)); L = null; }
+      else if (i - L.enterI > cfg.timeout) { inc.push(Object.assign({}, L, { endI: i, endT: T(i), why: `no overbought within ${cfg.timeout} candles` })); L = null; }
+    }
+  }
+  function mk(a, i, t, v) {
+    return { dir: a.dir, kind: a.dir < 0 ? "H2L" : "L2H", enterT: a.enterT, extT: a.extT, extV: +a.extV.toFixed(2), endT: t, endV: +v.toFixed(2),
+      dur: t - a.enterT, durFromExt: t - a.extT, candles: i - a.enterI, tf, ob: cfg.ob, os: cfg.os };
+  }
+  return { done, inc: inc.map(a => ({ dir: a.dir, kind: a.dir < 0 ? "H2L" : "L2H", enterT: a.enterT, extV: +a.extV.toFixed(2), endT: a.endT, dur: a.endT - a.enterT, why: a.why, tf, ob: cfg.ob, os: cfg.os })),
+    active: { H2L: H, L2H: L }, confirmed: conf };
+};
+// stats for one timeframe from stored cycles. INSUFFICIENT DATA below `minN` completed cycles per direction.
+RCT.stats = function (cycles, incomplete, tf, cfg, minN = 5) {
+  cfg = Object.assign({}, RCE.DEF, cfg || {});
+  const mine = cycles.filter(c => c.tf === tf && c.ob === cfg.ob && c.os === cfg.os), incs = (incomplete || []).filter(c => c.tf === tf && c.ob === cfg.ob && c.os === cfg.os);
+  const side = kind => {
+    const d = mine.filter(c => c.kind === kind).map(c => c.dur), n = d.length, nInc = incs.filter(c => c.kind === kind).length;
+    return { kind, n, nInc, ok: n >= minN, avg: mean(d), med: median(d), p25: quant(d, .25), p75: quant(d, .75), min: n ? Math.min(...d) : NaN, max: n ? Math.max(...d) : NaN,
+      completion: n + nInc ? n / (n + nInc) : NaN, durs: d };
+  };
+  const all = mine.map(c => c.dur);
+  return { tf, H2L: side("H2L"), L2H: side("L2H"), n: mine.length, med: median(all), min: all.length ? Math.min(...all) : NaN, max: all.length ? Math.max(...all) : NaN };
+};
+// live view of the active cycle(s) against history
+RCT.live = function (active, st, rsiNow, now, cfg) {
+  cfg = Object.assign({}, RCE.DEF, cfg || {});
+  const pick = () => {   // the most recently anchored tracker is "the current cycle"
+    const a = active.H2L, b = active.L2H;
+    if (a && b) return a.enterT >= b.enterT ? a : b; return a || b || null;
+  };
+  const a = pick(); if (!a) return { cycle: "NONE", txt: "No cycle — RSI has not visited an extreme zone yet" };
+  const kind = a.dir < 0 ? "H2L" : "L2H", S = st[kind], el = Math.max(0, now - a.enterT);
+  const span = a.dir < 0 ? a.extV - cfg.os : cfg.ob - a.extV, prog = clamp(a.dir < 0 ? (a.extV - rsiNow) / Math.max(span, EPS) : (rsiNow - a.extV) / Math.max(span, EPS), 0, 1);
+  const out = { cycle: kind === "H2L" ? "HIGH TO LOW" : "LOW TO HIGH", kind, a, elapsed: el, progress: prog, ok: S.ok, stats: S };
+  if (!S.ok) { out.remaining = null; out.remainTxt = "INSUFFICIENT DATA"; out.pace = "—"; out.hold = null; return out; }
+  const longer = S.durs.filter(d => d > el);
+  out.remaining = longer.length ? Math.max(0, median(longer) - el) : null;
+  out.remainTxt = longer.length ? null : "beyond the slowest recorded cycle";
+  out.vsMedian = el / S.med;
+  const expected = clamp(el / S.avg, 0, 1);
+  out.pace = prog > expected + .15 ? "FASTER than average" : prog < expected - .15 ? "SLOWER than average" : "IN LINE with average";
+  out.hold = { lo: S.p25, hi: S.p75 };
+  return out;
+};
+
+
+X.RCT = RCT;
+})(window);
+</script>
+<script id="qtrend-confirmation-engine">
+(function (root) {
+"use strict";
+const X = root.RSIX, { EPS, clamp, median, quant, mean, atrSeries } = X.util;
+// =====================================================================================================
+// QTC · Q-TREND CONFIRMATION ENGINE — uses the app's own calcQTrend() output; matches by candle TIMESTAMP.
+// A marker on a closed candle is CONFIRMED (Q-Trend uses only data up to that candle, so it cannot change).
+// A marker on the forming candle is DEVELOPING (it can still disappear before the close).
+// =====================================================================================================
+const QTC = {};
+QTC.at = function (qt, rows, time, formingTime) {
+  if (!qt) return null;
+  const idx = qt.byTime ? qt.byTime.get(time) : rows.findIndex(r => r.time === time);
+  if (idx == null || idx < 0) return null;
+  const s = qt.sig[idx];
+  return s && s.time === time ? { dir: s.dir, strong: !!s.strong, time: s.time, i: idx, state: time === formingTime ? "DEVELOPING" : "CONFIRMED", line: s.line } : null;
+};
+// still valid at index k: Q-Trend state has not flipped and price has not closed through the flip level
+QTC.valid = function (qt, rows, mk, k) {
+  if (!mk) return { ok: false, why: "no marker" };
+  for (let j = mk.i + 1; j <= k; j++) if (qt.ls[j] && qt.ls[j] !== (mk.dir > 0 ? "B" : "S")) return { ok: false, why: `Q-Trend flipped ${mk.dir > 0 ? "SELL" : "BUY"} ${k - j + 1} candle(s) ago` };
+  const e = qt.mult * (qt.atr[k] || 0), line = qt.m[k];
+  if (Number.isFinite(line) && (mk.dir > 0 ? rows[k].close < line - e : rows[k].close > line + e)) return { ok: false, why: "price closed through the Q-Trend flip level" };
+  return { ok: true, why: `Q-Trend still ${mk.dir > 0 ? "BUY" : "SELL"} (${k - mk.i} candle(s) after the marker)` };
+};
+QTC.lastConfirmed = function (qt, k) { for (let j = k; j >= 0 && j >= k - 400; j--) if (qt.sig[j]) return Object.assign({}, qt.sig[j], { i: j, ago: k - j }); return null; };
+// next-candle follow-through of every confirmed marker in history (real outcomes from the loaded candles)
+QTC.outcomes = function (qt, rows, k) {
+  const r = { all: [0, 0], strong: [0, 0], normal: [0, 0] };
+  for (const s of qt.signals) { if (s.i + 1 > k) continue; const w = Math.sign(rows[s.i + 1].close - rows[s.i].close) === s.dir; const add = a => { a[0] += w ? 1 : 0; a[1]++; }; add(r.all); add(s.strong ? r.strong : r.normal); }
+  return r;
+};
+
+
+X.QTC = QTC;
+})(window);
+</script>
+<script id="market-structure-engine">
+(function (root) {
+"use strict";
+const X = root.RSIX, { EPS, clamp, median, quant, mean, atrSeries } = X.util;
+// =====================================================================================================
+// MSE · MARKET STRUCTURE ENGINE — support / resistance zones
+// =====================================================================================================
+const MSE = { DEF: { look: 300, piv: 3, tol: .35, maxPerSide: 4 } };
+MSE.swings = function (rows, a, k, w) {
+  const out = [];
+  for (let i = Math.max(a, w); i <= k - w; i++) {
+    let hi = true, lo = true;
+    for (let j = 1; j <= w; j++) { if (!(rows[i].high >= rows[i - j].high && rows[i].high > rows[i + j].high)) hi = false; if (!(rows[i].low <= rows[i - j].low && rows[i].low < rows[i + j].low)) lo = false; }
+    if (hi) out.push({ i, p: rows[i].high, t: "H" }); if (lo) out.push({ i, p: rows[i].low, t: "L" });
+  }
+  return out;
+};
+MSE.build = function (rows, k, atr, o) {
+  o = Object.assign({}, MSE.DEF, o || {});
+  if (k < 30) return { zones: [], range: null };
+  const a0 = Math.max(0, k - o.look), A = atr[k], sw = MSE.swings(rows, a0, k, o.piv);
+  // cluster swing prices into zones
+  const cl = [];
+  sw.sort((x, y) => x.p - y.p).forEach(s => { const c = cl[cl.length - 1]; if (c && s.p - c.hi <= o.tol * A) { c.hi = Math.max(c.hi, s.p); c.mem.push(s); } else cl.push({ lo: s.p, hi: s.p, mem: [s] }); });
+  const zones = [];
+  for (const c of cl) {
+    if (c.hi - c.lo < .15 * A) { const m = (c.hi + c.lo) / 2; c.lo = m - .075 * A; c.hi = m + .075 * A; }
+    const first = Math.min(...c.mem.map(m => m.i));
+    // walk forward from the first swing: touches, rejections, breaks, retests, sweeps
+    let touches = 0, rej = [], sweeps = 0, lastTouch = first, side = null, breaks = 0, brokeAt = null, retest = false, flips = 0, breakoutLvl = false, lastSweep = null;
+    for (let i = first; i <= k; i++) {
+      const r = rows[i], inZ = r.high >= c.lo && r.low <= c.hi;
+      const pos = r.close > c.hi ? 1 : r.close < c.lo ? -1 : 0;
+      if (side == null && pos) side = pos;
+      if (inZ) {
+        touches++; lastTouch = i;
+        if (pos && side && pos === side) rej.push((pos > 0 ? Math.min(r.open, r.close) - r.low : r.high - Math.max(r.open, r.close)) / A);
+        if (pos && side && pos === side && (pos > 0 ? r.low < c.lo - .1 * A : r.high > c.hi + .1 * A)) { sweeps++; lastSweep = i; }
+        if (brokeAt != null && pos === side && i > brokeAt) retest = true;
+      }
+      if (side && pos && pos !== side && Math.abs(r.close - (pos > 0 ? c.hi : c.lo)) > .2 * A) {
+        breaks++; brokeAt = i; if (Math.abs(r.close - r.open) >= 1.2 * A) breakoutLvl = true; side = pos; retest = false; flips++;
+      }
+    }
+    const lastC = rows[k].close, role = lastC >= c.hi ? "SUPPORT" : lastC <= c.lo ? "RESISTANCE" : (side > 0 ? "SUPPORT" : "RESISTANCE");
+    const age = k - lastTouch, rs = rej.length ? mean(rej) : 0, broken = brokeAt != null && !retest && k - brokeAt < 60;
+    const flipped = flips > 0 && retest;
+    const valid = !(breaks >= 3) && !(broken && k - brokeAt > 30);
+    let strength = 12 * Math.min(touches, 6) + 25 * Math.min(rs, 1.5) + 8 * Math.min(sweeps, 3) + 25 * Math.exp(-age / 80) + (flipped ? 10 : 0) + (breakoutLvl ? 6 : 0) - (broken ? 25 : 0) - 8 * Math.max(0, breaks - 1);
+    strength = Math.round(clamp(strength, 0, 100));
+    zones.push({ lo: c.lo, hi: c.hi, mid: (c.lo + c.hi) / 2, role, touches, swings: c.mem.length, rejection: +rs.toFixed(2), sweeps, lastSweep, recency: age, first, firstT: rows[first].time,
+      broken, brokeAt, retested: retest && flips > 0, flipped, flipTxt: flipped ? (role === "SUPPORT" ? "old resistance now support" : "old support now resistance") : "", breakout: breakoutLvl, valid, strength,
+      dist: (role === "SUPPORT" ? lastC - c.hi : c.lo - lastC) / A });
+  }
+  // consolidation range: the latest window of ≥ 12 candles whose full range ≤ 3 ATR, ending in the last 30 candles
+  let range = null;
+  for (let e = k; e >= k - 30 && !range; e--) {
+    let hi = -Infinity, lo = Infinity, s = e;
+    for (; s >= Math.max(0, e - 60); s--) { hi = Math.max(hi, rows[s].high); lo = Math.min(lo, rows[s].low); if (hi - lo > 3 * atr[e]) { s++; break; } }
+    if (e - s + 1 >= 12) { let h2 = -Infinity, l2 = Infinity; for (let j = s; j <= e; j++) { h2 = Math.max(h2, rows[j].high); l2 = Math.min(l2, rows[j].low); } range = { s, e, hi: h2, lo: l2, sT: rows[s].time, eT: rows[e].time, n: e - s + 1, active: e === k }; }
+  }
+  const keep = zones.filter(z => z.valid && z.strength >= 20);
+  const sup = keep.filter(z => z.role === "SUPPORT").sort((x, y) => x.dist - y.dist).slice(0, o.maxPerSide);
+  const res = keep.filter(z => z.role === "RESISTANCE").sort((x, y) => x.dist - y.dist).slice(0, o.maxPerSide);
+  const brk = zones.filter(z => z.broken && z.valid).sort((x, y) => y.brokeAt - x.brokeAt).slice(0, 2);
+  const out = [...new Set([...sup, ...res, ...brk])];
+  if (range) {
+    const mark = (lv, role) => { const z = out.find(x => lv >= x.lo - .2 * A && lv <= x.hi + .2 * A); if (z) z.rangeEdge = role; };
+    mark(range.hi, "RANGE HIGH"); mark(range.lo, "RANGE LOW");
+  }
+  return { zones: out, all: zones.length, range };
+};
+
+
+X.MSE = MSE;
+})(window);
+</script>
+<script id="order-block-engine">
+(function (root) {
+"use strict";
+const X = root.RSIX, { EPS, clamp, median, quant, mean, atrSeries } = X.util;
+const MSE = X.MSE;
+// =====================================================================================================
+// OBE · ORDER BLOCK ENGINE — needs DISPLACEMENT (≥ 2 ATR in ≤ 3 candles or one ≥ 1.3 ATR body) that BREAKS
+// STRUCTURE (closes beyond the last swing). The order block is the last opposite-colour candle / cluster
+// before the move. Not every opposite candle qualifies.
+// =====================================================================================================
+const OBE = {};
+OBE.build = function (rows, k, atr, o) {
+  o = Object.assign({ look: 300 }, o || {});
+  const a0 = Math.max(6, k - o.look), out = [], sw = MSE.swings(rows, Math.max(0, a0 - 40), k, 2);
+  const lastSwing = (i, t) => { let r = null; for (const s of sw) if (s.t === t && s.i < i - 0 && s.i + 2 <= i) r = s; return r; };
+  for (let i = a0; i <= k; i++) {
+    for (const d of [1, -1]) {
+      // displacement ending at i
+      let disp = 0, start = i;
+      const big = Math.abs(rows[i].close - rows[i].open) >= 1.3 * atr[i] && Math.sign(rows[i].close - rows[i].open) === d;
+      for (let j = i; j >= i - 2; j--) { if (Math.sign(rows[j].close - rows[j].open) !== d) break; start = j; }
+      disp = (rows[i].close - rows[start].open) * d / atr[i];
+      if (!(big || (i - start >= 1 && disp >= 2))) continue;
+      const sw0 = lastSwing(start, d > 0 ? "H" : "L"); if (!sw0) continue;
+      if (!(d > 0 ? rows[i].close > sw0.p : rows[i].close < sw0.p)) continue;                     // break of structure
+      // originating opposite-colour candle / cluster right before the displacement
+      let e = start - 1; while (e >= 0 && e >= start - 4 && Math.sign(rows[e].close - rows[e].open) !== -d) e--;
+      if (e < 0 || e < start - 4) continue;
+      let b = e; while (b - 1 >= 0 && b > e - 2 && Math.sign(rows[b - 1].close - rows[b - 1].open) === -d) b--;
+      let lo = Infinity, hi = -Infinity; for (let j = b; j <= e; j++) { lo = Math.min(lo, rows[j].low); hi = Math.max(hi, rows[j].high); }
+      if (out.some(x => x.dir === d && x.e === e)) continue;
+      if (out.some(x => x.dir === d && x.state !== "INVALIDATED" && lo <= x.hi && hi >= x.lo && Math.abs(x.e - e) < 6)) continue;
+      const fvg = d > 0 ? rows[Math.min(i, start + 2)] && rows[start - 1] && rows[Math.min(i, start + 1)].low > rows[start - 1].high : rows[Math.min(i, start + 1)] && rows[start - 1] && rows[Math.min(i, start + 1)].high < rows[start - 1].low;
+      out.push({ dir: d, b, e, i, lo, hi, t: rows[b].time, dispAtr: +disp.toFixed(2), bos: sw0.p, fvg: !!fvg, state: "ACTIVE", touchI: null, endI: null });
+    }
+  }
+  // lifecycle after the displacement
+  for (const z of out) {
+    for (let j = z.i + 1; j <= k; j++) {
+      const r = rows[j];
+      if (z.dir > 0 ? r.close < z.lo : r.close > z.hi) { z.state = "INVALIDATED"; z.endI = j; break; }
+      if (z.state === "ACTIVE" && (z.dir > 0 ? r.low <= z.hi : r.high >= z.lo)) { z.state = "MITIGATED"; z.touchI = j; }
+    }
+    z.strength = Math.round(clamp(z.dispAtr * 18 + 25 + (z.fvg ? 15 : 0) + (z.state === "ACTIVE" ? 12 : 0) - (z.state === "INVALIDATED" ? 40 : 0), 0, 100));
+    z.dist = (z.dir > 0 ? rows[k].close - z.hi : z.lo - rows[k].close) / atr[k];
+    z.distPrice = z.dir > 0 ? rows[k].close - z.hi : z.lo - rows[k].close;
+  }
+  const live = out.filter(z => z.state !== "INVALIDATED"), dead = out.filter(z => z.state === "INVALIDATED" && k - z.endI <= 10);
+  const pick = d => live.filter(z => z.dir === d).sort((x, y) => (x.state === "ACTIVE" ? 0 : 1) - (y.state === "ACTIVE" ? 0 : 1) || y.i - x.i).slice(0, 3);
+  return { blocks: [...pick(1), ...pick(-1), ...dead.slice(-2)], total: out.length };
+};
+
+
+X.OBE = OBE;
+})(window);
+</script>
+<script id="fair-value-gap-engine">
+(function (root) {
+"use strict";
+const X = root.RSIX, { EPS, clamp, median, quant, mean, atrSeries } = X.util;
+// =====================================================================================================
+// FVG · FAIR VALUE GAP ENGINE
+// Bullish: 3rd candle low > 1st candle high · Bearish: 3rd candle high < 1st candle low. Size ≥ 0.15 ATR.
+// =====================================================================================================
+const FVG = {};
+FVG.build = function (rows, k, atr, o) {
+  o = Object.assign({ look: 200, minAtr: .15 }, o || {});
+  const out = [];
+  for (let i = Math.max(2, k - o.look); i <= k; i++) {
+    const c1 = rows[i - 2], c3 = rows[i];
+    let g = null;
+    if (c3.low > c1.high) g = { dir: 1, lo: c1.high, hi: c3.low };
+    else if (c3.high < c1.low) g = { dir: -1, lo: c3.high, hi: c1.low };
+    if (!g || g.hi - g.lo < o.minAtr * atr[i]) continue;
+    Object.assign(g, { i, t: rows[i - 2].time, tForm: rows[i].time, mid: (g.lo + g.hi) / 2, size: g.hi - g.lo, sizeAtr: +((g.hi - g.lo) / atr[i]).toFixed(2), fill: 0, entered: false, state: "FRESH", endI: null });
+    for (let j = i + 1; j <= k; j++) {
+      const r = rows[j];
+      const pen = g.dir > 0 ? (g.hi - r.low) / g.size : (r.high - g.lo) / g.size;
+      if (pen > 0) { g.entered = true; g.fill = Math.max(g.fill, clamp(pen, 0, 1)); }
+      if (g.dir > 0 ? r.close < g.lo : r.close > g.hi) { g.state = "INVALIDATED"; g.endI = j; break; }
+      if (g.fill >= 1) { g.state = "FILLED"; g.endI = j; break; }
+    }
+    if (g.state === "FRESH" && g.entered) g.state = "PARTIAL";
+    g.age = k - i; g.dist = (g.dir > 0 ? rows[k].close - g.hi : g.lo - rows[k].close) / atr[k];
+    out.push(g);
+  }
+  const open = out.filter(g => g.state === "FRESH" || g.state === "PARTIAL").sort((a, b) => (a.state === "FRESH" ? 0 : 1) - (b.state === "FRESH" ? 0 : 1) || a.age - b.age || b.sizeAtr - a.sizeAtr);
+  return { gaps: open.slice(0, 6), recentClosed: out.filter(g => g.endI != null && k - g.endI <= 5).slice(-3), total: out.length };
+};
+
+
+X.FVG = FVG;
+})(window);
+</script>
+<script id="combined-signal-engine">
+(function (root) {
+"use strict";
+const X = root.RSIX, { EPS, clamp, median, quant, mean, atrSeries } = X.util;
+// =====================================================================================================
+// CSE · COMBINED SIGNAL ENGINE — weighted confluence. RSI recovery/weakness and a time-matched CONFIRMED
+// Q-Trend marker are required for a release; structure features add weight but none is mandatory.
+// Weights: RSI 30 · Q-Trend 25 (+5 strong) · price action 15 · structure up to 20 · trend/regime 10.
+// =====================================================================================================
+const CSE = { DEF: { minScore: 60 } };
+CSE.evaluate = function (x) {
+  // x: { rows, k, rc, read, qt, qtMk (marker at k, time-matched), qtValid, ms, ob, fvg, atr, cfg, fresh, gap, provisional }
+  const { rows, k, rc, read, cfg } = x, A = x.atr[k], c = rows[k], R = { reasons: [], blocks: [], parts: {}, score: 0, dir: 0, decision: "WAIT" };
+  if (!read || !c) { R.blocks.push("not enough candles for RSI(9)"); return R; }
+  const mk = x.qtMk;
+  const evalDir = d => {
+    const P = {}; let s = 0; const why = [];
+    // ---- RSI (30) ----
+    const extreme = d > 0 ? read.min8 <= cfg.os + cfg.near : read.max8 >= cfg.ob - cfg.near;
+    const reached = d > 0 ? read.min8 <= cfg.os : read.max8 >= cfg.ob;
+    const prev = rc[k - 1] ? rc[k - 1].close : read.value;
+    const turned = d > 0 ? read.value > prev && read.value - read.min8 >= 2 : read.value < prev && read.max8 - read.value >= 2;
+    const candleOk = d > 0 ? read.candle.close > read.candle.open : read.candle.close < read.candle.open;
+    const weakening = d > 0 ? (read.div.bull || (read.momSide <= 0 && read.mom === "WEAKENING") || read.mom === "RECOVERING" || turned) : (read.div.bear || (read.momSide >= 0 && read.mom === "WEAKENING") || turned);
+    const rsiOk = extreme && turned && candleOk && weakening;
+    P.rsi = { ok: rsiOk, reached, extreme, turned, candleOk, weakening, txt: `${d > 0 ? "low" : "high"} ${d > 0 ? read.min8.toFixed(1) : read.max8.toFixed(1)} ${reached ? "(in zone)" : extreme ? "(approached)" : "(not near the zone)"} · RSI candle ${candleOk ? (d > 0 ? "green" : "red") : "against"} · ${turned ? "turned " + (d > 0 ? "up" : "down") : "not turned"}${(d > 0 ? read.div.bull : read.div.bear) ? " · divergence" : ""}` };
+    s += rsiOk ? 30 : (extreme ? 8 : 0) + (turned ? 6 : 0) + (candleOk ? 4 : 0);
+    // ---- Q-Trend (25 + 5) ----
+    const qOk = !!mk && mk.dir === d && mk.state === "CONFIRMED" && x.qtValid && x.qtValid.ok;
+    const qDev = !!mk && mk.dir === d && mk.state === "DEVELOPING";
+    const qState = x.qt && x.qt.ls[x.qtIdx] === (d > 0 ? "B" : "S");
+    P.qt = { ok: qOk, developing: qDev, strong: !!(mk && mk.strong && mk.dir === d), state: qState,
+      txt: mk && mk.dir === d ? `${mk.strong ? "STRONG " : ""}${d > 0 ? "BUY" : "SELL"} marker on this candle · ${mk.state}${x.qtValid && !x.qtValid.ok ? " · " + x.qtValid.why : ""}` : mk ? `opposite ${mk.dir > 0 ? "BUY" : "SELL"} marker on this candle` : `no marker on this candle · Q-Trend state ${qState ? "agrees" : "disagrees"}` };
+    s += qOk ? 25 + (P.qt.strong ? 5 : 0) : qDev ? 10 : qState ? 4 : 0;
+    // ---- price action (15) ----
+    const g = { body: c.close - c.open, r: Math.max(c.high - c.low, EPS) }, cp = (c.close - c.low) / g.r;
+    const paOk = d > 0 ? g.body > 0 && cp >= .55 && c.close > rows[k - 1].close : g.body < 0 && cp <= .45 && c.close < rows[k - 1].close;
+    const csl = x.csl || [];
+    const pat = csl.find(m => m.dir === d && m.end === k);
+    P.pa = { ok: paOk || !!pat, txt: `${g.body > 0 ? "green" : g.body < 0 ? "red" : "doji"} close at ${Math.round(cp * 100)}% of range${pat ? " · " + pat.name : ""}` };
+    s += P.pa.ok ? 15 : 0;
+    // ---- structure (≤ 20) ----
+    let st = 0; const sw = [];
+    const zones = (x.ms && x.ms.zones) || [];
+    const zNear = zones.find(z => z.valid && !z.broken && (d > 0 ? z.role === "SUPPORT" : z.role === "RESISTANCE") && (d > 0 ? c.low <= z.hi + .5 * A && c.close >= z.lo : c.high >= z.lo - .5 * A && c.close <= z.hi));
+    const zAgainst = zones.find(z => z.valid && !z.broken && (d > 0 ? z.role === "RESISTANCE" : z.role === "SUPPORT") && z.strength >= 50 && Math.abs(d > 0 ? z.lo - c.close : c.close - z.hi) <= .3 * A);
+    if (zNear) { st += 10; sw.push(`${d > 0 ? "support" : "resistance"} ${zNear.lo.toFixed(5)}–${zNear.hi.toFixed(5)} (strength ${zNear.strength}, ${zNear.touches} touches)`); }
+    const obs = (x.ob && x.ob.blocks) || [];
+    const obNear = obs.find(z => z.dir === d && z.state !== "INVALIDATED" && (d > 0 ? rows.slice(Math.max(0, k - 3), k + 1).some(r => r.low <= z.hi && r.close >= z.lo) : rows.slice(Math.max(0, k - 3), k + 1).some(r => r.high >= z.lo && r.close <= z.hi)));
+    if (obNear) { st += 8; sw.push(`${d > 0 ? "bullish" : "bearish"} order block ${obNear.lo.toFixed(5)}–${obNear.hi.toFixed(5)} (${obNear.state.toLowerCase()})`); }
+    const gaps = (x.fvg && x.fvg.gaps) || [];
+    const fv = gaps.find(gp => gp.dir === d && (gp.i >= k - 2 || (gp.entered && gp.age <= 30)));
+    if (fv) { st += 6; sw.push(`${d > 0 ? "bullish" : "bearish"} FVG ${fv.lo.toFixed(5)}–${fv.hi.toFixed(5)} (${fv.state.toLowerCase()})`); }
+    const dispN = (() => { let m = 0; for (let j = k; j >= k - 2; j--) m += (rows[j].close - rows[j].open) * d; return m / A; })();
+    if (dispN >= 1.5) { st += 4; sw.push(`${d > 0 ? "bullish" : "bearish"} displacement ${dispN.toFixed(1)} ATR`); }
+    st = Math.min(20, st);
+    P.sr = { ok: !!zNear, txt: zNear ? sw[0] : zAgainst ? `price is pressing ${d > 0 ? "resistance" : "support"} ${zAgainst.lo.toFixed(5)}–${zAgainst.hi.toFixed(5)}` : "no nearby zone" };
+    P.ob = { ok: !!obNear, txt: obNear ? `${obNear.lo.toFixed(5)}–${obNear.hi.toFixed(5)} · ${obNear.state} · strength ${obNear.strength}` : "none in play" };
+    P.fvg = { ok: !!fv, txt: fv ? `${fv.lo.toFixed(5)}–${fv.hi.toFixed(5)} · ${fv.state} · ${Math.round(fv.fill * 100)}% filled` : "none in play" };
+    P.struct = { score: st, list: sw, against: zAgainst };
+    s += st;
+    // ---- regime (10) ----
+    const look = Math.min(40, k), slope = (rows[k - 1].close - rows[k - 1 - Math.min(20, k - 1)].close) / A;
+    let osRun = 0; for (let j = k - 1; j >= Math.max(0, k - 6); j--) if (rc[j] && (d > 0 ? rc[j].close <= cfg.os + 5 : rc[j].close >= cfg.ob - 5)) osRun++;
+    const qtAgePrev = (() => { if (!x.qt) return 0; let a = 0; const want = d > 0 ? "S" : "B"; for (let j = x.qtIdx - 1; j >= 0 && x.qt.ls[j] === want; j--) a++; return a; })();
+    const div = d > 0 ? read.div.bull : read.div.bear;
+    let regime;
+    const strongAgainst = (d > 0 ? slope <= -2.5 : slope >= 2.5) && osRun >= 4 && qtAgePrev >= 12;
+    if (strongAgainst && !div && !zNear && !obNear) regime = { k: "STRONG TREND", txt: `strong ${d > 0 ? "bearish" : "bullish"} trend (${Math.abs(slope).toFixed(1)} ATR in 20 candles, RSI pinned ${osRun}/6 candles) — no divergence or level: likely only a pause`, ok: false };
+    else if (!extreme && (d > 0 ? slope > 1 : slope < -1)) regime = { k: "PULLBACK", txt: `temporary pullback inside a ${d > 0 ? "rising" : "falling"} move — RSI never reached the extreme, so this is not an RSI reversal`, ok: false };
+    else if (rsiOk && (qOk || qDev) && (div || zNear || obNear || fv)) regime = { k: "GENUINE REVERSAL", txt: "extreme RSI + turn + Q-Trend flip + divergence or a structural level", ok: true };
+    else if (extreme && !turned) regime = { k: "EXHAUSTION", txt: `momentum exhaustion at the ${d > 0 ? "low" : "high"} — waiting for the RSI turn and Q-Trend`, ok: false };
+    else if (extreme && turned && !qOk && !qDev) regime = { k: "REVERSAL ATTEMPT", txt: "RSI turned but Q-Trend has not confirmed — reversal attempts like this often fail", ok: false };
+    else regime = { k: strongAgainst ? "COUNTER-TREND" : "MIXED", txt: strongAgainst ? "reversal against a strong trend, supported by divergence or a level" : "no clear regime", ok: !strongAgainst || !!div };
+    P.regime = regime; s += regime.ok ? 10 : 0;
+    if (P.struct.against) s -= 10;
+    return { d, score: Math.round(clamp(s, 0, 100)), P };
+  };
+  const B = evalDir(1), S = evalDir(-1), best = B.score >= S.score ? B : S, other = best === B ? S : B;
+  R.buyScore = B.score; R.sellScore = S.score; R.parts = best.P; R.dir = best.d; R.score = best.score; R.regime = best.P.regime;
+  // ---- release gates ----
+  const P = best.P, nm = best.d > 0 ? "BUY" : "SELL";
+  if (!P.rsi.ok) R.blocks.push(`RSI ${best.d > 0 ? "recovery" : "weakness"} not complete: ${P.rsi.txt}`);
+  if (!P.qt.ok) R.blocks.push(P.qt.developing ? `Q-Trend ${nm} marker is still DEVELOPING — waits for the candle close` : `no CONFIRMED Q-Trend ${nm} marker on this candle (${P.qt.txt})`);
+  if (!P.pa.ok) R.blocks.push(`price action does not confirm (${P.pa.txt})`);
+  if (P.struct.against) R.blocks.push(P.sr.txt);
+  if (!P.regime.ok && (P.regime.k === "STRONG TREND" || P.regime.k === "PULLBACK")) R.blocks.push(P.regime.txt);
+  if (best.score < CSE.DEF.minScore) R.blocks.push(`confluence ${best.score}/100 is below ${CSE.DEF.minScore}`);
+  if (other.score >= best.score - 10 && other.score >= 40) R.blocks.push(`conflicting evidence: ${best.d > 0 ? "SELL" : "BUY"} side scores ${other.score}`);
+  if (x.fresh === false) R.blocks.push("live feed is not fresh — no signal on stale data");
+  if (x.gap) R.blocks.push("missing candle(s) in the recent series");
+  // armed = RSI side done, waiting on Q-Trend only
+  R.armed = P.rsi.ok && !P.qt.ok && R.blocks.length <= 2;
+  if (!R.blocks.length) R.decision = nm;
+  R.provisional = !!x.provisional;
+  return R;
+};
+
+
+X.CSE = CSE;
+})(window);
+</script>
+<script id="live-intelligence-panel">
+/*! APEXSCAN PRO · LIVE RSI CANDLE INTELLIGENCE PANEL + STRUCTURE OVERLAY (v12)
+ * Runs on the SAME candle series the chart uses (`memRows` for the selected pair + timeframe), driven by the
+ * shared APEX_BUS events — no new stream, no polling, no extra API requests.
+ * Closed candles → confirmed reads (stored, never recomputed). Forming candle → PROVISIONAL reads only.
+ * The suggested hold window is information only: it never changes the trade expiry (one chart candle).
+ */
+(function () {
+"use strict";
+const X = window.RSIX;
+if (!X || !window.APEX_BUS || typeof memRows === "undefined" || typeof calcQTrend !== "function") return;
+const { RCE, RCT, QTC, MSE, OBE, FVG, CSE } = X;
+const esc = s => (typeof escapeHtml === "function" ? escapeHtml(s) : String(s));
+const fp = v => Number.isFinite(v) ? fx(v) : "—";
+const tfN = v => (TF[v] || v + "s");
+const dur = s => { if (!Number.isFinite(s)) return "—"; s = Math.round(s); return s < 60 ? s + " s" : s < 3600 ? `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, "0")}s` : `${Math.floor(s / 3600)}h ${Math.floor(s % 3600 / 60)}m`; };
+const clock = s => { s = Math.max(0, Math.round(s)); return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; };
+const fresh = () => !!(feedOk && lastFeedAt && Date.now() - lastFeedAt < 45000);
+
+// ===================== persistent store (per pair + timeframe, never mixed) =====================
+const KEY = "apex_rsix_v1";
+const S = { cfg: Object.assign({}, RCE.DEF), show: { sr: true, ob: true, fvg: true }, cycles: [], inc: [], sig: [], cancel: [] };
+try { const p = JSON.parse(localStorage.getItem(KEY) || "{}"); ["cycles", "inc", "sig", "cancel"].forEach(k => { if (Array.isArray(p[k])) S[k] = p[k]; }); if (p.cfg) Object.assign(S.cfg, p.cfg); if (p.show) Object.assign(S.show, p.show); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ cfg: { ob: S.cfg.ob, os: S.cfg.os }, show: S.show, cycles: S.cycles.slice(-1500), inc: S.inc.slice(-600), sig: S.sig.slice(-500), cancel: S.cancel.slice(-200) })); } catch (e) {} };
+
+// ===================== live state =====================
+const L = { key: "", rows: null, k: -1, fi: -1, rc: null, atr: null, read: null, qt: null, mk: null, qtValid: null, cyc: null, stats: null, statsScope: "", live: null,
+  ms: null, ob: null, fvg: null, sig: null, prov: null, provMk: null, gap: false, qtOut: null, err: "" };
+function series() {
+  const rows = memRows; if (!rows || rows.length < 12) return null;
+  // the series must belong to the selected timeframe (never compute 1m RSI on 30s rows while a switch is loading)
+  for (let j = rows.length - 1; j >= Math.max(1, rows.length - 6); j--) if (rows[j].time - rows[j - 1].time < tf) return null;
+  const n = rows.length, formingT = rows[n - 1].time + tf > nowS() ? rows[n - 1].time : null;
+  return { rows, n, fi: formingT != null ? n - 1 : -1, k: formingT != null ? n - 2 : n - 1, formingT };
+}
+function qtFor(rows) { const q = calcQTrend(rows, QT); q.byTime = new Map(rows.map((c, i) => [c.time, i])); return q; }
+function gapIn(rows, a, b) { for (let i = Math.max(1, a); i <= b; i++) if (rows[i].time - rows[i - 1].time > tf * 1.5) return true; return false; }
+function mergeCycles(R) {
+  const have = new Set(S.cycles.map(c => c.id)), hi = new Set(S.inc.map(c => c.id));
+  R.done.forEach(c => { const id = `${pair}|${tf}|${c.kind}|${c.enterT}`; if (!have.has(id)) { S.cycles.push(Object.assign({ id, pair }, c)); have.add(id); } });
+  R.inc.forEach(c => { const id = `${pair}|${tf}|${c.kind}|${c.enterT}`; if (!hi.has(id)) { S.inc.push(Object.assign({ id, pair }, c)); hi.add(id); } });
+}
+function statsNow() {
+  const mine = S.cycles.filter(c => c.pair === pair), mineInc = S.inc.filter(c => c.pair === pair);
+  const p = RCT.stats(mine, mineInc, tf, S.cfg);
+  if (p.H2L.ok && p.L2H.ok) { L.statsScope = `${A[pair] ? A[pair].n : pair} · ${tfN(tf)}`; return p; }
+  const all = RCT.stats(S.cycles, S.inc, tf, S.cfg);
+  L.statsScope = `all pairs · ${tfN(tf)} (this pair has ${p.n} cycle${p.n === 1 ? "" : "s"})`;
+  return all;
+}
+// ---------------- confirmed (closed-candle) analysis ----------------
+function runClosed(force) {
+  const s = series(); if (!s || s.k < 30) { L.sig = null; L.err = "waiting for candles"; return false; }
+  const { rows, k } = s, key = `${pair}|${tf}|${S.cfg.ob}|${S.cfg.os}|${rows[k].time}|${rows[k].close}|${rows.length}`;
+  if (!force && key === L.key) { L.rows = rows; return false; }
+  L.key = key; L.rows = rows; L.k = k; L.fi = s.fi; L.err = "";
+  const closed = rows.slice(0, k + 1);
+  L.rc = RCE.build(closed, S.cfg.period); L.atr = X.util.atrSeries(closed);
+  L.read = RCE.read(closed, L.rc, k, S.cfg);
+  L.qt = qtFor(closed);
+  L.cyc = RCT.replay(L.rc, k, tf, S.cfg); mergeCycles(L.cyc);
+  L.stats = statsNow();
+  L.ms = MSE.build(closed, k, L.atr); L.ob = OBE.build(closed, k, L.atr); L.fvg = FVG.build(closed, k, L.atr);
+  L.gap = gapIn(closed, k - 30, k);
+  L.mk = QTC.at(L.qt, closed, rows[k].time, null);                     // exact candle timestamp match
+  L.qtValid = L.mk ? QTC.valid(L.qt, closed, L.mk, k) : null;
+  const csl = window.CSL ? (() => { try { return CSL.detectAt(closed, k); } catch (e) { return []; } })() : [];
+  L.sig = CSE.evaluate({ rows: closed, k, rc: L.rc, read: L.read, qt: L.qt, qtIdx: k, qtMk: L.mk, qtValid: L.qtValid, ms: L.ms, ob: L.ob, fvg: L.fvg, atr: L.atr, cfg: S.cfg, fresh: fresh(), gap: L.gap, csl });
+  L.sig.time = rows[k].time; L.sig.closeT = rows[k].time + tf; L.sig.pair = pair; L.sig.tf = tf;
+  L.qtOut = QTC.outcomes(L.qt, closed, k);
+  // provisional read for this candle had a developing marker that vanished at the close → cancelled setup
+  if (L.prov && L.prov.time === rows[k].time && L.prov.parts.qt.developing && !(L.mk && L.mk.dir === L.prov.dir)) {
+    S.cancel.push({ pair, tf, t: rows[k].time, dir: L.prov.dir, why: "Q-Trend marker was developing but disappeared at the candle close", at: Date.now() });
+  }
+  // release (non-repainting: stored once by candle time, never recomputed)
+  const id = `${pair}|${tf}|${rows[k].time}`;
+  if (L.sig.decision !== "WAIT" && !S.sig.some(x => x.id === id)) {
+    const hw = L.live && L.live.hold ? L.live.hold : null, side = L.stats[L.sig.dir > 0 ? "L2H" : "H2L"];
+    S.sig.push({ id, pair, tf, t: rows[k].time, dir: L.sig.dir, score: L.sig.score, close: rows[k].close, rsi: +L.read.value.toFixed(2), strong: !!(L.mk && L.mk.strong), regime: L.sig.regime.k,
+      sr: L.sig.parts.sr.ok, ob: L.sig.parts.ob.ok, fvg: L.sig.parts.fvg.ok, hold: side.ok ? [side.p25, side.p75] : null, res: null, falseAttempt: false, at: Date.now() });
+    try { APEX_BUS.emit("rsixSignal", S.sig[S.sig.length - 1]); } catch (e) {}
+    try { if (typeof beep === "function") beep(L.sig.dir > 0 ? 988 : 523, .14); } catch (e) {}
+  }
+  // outcomes for earlier released signals (next-candle result = the app's 1-candle expiry) and false attempts
+  const byT = new Map(closed.map((c, i) => [c.time, i]));
+  S.sig.forEach(x => {
+    if (x.pair !== pair || x.tf !== tf) return; const i = byT.get(x.t); if (i == null) return;
+    if (!x.res && i + 1 <= k) { const d = closed[i + 1].close - x.close; x.res = d === 0 ? "DRAW" : Math.sign(d) === x.dir ? "WIN" : "LOSS"; }
+    if (!x.faChecked && i + 3 <= k) {
+      let fa = false; for (let j = i + 1; j <= i + 3; j++) { if (L.qt.ls[j] === (x.dir > 0 ? "S" : "B")) fa = true; if (L.rc[j] && (x.dir > 0 ? L.rc[j].close < Math.min(x.rsi, S.cfg.os) - 2 : L.rc[j].close > Math.max(x.rsi, S.cfg.ob) + 2)) fa = true; }
+      x.falseAttempt = fa; x.faChecked = true;
+    }
+  });
+  save();
+  return true;
+}
+// ---------------- provisional (forming candle) analysis ----------------
+function runLive() {
+  const s = series(); if (!s || s.fi < 0 || s.k < 30) { L.prov = null; L.provMk = null; return; }
+  const { rows, fi } = s, rc = RCE.build(rows, S.cfg.period), atr = X.util.atrSeries(rows), read = RCE.read(rows, rc, fi, S.cfg), qt = qtFor(rows);
+  L.rcLive = rc[fi]; L.readLive = read;
+  const mk = QTC.at(qt, rows, rows[fi].time, rows[fi].time);              // DEVELOPING marker on the forming candle
+  L.provMk = mk;
+  const v = RCT.live(L.cyc ? L.cyc.active : { H2L: null, L2H: null }, L.stats || RCT.stats([], [], tf, S.cfg), read ? read.value : NaN, nowS(), S.cfg);
+  L.live = v;
+  L.prov = CSE.evaluate({ rows, k: fi, rc, read, qt, qtIdx: fi, qtMk: mk, qtValid: mk ? { ok: true, why: "developing" } : null, ms: L.ms, ob: L.ob, fvg: L.fvg, atr, cfg: S.cfg, fresh: fresh(), gap: L.gap, provisional: true });
+  L.prov.time = rows[fi].time;
+}
+
+// ===================== panel =====================
+const rcol = document.getElementById("rcol");
+if (!rcol) return;
+const panel = document.createElement("aside"); panel.className = "rsx"; panel.id = "rsxPanel"; panel.setAttribute("aria-label", "Live RSI candle intelligence");
+rcol.appendChild(panel);
+panel.innerHTML = `
+<div class="lci-hd"><i class="lci-led" id="rsxLed"></i><b>LIVE RSI CANDLE INTELLIGENCE</b><span class="lci-live" id="rsxLive">—</span></div>
+<div class="lci-sub" id="rsxSub">—</div>
+<section class="lci-card"><div class="lci-cap"><span>A · RSI(9) CANDLES</span><span id="rsxTrend">—</span></div>
+  <div class="lci-cv rsx-cv"><canvas id="rsxCv" aria-label="RSI candles"></canvas></div>
+  <div class="lci-leg"><span><i class="g"></i>bullish RSI candle</span><span><i class="r"></i>bearish RSI candle</span><span>▲▼ released signal</span><span><i class="c"></i>confirmed RSI extreme</span><span><i class="s"></i>OB / OS levels</span></div>
+  <div class="lci-dev" id="rsxDev">—</div></section>
+<section class="lci-card"><div class="lci-cap"><span>B · Q-TREND CONFIRMATION</span><span id="rsxQtT">—</span></div>
+  <div class="lci-cv rsx-cv"><canvas id="rsxQv" aria-label="Price candles with Q-Trend markers"></canvas></div>
+  <div class="lci-leg"><span>▲ BUY / ▼ SELL marker</span><span>S = strong</span><span>? = developing (forming candle)</span><span><i class="s"></i>Q-Trend flip level</span></div>
+  <div class="lci-dev" id="rsxQtS">—</div></section>
+<section class="lci-card lci-dec wait" id="rsxDec"><div class="lci-cap"><span>C · COMBINED SIGNAL</span><span id="rsxDecT">—</span></div>
+  <div class="lci-big"><b id="rsxAct">WAIT</b><div class="lci-pw"><div class="lci-pwr"><span class="up2">BUY <b id="rsxBs">—</b></span><span class="dn2">SELL <b id="rsxSs">—</b></span></div><div class="lci-bar"><i id="rsxBb"></i><i id="rsxSb"></i></div><small class="lci-note" id="rsxStage">—</small></div></div>
+  <div class="rsx-chk" id="rsxChk"></div><div class="lci-rows" id="rsxRows"></div><ul class="lci-why" id="rsxWhy"></ul></section>
+<section class="lci-card"><div class="lci-cap"><span>D · RSI CYCLE & HOLD WINDOW</span><span id="rsxCyT">—</span></div><div class="lci-rows" id="rsxCy"></div>
+  <table class="t rsx-t"><thead><tr><th>TF</th><th>High→low</th><th>Low→high</th><th>Median</th><th>Fast / slow</th></tr></thead><tbody id="rsxTfT"></tbody></table>
+  <div class="lci-note">Hold window = middle half (25th–75th percentile) of completed cycles for this timeframe. Information only — it does not change the trade expiry (1 chart candle) and RSI is not guaranteed to reach the opposite zone.</div></section>
+<section class="lci-card"><div class="lci-cap"><span>E · MARKET STRUCTURE</span><span id="rsxMsT">—</span></div><div id="rsxMs"></div>
+  <div class="rsx-tg"><label><input type="checkbox" id="rsxShSr"> S/R zones on chart</label><label><input type="checkbox" id="rsxShOb"> order blocks</label><label><input type="checkbox" id="rsxShFv"> FVGs</label></div></section>
+<details class="lci-card lci-det"><summary>F · Performance & learning (stored outcomes)</summary><div id="rsxPerf"></div></details>
+<details class="lci-card lci-det"><summary>Settings · RSI levels</summary><div class="rsx-set"><label>Overbought<input type="number" id="rsxOb" min="55" max="95" step="1"></label><label>Oversold<input type="number" id="rsxOs" min="5" max="45" step="1"></label><label>Period<input type="number" value="9" disabled></label></div><div class="lci-note">RSI period is fixed at 9 (Wilder). Changing the levels keeps separate cycle statistics for each level set.</div></details>
+<div class="lci-foot">RSI candles are RSI values (open = previous close's RSI, high/low = RSI at the candle's high/low), not price. Confidence numbers are confluence scores, not win probabilities. Not financial advice.</div>`;
+// third tab in the right column
+const tabs = rcol.querySelector(".rc-tabs");
+if (tabs && !tabs.querySelector('[data-t="rsi"]')) { const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.dataset.t = "rsi"; b.setAttribute("aria-selected", "false"); b.textContent = "📈 RSI · Q-TREND"; tabs.insertBefore(b, tabs.children[1] || null); }
+if (tabs && rcol.dataset.tab === "rsi") tabs.querySelectorAll("button").forEach(x => { const on = x.dataset.t === "rsi"; x.classList.toggle("on", on); x.setAttribute("aria-selected", on); });
+const $r = id => document.getElementById(id);
+const visible = () => rcol.dataset.tab === "rsi" && panel.offsetParent;
+
+// ---------------- canvases ----------------
+function cvPrep(cv, H) {
+  const W = cv.clientWidth || 240; H = cv.clientHeight || H; const dpr = window.devicePixelRatio || 1;
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  const c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H); return { c, W, H };
+}
+function drawRsi() {
+  const cv = $r("rsxCv"); if (!cv || !visible()) return;
+  const { c, W, H } = cvPrep(cv, 170), s = series();
+  if (!s || !L.rc) { c.fillStyle = "#8da0c8"; c.font = "600 11px Inter,system-ui"; c.fillText("waiting for candles…", 10, H / 2); return; }
+  const rcAll = RCE.build(s.rows, S.cfg.period), n = s.rows.length, N = Math.min(W < 260 ? 30 : 40, n), s0 = n - N;
+  // scale fitted to the visible RSI candles, always keeping both OB / OS levels in view
+  let vHi = S.cfg.ob + 6, vLo = S.cfg.os - 6; for (let i = s0; i < n; i++) if (rcAll[i]) { vHi = Math.max(vHi, rcAll[i].high); vLo = Math.min(vLo, rcAll[i].low); }
+  vHi = Math.min(100, vHi + 2); vLo = Math.max(0, vLo - 2);
+  const padT = 18, padB = 16, Y = v => padT + (vHi - v) / Math.max(1, vHi - vLo) * (H - padT - padB), cw = (W - 30) / N, bw = Math.max(2, Math.min(9, cw * .62)), Xc = i => 4 + (i - s0) * cw + cw / 2;
+  // zones
+  c.fillStyle = "rgba(255,143,191,.07)"; c.fillRect(0, Y(vHi), W, Y(S.cfg.ob) - Y(vHi));
+  c.fillStyle = "rgba(125,255,176,.07)"; c.fillRect(0, Y(S.cfg.os), W, Y(vLo) - Y(S.cfg.os));
+  [[S.cfg.ob, "rgba(255,143,191,.9)", `${S.cfg.ob}`], [S.cfg.mid, "rgba(160,180,220,.35)", "50"], [S.cfg.os, "rgba(220,255,230,.9)", `${S.cfg.os}`]].forEach(([v, col, t]) => { const y = Y(v); c.save(); c.strokeStyle = col; c.setLineDash([5, 4]); c.lineWidth = 1.2; c.beginPath(); c.moveTo(0, y); c.lineTo(W - 24, y); c.stroke(); c.restore(); c.fillStyle = col; c.font = "800 9px Inter,system-ui"; c.fillText(t, W - 20, y + 3); });
+  const confT = new Set((L.cyc ? L.cyc.confirmed : []).map(x => x.t - tf));
+  const sigs = new Map(S.sig.filter(x => x.pair === pair && x.tf === tf).map(x => [x.t, x]));
+  for (let i = s0; i < n; i++) {
+    const r = rcAll[i]; if (!r) continue;
+    const x = Xc(i), up = r.close >= r.open, col = up ? "#22e66b" : "#ff3b4e", live = i === s.fi;
+    c.strokeStyle = col; c.lineWidth = 1.2; c.beginPath(); c.moveTo(x, Y(r.high)); c.lineTo(x, Y(r.low)); c.stroke();
+    const yo = Y(r.open), yc = Y(r.close);
+    if (live) { c.strokeStyle = col; c.lineWidth = 1.4; c.strokeRect(x - bw / 2, Math.min(yo, yc), bw, Math.max(1, Math.abs(yc - yo))); c.fillStyle = "#cffafe"; c.font = "800 8px Inter,system-ui"; c.textAlign = "center"; c.fillText("LIVE", Math.min(W - 40, x), H - 4); c.textAlign = "left"; }
+    else { c.fillStyle = col; c.fillRect(x - bw / 2, Math.min(yo, yc), bw, Math.max(1, Math.abs(yc - yo))); }
+    const t = s.rows[i].time;
+    if (confT.has(t)) { c.strokeStyle = "#22d3ee"; c.lineWidth = 1.4; c.beginPath(); c.arc(x, Y(r.close), 4, 0, 7); c.stroke(); }
+    const sg = sigs.get(t);
+    if (sg) { const d = sg.dir, y = d > 0 ? Y(r.low) + 10 : Y(r.high) - 10; c.fillStyle = d > 0 ? "#22e66b" : "#ff3b4e"; c.beginPath(); if (d > 0) { c.moveTo(x, y - 5); c.lineTo(x - 5, y + 4); c.lineTo(x + 5, y + 4); } else { c.moveTo(x, y + 5); c.lineTo(x - 5, y - 4); c.lineTo(x + 5, y - 4); } c.fill(); }
+  }
+  // trend + live cycle timer
+  const rd = L.readLive || L.read;
+  if (rd) { c.fillStyle = rd.trend === "RISING" ? "#22e66b" : rd.trend === "FALLING" ? "#ff3b4e" : "#f5b942"; c.font = "800 10px Inter,system-ui"; c.fillText(`${rd.trend === "RISING" ? "▲" : rd.trend === "FALLING" ? "▼" : "◆"} RSI ${rd.trend} · ${rd.value.toFixed(1)}`, 6, 12); }
+  const lv = L.live;
+  if (lv && lv.a) { const t = `${lv.kind === "H2L" ? "H→L" : "L→H"} ${clock(lv.elapsed)}`; c.font = "800 10px Inter,system-ui"; const w = c.measureText(t).width; c.fillStyle = "rgba(139,92,246,.9)"; c.fillRect(W - w - 14, 2, w + 10, 14); c.fillStyle = "#fff"; c.fillText(t, W - w - 9, 12); }
+}
+function drawQt() {
+  const cv = $r("rsxQv"); if (!cv || !visible()) return;
+  const { c, W, H } = cvPrep(cv, 150), s = series();
+  if (!s) return;
+  const rows = s.rows, n = rows.length, N = Math.min(W < 260 ? 30 : 40, n), s0 = n - N, q = qtFor(rows);
+  let hi = -Infinity, lo = Infinity; for (let i = s0; i < n; i++) { hi = Math.max(hi, rows[i].high); lo = Math.min(lo, rows[i].low); }
+  const padT = 16, padB = 16, sp = (hi - lo) || 1, Y = v => padT + (hi - v) / sp * (H - padT - padB), cw = (W - 6) / N, bw = Math.max(2, Math.min(9, cw * .62)), Xc = i => 3 + (i - s0) * cw + cw / 2;
+  // current flip level
+  const k = s.fi >= 0 ? s.fi : n - 1, e = q.mult * (q.atr[k] || 0), flip = q.ls[k] === "B" ? q.m[k] - e : q.m[k] + e;
+  if (Number.isFinite(flip) && flip > lo - sp * .2 && flip < hi + sp * .2) { const y = Y(flip); c.save(); c.strokeStyle = q.ls[k] === "B" ? "rgba(255,143,191,.8)" : "rgba(125,255,176,.8)"; c.setLineDash([5, 4]); c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); c.restore(); }
+  for (let i = s0; i < n; i++) {
+    const r = rows[i], x = Xc(i), up = r.close >= r.open, col = up ? "#22e66b" : "#ff3b4e", live = i === s.fi;
+    c.strokeStyle = col; c.lineWidth = 1.2; c.beginPath(); c.moveTo(x, Y(r.high)); c.lineTo(x, Y(r.low)); c.stroke();
+    const yo = Y(r.open), yc = Y(r.close);
+    if (live) c.strokeRect(x - bw / 2, Math.min(yo, yc), bw, Math.max(1, Math.abs(yc - yo))); else { c.fillStyle = col; c.fillRect(x - bw / 2, Math.min(yo, yc), bw, Math.max(1, Math.abs(yc - yo))); }
+    const m = q.sig[i]; if (!m || m.time !== r.time) continue;
+    const d = m.dir, sz = m.strong ? 6 : 4.5, y = d > 0 ? Y(r.low) + 9 : Y(r.high) - 9;
+    c.globalAlpha = live ? .45 : 1; c.fillStyle = d > 0 ? "#22e66b" : "#ff3b4e"; c.beginPath();
+    if (d > 0) { c.moveTo(x, y - sz); c.lineTo(x - sz, y + sz * .8); c.lineTo(x + sz, y + sz * .8); } else { c.moveTo(x, y + sz); c.lineTo(x - sz, y - sz * .8); c.lineTo(x + sz, y - sz * .8); }
+    c.fill(); c.globalAlpha = 1;
+    if (m.strong || live) { c.font = "900 8px Inter,system-ui"; c.textAlign = "center"; c.fillText((m.strong ? "S" : "") + (live ? "?" : ""), x, d > 0 ? Math.min(H - 2, y + 15) : Math.max(8, y - 9)); c.textAlign = "left"; }
+  }
+  c.fillStyle = q.ls[k] === "B" ? "#22e66b" : "#ff3b4e"; c.font = "800 10px Inter,system-ui"; c.fillText(q.ls[k] === "B" ? "▲ Q-TREND BUY STATE" : q.ls[k] === "S" ? "▼ Q-TREND SELL STATE" : "Q-TREND —", 6, 12);
+}
+
+// ---------------- text panels ----------------
+const chk = (ok, label, txt, dev) => `<div class="rsx-c ${ok ? "ok" : dev ? "dev" : "no"}"><b>${ok ? "✓" : dev ? "…" : "✕"} ${label}</b><small>${esc(txt)}</small></div>`;
+const row = (k, v, cls, wide) => `<div class="lci-r${wide ? " wide" : ""}"><small>${k}</small><b class="${cls || ""}">${esc(v)}</b></div>`;
+function holdTxt(side) { return side && side.ok ? `${dur(side.p25)} – ${dur(side.p75)}` : "INSUFFICIENT DATA"; }
+function render() {
+  const f = fresh(), s = series();
+  $r("rsxLed").className = "lci-led " + (f ? "on" : "off");
+  $r("rsxLive").textContent = f ? "● LIVE DATA" : "○ FEED NOT LIVE"; $r("rsxLive").className = "lci-live " + (f ? "on" : "off");
+  $r("rsxSub").textContent = `${A[pair] ? A[pair].n : pair} · ${tfN(tf)} · RSI period 9 (Wilder) · OB ${S.cfg.ob} / OS ${S.cfg.os} · same candles as the chart (${s ? s.n : 0})`;
+  drawRsi(); drawQt();
+  const rd = L.readLive || L.read, live = L.live, st = L.stats, sig = L.sig, pv = L.prov;
+  if (!rd || !sig) { $r("rsxRows").innerHTML = row("Status", L.err || "waiting for at least 31 closed candles", "", 1); return; }
+  $r("rsxTrend").textContent = `${rd.zone} · ${rd.trend}`;
+  $r("rsxDev").innerHTML = L.rcLive ? `<b>Forming RSI candle:</b> O ${L.rcLive.open.toFixed(1)} · H ${L.rcLive.high.toFixed(1)} · L ${L.rcLive.low.toFixed(1)} · C ${L.rcLive.close.toFixed(1)} <em>(provisional until the close)</em> · closes in ${fmtLeft(tfLeft(Math.floor(nowS())))}` : "Waiting for the next candle to open.";
+  // Q-Trend status
+  const lastC = L.qt ? QTC.lastConfirmed(L.qt, L.k) : null, lv = lastC ? QTC.valid(L.qt, L.rows, { dir: lastC.dir, i: lastC.i }, L.k) : null;
+  $r("rsxQtT").textContent = L.provMk ? `DEVELOPING ${L.provMk.strong ? "STRONG " : ""}${L.provMk.dir > 0 ? "BUY" : "SELL"}` : lastC ? `last: ${lastC.strong ? "STRONG " : ""}${lastC.dir > 0 ? "BUY" : "SELL"} ${lastC.ago}c ago` : "—";
+  $r("rsxQtS").innerHTML = L.provMk ? `<b>Forming candle:</b> ${L.provMk.strong ? "STRONG " : ""}${L.provMk.dir > 0 ? "BUY" : "SELL"} marker is <em>DEVELOPING</em> — it only counts if it is still there at the close.`
+    : lastC ? `<b>Last confirmed marker:</b> ${lastC.strong ? "STRONG " : ""}${lastC.dir > 0 ? "BUY" : "SELL"} on the ${hm(lastC.time)} candle (${lastC.ago} candle${lastC.ago === 1 ? "" : "s"} ago) · ${lv && lv.ok ? "still valid" : "no longer valid — " + (lv ? lv.why : "")}` : "No Q-Trend marker in the loaded candles yet.";
+  // combined signal (closed) with provisional overlay
+  const shown = pv && pv.decision !== "WAIT" ? pv : sig, isProv = shown === pv;
+  const dec = $r("rsxDec"); dec.className = "lci-card lci-dec " + (shown.decision === "BUY" ? "buy" : shown.decision === "SELL" ? "sell" : "wait");
+  $r("rsxAct").textContent = shown.decision === "WAIT" ? "WAIT" : shown.decision + (isProv ? "?" : "");
+  $r("rsxBs").textContent = sig.buyScore; $r("rsxSs").textContent = sig.sellScore;
+  const tot = Math.max(1, sig.buyScore + sig.sellScore); $r("rsxBb").style.width = (sig.buyScore / tot * 100) + "%"; $r("rsxSb").style.width = (sig.sellScore / tot * 100) + "%";
+  $r("rsxDecT").textContent = isProv ? `PROVISIONAL · forming ${hm(pv.time)} candle` : `CONFIRMED · ${hm(sig.time)} candle close`;
+  $r("rsxStage").textContent = isProv ? "Provisional: every check passes on the forming candle; it is released only if it still passes at the close." : sig.decision !== "WAIT" ? `Released at the ${hm(sig.closeT)} close — stored, never repainted.` : sig.armed ? `ARMED: RSI ${sig.dir > 0 ? "recovery" : "weakness"} complete — waiting for a confirmed Q-Trend ${sig.dir > 0 ? "BUY" : "SELL"} marker on a candle.` : `Leading side: ${sig.dir > 0 ? "BUY" : "SELL"} ${sig.score}/100 · regime ${sig.regime.k}`;
+  const P = shown.parts;
+  $r("rsxChk").innerHTML = chk(P.rsi.ok, "RSI", P.rsi.txt) + chk(P.qt.ok, "Q-Trend", P.qt.txt, P.qt.developing) + chk(P.pa.ok, "Price action", P.pa.txt) + chk(P.sr.ok, "Support / resistance", P.sr.txt) + chk(P.ob.ok, "Order block", P.ob.txt) + chk(P.fvg.ok, "FVG", P.fvg.txt);
+  const side = st ? st[shown.dir > 0 ? "L2H" : "H2L"] : null, lastRel = [...S.sig].reverse().find(x => x.pair === pair && x.tf === tf);
+  const inval = lastRel ? (() => { const i = L.rows.findIndex(r => r.time === lastRel.t); if (i < 0) return "out of loaded candles"; const v = QTC.valid(L.qt, L.rows, { dir: lastRel.dir, i }, L.k); return `${lastRel.dir > 0 ? "BUY" : "SELL"} ${hm(lastRel.t)}: ${v.ok ? "VALID" : "INVALIDATED — " + v.why}${lastRel.res ? " · next candle " + lastRel.res : ""}`; })() : "no signal released yet";
+  $r("rsxRows").innerHTML = [
+    row("Signal strength", `${shown.score}/100 confluence`, shown.decision === "BUY" ? "up2" : shown.decision === "SELL" ? "dn2" : ""), row("Market trend / regime", shown.regime.k),
+    row("Signal timestamp", isProv ? `${hm(pv.time)} (forming)` : hm(sig.closeT)), row("Timeframe", `${tfN(tf)} · expiry 1 candle`),
+    row("Suggested hold (info)", holdTxt(side)), row("Invalidation status", inval, "", 1), row("Regime read", shown.regime.txt, "", 1)
+  ].join("");
+  $r("rsxWhy").innerHTML = shown.blocks.length ? shown.blocks.map(b => `<li class="neg">⛔ ${esc(b)}</li>`).join("") : `<li>✓ all release conditions met</li>`;
+  // cycle + hold
+  $r("rsxCyT").textContent = L.statsScope;
+  const H2 = st.H2L, L2 = st.L2H;
+  $r("rsxCy").innerHTML = [
+    row("RSI value", `${rd.value.toFixed(2)} (${rd.candle.close >= rd.candle.open ? "green" : "red"} RSI candle)`, rd.candle.close >= rd.candle.open ? "up2" : "dn2"),
+    row("Zone", rd.zone, rd.zone === "OVERBOUGHT" ? "dn2" : rd.zone === "OVERSOLD" ? "up2" : ""),
+    row("Momentum", `${rd.mom} · strength ${rd.strength}`, rd.mom === "RECOVERING" ? "up2" : rd.mom === "WEAKENING" ? "wt" : ""), row("Momentum detail", rd.momWhy),
+    row("Current cycle", live ? live.cycle : "—"), row("Cycle elapsed", live && live.a ? `${clock(live.elapsed)} since ${hm(live.a.enterT)} (extreme ${live.a.extV.toFixed(1)}${live.a.confirmed ? ", confirmed" : ", not yet confirmed"})` : "—"),
+    row("Est. remaining", live && live.a ? (live.remaining != null ? `~${dur(live.remaining)} (median of longer past cycles)` : live.remainTxt || "—") : "—"),
+    row("Pace vs history", live && live.a ? `${live.pace}${live.ok ? ` · ${Math.round(live.vsMedian * 100)}% of median time · RSI ${Math.round(live.progress * 100)}% of the way` : ""}` : "—"),
+    row("Historical average", `H→L ${H2.ok ? dur(H2.avg) : "INSUFFICIENT DATA"} · L→H ${L2.ok ? dur(L2.avg) : "INSUFFICIENT DATA"}`, "", 1),
+    row("Hold window H→L", holdTxt(H2)), row("Hold window L→H", holdTxt(L2)),
+    row("Completion rate", `H→L ${Number.isFinite(H2.completion) ? Math.round(H2.completion * 100) + "%" : "—"} (${H2.n}/${H2.n + H2.nInc}) · L→H ${Number.isFinite(L2.completion) ? Math.round(L2.completion * 100) + "%" : "—"} (${L2.n}/${L2.n + L2.nInc})`, "", 1)
+  ].join("");
+  const tfs = [...new Set(S.cycles.map(c => c.tf).concat([30, 60, tf]))].filter(v => TF[v]).sort((a, b) => a - b);
+  $r("rsxTfT").innerHTML = tfs.map(t => { const q = RCT.stats(S.cycles, S.inc, t, S.cfg); return `<tr class="${t === tf ? "on" : ""}"><td>${tfN(t)}</td><td>${q.H2L.ok ? dur(q.H2L.p25) + "–" + dur(q.H2L.p75) : `<small>INSUFFICIENT (${q.H2L.n})</small>`}</td><td>${q.L2H.ok ? dur(q.L2H.p25) + "–" + dur(q.L2H.p75) : `<small>INSUFFICIENT (${q.L2H.n})</small>`}</td><td>${q.n >= 5 ? dur(q.med) : "—"}</td><td>${q.n >= 5 ? dur(q.min) + " / " + dur(q.max) : "—"}</td></tr>`; }).join("");
+  // structure
+  const zs = (L.ms ? L.ms.zones : []), obs = L.ob ? L.ob.blocks : [], gs = L.fvg ? L.fvg.gaps : [];
+  $r("rsxMsT").textContent = `${zs.length} zones · ${obs.filter(b => b.state !== "INVALIDATED").length} OB · ${gs.length} FVG`;
+  $r("rsxMs").innerHTML = `<table class="t rsx-t"><thead><tr><th>Zone</th><th>Range</th><th class="r">Str</th><th>Touches · rej · age</th><th>State</th></tr></thead><tbody>${zs.map(z => `<tr><td class="${z.broken ? "wt" : z.role === "SUPPORT" ? "up2" : "dn2"}"><b>${z.role === "SUPPORT" ? "S" : "R"}</b>${z.rangeEdge ? " · " + z.rangeEdge : ""}</td><td>${fp(z.lo)}–${fp(z.hi)}</td><td class="r">${z.strength}</td><td>${z.touches} · ${z.rejection} ATR · ${z.recency}c${z.sweeps ? ` · ${z.sweeps} sweep${z.sweeps > 1 ? "s" : ""}` : ""}</td><td>${z.broken ? "BROKEN" : z.flipped ? "FLIPPED (" + z.flipTxt + ")" : z.retested ? "RETESTED" : "VALID"}${z.breakout ? " · breakout lvl" : ""}</td></tr>`).join("") || `<tr><td colspan="5" class="note">No qualifying zones yet.</td></tr>`}</tbody></table>
+  <table class="t rsx-t"><thead><tr><th>Order block</th><th>Zone</th><th class="r">Str</th><th>Displacement</th><th>State · distance</th></tr></thead><tbody>${obs.map(b => `<tr><td class="${b.dir > 0 ? "up2" : "dn2"}"><b>${b.dir > 0 ? "BULL" : "BEAR"} OB</b> ${hm(b.t)}</td><td>${fp(b.lo)}–${fp(b.hi)}</td><td class="r">${b.strength}</td><td>${b.dispAtr} ATR · BOS ${fp(b.bos)}${b.fvg ? " · FVG" : ""}</td><td>${b.state} · ${b.dist >= 0 ? b.dist.toFixed(1) + " ATR away" : "price inside / beyond"}</td></tr>`).join("") || `<tr><td colspan="5" class="note">No order block with displacement + break of structure.</td></tr>`}</tbody></table>
+  <table class="t rsx-t"><thead><tr><th>FVG</th><th>Gap</th><th class="r">Size</th><th>Fill</th><th>State</th></tr></thead><tbody>${gs.map(g => `<tr><td class="${g.dir > 0 ? "up2" : "dn2"}"><b>${g.dir > 0 ? "BULL" : "BEAR"}</b> ${hm(g.tForm)}</td><td>${fp(g.lo)}–${fp(g.hi)} <small>mid ${fp(g.mid)}</small></td><td class="r">${g.sizeAtr} ATR</td><td>${Math.round(g.fill * 100)}%</td><td>${g.state}</td></tr>`).join("") || `<tr><td colspan="5" class="note">No open fair value gaps.</td></tr>`}</tbody></table>
+  ${L.ms && L.ms.range ? `<div class="lci-note">Consolidation: ${L.ms.range.n} candles between ${fp(L.ms.range.lo)} and ${fp(L.ms.range.hi)}${L.ms.range.active ? " (still active)" : ""}.</div>` : ""}`;
+  // performance
+  const sg = S.sig.filter(x => x.res);
+  const wl = a => { const w = a.filter(x => x.res === "WIN").length, l = a.filter(x => x.res === "LOSS").length; return a.length ? `${w}W / ${l}L${w + l ? " (" + Math.round(w / (w + l) * 100) + "%)" : ""}` : "—"; };
+  const by = (f, keys) => keys.map(k => `<tr><td>${esc(k)}</td><td class="r">${wl(sg.filter(x => f(x) === k))}</td></tr>`).join("");
+  const rv = S.cycles.filter(c => c.tf === tf && c.ob === S.cfg.ob && c.os === S.cfg.os).map(c => c.durFromExt);
+  const qo = L.qtOut;
+  $r("rsxPerf").innerHTML = `<div class="lci-note">Combined-signal outcomes are recorded from real released signals and scored on the next candle (the app's 1-candle expiry). Hold windows and cycle averages are recalculated from every stored completed cycle — nothing else "learns".</div>
+  <table class="t rsx-t"><tbody>
+   <tr><td><b>All released signals</b></td><td class="r">${wl(sg)} · ${S.sig.filter(x => x.falseAttempt).length} false reversal attempts</td></tr>
+   ${by(x => x.dir > 0 ? "BUY" : "SELL", ["BUY", "SELL"])}
+   ${by(x => tfN(x.tf), [...new Set(sg.map(x => tfN(x.tf)))])}
+   ${by(x => x.regime, [...new Set(sg.map(x => x.regime))])}
+   <tr><td><b>Q-Trend marker follow-through</b> <small>(loaded history, next candle)</small></td><td class="r">${qo ? `all ${qo.all[0]}/${qo.all[1]} · strong ${qo.strong[0]}/${qo.strong[1]}` : "—"}</td></tr>
+   <tr><td><b>Avg reversal duration</b> <small>(confirmed extreme → opposite zone, ${tfN(tf)})</small></td><td class="r">${rv.length >= 5 ? dur(X.util.mean(rv)) + ` (${rv.length} cycles)` : "INSUFFICIENT DATA"}</td></tr>
+   <tr><td><b>Stored cycles</b></td><td class="r">${S.cycles.length} completed · ${S.inc.length} incomplete · ${S.cancel.length} cancelled setups</td></tr>
+  </tbody></table>`;
+}
+
+// ===================== main-chart overlay: zones, order blocks, FVGs =====================
+window.msDraw = function (Xf, Yf, plotW, paneH) {
+  if (!L.ms || !L.rows || (!S.show.sr && !S.show.ob && !S.show.fvg)) return;
+  const xOf = t => { const x = Xf(t); return x == null ? 0 : x; }, box = (t0, t1, lo, hi, fill, stroke, dash, label, lc) => {
+    const x0 = Math.max(0, xOf(t0)), x1 = t1 == null ? plotW : Math.min(plotW, Xf(t1) ?? plotW), y0 = Yf(hi), y1 = Yf(lo);
+    if (y0 == null || y1 == null || x1 <= x0) return; const h = Math.max(2, y1 - y0);
+    ox.save(); ox.fillStyle = fill; ox.fillRect(x0, y0, x1 - x0, h); ox.strokeStyle = stroke; ox.lineWidth = 1; ox.setLineDash(dash); ox.strokeRect(x0, y0, x1 - x0, h); ox.restore();
+    if (label) { ox.font = "800 9.5px Inter,system-ui"; const w = ox.measureText(label).width + 8; ox.fillStyle = "rgba(5,12,27,.85)"; ox.fillRect(x1 - w - 2, y0 + 1, w, 13); ox.fillStyle = lc || stroke; ox.fillText(label, x1 - w + 2, y0 + 11); }
+  };
+  if (S.show.sr) L.ms.zones.forEach(z => {
+    const col = z.broken ? "rgba(160,170,190,.7)" : z.role === "SUPPORT" ? "rgba(34,230,107,.75)" : "rgba(255,90,120,.75)";
+    box(z.firstT, null, z.lo, z.hi, z.broken ? "rgba(160,170,190,.05)" : z.role === "SUPPORT" ? "rgba(34,230,107,.07)" : "rgba(255,59,78,.07)", col, z.broken ? [4, 4] : [], `${z.broken ? "BROKEN " : ""}${z.role === "SUPPORT" ? "S" : "R"} ${z.strength}${z.flipped ? " ⇄" : ""}`);
+  });
+  if (S.show.ob) L.ob.blocks.forEach(b => {
+    const dead = b.state === "INVALIDATED", col = dead ? "rgba(160,170,190,.6)" : b.dir > 0 ? "rgba(34,230,107,.9)" : "rgba(255,59,78,.9)";
+    box(b.t, dead && L.rows[b.endI] ? L.rows[b.endI].time : null, b.lo, b.hi, dead ? "rgba(160,170,190,.06)" : b.dir > 0 ? "rgba(34,230,107,.16)" : "rgba(255,59,78,.16)", col, dead ? [3, 3] : [], `${b.dir > 0 ? "BULL" : "BEAR"} OB${b.state === "MITIGATED" ? " · mitigated" : dead ? " · invalid" : ""}`);
+  });
+  if (S.show.fvg) L.fvg.gaps.slice(0, 3).forEach(g => box(g.t, null, g.lo, g.hi, g.dir > 0 ? "rgba(34,211,238,.10)" : "rgba(167,139,250,.12)", g.dir > 0 ? "rgba(34,211,238,.7)" : "rgba(167,139,250,.75)", [2, 3], `FVG ${Math.round(g.fill * 100)}%`));
+};
+
+// ===================== controls + wiring =====================
+const setV = () => { $r("rsxOb").value = S.cfg.ob; $r("rsxOs").value = S.cfg.os; $r("rsxShSr").checked = S.show.sr; $r("rsxShOb").checked = S.show.ob; $r("rsxShFv").checked = S.show.fvg; };
+const lvl = () => { const ob = +$r("rsxOb").value, os = +$r("rsxOs").value; if (ob >= 55 && ob <= 95 && os >= 5 && os <= 45 && ob - os >= 20) { S.cfg.ob = ob; S.cfg.os = os; save(); runClosed(true); runLive(); render(); markOverlay(); } else setV(); };
+$r("rsxOb").onchange = lvl; $r("rsxOs").onchange = lvl;
+[["rsxShSr", "sr"], ["rsxShOb", "ob"], ["rsxShFv", "fvg"]].forEach(([id, k]) => { $r(id).onchange = e => { S.show[k] = e.target.checked; save(); markOverlay(); }; });
+setV();
+let liveAt = 0;
+APEX_BUS.on("candles", () => { try { const ch = runClosed(false); runLive(); render(); if (ch) markOverlay(); } catch (e) { console.error("RSIX", e); } });
+APEX_BUS.on("live", () => { const t = performance.now(); if (t - liveAt < 900) return; liveAt = t; try { runLive(); render(); } catch (e) { console.error("RSIX", e); } });
+APEX_BUS.on("reset", () => { Object.assign(L, { key: "", rows: null, k: -1, fi: -1, rc: null, read: null, qt: null, mk: null, cyc: null, stats: null, live: null, ms: null, ob: null, fvg: null, sig: null, prov: null, provMk: null, rcLive: null, readLive: null }); render(); });
+setInterval(() => { try { if (series() && series().k >= 0 && (!L.rows || L.rows !== memRows || L.k !== series().k)) runClosed(false); runLive(); render(); } catch (e) { console.error("RSIX", e); } }, 1000);
+tabs && tabs.addEventListener("click", () => setTimeout(render, 0));
+window.addEventListener("resize", () => render());
+window.RSIX_STATE = L; window.RSIX_STORE = S; window.RSIX_API = { runClosed, runLive, render, series };
+try { runClosed(true); runLive(); } catch (e) {}
 render();
 })();
 </script>
