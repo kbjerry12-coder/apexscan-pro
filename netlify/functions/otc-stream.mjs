@@ -1,11 +1,13 @@
-// APEXSCAN PRO — single-connection OTCharts OTC SSE relay.
+ // APEXSCAN PRO — Twelve Data WebSocket-to-SSE relay.
+ // Netlify environment: TWELVE_DATA_API_KEY.
+ // Twelve Data WebSocket access is plan/market dependent.
 
-const SSE_HEADERS = {
+const HEADERS = {
   "Content-Type": "text/event-stream; charset=utf-8",
   "Cache-Control": "no-cache, no-store, no-transform",
   "X-Accel-Buffering": "no",
-  "X-Content-Type-Options": "nosniff",
-  "Access-Control-Allow-Origin": "*"
+  "Access-Control-Allow-Origin": "*",
+  "X-Content-Type-Options": "nosniff"
 };
 
 const event = (name, data) =>
@@ -14,7 +16,7 @@ const event = (name, data) =>
 function errorResponse(data, status = 200) {
   return new Response(event("stream_error", data), {
     status,
-    headers: SSE_HEADERS
+    headers: HEADERS
   });
 }
 
@@ -22,227 +24,237 @@ export default async function handler(request) {
   if (request.method !== "GET") {
     return new Response("Method not allowed", {
       status: 405,
-      headers: {
-        Allow: "GET",
-        "Content-Type": "text/plain; charset=utf-8"
-      }
+      headers: { Allow: "GET" }
     });
   }
 
-  const key = process.env.OTCHARTS_API_KEY;
+  const key = process.env.TWELVE_DATA_API_KEY;
 
   if (!key) {
     return errorResponse({
-      error: "OTCHARTS_API_KEY is missing from Netlify environment variables.",
+      error: "TWELVE_DATA_API_KEY is missing from Netlify.",
       code: "MISSING_API_KEY",
       retryable: false
     }, 500);
   }
 
-  const incoming = new URL(request.url);
+  const u = new URL(request.url);
 
   const symbol = (
-    incoming.searchParams.get("symbol") || "EURUSD_otc"
-  ).trim();
+    u.searchParams.get("symbol") || "EUR/USD"
+  ).trim().toUpperCase();
 
   const venue = (
-    incoming.searchParams.get("venue") || "otc"
+    u.searchParams.get("venue") || "forex"
   ).toLowerCase();
 
   if (
-    venue !== "otc" ||
-    !/^[A-Z0-9#]+_otc$/i.test(symbol)
+    !/^[A-Z0-9._/-]{2,30}$/.test(symbol) ||
+    symbol.toLowerCase().includes("otc")
   ) {
     return errorResponse({
-      error: "Invalid OTC stream request.",
-      code: "INVALID_REQUEST",
+      error: "Invalid real-market stream symbol. OTC is disabled.",
+      code: "INVALID_SYMBOL",
       symbol,
-      venue,
       retryable: false
     }, 400);
   }
 
-  const upstreamUrl = new URL("https://otcharts.com/v1/stream");
-
-  upstreamUrl.searchParams.set("venue", "otc");
-  upstreamUrl.searchParams.set("symbol", symbol);
-
-  let upstream;
+  let ws;
 
   try {
-    upstream = await fetch(upstreamUrl, {
-      method: "GET",
-      headers: {
-        Authorization: `Bearer ${key}`,
-        Accept: "text/event-stream",
-        "Cache-Control": "no-cache",
-        "User-Agent": "APEXSCAN-PRO"
-      },
-      signal: request.signal
-    });
-
-  } catch (err) {
+    ws = new WebSocket(
+      `wss://ws.twelvedata.com/v1/quotes/price?apikey=${encodeURIComponent(key)}`
+    );
+  } catch (e) {
     return errorResponse({
-      error: "Could not reach OTCharts stream service.",
-      code: "UPSTREAM_FETCH_FAILED",
-      details: err?.message || "Network request failed",
+      error: "Could not create Twelve Data WebSocket.",
+      code: "WS_INIT_FAILED",
+      details: e.message,
       symbol,
       retryable: true
     }, 502);
   }
 
-  if (!upstream.ok) {
-    const raw = await upstream.text().catch(() => "");
-
-    let details;
-
-    try {
-      details = JSON.parse(raw);
-    } catch {
-      details = raw.slice(0, 1200);
-    }
-
-    const status = upstream.status;
-
-    return errorResponse({
-      error:
-        details?.error ||
-        details?.message ||
-        `OTCharts rejected the stream (HTTP ${status}).`,
-      code: "UPSTREAM_HTTP_ERROR",
-      status,
-      statusText: upstream.statusText,
-      details,
-      symbol,
-      retryAfter: upstream.headers.get("retry-after"),
-      retryable:
-        status === 408 ||
-        status === 425 ||
-        status === 429 ||
-        status >= 500
-    }, status === 429 ? 429 : 502);
-  }
-
-  const contentType = upstream.headers.get("content-type") || "";
-
-  if (!contentType.toLowerCase().includes("text/event-stream")) {
-    const body = await upstream.text().catch(() => "");
-
-    return errorResponse({
-      error: "OTCharts response was not an event stream.",
-      code: "INVALID_UPSTREAM_CONTENT_TYPE",
-      contentType,
-      details: body.slice(0, 1200),
-      symbol,
-      retryable: false
-    }, 502);
-  }
-
-  if (!upstream.body) {
-    return errorResponse({
-      error: "OTCharts returned an empty stream body.",
-      code: "EMPTY_UPSTREAM_BODY",
-      symbol,
-      retryable: true
-    }, 502);
-  }
-
-  const reader = upstream.body.getReader();
   const encoder = new TextEncoder();
 
-  let stopped = false;
+  let closed = false;
+  let opened = false;
+  let heartbeat = null;
 
   const body = new ReadableStream({
-    async start(controller) {
-
-      const write = chunk => {
-        if (stopped) return false;
+    start(controller) {
+      const write = (s) => {
+        if (closed) return;
 
         try {
-          controller.enqueue(
-            typeof chunk === "string"
-              ? encoder.encode(chunk)
-              : chunk
-          );
-
-          return true;
-
+          controller.enqueue(encoder.encode(s));
         } catch {
-          stopped = true;
-          return false;
+          closed = true;
         }
       };
 
       write("retry: 3000\n\n");
 
-      write(event("connected", {
-        status: "connected",
-        symbol,
-        venue: "otc",
-        time: Date.now()
-      }));
+      const cleanup = () => {
+        closed = true;
 
-      try {
-        while (!stopped) {
-          const { done, value } = await reader.read();
+        if (heartbeat) clearInterval(heartbeat);
 
-          if (done) {
-            if (!stopped) {
-              write(event("upstream_end", {
-                error: "OTCharts ended the live stream.",
-                code: "UPSTREAM_EOF",
-                symbol,
-                time: Date.now(),
-                retryable: true
-              }));
+        try {
+          ws.close();
+        } catch {}
+      };
+
+      request.signal?.addEventListener("abort", cleanup, {
+        once: true
+      });
+
+      ws.addEventListener("open", () => {
+        if (closed) return;
+
+        opened = true;
+
+        write(event("connected", {
+          status: "connected",
+          symbol,
+          venue,
+          provider: "Twelve Data",
+          time: Date.now()
+        }));
+
+        try {
+          ws.send(JSON.stringify({
+            action: "subscribe",
+            params: {
+              symbols: symbol
             }
-
-            break;
-          }
-
-          if (!write(value)) break;
-        }
-
-      } catch (err) {
-        if (!stopped) {
+          }));
+        } catch (e) {
           write(event("stream_error", {
-            error: "OTCharts stream was interrupted.",
-            code: "UPSTREAM_READ_FAILED",
-            details: err?.message || "Upstream read failed",
+            error: e.message,
+            code: "SUBSCRIBE_FAILED",
             symbol,
-            time: Date.now(),
             retryable: true
           }));
         }
+      });
 
-      } finally {
-        stopped = true;
+      ws.addEventListener("message", e => {
+        if (closed) return;
 
-        try {
-          await reader.cancel();
-        } catch {}
-
-        try {
-          reader.releaseLock();
-        } catch {}
+        let data;
 
         try {
-          controller.close();
-        } catch {}
-      }
+          data = JSON.parse(
+            typeof e.data === "string" ? e.data : String(e.data)
+          );
+        } catch {
+          return;
+        }
+
+        if (
+          data.event === "price" ||
+          Number.isFinite(Number(data.price))
+        ) {
+          const got = String(data.symbol || "").toUpperCase();
+
+          if (got && got !== symbol) return;
+
+          write(event("tick", {
+            symbol: data.symbol || symbol,
+            time: data.timestamp || data.time || Date.now() / 1000,
+            price: Number(data.price),
+            bid: data.bid,
+            ask: data.ask,
+            provider: "Twelve Data"
+          }));
+        }
+
+        else if (
+          data.event === "subscribe-status" &&
+          data.status !== "ok"
+        ) {
+          write(event("stream_error", {
+            error: "Twelve Data subscription was not accepted.",
+            code: "SUBSCRIBE_REJECTED",
+            details: data,
+            symbol,
+            retryable: false
+          }));
+        }
+
+        else if (
+          data.event === "error" ||
+          data.status === "error"
+        ) {
+          write(event("stream_error", {
+            error: data.message || data.error || "Twelve Data WebSocket error",
+            code: "UPSTREAM_ERROR",
+            details: data,
+            symbol,
+            retryable: true
+          }));
+        }
+      });
+
+      ws.addEventListener("error", () => {
+        if (!closed) {
+          write(event("stream_error", {
+            error: "Twelve Data WebSocket transport error.",
+            code: "WS_ERROR",
+            symbol,
+            retryable: true
+          }));
+        }
+      });
+
+      ws.addEventListener("close", e => {
+        if (!closed) {
+          write(event("upstream_end", {
+            error: "Twelve Data stream closed.",
+            code: "UPSTREAM_EOF",
+            symbol,
+            closeCode: e.code,
+            retryable: true
+          }));
+
+          cleanup();
+
+          try {
+            controller.close();
+          } catch {}
+        }
+      });
+
+      heartbeat = setInterval(() => {
+        if (closed) return;
+
+        write(": keep-alive\n\n");
+
+        if (opened && ws.readyState === WebSocket.OPEN) {
+          try {
+            ws.send(JSON.stringify({
+              action: "heartbeat"
+            }));
+          } catch {}
+        }
+      }, 10000);
     },
 
-    async cancel() {
-      stopped = true;
+    cancel() {
+      closed = true;
+
+      if (heartbeat) clearInterval(heartbeat);
 
       try {
-        await reader.cancel();
+        ws.close();
       } catch {}
     }
   });
 
   return new Response(body, {
     status: 200,
-    headers: SSE_HEADERS
+    headers: HEADERS
   });
 }
