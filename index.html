@@ -1068,6 +1068,8 @@ html.vpi-lock,html.vpi-lock body{overflow:hidden}
           <label class="utb-chk"><input type="checkbox" id="utbHa"> Heikin Ashi candle signals</label>
           <label>Timeframe<select id="utbHtf"></select></label>
           <label>Higher-TF line<select id="utbHtfLine"><option value="stepped">Stepped</option><option value="smooth">Smooth</option></select></label>
+          <label>Signal mode<select id="utbMode"><option value="every">Every candle · BUY or SELL from UT direction</option><option value="cross">Crossovers only (classic UT Bot)</option></select></label>
+          <label>Reliability check<select id="utbFilter"><option value="warn">Warn only · always give BUY / SELL</option><option value="skip">SKIP unreliable signals</option></select></label>
           <label>Signal trigger<select id="utbTrig"><option value="close">Candle close · confirmed</option><option value="intrabar">Intrabar · developing (+ confirm at close)</option></select></label>
           <label>SHORT duration<select id="utbShort"></select></label>
           <label>LONG duration<select id="utbLong"></select></label>
@@ -11154,7 +11156,7 @@ const BE = 1 / (1 + PAYOUT);
 
 // ------------------------------------------------ settings ------------------------------------------------
 const CFG_KEY = "apex_utb_cfg_v1", LED_KEY = "apex_utb_ledger_v1";
-const DEF = { sens: 1, atr: 10, ha: true, htf: "chart", htfLine: "stepped", trigger: "close", shortN: 1, longN: 3, durMode: "auto", showLine: true, showMk: true, showBox: true };
+const DEF = { sens: 1, atr: 10, ha: true, htf: "chart", htfLine: "stepped", trigger: "close", mode: "every", filter: "warn", shortN: 1, longN: 3, durMode: "auto", showLine: true, showMk: true, showBox: true };
 let CFG = Object.assign({}, DEF);
 try { Object.assign(CFG, JSON.parse(localStorage.getItem(CFG_KEY) || "{}")); } catch (e) {}
 function sanitize() {
@@ -11164,6 +11166,8 @@ function sanitize() {
   CFG.longN = Math.round(Math.min(60, Math.max(CFG.shortN + 1, +CFG.longN || 3)));
   if (!["close", "intrabar"].includes(CFG.trigger)) CFG.trigger = "close";
   if (!["auto", "short", "long"].includes(CFG.durMode)) CFG.durMode = "auto";
+  if (!["every", "cross"].includes(CFG.mode)) CFG.mode = "every";
+  if (!["warn", "skip"].includes(CFG.filter)) CFG.filter = "warn";
   if (!["stepped", "smooth"].includes(CFG.htfLine)) CFG.htfLine = "stepped";
   CFG.ha = !!CFG.ha;
 }
@@ -11183,7 +11187,7 @@ const ST = { key: "", lineSig: "", H: tf, R: null, U: null, atr50: null, rowsC: 
 const fresh = () => !!(feedOk && lastTickAt && Date.now() - lastTickAt < 20000 && lastFeedAt && Date.now() - lastFeedAt < 45000);
 const livePrice = () => { const t = tickBuf.at(-1); if (t && Date.now() - t.t < 3000) return t.p; const r = memRows.at(-1); return r ? r.close : NaN; };
 const sigKey = t => `${pair}|${tf}|${ST.H}|${t}|UTB`;
-const lateCut = () => Math.max(3, Math.min(10, tf * 0.1));
+const lateCut = () => Math.max(5, Math.min(15, tf * 0.25));
 
 // trailing-stop line on the main price pane (display only — signals never read it back)
 const utLineS = chart.addSeries(LW.LineSeries, { color: "#22e66b", lineWidth: 2, priceLineVisible: false, lastValueVisible: true, crosshairMarkerVisible: false, title: "UT stop", lineType: 0 }, 0);
@@ -11263,12 +11267,14 @@ function updateLine() {
 function assessAt(i, d) {
   const R = ST.R, a = K.assess(R, ST.U, i, d, { step: ST.H, stale: !fresh(), fcDir: ST.fc ? ST.fc.dir : 0, atrN: CFG.atr, durMode: CFG.durMode, atr50: ST.atr50 });
   if (ST.H !== tf && i !== ST.formR && R[i].complete === false) { a.hard.push(`the ${tfName(ST.H)} candle is incomplete (missing ${tfName(tf)} candles)`); a.skip = true; }
+  if (CFG.filter === "warn") a.skip = false;          // warn only: reasons stay visible, the signal is still BUY / SELL
   return a;
 }
 function fire(d, trigger, i) {
   const now = nowS(), R = ST.R, U = ST.U, a = assessAt(i, d);
   const price = livePrice();
   if (!Number.isFinite(price)) { a.hard.push("no live price for the entry"); a.skip = true; }
+  const isCross = !!U.sig[i];
   const n = a.durType === "LONG" ? CFG.longN : CFG.shortN, hold = n * tf;
   const closeT = R[i].time + ST.H;
   const start = trigger === "CLOSE" ? closeT : now;          // candle-close signals keep the chart's candle grid
@@ -11276,7 +11282,7 @@ function fire(d, trigger, i) {
     trigger, state: trigger === "INTRABAR" ? "DEVELOPING" : "CONFIRMED", final: trigger !== "INTRABAR", candleT: R[i].time, chartT: chartTimeOf(i),
     t: +now.toFixed(1), entry: Number.isFinite(price) ? price : null, exp: start + hold, holdN: n, hold, durType: a.durType,
     skip: a.skip, hard: a.hard, soft: a.soft, m: a.metrics, sens: CFG.sens, atr: CFG.atr, ha: CFG.ha, durMode: CFG.durMode,
-    stop: Number.isFinite(U.stop[i]) ? U.stop[i] : null, fc: ST.fc ? { dir: ST.fc.dir, score: ST.fc.score } : null, rsi: RCI.summary(), res: "Pending", exit: null };
+    stop: Number.isFinite(U.stop[i]) ? U.stop[i] : null, cross: isCross, mode: CFG.mode, fc: ST.fc ? { dir: ST.fc.dir, score: ST.fc.score } : null, rsi: RCI.summary(), res: "Pending", exit: null };
   LED.unshift(e); if (LED.length > 2000) LED.length = 2000; saveLed();
   if (e.skip) ST.lastSkip = e;
   alertSig(e);
@@ -11294,13 +11300,13 @@ function evaluate() {
     e.final = true; e.state = U.sig[i] === e.dir ? "CONFIRMED" : "REPAINTED"; ch = true;
   }
   // confirmed candle-close crossover
-  const kR = ST.kR, d = U.sig[kR];
+  const kR = ST.kR, d = CFG.mode === "every" ? (U.sig[kR] || U.pos[kR]) : U.sig[kR];
   if (d) {
     const key = sigKey(R[kR].time), closeT = R[kR].time + ST.H, ex = LED.find(x => x.key === key);
     const settled = now - closeT >= 1 || (memRows.at(-1) && memRows.at(-1).time >= closeT);      // last ticks of the candle are in
     if (!ex && settled) {
       if (now - closeT <= lateCut()) fire(d, "CLOSE", kR);
-      else if (!ST.missed.has(key)) { ST.missed.add(key); ST.note = `${d > 0 ? "BUY" : "SELL"} crossover at the ${tzClock(closeT)} close was ${Math.round(now - closeT)} s old when the data arrived (limit ${lateCut()} s) — not traded. Use SCAN to take it manually.`; }
+      else if (!ST.missed.has(key)) { ST.missed.add(key); ST.note = `${d > 0 ? "BUY" : "SELL"} ${U.sig[kR] ? "crossover" : "signal"} at the ${tzClock(closeT)} close was ${Math.round(now - closeT)} s old when the data arrived (limit ${lateCut()} s) — not traded. Use SCAN to take it manually.`; }
     }
   }
   // developing intrabar crossover
@@ -11343,11 +11349,11 @@ function scan() {
   evaluate(); settle();
   const now = nowS(), U = ST.U, R = ST.R, kR = ST.kR, cands = [];
   if (ST.formR >= 0 && U.sig[ST.formR]) cands.push({ i: ST.formR, trig: "INTRABAR" });
-  if (U.sig[kR]) cands.push({ i: kR, trig: "SCAN" });
+  if (U.sig[kR] || (CFG.mode === "every" && U.pos[kR])) cands.push({ i: kR, trig: "SCAN" });
   for (const c of cands) {
     const key = sigKey(R[c.i].time), ex = LED.find(x => x.key === key);
     if (ex) { ST.scan = { html: `<b class="${ex.skip ? "wt" : ex.dir > 0 ? "up2" : "dn2"}">${esc(label(ex))}</b> already issued for the ${tzClock(R[c.i].time)} candle (${ex.trigger === "INTRABAR" ? "intrabar" : ex.trigger === "SCAN" ? "manual scan" : "candle close"}) — duplicate blocked.` }; render(true); return; }
-    const e = fire(U.sig[c.i], c.trig, c.i);
+    const e = fire(U.sig[c.i] || U.pos[c.i], c.trig, c.i);
     ST.scan = { html: `<b class="${e.skip ? "wt" : e.dir > 0 ? "up2" : "dn2"}">SCAN → ${esc(label(e))}</b> · ${c.trig === "INTRABAR" ? "developing crossover on the forming candle" : `crossover on the ${tzClock(R[c.i].time)} candle, entered ${Math.round(now - (R[c.i].time + ST.H))} s after its close`}${e.skip ? ` · ${esc([...e.hard, ...e.soft].join("; "))}` : ""}` };
     render(true); return;
   }
@@ -11455,7 +11461,7 @@ function render(force) {
   const skipRecent = ST.lastSkip && ST.lastSkip.pair === pair && ST.lastSkip.tf === tf && now - ST.lastSkip.t < Math.max(tf, 30) ? ST.lastSkip : null;
   if (act) {
     heroCls = act.dir > 0 ? "buy" : "sell"; out = `${act.dir > 0 ? "BUY" : "SELL"}|${act.durType}`;
-    kind = `UT BOT · ${act.trigger === "INTRABAR" ? (act.state === "DEVELOPING" ? "INTRABAR · DEVELOPING" : act.state === "REPAINTED" ? "INTRABAR · REPAINTED AT CLOSE" : "INTRABAR · CONFIRMED AT CLOSE") : act.trigger === "SCAN" ? "MANUAL SCAN" : "CANDLE-CLOSE · CONFIRMED"}`;
+    kind = `UT BOT · ${act.trigger === "INTRABAR" ? (act.state === "DEVELOPING" ? "INTRABAR · DEVELOPING" : act.state === "REPAINTED" ? "INTRABAR · REPAINTED AT CLOSE" : "INTRABAR · CONFIRMED AT CLOSE") : act.trigger === "SCAN" ? "MANUAL SCAN" : act.cross === false ? "CANDLE-CLOSE · FOLLOWS UT TREND" : "CANDLE-CLOSE · NEW CROSSOVER"}`;
     dir = `${act.dir > 0 ? "BUY" : "SELL"} ${act.durType}`;
     dur = `${act.durType} · ${act.holdN} × ${tfName(tf)} = ${durTxt(act.hold)}`;
     const left = Math.max(0, act.exp - now); cdL = "EXPIRES IN"; cdV = clockOf(left); bar = 1 - left / act.hold;
@@ -11695,7 +11701,7 @@ function fillSelects() {
 }
 function paintCfg() {
   const v = (id, x) => { const e = $u(id); if (!e) return; if (e.type === "checkbox") e.checked = !!x; else if (document.activeElement !== e) e.value = String(x); };
-  v("utbSens", CFG.sens); v("utbAtr", CFG.atr); v("utbHa", CFG.ha); v("utbHtfLine", CFG.htfLine); v("utbTrig", CFG.trigger); v("utbDurMode", CFG.durMode);
+  v("utbSens", CFG.sens); v("utbAtr", CFG.atr); v("utbHa", CFG.ha); v("utbHtfLine", CFG.htfLine); v("utbTrig", CFG.trigger); v("utbDurMode", CFG.durMode); v("utbMode", CFG.mode); v("utbFilter", CFG.filter);
   v("utbShowLine", CFG.showLine); v("utbShowMk", CFG.showMk); v("utbShowBox", CFG.showBox); fillSelects();
 }
 function cfgChanged() { sanitize(); saveCfg(); ST.key = ""; ST.lineSig = ""; ST.btKey = ""; paintCfg(); run(true); try { markOverlay(); } catch (_) {} }
@@ -11708,6 +11714,8 @@ function wire() {
   on("utbHtf", "change", e => { CFG.htf = e.target.value; cfgChanged(); });
   on("utbHtfLine", "change", e => { CFG.htfLine = e.target.value; cfgChanged(); });
   on("utbTrig", "change", e => { CFG.trigger = e.target.value; cfgChanged(); });
+  on("utbMode", "change", e => { CFG.mode = e.target.value; cfgChanged(); });
+  on("utbFilter", "change", e => { CFG.filter = e.target.value; cfgChanged(); });
   on("utbShort", "change", e => { CFG.shortN = +e.target.value; if (CFG.longN <= CFG.shortN) CFG.longN = CFG.shortN + 1; cfgChanged(); });
   on("utbLong", "change", e => { CFG.longN = +e.target.value; if (CFG.longN <= CFG.shortN) CFG.shortN = Math.max(1, CFG.longN - 1); cfgChanged(); });
   on("utbDurMode", "change", e => { CFG.durMode = e.target.value; cfgChanged(); });
