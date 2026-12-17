@@ -586,6 +586,12 @@ html.fs-lock,html.fs-lock body{overflow:hidden;overscroll-behavior:none}
 .scr-perf{font-size:12.5px;color:#d7e0fa;line-height:1.5}
 @media(prefers-reduced-motion:reduce){.scr-sig.fire{animation:none}}
 @media(max-width:420px){.scr-cw{height:300px}}
+
+#utbCfg label:has(#utbShort),#utbCfg label:has(#utbLong),#utbCfg label:has(#utbDurMode){display:none!important}
+.utb-realplan{margin-top:12px;padding:13px;border:1px solid rgba(34,211,238,.55);border-radius:13px;background:linear-gradient(135deg,rgba(5,22,38,.95),rgba(14,8,35,.95));box-shadow:0 0 20px rgba(34,211,238,.08)}
+.utb-rph{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;font-size:11px;letter-spacing:.07em;color:#a5f3fc}.utb-rph span{font-size:10px;color:var(--mu);letter-spacing:0}
+.utb-rpdir{font-size:25px;font-weight:900;margin:8px 0}.utb-rpdir.buy{color:var(--up)}.utb-rpdir.sell{color:var(--dn)}
+.utb-rpgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.utb-rpgrid>div{border:1px solid rgba(90,120,255,.25);border-radius:9px;padding:8px;background:rgba(4,10,24,.65);min-width:0}.utb-rpgrid small{display:block;color:var(--mu);font-size:9px;letter-spacing:.06em}.utb-rpgrid b{display:block;font-size:13px;margin-top:3px;overflow-wrap:anywhere}.utb-rpstatus{margin-top:9px;padding:9px;border-radius:9px;border:1px solid var(--ln);font-size:12px;color:#d7e0fa}.utb-rpstatus.open{border-color:var(--up);color:#9cffc4}.utb-rpstatus.stopped{border-color:var(--dn);color:#ffb0b9}
 </style>
 <style id="cpi-style">
 /* ===== AUTO CHART PATTERN INTELLIGENCE ===== */
@@ -1048,17 +1054,23 @@ html.vpi-lock,html.vpi-lock body{overflow:hidden}
         </div>
         <div class="utb-side">
           <div class="utb-outs" id="utbOuts" role="list" aria-label="Signal outcomes">
-            <div class="utb-out buy" data-o="BUY|LONG" role="listitem"><b>BUY</b><span>LONG</span></div>
-            <div class="utb-out buy" data-o="BUY|SHORT" role="listitem"><b>BUY</b><span>SHORT</span></div>
-            <div class="utb-out sell" data-o="SELL|LONG" role="listitem"><b>SELL</b><span>LONG</span></div>
-            <div class="utb-out sell" data-o="SELL|SHORT" role="listitem"><b>SELL</b><span>SHORT</span></div>
-            <div class="utb-out skip" data-o="SKIP" role="listitem"><b>SKIP</b><span>TRADE</span></div>
+            <div class="utb-out buy" data-o="BUY|LONG" role="listitem"><b>BUY</b><span>LONG ENTRY</span></div>
+            <div class="utb-out sell" data-o="SELL|LONG" role="listitem"><b>SELL</b><span>SHORT ENTRY</span></div>
+            <div class="utb-out skip" data-o="SKIP" role="listitem"><b>WAIT</b><span>NO ENTRY</span></div>
           </div>
           <button class="utb-scan" id="utbScan" type="button">⌖ SCAN <small>pair · timeframe · UT state now</small></button>
           <div class="utb-scanout" id="utbScanOut" hidden></div>
         </div>
       </div>
       <div class="utb-kv" id="utbKv"></div>
+      <section class="utb-realplan" id="utbRealPlan" aria-live="polite">
+        <div class="utb-rph"><b>REAL-MARKET TRADE PLAN</b><span id="utbPlanState">WAITING FOR UT SETUP</span></div>
+        <div class="utb-rpdir" id="utbPlanDir">WAIT</div>
+        <div class="utb-rpgrid" id="utbPlanLevels"><div><small>ENTRY</small><b>—</b></div><div><small>STOP LOSS</small><b>—</b></div><div><small>TP1 · 1R</small><b>—</b></div><div><small>TP2 · 2R</small><b>—</b></div><div><small>TP3 · 3R</small><b>—</b></div><div><small>RISK DISTANCE</small><b>—</b></div></div>
+        <div class="utb-rpstatus" id="utbPlanStatus">Signal plan only. No broker order is placed.</div>
+        <div class="irow"><button class="mini" id="utbMarkOpen" type="button">MARK POSITION OPEN</button><button class="mini" id="utbManualExit" type="button" disabled>MANUAL EXIT / CLOSE TRACKER</button><button class="mini" id="utbClearPlan" type="button">CLEAR PLAN</button></div>
+        <div class="note">Targets and stop are chart-based reference levels, not guaranteed fills. You execute and close real trades yourself. Tracker status is local to this browser.</div>
+      </section>
       <ul class="ireasons utb-why" id="utbWhy"></ul>
       <div class="utb-fc" id="utbFc"><div class="utb-fch"><span>▣ FOUR-CANDLE STRUCTURE</span><b id="utbFcDir">—</b></div><div id="utbFcBody" class="note">Waiting for 4 completed candles.</div></div>
       <details class="ng-det utb-cfg" id="utbCfg"><summary>UT BOT SETTINGS · <span id="utbCfgSum">—</span></summary>
@@ -1068,7 +1080,7 @@ html.vpi-lock,html.vpi-lock body{overflow:hidden}
           <label class="utb-chk"><input type="checkbox" id="utbHa"> Heikin Ashi candle signals</label>
           <label>Timeframe<select id="utbHtf"></select></label>
           <label>Higher-TF line<select id="utbHtfLine"><option value="stepped">Stepped</option><option value="smooth">Smooth</option></select></label>
-          <label>Signal mode<select id="utbMode"><option value="every">Every candle · BUY or SELL from UT direction</option><option value="cross">Crossovers only (classic UT Bot)</option></select></label>
+          <label>Signal mode<select id="utbMode"><option value="cross">Confirmed crossovers only · real-market entry</option><option value="every">Every candle · trend direction (not recommended)</option></select></label>
           <label>Reliability check<select id="utbFilter"><option value="warn">Warn only · always give BUY / SELL</option><option value="skip">SKIP unreliable signals</option></select></label>
           <label>Signal trigger<select id="utbTrig"><option value="close">Candle close · confirmed</option><option value="intrabar">Intrabar · developing (+ confirm at close)</option></select></label>
           <label>SHORT duration<select id="utbShort"></select></label>
@@ -1089,7 +1101,7 @@ html.vpi-lock,html.vpi-lock body{overflow:hidden}
       <div class="irow"><button class="mini" id="instNotify" type="button">🔔 Turn on alerts</button></div>
       <div class="note" id="alertHint" hidden></div>
       <div class="iactive" id="instActive" hidden></div>
-      <div class="note">BUY / SELL = a UT Bot crossover of the ATR trailing stop (exact port of UT Bot Alerts). LONG / SHORT = how long the trade is held, set in candles of the chart timeframe. SKIP = the crossover happened but the data or market conditions were not reliable enough. Win rates are measured, never assumed — they are not a promise about the next trade. Not financial advice.</div>
+      <div class="note">BUY / SELL = confirmed UT Bot ATR trailing-stop direction. Real-market plan displays an entry, ATR stop and 1R / 2R / 3R take-profit references. Mark a position open only after you place it yourself; tracker persists in this browser and has no fixed expiry. UT signals do not place broker orders. SKIP = reliability warnings only. Historical binary-expiry stats are not used to manage the real-market position. Not financial advice.</div>
     </section>
     <section class="card" id="cChart">
       <div class="tb">
@@ -11158,7 +11170,7 @@ const BE = 1 / (1 + PAYOUT);
 
 // ------------------------------------------------ settings ------------------------------------------------
 const CFG_KEY = "apex_utb_cfg_v1", LED_KEY = "apex_utb_ledger_v1";
-const DEF = { sens: 1, atr: 10, ha: true, htf: "chart", htfLine: "stepped", trigger: "close", mode: "every", filter: "warn", shortN: 1, longN: 3, durMode: "auto", showLine: true, showMk: true, showBox: true };
+const DEF = { sens: 1, atr: 10, ha: true, htf: "chart", htfLine: "stepped", trigger: "close", mode: "cross", filter: "warn", shortN: 1, longN: 3, durMode: "auto", showLine: true, showMk: true, showBox: false };
 let CFG = Object.assign({}, DEF);
 try { Object.assign(CFG, JSON.parse(localStorage.getItem(CFG_KEY) || "{}")); } catch (e) {}
 function sanitize() {
@@ -11173,11 +11185,48 @@ function sanitize() {
   if (!["stepped", "smooth"].includes(CFG.htfLine)) CFG.htfLine = "stepped";
   CFG.ha = !!CFG.ha;
 }
+CFG.mode = "cross"; CFG.durMode = "long";
 sanitize();
 const saveCfg = () => { try { localStorage.setItem(CFG_KEY, JSON.stringify(CFG)); } catch (e) {} };
 let LED = [];
 try { const a = JSON.parse(localStorage.getItem(LED_KEY) || "[]"); if (Array.isArray(a)) LED = a; } catch (e) {}
 const saveLed = () => { try { localStorage.setItem(LED_KEY, JSON.stringify(LED.slice(0, 2000))); } catch (e) {} };
+// Migration: legacy UT binary-expiry records are archived so they cannot keep auto-settling under the new real-market mode.
+let utLegacyMigrated=false; LED.forEach(e=>{if(e.src==="utbot"&&!e.realMarket){e.realMarket=true;e.exp=null;e.res="Archived · legacy expiry";e.why=(e.why||"")+" · migrated from fixed-expiry UT mode";utLegacyMigrated=true;}}); if(utLegacyMigrated)saveLed();
+const PLAN_KEY = "apex_utb_realmarket_plan_v1";
+let TRADE_PLAN = null, OPEN_TRACK = null;
+try { TRADE_PLAN = JSON.parse(localStorage.getItem(PLAN_KEY) || "null"); if (TRADE_PLAN && TRADE_PLAN.pair && TRADE_PLAN.tf) { /* restored plan */ } else TRADE_PLAN = null; } catch(e) { TRADE_PLAN = null; }
+const savePlan = () => { try { localStorage.setItem(PLAN_KEY, JSON.stringify({plan:TRADE_PLAN, open:OPEN_TRACK})); } catch(e){} };
+try { const z=JSON.parse(localStorage.getItem(PLAN_KEY)||"null"); if(z && z.plan) { TRADE_PLAN=z.plan; OPEN_TRACK=z.open||null; } } catch(e){}
+const priceFmt = v => Number.isFinite(+v) ? (+v).toFixed(Math.max(5, Math.min(8, (typeof fxDigits!="undefined"?fxDigits:5)))) : "—";
+function makePlan(e, price, atrValue) {
+  const risk=Math.max(atrValue*1.5, Math.abs(price)*0.0001), dir=e.dir;
+  return {id:e.id,pair:e.pair,tf:e.tf,dir,entry:price,atr:atrValue,risk,sl:price-dir*risk,tp1:price+dir*risk,tp2:price+dir*2*risk,tp3:price+dir*3*risk,created:nowS(),status:"SIGNAL PLAN",hits:{tp1:false,tp2:false,tp3:false},last:null};
+}
+function planPriceCheck() {
+  if(!TRADE_PLAN) return;
+  const px=livePrice(); if(!Number.isFinite(px)) return;
+  TRADE_PLAN.last=px;
+  const p=TRADE_PLAN, hit=(level,dir)=>dir>0?px>=level:px<=level;
+  if(!p.hits.tp1 && hit(p.tp1,p.dir)) p.hits.tp1=true;
+  if(!p.hits.tp2 && hit(p.tp2,p.dir)) p.hits.tp2=true;
+  if(!p.hits.tp3 && hit(p.tp3,p.dir)) p.hits.tp3=true;
+  if(OPEN_TRACK && OPEN_TRACK.status==="OPEN") {
+    OPEN_TRACK.last=px;
+    if(hit(p.sl,-p.dir)){OPEN_TRACK.status="STOP LEVEL TOUCHED";OPEN_TRACK.closed=nowS();OPEN_TRACK.exit=px;}
+  }
+  savePlan();
+}
+function renderRealPlan() {
+  const p=TRADE_PLAN, o=OPEN_TRACK, dir=$u("utbPlanDir"), state=$u("utbPlanState"), levels=$u("utbPlanLevels"), status=$u("utbPlanStatus"), mark=$u("utbMarkOpen"), close=$u("utbManualExit");
+  if(!p){setT("utbPlanDir","WAIT");setT("utbPlanState","WAITING FOR UT SETUP");setH("utbPlanLevels",["ENTRY","STOP LOSS","TP1 · 1R","TP2 · 2R","TP3 · 3R","RISK DISTANCE"].map(x=>`<div><small>${x}</small><b>—</b></div>`).join(""));setT("utbPlanStatus","No current UT setup. Scan or wait for a confirmed crossover.");if(mark)mark.disabled=true;if(close)close.disabled=true;return;}
+  setT("utbPlanDir",`${p.dir>0?"BUY / LONG":"SELL / SHORT"} · ${pairName(p.pair)} · ${tfName(p.tf)}`,"utb-rpdir "+(p.dir>0?"buy":"sell"));setT("utbPlanState",o&&o.status==="OPEN"?"POSITION TRACKING · OPEN":o?o.status:p.status);
+  setH("utbPlanLevels",[["ENTRY",p.entry],["STOP LOSS",p.sl],["TP1 · 1R",p.tp1],["TP2 · 2R",p.tp2],["TP3 · 3R",p.tp3],["RISK DISTANCE",p.risk]].map(([k,v])=>`<div><small>${k}</small><b>${esc(fx(v))}</b></div>`).join(""));
+  const px=livePrice(), pnl=Number.isFinite(px)?(px-p.entry)*p.dir:null, hitTxt=[p.hits.tp1?"TP1 HIT":"TP1 pending",p.hits.tp2?"TP2 HIT":"TP2 pending",p.hits.tp3?"TP3 HIT":"TP3 pending"].join(" · ");
+  setT("utbPlanStatus",`${o&&o.status==="OPEN"?"POSITION OPEN · ":"PLAN ONLY · "}Now ${Number.isFinite(px)?fx(px):"—"}${pnl==null?"":" · " +(pnl>=0?"+":"")+fx(pnl)+" price movement"} · ${hitTxt}${o&&o.status!=="OPEN"?` · ${o.status} at ${fx(o.exit)}`:""}`,"utb-rpstatus"+(o&&o.status==="OPEN"?" open":o&&o.status!=="OPEN"?" stopped":""));
+  if(mark)mark.disabled=!!(o&&o.status==="OPEN");if(close)close.disabled=!(o&&o.status==="OPEN");
+}
+
 
 // effective UT source timeframe: "Same as chart" or a higher multiple of the chart timeframe
 function htfChoices() { return Object.keys(TF).map(Number).filter(v => v > tf && v % tf === 0 && v <= 3600 && v / tf <= 60); }
@@ -11285,6 +11334,9 @@ function fire(d, trigger, i) {
     t: +now.toFixed(1), entry: Number.isFinite(price) ? price : null, exp: start + hold, holdN: n, hold, durType: a.durType,
     skip: a.skip, hard: a.hard, soft: a.soft, m: a.metrics, sens: CFG.sens, atr: CFG.atr, ha: CFG.ha, durMode: CFG.durMode,
     stop: Number.isFinite(U.stop[i]) ? U.stop[i] : null, cross: isCross, mode: CFG.mode, fc: ST.fc ? { dir: ST.fc.dir, score: ST.fc.score } : null, rsi: RCI.summary(), res: "Pending", exit: null };
+  // Real-market UT plan: no binary expiry. The signal remains in the log as a setup, while position tracking is user-confirmed.
+  e.exp = null; e.res = "Pending"; e.realMarket = true;
+  if (Number.isFinite(price) && Number.isFinite(U.atr[i]) && U.atr[i] > 0) { TRADE_PLAN = makePlan(e, price, U.atr[i]); OPEN_TRACK = null; savePlan(); }
   LED.unshift(e); if (LED.length > 2000) LED.length = 2000; saveLed();
   if (e.skip) ST.lastSkip = e;
   alertSig(e);
@@ -11308,7 +11360,7 @@ function evaluate() {
     const settled = now - closeT >= 1 || (memRows.at(-1) && memRows.at(-1).time >= closeT);      // last ticks of the candle are in
     if (!ex && settled) {
       if (now - closeT <= lateCut()) fire(d, "CLOSE", kR);
-      else if (!ST.missed.has(key)) { ST.missed.add(key); ST.note = `${d > 0 ? "BUY" : "SELL"} ${U.sig[kR] ? "crossover" : "signal"} at the ${tzClock(closeT)} close was ${Math.round(now - closeT)} s old when the data arrived (limit ${lateCut()} s) — not traded. Use SCAN to take it manually.`; }
+      else if (!ST.missed.has(key)) { ST.missed.add(key); ST.note = `${d > 0 ? "BUY" : "SELL"} ${U.sig[kR] ? "crossover" : "signal"} at the ${tzClock(closeT)} close was ${Math.round(now - closeT)} s old when the data arrived (limit ${lateCut()} s) — signal missed. Use SCAN to create a fresh plan manually.`; }
     }
   }
   // developing intrabar crossover
@@ -11321,6 +11373,7 @@ function evaluate() {
 function settle() {
   const now = nowS(); let ch = false;
   for (const e of LED) {
+    if (e.realMarket || e.src === "utbot") continue; // UT real-market plans have no fixed expiry settlement
     if (e.res !== "Pending" || now < e.exp + 0.5) continue;
     if (!Number.isFinite(e.entry)) { e.res = "Unverified"; e.why = "no entry price"; ch = true; continue; }
     if (e.pair !== pair) { if (now > e.exp + 120) { e.res = "Unverified"; e.why = "pair changed before expiry — exit price was not observed"; ch = true; } continue; }
@@ -11338,7 +11391,7 @@ function alertSig(e) {
   if (e.skip) { if (INST.sound) beep(440, .08); return; }
   if (INST.sound) { beep(e.dir > 0 ? 988 : 523, .16); setTimeout(() => beep(e.dir > 0 ? 1319 : 392, .2), 190); try { navigator.vibrate && navigator.vibrate([180, 80, 180]); } catch (_) {} }
   const lbl = `${e.dir > 0 ? "▲ BUY" : "▼ SELL"} ${e.durType} · ${pairName(e.pair)}`;
-  try { if (ALERT.on && document.hidden && "Notification" in window && Notification.permission === "granted") new Notification(lbl, { body: `UT Bot ${e.trigger === "INTRABAR" ? "intrabar (developing)" : "candle close"} · entry ${fx(e.entry)} · expires ${tzClock(e.exp)}`, tag: e.key }); } catch (_) {}
+  try { if (ALERT.on && document.hidden && "Notification" in window && Notification.permission === "granted") new Notification(lbl, { body: `UT Bot ${e.trigger === "INTRABAR" ? "intrabar (developing)" : "candle close"} · entry ${fx(e.entry)} · no fixed expiry · targets in UT panel`, tag: e.key }); } catch (_) {}
   clearInterval(titleT); let f = 0; const base = "ApexScan Pro";
   titleT = setInterval(() => { document.title = f++ % 2 ? base : lbl; if (f > 12) { clearInterval(titleT); document.title = base; } }, 700);
 }
@@ -11396,7 +11449,7 @@ function perfHtml() {
   const traded = LED.filter(e => !e.skip), skips = LED.filter(e => e.skip), o = wl(traded), sk = wl(skips);
   const cnt = f => traded.filter(f).length;
   const tile = (k, v, s, cls) => `<div><small>${k}</small><b class="${cls || ""}">${v}</b><span>${s || ""}</span></div>`;
-  return tile("Total signals", LED.length, `${traded.length} traded · ${LED.filter(e => e.res === "Pending").length} pending`)
+  return tile("Total signals", LED.length, `${traded.length} signals · real-market plans do not expire`)
     + tile("BUY · SELL", `${cnt(e => e.dir > 0)} · ${cnt(e => e.dir < 0)}`, "traded signals")
     + tile("LONG · SHORT", `${cnt(e => e.durType === "LONG")} · ${cnt(e => e.durType === "SHORT")}`, "traded signals")
     + tile("SKIP decisions", skips.length, sk.n ? `would have won ${pct(sk.p)} (${sk.w}-${sk.l})` : "outcome tracked, not counted", "wt")
@@ -11412,7 +11465,7 @@ function breakHtml() {
     + group("ATR settings", e => `Sensitivity ${e.sens} · ATR ${e.atr}`) + group("Heikin Ashi", e => e.ha ? "Heikin Ashi ON" : "Heikin Ashi OFF")
     + group("Trigger", e => e.trigger === "INTRABAR" ? `Intrabar · ${e.state.toLowerCase()}` : e.trigger === "SCAN" ? "Manual scan" : "Candle close");
   const sk = LED.filter(e => e.skip), so = wl(sk);
-  return traded.length ? `<table class="t"><thead><tr><th>Group</th><th class="r">Signals</th><th class="r">W-L</th><th class="r">Win %</th><th class="r">95% low</th></tr></thead><tbody>${html}</tbody></table><div class="note">SKIP decisions: ${sk.length}${so.n ? ` · if they had been traded: ${so.w}-${so.l} (${pct(so.p)})` : ""}. Ties, unverified and pending trades are never counted as wins.</div>` : `<div class="note">No traded UT Bot signals settled yet. Every signal is settled at its own expiry from the live feed.</div>`;
+  return traded.length ? `<table class="t"><thead><tr><th>Group</th><th class="r">Signals</th><th class="r">W-L</th><th class="r">Win %</th><th class="r">95% low</th></tr></thead><tbody>${html}</tbody></table><div class="note">SKIP decisions: ${sk.length}${so.n ? ` · if they had been traded: ${so.w}-${so.l} (${pct(so.p)})` : ""}. Ties, unverified and pending trades are never counted as wins.</div>` : `<div class="note">No expiry-settled UT Bot trades in this real-market mode. Signals create plans; position tracking is user-marked and manually closed.</div>`;
 }
 function btHtml() {
   const S = backtest(); if (!S) return `<div class="note">Waiting for candles.</div>`;
@@ -11462,13 +11515,12 @@ function render(force) {
   let heroCls = "wait", kind, dir, dur, cdL, cdV, bar, meta, out = "";
   const skipRecent = ST.lastSkip && ST.lastSkip.pair === pair && ST.lastSkip.tf === tf && now - ST.lastSkip.t < Math.max(tf, 30) ? ST.lastSkip : null;
   if (act) {
-    heroCls = act.dir > 0 ? "buy" : "sell"; out = `${act.dir > 0 ? "BUY" : "SELL"}|${act.durType}`;
+    heroCls = act.dir > 0 ? "buy" : "sell"; out = `${act.dir > 0 ? "BUY" : "SELL"}|LONG`;
     kind = `UT BOT · ${act.trigger === "INTRABAR" ? (act.state === "DEVELOPING" ? "INTRABAR · DEVELOPING" : act.state === "REPAINTED" ? "INTRABAR · REPAINTED AT CLOSE" : "INTRABAR · CONFIRMED AT CLOSE") : act.trigger === "SCAN" ? "MANUAL SCAN" : act.cross === false ? "CANDLE-CLOSE · FOLLOWS UT TREND" : "CANDLE-CLOSE · NEW CROSSOVER"}`;
     dir = `${act.dir > 0 ? "BUY" : "SELL"} ${act.durType}`;
-    dur = `${act.durType} · ${act.holdN} × ${tfName(tf)} = ${durTxt(act.hold)}`;
-    const left = Math.max(0, act.exp - now); cdL = "EXPIRES IN"; cdV = clockOf(left); bar = 1 - left / act.hold;
+    dur = "REAL-MARKET ENTRY PLAN · manage manually"; cdL = "TRADE PLAN"; cdV = "NO EXPIRY"; bar = 1;
     const cur = livePrice(), win = Number.isFinite(cur) && Number.isFinite(act.entry) ? (cur - act.entry) * act.dir : null;
-    meta = `Entry ${fx(act.entry)} · ${tzClock(act.t)} → ${tzClock(act.exp)} · now ${fx(cur)}${win == null ? "" : win > 0 ? " · in profit" : win < 0 ? " · against" : " · flat"}`;
+    meta = `Entry ${fx(act.entry)} · ${tzClock(act.t)} · no fixed expiry · now ${fx(cur)}${win == null ? "" : win > 0 ? " · in profit" : win < 0 ? " · against" : " · flat"}`;
   } else if (skipRecent) {
     heroCls = "skip"; out = "SKIP"; kind = `UT ${skipRecent.dir > 0 ? "BUY" : "SELL"} CROSSOVER · NOT RELIABLE`; dir = "SKIP TRADE";
     dur = [...skipRecent.hard, ...skipRecent.soft][0] || "conditions unreliable"; cdL = "NEXT CANDLE IN"; cdV = clockOf(tleft); bar = into / tf;
@@ -11492,10 +11544,10 @@ function render(force) {
   const kv = (k, v, cls) => `<div class="${cls || ""}"><small>${k}</small><b>${esc(v)}</b></div>`;
   setH("utbKv", [
     kv("UT Bot direction", U ? `${pos > 0 ? "BULLISH ▲" : pos < 0 ? "BEARISH ▼" : "—"} · stop ${fx(U.stop[iU])}` : "—"),
-    kv("Trade duration", act ? `${act.durType} · ${durTxt(act.hold)}` : `SHORT ${durTxt(CFG.shortN * tf)} · LONG ${durTxt(CFG.longN * tf)}`),
+    kv("Trade management", "Real-market · manual exit"),
     kv("Timeframe", `${tfName(tf)} chart${H !== tf ? ` · UT on ${tfName(H)} (${CFG.htfLine})` : " · UT same as chart"}`),
     kv("Entry price", act ? fx(act.entry) : "—"),
-    kv("Expiration", act ? `${clockOf(act.exp - now)} · at ${tzClock(act.exp)}` : "—"),
+    kv("Expiration", "No fixed expiry · hold while setup remains valid"),
     kv("Signal type", act ? (act.trigger === "INTRABAR" ? `Intrabar · ${act.state.toLowerCase()}` : act.trigger === "SCAN" ? "Manual scan" : "Candle close · confirmed") : CFG.trigger === "intrabar" ? "Intrabar + close" : "Candle close"),
     kv("Reliability", rel, ref && ref.skip ? "skipk" : ""),
     kv("Four-candle prediction", fct.dir, "pred"),
@@ -11510,20 +11562,21 @@ function render(force) {
   setH("utbWhy", why);
   // scan output
   const so = $u("utbScanOut"); if (so) { if (ST.scan) { so.hidden = false; if (so.dataset.k !== ST.scan.html) { so.innerHTML = ST.scan.html; so.dataset.k = ST.scan.html; } } else so.hidden = true; }
+  planPriceCheck(); renderRealPlan();
   renderFc();
   // side panel next to the chart
   const sp = $u("spUtBox");
   if (sp) {
     const c = "sp-box sp-full utb-sp " + heroCls; if (sp.className !== c) sp.className = c;
     setT("spUt", dir, heroCls === "buy" ? "up2" : heroCls === "sell" ? "dn2" : "wt");
-    setT("spUtT", act ? clockOf(act.exp - now) : cdV);
-    setT("spUtNote", act ? `${act.trigger === "INTRABAR" ? "intrabar" : "close"} · entry ${fx(act.entry)} · exp ${tzClock(act.exp)} · 4-candle ${fct.dir.split(" ")[0]}` : `${U ? `UT ${pos > 0 ? "bullish" : pos < 0 ? "bearish" : "—"} · stop ${fx(U.stop[iU])}` : esc(ST.err)} · 4-candle ${fct.dir.split(" ")[0]}`);
+    setT("spUtT", act ? "NO EXPIRY" : cdV);
+    setT("spUtNote", act ? `${act.trigger === "INTRABAR" ? "intrabar" : "close"} · entry ${fx(act.entry)} · no fixed expiry · 4-candle ${fct.dir.split(" ")[0]}` : `${U ? `UT ${pos > 0 ? "bullish" : pos < 0 ? "bearish" : "—"} · stop ${fx(U.stop[iU])}` : esc(ST.err)} · 4-candle ${fct.dir.split(" ")[0]}`);
   }
   const en = $u("en_inst"); if (en) { const c = "ck " + (act ? "ok" : U ? "run" : ""); if (en.className !== c && !en.querySelector("span")) en.className = c; }
   if (force || sec % 3 === 0) { setH("utbPerf", perfHtml()); setH("utbBreak", breakHtml()); setH("utbBt", btHtml()); renderLog(); }
 }
 function renderLog() {
-  const rows = LED.slice(0, 30).map(e => `<tr><td>${tzClock(e.candleT)}<br><small class="note">${esc(pairName(e.pair))} ${tfName(e.tf)}${e.H !== e.tf ? " · UT " + tfName(e.H) : ""}</small></td><td><b class="${e.skip ? "wt" : e.dir > 0 ? "up2" : "dn2"}">${esc(label(e))}</b>${e.trigger === "INTRABAR" ? `<span class="utb-tag ${e.state === "REPAINTED" ? "rp" : "ib"}">${e.state === "DEVELOPING" ? "INTRABAR" : e.state}</span>` : e.trigger === "SCAN" ? `<span class="utb-tag ib">SCAN</span>` : ""}<br><small class="note">${durTxt(e.hold)} · S${e.sens} ATR${e.atr} ${e.ha ? "HA" : ""}</small></td><td class="r">${Number.isFinite(e.entry) ? fx(e.entry) : "—"}<br><small class="note">→ ${Number.isFinite(e.exit) ? fx(e.exit) : "…"}</small></td><td class="r"><b class="${e.res === "Win" ? "W" : e.res === "Loss" ? "Lo" : "P"}">${esc(e.res)}</b>${e.skip ? "<br><small class='note'>not counted</small>" : ""}</td></tr>`).join("");
+  const rows = LED.slice(0, 30).map(e => `<tr><td>${tzClock(e.candleT)}<br><small class="note">${esc(pairName(e.pair))} ${tfName(e.tf)}${e.H !== e.tf ? " · UT " + tfName(e.H) : ""}</small></td><td><b class="${e.skip ? "wt" : e.dir > 0 ? "up2" : "dn2"}">${esc(label(e))}</b>${e.trigger === "INTRABAR" ? `<span class="utb-tag ${e.state === "REPAINTED" ? "rp" : "ib"}">${e.state === "DEVELOPING" ? "INTRABAR" : e.state}</span>` : e.trigger === "SCAN" ? `<span class="utb-tag ib">SCAN</span>` : ""}<br><small class="note">${durTxt(e.hold)} · S${e.sens} ATR${e.atr} ${e.ha ? "HA" : ""}</small></td><td class="r">${Number.isFinite(e.entry) ? fx(e.entry) : "—"}<br><small class="note">→ ${Number.isFinite(e.exit) ? fx(e.exit) : e.realMarket ? "NO EXPIRY" : "…"}</small></td><td class="r"><b class="${e.res === "Win" ? "W" : e.res === "Loss" ? "Lo" : "P"}">${esc(e.realMarket ? "TRADE PLAN" : e.res)}</b>${e.skip ? "<br><small class='note'>not counted</small>" : ""}</td></tr>`).join("");
   setH("utbLog", rows || `<tr><td colspan="4" class="note">No UT Bot signals yet.</td></tr>`);
 }
 
@@ -11726,10 +11779,13 @@ function wire() {
   on("utbShowBox", "change", e => { CFG.showBox = e.target.checked; cfgChanged(); });
   on("utbDefaults", "click", () => { CFG = Object.assign({}, DEF); cfgChanged(); });
   on("utbScan", "click", scan);
+  on("utbMarkOpen", "click", () => { if(!TRADE_PLAN||OPEN_TRACK&&OPEN_TRACK.status==="OPEN")return; const px=livePrice(); if(!Number.isFinite(px)){setT("utbPlanStatus","Cannot mark open: no live price available.");return;} OPEN_TRACK={planId:TRADE_PLAN.id,status:"OPEN",pair:TRADE_PLAN.pair,tf:TRADE_PLAN.tf,dir:TRADE_PLAN.dir,entry:px,opened:nowS(),last:px,exit:null}; TRADE_PLAN.entry=px; const r=Math.max(TRADE_PLAN.atr*1.5,Math.abs(px)*0.0001);TRADE_PLAN.risk=r;TRADE_PLAN.sl=px-TRADE_PLAN.dir*r;TRADE_PLAN.tp1=px+TRADE_PLAN.dir*r;TRADE_PLAN.tp2=px+TRADE_PLAN.dir*2*r;TRADE_PLAN.tp3=px+TRADE_PLAN.dir*3*r;savePlan();renderRealPlan(); });
+  on("utbManualExit", "click", () => { if(!OPEN_TRACK||OPEN_TRACK.status!=="OPEN")return; const px=livePrice(); OPEN_TRACK.status="MANUALLY CLOSED";OPEN_TRACK.closed=nowS();OPEN_TRACK.exit=Number.isFinite(px)?px:null;OPEN_TRACK.last=px;savePlan();renderRealPlan(); });
+  on("utbClearPlan", "click", () => { TRADE_PLAN=null;OPEN_TRACK=null;savePlan();renderRealPlan(); });
   on("utbCsv", "click", () => {
-    const head = ["time_utc", "pair", "timeframe", "ut_timeframe", "signal", "duration", "hold_sec", "trigger", "state", "entry", "exit", "expiry_utc", "result", "sensitivity", "atr", "heikin_ashi", "skip_reasons"];
+    const head = ["time_utc", "pair", "timeframe", "ut_timeframe", "signal", "duration", "hold_sec", "trigger", "state", "entry", "exit", "expiry_utc", "result", "real_market_no_expiry", "sensitivity", "atr", "heikin_ashi", "skip_reasons"];
     const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-    const lines = [head.join(",")].concat(LED.map(e => [new Date(e.t * 1000).toISOString(), pairName(e.pair), tfName(e.tf), tfName(e.H), e.skip ? "SKIP " + (e.dir > 0 ? "BUY" : "SELL") : e.dir > 0 ? "BUY" : "SELL", e.durType, e.hold, e.trigger, e.state, e.entry, e.exit ?? "", new Date(e.exp * 1000).toISOString(), e.res, e.sens, e.atr, e.ha ? "on" : "off", [...e.hard, ...e.soft].join("; ")].map(q).join(",")));
+    const lines = [head.join(",")].concat(LED.map(e => [new Date(e.t * 1000).toISOString(), pairName(e.pair), tfName(e.tf), tfName(e.H), e.skip ? "SKIP " + (e.dir > 0 ? "BUY" : "SELL") : e.dir > 0 ? "BUY" : "SELL", e.durType, e.hold, e.trigger, e.state, e.entry, e.exit ?? "", e.exp ? new Date(e.exp * 1000).toISOString() : "", e.res, !!e.realMarket, e.sens, e.atr, e.ha ? "on" : "off", [...e.hard, ...e.soft].join("; ")].map(q).join(",")));
     const blob = new Blob([lines.join("\n")], { type: "text/csv" }), a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `apexscan-utbot-${new Date().toISOString().slice(0, 10)}.csv`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   });
   let clr = false;
