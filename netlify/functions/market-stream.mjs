@@ -1,6 +1,13 @@
- // APEXSCAN PRO — Twelve Data WebSocket-to-SSE relay.
- // Netlify environment: TWELVE_DATA_API_KEY.
- // Twelve Data WebSocket access is plan/market dependent.
+// APEXSCAN PRO — Twelve Data WebSocket-to-SSE relay.
+// Netlify environment: TWELVE_DATA_API_KEY (required), STREAM_MAX_MS (optional, default 25000).
+// Twelve Data WebSocket access is plan/market dependent.
+//
+// v14: planned rotation. Netlify ends streaming functions at its execution limit (60 s on current plans, 30 s on
+// some older sites). Before, the stream was simply cut, the browser saw a transport error and the app backed off
+// and reconnected as if something had failed — the "reconnecting all the time" symptom. Now the relay ends its
+// own session shortly before the limit with a `rotate` event; the app (which already handles `rotate`) reopens
+// the stream within ~1 s without counting it as an error. Candles are built from 1-minute buckets, so a ~1 s
+// handover can only miss intrabar extremes during that second; the next history refresh repairs any gap.
 
 const HEADERS = {
   "Content-Type": "text/event-stream; charset=utf-8",
@@ -10,6 +17,8 @@ const HEADERS = {
   "X-Content-Type-Options": "nosniff"
 };
 
+const MAX_MS = Math.min(55000, Math.max(8000, Number(process.env.STREAM_MAX_MS) || 25000));
+
 const event = (name, data) =>
   `event: ${name}\ndata: ${JSON.stringify(data)}\n\n`;
 
@@ -18,6 +27,14 @@ function errorResponse(data, status = 200) {
     status,
     headers: HEADERS
   });
+}
+
+// Twelve Data sends `timestamp` in Unix seconds; normalise anything else to seconds.
+function tickTime(v) {
+  let n = Number(v);
+  if (!Number.isFinite(n) || n <= 0) return Date.now() / 1000;
+  if (n >= 1e17) n /= 1e9; else if (n >= 1e14) n /= 1e6; else if (n >= 1e11) n /= 1e3;
+  return n;
 }
 
 export default async function handler(request) {
@@ -60,6 +77,15 @@ export default async function handler(request) {
     }, 400);
   }
 
+  if (typeof WebSocket === "undefined") {
+    return errorResponse({
+      error: "This Netlify runtime has no WebSocket client (needs Node 22+). Set the functions Node version to 22.",
+      code: "WS_UNAVAILABLE",
+      symbol,
+      retryable: false
+    }, 500);
+  }
+
   let ws;
 
   try {
@@ -81,6 +107,9 @@ export default async function handler(request) {
   let closed = false;
   let opened = false;
   let heartbeat = null;
+  let rotateTimer = null;
+  let lastTickKey = "";
+  const startedAt = Date.now();
 
   const body = new ReadableStream({
     start(controller) {
@@ -100,15 +129,31 @@ export default async function handler(request) {
         closed = true;
 
         if (heartbeat) clearInterval(heartbeat);
+        if (rotateTimer) clearTimeout(rotateTimer);
 
         try {
           ws.close();
         } catch {}
       };
 
+      const finish = () => {
+        cleanup();
+        try { controller.close(); } catch {}
+      };
+
       request.signal?.addEventListener("abort", cleanup, {
         once: true
       });
+
+      // Planned handover before the platform limit — not an error.
+      rotateTimer = setTimeout(() => {
+        write(event("rotate", {
+          reason: "planned session rotation before the hosting time limit",
+          symbol,
+          sessionMs: Date.now() - startedAt
+        }));
+        finish();
+      }, MAX_MS);
 
       ws.addEventListener("open", () => {
         if (closed) return;
@@ -120,6 +165,7 @@ export default async function handler(request) {
           symbol,
           venue,
           provider: "Twelve Data",
+          sessionMaxMs: MAX_MS,
           time: Date.now()
         }));
 
@@ -153,38 +199,56 @@ export default async function handler(request) {
           return;
         }
 
+        if (data.event === "subscribe-status") {
+          const fails = Array.isArray(data.fails) ? data.fails : [];
+          const ok = Array.isArray(data.success) ? data.success : [];
+          if (data.status !== "ok" || (fails.length && !ok.length)) {
+            write(event("stream_error", {
+              error: fails.length
+                ? `Twelve Data rejected the subscription for ${symbol} (not available on this plan or market).`
+                : "Twelve Data subscription was not accepted.",
+              code: "SUBSCRIBE_REJECTED",
+              status: 403,
+              details: data,
+              symbol,
+              retryable: false
+            }));
+            finish();
+          }
+          return;
+        }
+
         if (
           data.event === "price" ||
-          Number.isFinite(Number(data.price))
+          (data.event == null && Number.isFinite(Number(data.price)))
         ) {
           const got = String(data.symbol || "").toUpperCase();
 
           if (got && got !== symbol) return;
 
-          write(event("tick", {
+          const price = Number(data.price);
+          if (!Number.isFinite(price) || price <= 0) return;
+
+          const time = tickTime(data.timestamp ?? data.time);
+          const k = `${time}|${price}`;
+          if (k === lastTickKey) return;          // exact duplicate from the provider
+          lastTickKey = k;
+
+          const tick = {
             symbol: data.symbol || symbol,
-            time: data.timestamp || data.time || Date.now() / 1000,
-            price: Number(data.price),
-            bid: data.bid,
-            ask: data.ask,
+            time,
+            price,
             provider: "Twelve Data"
-          }));
+          };
+          if (data.bid != null) tick.bid = Number(data.bid);
+          if (data.ask != null) tick.ask = Number(data.ask);
+          if (data.day_volume != null) tick.dayVolume = Number(data.day_volume);
+
+          write(event("tick", tick));
+          return;
         }
 
-        else if (
-          data.event === "subscribe-status" &&
-          data.status !== "ok"
-        ) {
-          write(event("stream_error", {
-            error: "Twelve Data subscription was not accepted.",
-            code: "SUBSCRIBE_REJECTED",
-            details: data,
-            symbol,
-            retryable: false
-          }));
-        }
-
-        else if (
+        if (
           data.event === "error" ||
           data.status === "error"
         ) {
@@ -219,11 +283,7 @@ export default async function handler(request) {
             retryable: true
           }));
 
-          cleanup();
-
-          try {
-            controller.close();
-          } catch {}
+          finish();
         }
       });
 
@@ -246,6 +306,7 @@ export default async function handler(request) {
       closed = true;
 
       if (heartbeat) clearInterval(heartbeat);
+      if (rotateTimer) clearTimeout(rotateTimer);
 
       try {
         ws.close();
