@@ -977,6 +977,34 @@ html.vpi-lock,html.vpi-lock body{overflow:hidden}
 .tb select{max-width:100%;min-width:0}
 @media(prefers-reduced-motion:reduce){.utb.fire.buy,.utb.fire.sell{animation:none}}
 </style>
+<style id="pred-style">
+/* v14 · Predator Intelligence + Unified UT */
+#predCard{order:2}
+.utb-sub{margin:12px 0 6px;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--cy)}
+.pd-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.pd-title{font:800 17px Orbitron,Inter,sans-serif;letter-spacing:.02em}.pd-title i{font-style:normal;color:var(--cy)}
+.pd-top small{display:block;font-size:10.5px;letter-spacing:.08em;color:var(--mu);margin-top:3px}
+.pd-hero{border:1px solid var(--ln);border-radius:14px;padding:12px;text-align:center;background:rgba(6,10,26,.75);display:flex;flex-direction:column;gap:4px}
+.pd-hero.buy{border-color:#22e66b;background:linear-gradient(180deg,rgba(34,230,107,.18),rgba(6,10,26,.85))}
+.pd-hero.sell{border-color:#ff3b4e;background:linear-gradient(180deg,rgba(255,59,78,.18),rgba(6,10,26,.85))}
+.pd-hero.skip{border-color:#f5c542;background:linear-gradient(180deg,rgba(245,197,66,.14),rgba(6,10,26,.85))}
+.pd-act{font:900 26px Orbitron,Inter,sans-serif;color:#c7d2f0}.pd-hero.buy .pd-act{color:#22e66b}.pd-hero.sell .pd-act{color:#ff3b4e}.pd-hero.skip .pd-act{color:#f5c542}
+.pd-setup{font-size:12.5px;font-weight:700;color:#dbe4ff}.pd-score{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--mu)}
+.pd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-top:10px}
+.pd-grid>div{border:1px solid rgba(90,120,255,.22);border-radius:10px;padding:7px 9px;background:rgba(6,10,26,.55);min-width:0}
+.pd-grid small{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--mu);text-transform:uppercase}
+.pd-grid b{display:block;font-size:12.5px;margin-top:2px;overflow-wrap:anywhere}
+.pd-sec{margin-top:14px;border-top:1px solid rgba(90,120,255,.2);padding-top:10px}
+.pd-h{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.1em;color:#b8c6ee;flex-wrap:wrap}
+.pd-st{font-weight:900}.pd-st.ok{color:var(--up)}.pd-st.bad{color:var(--dn)}.pd-st.warn{color:var(--warn)}
+.pd-bias{margin:8px 0;font-weight:900;font-size:13px;color:#e5ecff;letter-spacing:.03em}
+.pd-advice{margin-top:8px;padding:9px 10px;border:1px dashed rgba(34,211,238,.6);border-radius:10px;font-weight:800;font-size:12.5px;color:#cffafe}
+.pd-tablewrap{overflow-x:auto}.pd-t{min-width:620px}.pd-t tr.on td{background:rgba(139,92,246,.14)}
+.pd-bar{display:inline-block;width:40px;height:5px;border-radius:3px;background:#1b2747;margin-right:6px;vertical-align:middle;overflow:hidden}.pd-bar i{display:block;height:100%;background:linear-gradient(90deg,#8b5cf6,#22d3ee)}
+.pd-cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:8px}
+.pd-cfg label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:700;color:#b8c6ee}.pd-cfg label.chk{flex-direction:row;align-items:center;gap:8px}
+.pd-cfg input[type=checkbox]{width:auto}.pd-cfg input,.pd-cfg select{padding:8px 10px;font-size:14px}
+</style>
 </head>
 <body>
 <header>
@@ -985,7 +1013,7 @@ html.vpi-lock,html.vpi-lock body{overflow:hidden}
     <div><b>APEXSCAN <i>PRO</i></b><small>EXTREME INTELLIGENCE SIGNAL BOT</small></div>
   </div>
   <div class="hr"><span class="pill" id="feedBadge"><span class="dot"></span>REAL MARKET FEED: CONNECTING</span><span class="pill" id="clk">UTC --:--:--</span></div>
-  <nav id="nav"><button class="on" data-go="top">⌂ Dashboard</button><button data-go="instCard">📶 UT Bot</button><button data-go="rciCard">⏱ RSI Cycle</button><button data-go="waveCard">🌊 Wave</button><button data-go="trCard">🛰 Radar</button><button data-go="patCard">🔺 Patterns</button><button data-go="cpiCard">◈ Chart Patterns AI</button><button data-go="probCard">🎲 Probability</button><button data-go="dataCard">🧪 Data</button><button data-go="piCard">📈 Performance</button><button data-go="visionCard">📷 Vision</button><button data-go="scrCard">🖥 PO Screen</button><button data-go="fmCard">🧬 Memory</button><button data-go="guideCard">🎯 Entry</button><button data-go="instCard">⚡ Instant</button><button data-go="intelCard">🧠 Intel</button><button data-go="jrCard">Journal</button><button data-go="aiCard">AI Engine</button><button data-go="tlCard">Scan History</button><button data-go="pmCard">Pattern Memory</button><button data-go="slCard">Straight-Line</button><button data-go="radarCard">Momentum Radar</button><button data-go="dnaCard">Candle DNA</button><button data-go="plCard">Pattern Library</button><button data-go="fkCard">Fakeout Library</button><button data-go="perfCard">Paper Trade</button></nav>
+  <nav id="nav"><button class="on" data-go="top">⌂ Dashboard</button><button data-go="instCard">📶 UT Unified</button><button data-go="predCard">🎯 Predator</button><button data-go="rciCard">⏱ RSI Cycle</button><button data-go="waveCard">🌊 Wave</button><button data-go="trCard">🛰 Radar</button><button data-go="patCard">🔺 Patterns</button><button data-go="cpiCard">◈ Chart Patterns AI</button><button data-go="probCard">🎲 Probability</button><button data-go="dataCard">🧪 Data</button><button data-go="piCard">📈 Performance</button><button data-go="visionCard">📷 Vision</button><button data-go="scrCard">🖥 PO Screen</button><button data-go="fmCard">🧬 Memory</button><button data-go="guideCard">🎯 Entry</button><button data-go="instCard">⚡ Instant</button><button data-go="intelCard">🧠 Intel</button><button data-go="jrCard">Journal</button><button data-go="aiCard">AI Engine</button><button data-go="tlCard">Scan History</button><button data-go="pmCard">Pattern Memory</button><button data-go="slCard">Straight-Line</button><button data-go="radarCard">Momentum Radar</button><button data-go="dnaCard">Candle DNA</button><button data-go="plCard">Pattern Library</button><button data-go="fkCard">Fakeout Library</button><button data-go="perfCard">Paper Trade</button></nav>
 </header>
 
 <main class="app" id="top">
@@ -1027,7 +1055,8 @@ html.vpi-lock,html.vpi-lock body{overflow:hidden}
       <div class="ck" id="en_rp">Reverse-Psychology Check</div>
       <div class="ck" id="en_mag">Magnet &amp; Reaction Zone</div>
       <div class="ck" id="en_ai">Internal Direction Engine</div>
-      <div class="ck" id="en_inst">📶 UT Bot Signal Engine · ATR trailing stop</div>
+      <div class="ck" id="en_inst">📶 Unified UT BUY/SELL · UT + Trend Speed + Q-Trend</div>
+      <div class="ck" id="en_pred">🎯 Predator Intelligence · structure · S/R · HTF · exhaustion</div>
       <div class="ck" id="en_learn">AI Learning Engine</div>
     </section>
     <section class="card wr" id="cWr">
@@ -1041,7 +1070,7 @@ html.vpi-lock,html.vpi-lock body{overflow:hidden}
     <section class="card utb" id="instCard" aria-live="polite">
       <div class="utb-top">
         <div class="utb-brand"><svg width="38" height="38" viewBox="0 0 46 46" aria-hidden="true"><defs><linearGradient id="utbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22e66b"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M5 31 15 21l8 7 17-18" fill="none" stroke="url(#utbg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 39h36" stroke="#3a4a75" stroke-width="3" stroke-linecap="round"/></svg>
-          <div><b>UT BOT <i>SIGNAL ENGINE</i></b><small id="utbSubT">ATR TRAILING STOP · HEIKIN ASHI · SENSITIVITY 1 · ATR 10</small></div></div>
+          <div><b>UT BUY/SELL <i>UNIFIED</i></b><small id="utbSubT">ATR TRAILING STOP · HEIKIN ASHI · SENSITIVITY 1 · ATR 10</small></div></div>
         <div class="utb-pills"><span class="utb-pill" id="utbPair">—</span><span class="utb-pill" id="utbFeed">FEED —</span><button class="sw" id="instSound" aria-pressed="true" aria-label="Sound and vibration on signal"></button></div>
       </div>
       <div class="utb-main">
@@ -1054,9 +1083,11 @@ html.vpi-lock,html.vpi-lock body{overflow:hidden}
         </div>
         <div class="utb-side">
           <div class="utb-outs" id="utbOuts" role="list" aria-label="Signal outcomes">
-            <div class="utb-out buy" data-o="BUY|LONG" role="listitem"><b>BUY</b><span>LONG ENTRY</span></div>
-            <div class="utb-out sell" data-o="SELL|LONG" role="listitem"><b>SELL</b><span>SHORT ENTRY</span></div>
-            <div class="utb-out skip" data-o="SKIP" role="listitem"><b>WAIT</b><span>NO ENTRY</span></div>
+            <div class="utb-out buy" data-o="BUY|LONG" role="listitem"><b>BUY</b><span>LONG HOLD</span></div>
+            <div class="utb-out sell" data-o="SELL|LONG" role="listitem"><b>SELL</b><span>LONG HOLD</span></div>
+            <div class="utb-out buy" data-o="BUY|SHORT" role="listitem"><b>BUY</b><span>SHORT TRADE</span></div>
+            <div class="utb-out sell" data-o="SELL|SHORT" role="listitem"><b>SELL</b><span>SHORT TRADE</span></div>
+            <div class="utb-out skip" data-o="SKIP" role="listitem"><b>WAIT</b><span>NO ENTRY / SKIP</span></div>
           </div>
           <button class="utb-scan" id="utbScan" type="button">⌖ SCAN <small>pair · timeframe · UT state now</small></button>
           <div class="utb-scanout" id="utbScanOut" hidden></div>
@@ -1080,9 +1111,9 @@ html.vpi-lock,html.vpi-lock body{overflow:hidden}
           <label class="utb-chk"><input type="checkbox" id="utbHa"> Heikin Ashi candle signals</label>
           <label>Timeframe<select id="utbHtf"></select></label>
           <label>Higher-TF line<select id="utbHtfLine"><option value="stepped">Stepped</option><option value="smooth">Smooth</option></select></label>
-          <label>Signal mode<select id="utbMode"><option value="cross">Confirmed crossovers only · real-market entry</option><option value="every">Every candle · trend direction (not recommended)</option></select></label>
+          <label>UT event type<select id="utbMode"><option value="cross">Confirmed crossovers only · real-market entry</option><option value="every">Every candle · trend direction (not recommended)</option></select></label>
           <label>Reliability check<select id="utbFilter"><option value="warn">Warn only · always give BUY / SELL</option><option value="skip">SKIP unreliable signals</option></select></label>
-          <label>Signal trigger<select id="utbTrig"><option value="close">Candle close · confirmed</option><option value="intrabar">Intrabar · developing (+ confirm at close)</option></select></label>
+          <label>Signal mode<select id="utbTrig"><option value="close">Confirmed · candle close only</option><option value="intrabar">Early · developing + early momentum (confirmed at close)</option></select></label>
           <label>SHORT duration<select id="utbShort"></select></label>
           <label>LONG duration<select id="utbLong"></select></label>
           <label>Duration choice<select id="utbDurMode"><option value="auto">Auto · LONG only in a clean, expanding trend</option><option value="short">Always SHORT</option><option value="long">Always LONG</option></select></label>
@@ -1090,6 +1121,57 @@ html.vpi-lock,html.vpi-lock body{overflow:hidden}
           <label class="utb-chk"><input type="checkbox" id="utbShowMk"> BUY / SELL markers on chart</label>
           <label class="utb-chk"><input type="checkbox" id="utbShowBox"> Four-candle box on chart</label>
         </div>
+
+        <div class="utb-sub">UNIFIED SIGNAL SETTINGS</div>
+        <div class="utb-cfgg">
+          <label>Signal strength threshold<input id="utbThr" type="number" min="0" max="100" step="5" inputmode="numeric"></label>
+          <label>Confirmation required<select id="utbConfirm"><option value="one">UT + Trend Speed or Q-Trend</option><option value="both">UT + Trend Speed + Q-Trend</option><option value="ut">UT only</option></select></label>
+          <label class="utb-chk"><input type="checkbox" id="utbCont"> Trend-continuation entries (pullback end)</label>
+          <label>Long hold · min efficiency<input id="utbLhEr" type="number" min="0.1" max="0.9" step="0.05" inputmode="decimal"></label>
+          <label>Long hold · min room to target (ATR)<input id="utbLhRoom" type="number" min="0.5" max="6" step="0.25" inputmode="decimal"></label>
+          <label class="utb-chk"><input type="checkbox" id="utbLhHtf"> Long hold needs higher-TF alignment</label>
+        </div>
+        <div class="utb-sub">TREND SPEED COMPONENT · momentum &amp; velocity</div>
+      <div class="tsa-controls" aria-label="Trend Speed Analyzer settings">
+        <label>MAX LENGTH<input id="tsaMax" type="number" min="1" max="300" step="1" value="50"></label>
+        <label>ACCELERATOR<input id="tsaAccel" type="number" min="0" max="20" step=".1" value="5"></label>
+        <label>COLLECTION<input id="tsaCollect" type="number" min="5" max="1000" step="5" value="100"></label>
+        <label>WAVE LOOKBACK<input id="tsaLookback" type="number" min="1" max="1000" step="1" value="100"></label>
+        <label>LENGTH MODE<select id="tsaLen"><option value="orig">Original (matches TradingView)</option><option value="range">Range-normalised (adapts)</option></select></label>
+        <button class="mini on" id="tsaTableToggle" type="button" aria-pressed="true">Wave table ON</button>
+      </div>
+        <div class="utb-sub">Q-TREND COMPONENT</div>
+      <details class="qt-panel" id="qtPanel" open>
+        <summary>Q-TREND COMPONENT · trend quality &amp; stability · <span id="qtSumm">close 2 34 1 Type A No 10 All Labels</span></summary>
+        <div class="qt-grid">
+          <div class="qt-h">MAIN SETTINGS</div>
+          <label>Source<select id="qtSrc"><option value="close">Close</option><option value="open">Open</option><option value="high">High</option><option value="low">Low</option><option value="hl2">(H + L)/2</option><option value="hlc3">(H + L + C)/3</option><option value="ohlc4">(O + H + L + C)/4</option><option value="hlcc4">(H + L + C + C)/4</option></select></label>
+          <label>Trend period<input id="qtP" type="number" min="1" step="1"></label>
+          <label>ATR Period<input id="qtAtr" type="number" min="1" step="1"></label>
+          <label>ATR Multiplier<input id="qtMult" type="number" min="0" step="0.1"></label>
+          <div class="qt-h">MODE</div>
+          <label>Signal mode<select id="qtMode"><option>Type A</option><option>Type B</option></select></label>
+          <div class="qt-h">SOURCE</div>
+          <label>Smooth source with EMA?<select id="qtSmooth"><option>No</option><option>Yes</option></select></label>
+          <label>EMA Smoother period<input id="qtEma" type="number" min="1" step="1"></label>
+          <div class="qt-h" hidden>ADDONS</div>
+          <label hidden>Color bars?<select id="qtBars"><option>Yes</option><option>No</option></select></label>
+          <label hidden>Show trend line?<select id="qtLine"><option>Yes</option><option>No</option></select></label>
+          <div class="qt-h" hidden>SIGNAL'S ADDON</div>
+          <label hidden>Signals to show<select id="qtShow"><option>All</option><option>Buy/Sell</option><option>Strong</option><option>None</option></select></label>
+          <label hidden>Signal's shape<select id="qtShape"><option>Labels</option><option>Arrows</option></select></label>
+          <div class="qt-h">BOT SIGNALS</div>
+          <label>Signal source<select id="sigSrc"><option value="qtrend">Q-Trend + candle memory</option><option value="both">Q-Trend or ZigZag</option><option value="zigzag">ZigZag only (old engine)</option></select></label>
+          <label>Fakeout memory filter<select id="qtFilt"><option>On</option><option>Off</option></select></label>
+        </div>
+        <div class="qt-actions"><button class="mini" id="qtDefaults" type="button">Reset to your chart settings</button><span class="note" style="margin:0">Port of Q-Trend © tarasenko_ (MPL-2.0). Signals use closed candles only; a label on the forming candle shows "?" and can still disappear, like on TradingView.</span></div>
+      </details>
+      <div class="note">Trend Speed component · Trend Speed Analyzer (adapted from © Zeiierman, CC BY-NC-SA 4.0) · measures trend velocity inside the unified UT indicator. Its adaptive line and the Q-Trend line are no longer drawn as separate chart indicators.</div>
+      <div class="tsa-stats" id="tsaStats" aria-live="polite">
+        <div class="tsa-stat"><small>Trend direction</small><b>Waiting for candles</b></div>
+        <div class="tsa-stat"><small>Trend speed</small><b>—</b></div>
+        <div class="tsa-stat"><small>Average wave ratio</small><b>—</b></div>
+      </div>
         <div class="irow"><button class="mini" id="utbDefaults" type="button">Reset to 1 · 10 · Heikin Ashi</button></div>
       </details>
       <div class="lbl">PERFORMANCE · EVERY UT BOT SIGNAL, SETTLED AT ITS OWN EXPIRY</div>
@@ -1102,6 +1184,36 @@ html.vpi-lock,html.vpi-lock body{overflow:hidden}
       <div class="note" id="alertHint" hidden></div>
       <div class="iactive" id="instActive" hidden></div>
       <div class="note">BUY / SELL = confirmed UT Bot ATR trailing-stop direction. Real-market plan displays an entry, ATR stop and 1R / 2R / 3R take-profit references. Mark a position open only after you place it yourself; tracker persists in this browser and has no fixed expiry. UT signals do not place broker orders. SKIP = reliability warnings only. Historical binary-expiry stats are not used to manage the real-market position. Not financial advice.</div>
+    </section>
+    <section class="card pd" id="predCard" aria-live="polite">
+      <div class="pd-top"><div><b class="pd-title">PREDATOR <i>INTELLIGENCE</i></b><small id="pdSub">market structure · S/R · higher timeframes · end-of-direction</small></div><span class="utb-pill" id="pdFeed">FEED —</span></div>
+      <div class="pd-hero wait" id="pdHero"><div class="pd-act" id="pdAct">WAIT</div><div class="pd-setup" id="pdSetup">Starting</div><div class="pd-score" id="pdScore">—</div></div>
+      <div class="pd-grid" id="pdGrid"></div>
+      <ul class="ireasons" id="pdWhy"></ul>
+      <div class="pd-sec"><div class="pd-h"><span>END-OF-DIRECTION TRACKER</span><span id="pdEodSt" class="pd-st">—</span></div><div class="pd-grid" id="pdEod"></div><ul class="ireasons" id="pdEodWhy"></ul>
+        <div class="note">Estimates where the current move may run out — it does not know the exact turning point. Exhaustion risk is a rule score, not a probability.</div></div>
+      <div class="pd-sec"><div class="pd-h"><span>HIGHER-TIMEFRAME ADVICE</span></div><div class="pd-bias" id="pdBias">—</div>
+        <div class="pd-tablewrap"><table class="t pd-t"><thead><tr><th>TF</th><th>Trend</th><th class="r">Prev high</th><th class="r">Prev low</th><th class="r">Swing hi / lo</th><th class="r">Support</th><th class="r">Resistance</th><th class="r">In range</th></tr></thead><tbody id="pdHtf"></tbody></table></div>
+        <div class="pd-advice" id="pdAdvice">BOT ADVICE: —</div></div>
+      <div class="pd-sec"><div class="pd-h"><span>MARKET STRUCTURE</span><span id="pdMsSt" class="pd-st">—</span></div><div class="note" id="pdMs"></div></div>
+      <div class="pd-sec"><div class="pd-h"><span>SUPPORT &amp; RESISTANCE ZONES</span></div>
+        <table class="t"><thead><tr><th>Zone</th><th>Role</th><th class="r">Strength</th><th>State</th><th class="r">Distance</th></tr></thead><tbody id="pdZones"></tbody></table></div>
+      <details class="ng-det"><summary>Trade management · setup outcome analyzer</summary><div id="pdTrack"></div><div id="pdAn"></div>
+        <div class="irow"><button class="mini" id="pdCsv" type="button">⬇ Export outcomes CSV</button><button class="mini" id="pdClear" type="button">Reset outcome history</button></div></details>
+      <details class="ng-det"><summary>Scoring model · walk-forward test on loaded candles</summary><div id="pdRep"></div></details>
+      <details class="ng-det"><summary>Chart overlays &amp; Predator settings</summary>
+        <div class="pd-cfg">
+          <label class="chk"><input type="checkbox" id="pdShZones"> S/R zones</label>
+          <label class="chk"><input type="checkbox" id="pdShStruct"> Structure labels (HH/HL/LH/LL, BOS, CHoCH)</label>
+          <label class="chk"><input type="checkbox" id="pdShTarget"> Directional target zone</label>
+          <label class="chk"><input type="checkbox" id="pdShInval"> Active setup invalidation line</label>
+          <label class="chk"><input type="checkbox" id="pdHtfFetch"> Load higher-TF history (≈ 7 requests / hour)</label>
+          <label>Setup score threshold<input id="pdThr" type="number" min="30" max="95" step="5"></label>
+          <label>Swing width (candles each side)<input id="pdSwW" type="number" min="2" max="8" step="1"></label>
+          <label>Minimum swing size (ATR)<input id="pdSwA" type="number" min="0.2" max="3" step="0.1"></label>
+        </div>
+        <div class="note">Overlay switches only change what is drawn — every calculation keeps running.</div></details>
+      <div class="note">Signals are analysis only. No broker order is placed; you execute and close real trades yourself.</div>
     </section>
     <section class="card" id="cChart">
       <div class="tb">
@@ -1117,7 +1229,7 @@ html.vpi-lock,html.vpi-lock body{overflow:hidden}
       <div class="cpi-tools" role="toolbar" aria-label="Chart pattern box"><span class="cpi-tl">1 · CHART PATTERN BOX</span><button class="cpi-btn cpi-sw on" id="cpiBoxTool" type="button" aria-pressed="true">◈ PATTERN BOX: ON</button><button class="cpi-btn hot" id="cpiRedraw" type="button">▭ REDRAW BOX</button><button class="cpi-btn" id="cpiScan" type="button" disabled>⌖ SCAN SELECTED AREA</button><button class="cpi-btn" id="cpiRescan" type="button">↻ RESCAN</button><button class="cpi-btn" id="cpiClear" type="button" disabled>✕ CLEAR BOX</button><button class="cpi-btn" id="cpiSave" type="button" disabled>💾 SAVE SELECTION</button></div>
       <div class="cpi-tools scb-tools" role="toolbar" aria-label="Single candle box"><span class="cpi-tl">2 · SINGLE CANDLE BOX</span><button class="cpi-btn cpi-sw on" id="scbTool" type="button" aria-pressed="true">🕯 CANDLE BOX: ON</button><button class="cpi-btn hot amber" id="scbDraw" type="button">🕯 DRAW CANDLE BOX</button><button class="cpi-btn" id="scbRescan" type="button" disabled>↻ RE-ANALYSE</button><button class="cpi-btn" id="scbClear" type="button" disabled>✕ CLEAR</button></div>
       <div class="chost" id="chartHost"><div class="chartbox" id="chartBox">
-        <div class="fsbar" id="fsBar"><select id="pairF" aria-label="REAL MARKET pair"></select><div class="seg" id="fsTf"></div><span class="fscd" id="fsCd">00:00</span><span class="fssig" id="fsSig">WAIT</span><button class="mini" id="fsQt" type="button">Q-Trend</button><button class="mini fsx" id="fsExit" type="button">✕ Exit</button></div>
+        <div class="fsbar" id="fsBar"><select id="pairF" aria-label="REAL MARKET pair"></select><div class="seg" id="fsTf"></div><span class="fscd" id="fsCd">00:00</span><span class="fssig" id="fsSig">WAIT</span><button class="mini" id="fsQt" type="button">UT pane</button><button class="mini fsx" id="fsExit" type="button">✕ Exit</button></div>
         <div class="cw"><div id="chart"></div><canvas id="ov"></canvas><div id="fc">FORMING<br>CANDLE<br>(NEW)<br>↓</div><button class="fsbtn" id="fsBtn" type="button" aria-label="Full screen chart">⛶</button><div class="ohlc" id="ohlc">—</div></div>
         <aside class="side" id="sidePanel" aria-label="Live buy and sell power">
           <div class="sp-tiles"><div class="sp-t"><small>Closes in</small><b id="spCd">00:00</b></div><div class="sp-t"><small>Payout</small><b class="up2" id="spPay">92%</b></div><div class="sp-t"><small>Breakeven</small><b class="wt" id="spBe">52.1%</b></div></div>
@@ -1135,54 +1247,13 @@ html.vpi-lock,html.vpi-lock body{overflow:hidden}
       <section class="indicator-dock" aria-label="Chart indicator visibility">
         <div class="indicator-dock-head"><b>ACTIVE CHART INDICATORS</b><span>MINIMAL CHART MODE</span></div>
         <div class="indicator-switches">
-          <label><input type="checkbox" data-indicator="tsa" checked> <span>Trend Speed</span></label>
+          <label><input type="checkbox" data-indicator="utu" checked> <span>UT Unified · momentum pane</span></label>
           <label><input type="checkbox" data-indicator="zigzag" checked> <span>ZigZag</span></label>
-          <label><input type="checkbox" data-indicator="qtrend" checked> <span>Q-Trend</span></label>
           <label><input type="checkbox" data-indicator="predator"> <span>APEX Predator</span></label>
           <label><input type="checkbox" data-indicator="wave" checked> <span>🌊 Momentum Wave</span></label>
         </div>
         <div class="indicator-actions"><button class="mini" id="indAllOn" type="button">ALL ON</button><button class="mini" id="indAllOff" type="button">ALL OFF</button><span id="indCount">3 / 3 visible</span></div>
       </section>
-      <div class="tsa-controls" aria-label="Trend Speed Analyzer settings">
-        <label>MAX LENGTH<input id="tsaMax" type="number" min="1" max="300" step="1" value="50"></label>
-        <label>ACCELERATOR<input id="tsaAccel" type="number" min="0" max="20" step=".1" value="5"></label>
-        <label>COLLECTION<input id="tsaCollect" type="number" min="5" max="1000" step="5" value="100"></label>
-        <label>WAVE LOOKBACK<input id="tsaLookback" type="number" min="1" max="1000" step="1" value="100"></label>
-        <label>LENGTH MODE<select id="tsaLen"><option value="orig">Original (matches TradingView)</option><option value="range">Range-normalised (adapts)</option></select></label>
-        <button class="mini on" id="tsaCandles" type="button" aria-pressed="true">Trend candles ON</button>
-        <button class="mini on" id="tsaTableToggle" type="button" aria-pressed="true">Wave table ON</button>
-      </div>
-      <details class="qt-panel" id="qtPanel">
-        <summary>Q-TREND SETTINGS · <span id="qtSumm">close 2 34 1 Type A No 10 All Labels</span></summary>
-        <div class="qt-grid">
-          <div class="qt-h">MAIN SETTINGS</div>
-          <label>Source<select id="qtSrc"><option value="close">Close</option><option value="open">Open</option><option value="high">High</option><option value="low">Low</option><option value="hl2">(H + L)/2</option><option value="hlc3">(H + L + C)/3</option><option value="ohlc4">(O + H + L + C)/4</option><option value="hlcc4">(H + L + C + C)/4</option></select></label>
-          <label>Trend period<input id="qtP" type="number" min="1" step="1"></label>
-          <label>ATR Period<input id="qtAtr" type="number" min="1" step="1"></label>
-          <label>ATR Multiplier<input id="qtMult" type="number" min="0" step="0.1"></label>
-          <div class="qt-h">MODE</div>
-          <label>Signal mode<select id="qtMode"><option>Type A</option><option>Type B</option></select></label>
-          <div class="qt-h">SOURCE</div>
-          <label>Smooth source with EMA?<select id="qtSmooth"><option>No</option><option>Yes</option></select></label>
-          <label>EMA Smoother period<input id="qtEma" type="number" min="1" step="1"></label>
-          <div class="qt-h">ADDONS</div>
-          <label>Color bars?<select id="qtBars"><option>Yes</option><option>No</option></select></label>
-          <label>Show trend line?<select id="qtLine"><option>Yes</option><option>No</option></select></label>
-          <div class="qt-h">SIGNAL'S ADDON</div>
-          <label>Signals to show<select id="qtShow"><option>All</option><option>Buy/Sell</option><option>Strong</option><option>None</option></select></label>
-          <label>Signal's shape<select id="qtShape"><option>Labels</option><option>Arrows</option></select></label>
-          <div class="qt-h">BOT SIGNALS</div>
-          <label>Signal source<select id="sigSrc"><option value="qtrend">Q-Trend + candle memory</option><option value="both">Q-Trend or ZigZag</option><option value="zigzag">ZigZag only (old engine)</option></select></label>
-          <label>Fakeout memory filter<select id="qtFilt"><option>On</option><option>Off</option></select></label>
-        </div>
-        <div class="qt-actions"><button class="mini" id="qtDefaults" type="button">Reset to your chart settings</button><span class="note" style="margin:0">Port of Q-Trend © tarasenko_ (MPL-2.0). Signals use closed candles only; a label on the forming candle shows "?" and can still disappear, like on TradingView.</span></div>
-      </details>
-      <div class="note">Main indicator · Trend Speed Analyzer (Zeiierman) · single adaptive trend line (color flips only on completed-candle close beyond the prior line) + trend-speed histogram. Adapted from © Zeiierman under CC BY-NC-SA 4.0; non-commercial use only, share-alike required.</div>
-      <div class="tsa-stats" id="tsaStats" aria-live="polite">
-        <div class="tsa-stat"><small>Trend direction</small><b>Waiting for candles</b></div>
-        <div class="tsa-stat"><small>Trend speed</small><b>—</b></div>
-        <div class="tsa-stat"><small>Average wave ratio</small><b>—</b></div>
-      </div>
       <div class="btnrow">
         <button class="scanbtn" id="scan4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><path d="M8 8l8 8M16 8l-8 8" opacity=".55"/></svg>SCAN CONFIRMED CANDLES</button>
         <button class="deep" id="deep">◎ OPTIONAL CLAUDE DEEP SCAN</button>
@@ -2592,15 +2663,19 @@ applyChartTz();
 const cs=chart.addSeries(LW.CandlestickSeries,{upColor:"#22e66b",downColor:"#ff3b4e",borderVisible:false,wickUpColor:"#22e66b",wickDownColor:"#ff3b4e"});
 const ln=(c,p,w=1)=>chart.addSeries(LW.LineSeries,{color:c,lineWidth:w,priceLineVisible:false,lastValueVisible:false},p);
 const superUpS=ln("#9be04a",0,2),superDnS=ln("#ee3a26",0,2),zigzagS=ln("#ff765e",0,2),rsiS=ln("#ffffff",0,2),wrS=ln("#c084fc",0,2),aroonUpS=ln("#22e66b",0,2),aroonDownS=ln("#ff3b4e",0,2),stochKS=ln("#38bdf8",0,1),stochDS=ln("#f59e0b",0,1);
-const tsaLineS=ln("#22e66b",0,3);
-const QT_BUY="#22c55e",QT_SELL="#ef4444",qtLineS=ln(QT_BUY,0,3);qtLineS.applyOptions({lastValueVisible:true,title:"Q-Trend",crosshairMarkerVisible:false}); // one continuous line; each data point supplies its active trend color
+// v14: Trend Speed and Q-Trend are internal components of the Unified UT BUY/SELL indicator. Their standalone chart
+// lines were removed (not hidden): these stubs keep older call sites harmless. The histogram pane below is now the
+// unified indicator's momentum pane, drawn by the UT engine.
+const NOOP_SERIES={setData(){},update(){},applyOptions(){},createPriceLine(){return{};},removePriceLine(){}};
+const tsaLineS=NOOP_SERIES;
+const QT_BUY="#22c55e",QT_SELL="#ef4444",qtLineS=NOOP_SERIES; // one continuous line; each data point supplies its active trend color
 const tsaHistS=chart.addSeries(LW.HistogramSeries,{priceLineVisible:false,lastValueVisible:true,base:0}, 1);
 [superUpS,superDnS,rsiS,wrS,aroonUpS,aroonDownS,stochKS,stochDS].forEach(s=>s.applyOptions({visible:false}));
-tsaHistS.applyOptions({title:"Trend Speed Analyzer · Zeiierman",priceFormat:{type:"volume",precision:2}});
-let TSA={maxLength:50,accel:5,collection:100,lookback:100,colorCandles:true,table:true,lenMode:"orig"};
-const IND_DEFAULT={tsa:true,zigzag:true,qtrend:true,predator:false,wave:true};
+tsaHistS.applyOptions({title:"UT Unified · trend speed",priceFormat:{type:"volume",precision:2}});
+let TSA={maxLength:50,accel:5,collection:100,lookback:100,colorCandles:false,table:true,lenMode:"orig"};
+const IND_DEFAULT={utu:true,zigzag:true,predator:false,wave:true};
 let IND={...IND_DEFAULT};
-try{const savedInd=JSON.parse(localStorage.getItem("apex_indicators")||"null");if(savedInd)IND={...IND_DEFAULT,...savedInd};}catch(_){}
+try{const savedInd=JSON.parse(localStorage.getItem("apex_indicators")||"null");if(savedInd){IND={...IND_DEFAULT,...savedInd};delete IND.tsa;delete IND.qtrend;}}catch(_){}
 // Q-Trend inputs = your TradingView settings: Source close · Trend period 2 · ATR 34 · Multiplier 1 · Type A · no EMA smoothing (period 10) · All · Labels
 const QT_DEFAULT={src:"close",p:2,atr:34,mult:1,mode:"Type A",smooth:"No",ema:10,bars:true,line:true,show:"All",shape:"Labels"};
 let QT={...QT_DEFAULT},SIGSRC="qtrend",QT_FILTER=true,QTR=null,ZZ_LAST=null,TSA_LAST=null,OHLC_HOVER=false,FMEM=null;
@@ -2609,10 +2684,10 @@ const qtSummaryText=()=>`${QT.src} ${QT.p} ${QT.atr} ${QT.mult} ${QT.mode} ${QT.
 const qtSig=()=>[QT.src,QT.p,QT.atr,QT.mult,QT.mode,QT.smooth,QT.ema].join("_").replace(/\s+/g,"");
 
 function applyIndicatorVisibility(){
- const pairs=[["tsa",[tsaLineS,tsaHistS]],["zigzag",[zigzagS]],["wave",[waveHistS,waveLineS]]];
+ const pairs=[["utu",[tsaHistS]],["zigzag",[zigzagS]],["wave",[waveHistS,waveLineS]]];
  try{document.querySelector(".cw")?.classList.toggle("wv-on",!!IND.wave);chart.panes()[2]?.setHeight(IND.wave?120:28);}catch(_){}
  pairs.forEach(([key,series])=>series.forEach(s=>s.applyOptions({visible:!!IND[key]})));
- qtLineS.applyOptions({visible:!!IND.qtrend&&QT.line});const fq=$("fsQt");if(fq)fq.classList.toggle("on",!!IND.qtrend);
+ const fq=$("fsQt");if(fq)fq.classList.toggle("on",!!IND.utu);
  [superUpS,superDnS,rsiS,wrS,aroonUpS,aroonDownS,stochKS,stochDS].forEach(s=>s.applyOptions({visible:false}));
  document.querySelectorAll("[data-indicator]").forEach(el=>{el.checked=!!IND[el.dataset.indicator];});
  const count=Object.values(IND).filter(Boolean).length;
@@ -2663,7 +2738,7 @@ function calcTrendSpeed(rows){
 }
 function renderTrendSpeed(rows,full){
  const R=calcTrendSpeed(rows),last=rows.length-1;
- TSA_LAST=R;if(full!==false){tsaLineS.setData(R.trendLine);tsaHistS.setData(R.hist);}else[[tsaLineS,R.trendLine],[tsaHistS,R.hist]].forEach(([se,d])=>d.slice(-RENDER_TAIL).forEach(p=>{try{se.update(p);}catch(_){}}));
+ TSA_LAST=R; // v14: no standalone drawing — the UT engine draws the unified momentum pane
  const latest=R.speed[last]||0,positive=latest>=0,avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,max=a=>a.length?Math.max(...a):null;
  const ba=avg(R.bullW.slice(0,TSA.lookback)),be=avg(R.bearW.slice(0,TSA.lookback)),bm=max(R.bullW.slice(0,TSA.lookback)),bem=R.bearW.length?Math.min(...R.bearW.slice(0,TSA.lookback)):null;
  const ratio=(x,y)=>x!=null&&y!=null&&Math.abs(y)>1e-12?x/Math.abs(y):null;
@@ -2980,6 +3055,7 @@ function normalizeCandleRows(payload,integrityKey="unknown"){
   const t=parseFeedTimestamp(x.time??x.timestamp??x.ts??x.t??x.date??x.startTime??x.from);
   if(Number.isFinite(t)){if(seen.has(t))diag.duplicates++;seen.add(t);if(previous!=null&&t<previous)diag.disorder++;previous=t;}
   const c={time:t,open:Number(x.open??x.o),high:Number(x.high??x.h),low:Number(x.low??x.l),close:Number(x.close??x.c)};
+  {const v=Number(x.volume??x.v);if((x.volume??x.v)!=null&&Number.isFinite(v)&&v>=0)c.volume=v;}
   const ok=Number.isFinite(c.time)&&[c.open,c.high,c.low,c.close].every(Number.isFinite)&&c.high>=Math.max(c.open,c.close,c.low)&&c.low<=Math.min(c.open,c.close,c.high);
   if(!ok){diag.bad++;return null;}return c;
  }).filter(Boolean);
@@ -3146,7 +3222,7 @@ function processFeedRows(base){
  // from tick-stream mode; stale provider timestamps are still rejected above.
  lastFeedAt=Date.now();
  const tickStreamFresh=tickAge<=45;
- setFeedState(true,tickStreamFresh?"REAL MARKETHARTS · LIVE":"REAL MARKETHARTS · HISTORY");
+ setFeedState(true,tickStreamFresh?"REAL MARKET · LIVE":"REAL MARKET · HISTORY");
  if(!tickStreamFresh)setStatus(`History loaded from Twelve Data. Waiting for live ticks; the stream reconnects automatically. Confirmed scans pause when the feed becomes stale.`,"busy");
  try{RADAR=computeRadar();}catch(e){RADAR=null;}
  resolveTimeline();settleJournal();evaluateEarlySignal();if(!AI.busy)setTimeout(()=>aiRebuild().catch(e=>console.error(e)),50); // Early callouts use the forming bar; confirmed scans still use closed bars only.
@@ -3242,13 +3318,15 @@ function connectLiveStream(forPair,generation){
  try{source=new EventSource(`${ENDPOINTS.stream}?symbol=${encodeURIComponent(symbol)}&venue=${encodeURIComponent(A[forPair].venue||"forex")}`);}
  catch(error){scheduleStreamReconnect(forPair,generation,`Could not create stream: ${error.message}`);return;}
  liveSource=source;streamPair=forPair;
- setFeedState(false,"REAL MARKETHARTS · CONNECTING");updateDataAudit();
+ // v14: a planned stream rotation must not mark a live feed as down while ticks are still fresh.
+ const ticksFresh=()=>lastTickAt&&Date.now()-lastTickAt<20000;
+ if(!ticksFresh())setFeedState(false,"REAL MARKET · CONNECTING");updateDataAudit();
  source.addEventListener("connected",event=>{
   if(liveSource!==source||generation!==streamGeneration)return;
   let data={};try{data=JSON.parse(event.data);}catch{}
   // TCP/SSE connection is not proof that market ticks are flowing.
-  setFeedState(false,"REAL MARKETHARTS · WAITING FOR LIVE TICKS");
-  setStatus(`Stream transport connected · waiting for first live tick · ${data.symbol||symbol}`,"busy");updateDataAudit();
+  if(!ticksFresh()){setFeedState(false,"REAL MARKET · WAITING FOR LIVE TICKS");
+  setStatus(`Stream transport connected · waiting for first live tick · ${data.symbol||symbol}`,"busy");}updateDataAudit();
  });
  const receiveTick=event=>{
   if(liveSource!==source||generation!==streamGeneration)return;
@@ -4457,6 +4535,7 @@ function drawOverlay(){requestAnimationFrame(drawOverlay);if(document.hidden)ret
  try{if(typeof cpiDraw==="function")cpiDraw(X,Y,plotW,paneH);}catch(e){console.error(e);}
  try{if(typeof scbDraw==="function")scbDraw(X,Y,plotW,paneH);}catch(e){console.error(e);}
  try{if(typeof msDraw==="function")msDraw(X,Y,plotW,paneH);}catch(e){console.error(e);}
+ try{if(typeof predDraw==="function")predDraw(X,Y,plotW,paneH,hw);}catch(e){console.error(e);}
  try{if(typeof utbDraw==="function")utbDraw(X,Y,plotW,paneH,hw);}catch(e){console.error(e);}
  try{drawApexPredator(X,Y,plotW,paneH);}catch(e){}
  // all detected traps (small markers)
@@ -4558,11 +4637,10 @@ function applyTsaSettings(){
  renderCandles();
 }
 try{const savedTsa=JSON.parse(localStorage.getItem("apex_tsa")||"null");if(savedTsa)TSA={...TSA,...savedTsa};}catch(e){}
+TSA.colorCandles=false;
 $("tsaMax").value=TSA.maxLength;$("tsaAccel").value=TSA.accel;$("tsaCollect").value=TSA.collection;$("tsaLookback").value=TSA.lookback;$("tsaLen").value=TSA.lenMode==="range"?"range":"orig";
 ["tsaMax","tsaAccel","tsaCollect","tsaLookback","tsaLen"].forEach(id=>$(id).addEventListener("change",applyTsaSettings));
-$("tsaCandles").classList.toggle("on",TSA.colorCandles);$("tsaCandles").setAttribute("aria-pressed",TSA.colorCandles);
-$("tsaCandles").textContent=TSA.colorCandles?"Trend candles ON":"Trend candles OFF";
-$("tsaCandles").onclick=e=>{TSA.colorCandles=!TSA.colorCandles;e.currentTarget.classList.toggle("on",TSA.colorCandles);e.currentTarget.setAttribute("aria-pressed",TSA.colorCandles);e.currentTarget.textContent=TSA.colorCandles?"Trend candles ON":"Trend candles OFF";applyTsaSettings();};
+// v14: trend-coloured candles removed — candles always show their real colour (Trend Speed is inside the UT indicator).
 $("tsaTableToggle").classList.toggle("on",TSA.table);$("tsaTableToggle").setAttribute("aria-pressed",TSA.table);
 $("tsaTableToggle").textContent=TSA.table?"Wave table ON":"Wave table OFF";
 $("tsaTableToggle").onclick=e=>{TSA.table=!TSA.table;e.currentTarget.classList.toggle("on",TSA.table);e.currentTarget.setAttribute("aria-pressed",TSA.table);e.currentTarget.textContent=TSA.table?"Wave table ON":"Wave table OFF";try{localStorage.setItem("apex_tsa",JSON.stringify(TSA));}catch(_){}renderCandles();};
@@ -4722,7 +4800,7 @@ function qtUiInit(){
  ["qtSrc","qtP","qtAtr","qtMult","qtMode","qtSmooth","qtEma","qtBars","qtLine","qtShow","qtShape","sigSrc","qtFilt"].forEach(id=>$(id).addEventListener("change",qtUiRead));
  $("qtDefaults").onclick=()=>{QT={...QT_DEFAULT};SIGSRC="qtrend";QT_FILTER=true;qtUiFill();qtUiRead();};
  $("fsBtn").onclick=$("fsTool").onclick=()=>setFs(!FS);$("fsExit").onclick=()=>setFs(false);
- $("fsQt").onclick=()=>{IND.qtrend=!IND.qtrend;applyIndicatorVisibility();renderCandles();};
+ $("fsQt").onclick=()=>{IND.utu=!IND.utu;applyIndicatorVisibility();renderCandles();try{UTB.run(true);}catch(_){}};
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&FS)setFs(false);});
  document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&FS&&FS_NATIVE)setFs(false);});
  chart.subscribeCrosshairMove(p=>{const d=p&&p.seriesData?p.seriesData.get(cs):null;OHLC_HOVER=!!(d&&Number.isFinite(d.open));if(OHLC_HOVER)setOhlc(d);});
@@ -11144,8 +11222,799 @@ function cycleEstimate(cycles, kind, elapsed, volNow, roll = 100, minHist = 5, m
 }
 function wilson(w, n, z = 1.96) { if (!n) return null; const p = w / n, d = 1 + z * z / n, c = p + z * z / (2 * n), r = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)); return (c - r) / d; }
 
-root.UTBCORE = { rmaATR, haClose, utCalc, aggregate, efficiency, assess, fourCandle, fourCandleCalib, fcBand, FC_TH, rsiCycles, cycleStats, cycleEstimate, wQuant, median, wilson, clamp };
+
+// =================================== UNIFIED UT BUY / SELL (v14) ===================================
+// One indicator, three internal components, evaluated per bar with data up to that bar only:
+//   UT Bot ATR trailing stop  → primary direction (utPos ±1)
+//   Trend Speed (HMA speed)    → momentum / velocity, normalised by its rolling |max| over `coll` bars (sp, −1…+1)
+//   Q-Trend                    → trend quality / stability (qt ±1 from its last B / S state)
+// Directional strength (defined model, −100…+100):  score = 45·utPos + 30·sp + 25·qt
+// Events on CLOSED bars (never on the forming bar):
+//   cont  : UT direction unchanged for 5 bars, a pullback in the previous 6 bars (speed against / decelerating /
+//           counter-colour candle), and now momentum resumes: speed rising in the UT direction, Q-Trend agrees and
+//           the candle closes beyond the previous candle's extreme.
+//   early : UT has NOT flipped yet, but Q-Trend flipped in the last 2 bars and trend speed already points the
+//           same way and is rising — an early momentum change, marked as developing until UT confirms.
+function unify(rows, U, TS, QT, o) {
+  o = Object.assign({ coll: 100, erN: 10 }, o || {});
+  const n = rows.length, h = TS.hma, out = new Array(n), coll = Math.max(5, Math.floor(o.coll));
+  const dq = [];                                           // monotonic deque of |h| for the rolling max
+  for (let i = 0; i < n; i++) {
+    const v = isNum(h[i]) ? Math.abs(h[i]) : 0;
+    while (dq.length && dq[dq.length - 1].v <= v) dq.pop();
+    dq.push({ i, v }); while (dq[0].i <= i - coll) dq.shift();
+    const mx = dq[0].v, sp = isNum(h[i]) && mx > EPS ? clamp(h[i] / mx, -1, 1) : 0;
+    const ut = U.pos[i] || 0, ls = QT.ls[i], qt = ls === "B" ? 1 : ls === "S" ? -1 : 0;
+    const tsDir = Math.abs(sp) < 0.05 ? 0 : Math.sign(sp);
+    const weak = i >= 2 && isNum(h[i - 1]) && isNum(h[i - 2]) && Math.sign(h[i]) === Math.sign(h[i - 1]) && Math.sign(h[i - 1]) === Math.sign(h[i - 2])
+      && Math.abs(h[i]) < Math.abs(h[i - 1]) && Math.abs(h[i - 1]) < Math.abs(h[i - 2]);
+    const er = efficiency(rows, i, o.erN);
+    out[i] = { ut, sp: +sp.toFixed(3), tsDir, qt, weak, score: Math.round(45 * ut + 30 * sp + 25 * qt), er: isNum(er) ? +er.toFixed(3) : null,
+      agree: (ut && tsDir === ut ? 1 : 0) + (ut && qt === ut ? 1 : 0), cont: 0, early: 0 };
+  }
+  let lastCont = -99, lastEarly = -99;
+  for (let i = 7; i < n; i++) {
+    const u = out[i], d = u.ut, c = rows[i], p = rows[i - 1];
+    if (d) {
+      let held = true; for (let j = i - 4; j <= i; j++) if (out[j].ut !== d || U.sig[j]) { held = false; break; }
+      if (held && i - lastCont > 3) {
+        let pull = false; for (let j = i - 6; j < i; j++) if (out[j].tsDir === -d || out[j].weak || (rows[j].close - rows[j].open) * d < 0) { pull = true; break; }
+        const resume = isNum(h[i]) && isNum(h[i - 1]) && (h[i] - h[i - 1]) * d > 0 && u.tsDir === d && u.qt === d
+          && (c.close - c.open) * d > 0 && (d > 0 ? c.close > p.high : c.close < p.low);
+        if (pull && resume) { u.cont = d; lastCont = i; }
+      }
+    }
+    if (!U.sig[i] && i - lastEarly > 3) {
+      const dd = u.qt;
+      if (dd && d === -dd && (QT.ls[i - 1] !== QT.ls[i] || QT.ls[i - 2] !== QT.ls[i]) && u.tsDir === dd && isNum(h[i]) && isNum(h[i - 1]) && (h[i] - h[i - 1]) * dd > 0) { u.early = dd; lastEarly = i; }
+    }
+  }
+  return out;
+}
+
+root.UTBCORE = { unify, rmaATR, haClose, utCalc, aggregate, efficiency, assess, fourCandle, fourCandleCalib, fcBand, FC_TH, rsiCycles, cycleStats, cycleEstimate, wQuant, median, wilson, clamp };
 })(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script id="predator-intelligence">
+(function () {
+"use strict";
+// =====================================================================================================
+// APEXSCAN PRO · PREDATOR INTELLIGENCE ENGINE (v14)
+// The single decision layer on top of the Unified UT BUY/SELL indicator.
+//   1 · Market Structure Intelligence  — swings, HH / HL / LH / LL, BOS, CHoCH, sweeps, regime   (extends X.MSE)
+//   2 · Signal Confidence              — a defined 0-100 scoring model + a walk-forward test of that model
+//   3 · Smart Entry Timing             — only Unified UT events on CLOSED candles (flip · continuation · early)
+//   4 · Adaptive Trade Management      — invalidation, target zone, structure trailing, direction-end tracking
+//   5 · Setup Outcome Analyzer         — records every graded setup, MFE / MAE, ranks setups from outcomes
+// Plus: S/R zone states (holding / weakening / breaking / false breakout / retest), higher-timeframe engine
+// (1m · 5m · 15m · 30m · 1h · 4h) and the End-of-Direction tracker.
+// It reads ONLY the app's candle pipeline (getClosedSignalRows · memBase · fetchLiveCandles for HTF history).
+// It never creates a direction by itself: every BUY / SELL starts as a Unified UT event and is graded here.
+// =====================================================================================================
+const X = window.RSIX, K = window.UTBCORE;
+if (!X || !X.MSE || !K || !window.APEX_BUS || typeof memRows === "undefined" || !document.getElementById("predCard")) return;
+const MSE = X.MSE, clamp = K.clamp, isNum = Number.isFinite;
+const $p = id => document.getElementById(id);
+const esc = s => escapeHtml(String(s == null ? "" : s));
+const tfN = v => TF[v] || (v >= 60 ? v / 60 + "m" : v + "s");
+const pctS = v => v == null || !isNum(v) ? "—" : Math.round(v * 100) + "%";
+const setT = (id, v, cls) => { const e = $p(id); if (!e) return; const s = String(v); if (e.textContent !== s) e.textContent = s; if (cls !== undefined && e.className !== cls) e.className = cls; };
+const setH = (id, h) => { const e = $p(id); if (e && e.dataset.k !== h) { e.innerHTML = h; e.dataset.k = h; } };
+const dirW = d => d > 0 ? "BULLISH" : d < 0 ? "BEARISH" : "NEUTRAL";
+const HTFS = [60, 300, 900, 1800, 3600, 14400];
+const FETCH_TFS = [14400, 3600, 1800, 900, 300];
+
+// ------------------------------------------------ settings + stores ------------------------------------------------
+const CFG_KEY = "apex_pred_cfg_v1", OUT_KEY = "apex_pred_outcomes_v1";
+const DEF = { show: { zones: true, struct: true, target: true, inval: true }, htfFetch: true, swingW: 3, minSwingAtr: 0.6, thr: 60 };
+let CFG = JSON.parse(JSON.stringify(DEF));
+try { const s = JSON.parse(localStorage.getItem(CFG_KEY) || "null"); if (s) { CFG = Object.assign(CFG, s); CFG.show = Object.assign({}, DEF.show, s.show || {}); } } catch (e) {}
+function sanitize() {
+  CFG.swingW = Math.round(Math.min(8, Math.max(2, +CFG.swingW || 3)));
+  CFG.minSwingAtr = Math.round(Math.min(3, Math.max(0.2, +CFG.minSwingAtr || 0.6)) * 10) / 10;
+  CFG.thr = Math.round(Math.min(95, Math.max(30, +CFG.thr || 60)));
+  CFG.htfFetch = CFG.htfFetch !== false;
+}
+sanitize();
+const saveCfg = () => { try { localStorage.setItem(CFG_KEY, JSON.stringify(CFG)); } catch (e) {} };
+let OUT = [];
+try { const a = JSON.parse(localStorage.getItem(OUT_KEY) || "[]"); if (Array.isArray(a)) OUT = a; } catch (e) {}
+let outSavedAt = 0;
+const saveOut = force => { if (!force && Date.now() - outSavedAt < 5000) return; outSavedAt = Date.now(); try { localStorage.setItem(OUT_KEY, JSON.stringify(OUT.slice(0, 1500))); } catch (e) {} };
+const utCfg = () => (window.UTB ? UTB.cfg() : { sens: 1, atr: 10, ha: true, thr: 55, lhEr: 0.35, lhRoom: 1.5, lhHtf: true });
+const isFresh = () => (window.UTB && UTB.fresh ? UTB.fresh() : !!(feedOk && lastFeedAt && Date.now() - lastFeedAt < 45000));
+
+// =================================== 1 · MARKET STRUCTURE (extends the existing MSE engine) ===================================
+// Pivots = MSE.swings (w candles each side, so a pivot is only KNOWN w candles after it — `conf`), alternated
+// H / L, legs smaller than minAtr·ATR ignored. BOS / CHoCH are evaluated candle by candle with only the pivots
+// already confirmed at that candle, so the history never repaints.
+MSE.structure = function (rows, k, atr, o) {
+  o = Object.assign({ w: 3, minAtr: 0.6, look: 400 }, o || {});
+  const w = o.w, a0 = Math.max(0, k - o.look);
+  const raw = MSE.swings(rows, a0, k, w).sort((x, y) => x.i - y.i || (x.t === "H" ? -1 : 1));
+  const piv = [];
+  for (const s of raw) {
+    const last = piv[piv.length - 1];
+    if (!last) { piv.push(Object.assign({}, s)); continue; }
+    if (s.t === last.t) { if (s.t === "H" ? s.p > last.p : s.p < last.p) piv[piv.length - 1] = Object.assign({}, s); continue; }
+    if (Math.abs(s.p - last.p) < o.minAtr * (atr[s.i] || atr[k])) continue;
+    piv.push(Object.assign({}, s));
+  }
+  let pH = null, pL = null;
+  for (const p of piv) {
+    if (p.t === "H") { p.lab = pH ? (p.p > pH.p ? "HH" : "LH") : "H"; pH = p; } else { p.lab = pL ? (p.p > pL.p ? "HL" : "LL") : "L"; pL = p; }
+    p.time = rows[p.i].time; p.conf = p.i + w;
+  }
+  const ev = [], sweeps = [], trendArr = new Int8Array(k + 1);
+  let trend = 0, lastH = null, lastL = null, q = 0;
+  const start = piv.length ? piv[0].i : k;
+  for (let j = start; j <= k; j++) {
+    while (q < piv.length && piv[q].conf <= j) { const p = piv[q++]; if (p.t === "H") lastH = { p: p.p, i: p.i, broken: false }; else lastL = { p: p.p, i: p.i, broken: false }; }
+    const r = rows[j], A = atr[j] || atr[k];
+    if (lastH && !lastH.broken && r.close > lastH.p) { ev.push({ i: j, time: r.time, type: trend < 0 ? "CHoCH" : "BOS", dir: 1, level: lastH.p, from: lastH.i }); trend = 1; lastH.broken = true; }
+    else if (lastL && !lastL.broken && r.close < lastL.p) { ev.push({ i: j, time: r.time, type: trend > 0 ? "CHoCH" : "BOS", dir: -1, level: lastL.p, from: lastL.i }); trend = -1; lastL.broken = true; }
+    else {
+      if (lastH && !lastH.broken && r.high > lastH.p + 0.05 * A && r.close < lastH.p) sweeps.push({ i: j, time: r.time, dir: -1, level: lastH.p });
+      if (lastL && !lastL.broken && r.low < lastL.p - 0.05 * A && r.close > lastL.p) sweeps.push({ i: j, time: r.time, dir: 1, level: lastL.p });
+    }
+    trendArr[j] = trend;
+  }
+  const known = piv.filter(p => p.conf <= k);
+  const hs = known.filter(p => p.t === "H").slice(-2), ls = known.filter(p => p.t === "L").slice(-2);
+  const swingTrend = hs.length && ls.length ? (hs.at(-1).lab === "HH" && ls.at(-1).lab === "HL" ? 1 : hs.at(-1).lab === "LH" && ls.at(-1).lab === "LL" ? -1 : 0) : 0;
+  const er = K.efficiency(rows, k, 20);
+  let hi = -Infinity, lo = Infinity; for (let j = Math.max(0, k - 29); j <= k; j++) { hi = Math.max(hi, rows[j].high); lo = Math.min(lo, rows[j].low); }
+  const rangeAtr = atr[k] > 0 ? (hi - lo) / atr[k] : NaN;
+  const le = ev[ev.length - 1], since = le ? k - le.i : Infinity;
+  let state;
+  if (le && since <= 3 && le.type === "CHoCH") state = "REVERSING";
+  else if (le && since <= 3) state = "BREAKING OUT";
+  else if (isNum(er) && er < 0.2 && rangeAtr < 5) state = "RANGING";
+  else if (le && le.type === "CHoCH" && since <= 15) state = "TRANSITIONING";
+  else if (trend > 0 && swingTrend >= 0) state = "BULLISH";
+  else if (trend < 0 && swingTrend <= 0) state = "BEARISH";
+  else state = "TRANSITIONING";
+  return { piv, known, ev, sweeps, trend, trendArr, swingTrend, state, er, rangeAtr, rangeHi: hi, rangeLo: lo,
+    lastHP: known.filter(p => p.t === "H").at(-1) || null, lastLP: known.filter(p => p.t === "L").at(-1) || null, k };
+};
+
+// =================================== S / R ZONE STATES ===================================
+// Zones come from the existing MSE.build (clustered swing reactions, touches, rejection strength, recency, flips).
+// Here each zone gets its live state from the last 10 closed candles, relative to the side price started on:
+// BREAKING (1 close beyond, unconfirmed) · CONFIRMED BREAK (2 closes beyond, or a ≥ 1 ATR body closing ≥ 0.3 ATR
+// beyond) · FALSE BREAKOUT (closed back) · BREAKOUT RETEST (confirmed break, then price returned to the zone from
+// the new side) · HOLDING (touched and rejected) · TESTING · WEAKENING (≥ 4 touches in 30 candles) · INTACT.
+function zoneStates(zones, rows, k, A) {
+  for (const z of zones) {
+    if (z.hi - z.lo < 0.3 * A) { const m = (z.hi + z.lo) / 2; z.lo = m - 0.15 * A; z.hi = m + 0.15 * A; z.mid = m; }
+    const j0 = Math.max(0, k - 10), c0 = rows[j0].close;
+    const side0 = c0 > z.hi ? 1 : c0 < z.lo ? -1 : (z.role === "SUPPORT" ? 1 : -1);
+    let bi = -1, nB = 0, strong = false, back = false, retest = false;
+    for (let j = j0 + 1; j <= k; j++) {
+      const r = rows[j], beyond = side0 > 0 ? r.close < z.lo - 0.1 * A : r.close > z.hi + 0.1 * A;
+      if (bi < 0) { if (beyond) { bi = j; nB = 1; strong = Math.abs(r.close - r.open) >= A && (side0 > 0 ? z.lo - r.close : r.close - z.hi) >= 0.3 * A; } continue; }
+      if (beyond) nB++;
+      if (side0 > 0 ? r.close >= z.lo : r.close <= z.hi) { back = true; break; }
+      if ((nB >= 2 || strong) && (side0 > 0 ? r.high >= z.lo : r.low <= z.hi)) retest = true;
+    }
+    let tc = 0; for (let j = Math.max(1, k - 29); j <= k; j++) { const r = rows[j], p = rows[j - 1]; const inZ = r.high >= z.lo && r.low <= z.hi, wasIn = p.high >= z.lo && p.low <= z.hi; if (inZ && !wasIn) tc++; }
+    let st;
+    if (bi >= 0 && back) st = "FALSE BREAKOUT";
+    else if (bi >= 0 && retest) st = "BREAKOUT RETEST";
+    else if (bi >= 0 && (nB >= 2 || strong)) st = "CONFIRMED BREAK";
+    else if (bi >= 0) st = "BREAKING";
+    else {
+      const touched = rows.slice(Math.max(0, k - 2), k + 1).some(r => r.high >= z.lo && r.low <= z.hi), c = rows[k], rg = Math.max(c.high - c.low, 1e-12);
+      const rej = touched && (side0 > 0 ? (c.close > z.hi || (c.close > z.mid && (Math.min(c.open, c.close) - c.low) / rg >= 0.4))
+                                        : (c.close < z.lo || (c.close < z.mid && (c.high - Math.max(c.open, c.close)) / rg >= 0.4)));
+      st = rej ? "HOLDING" : touched ? (tc >= 4 ? "WEAKENING" : "TESTING") : tc >= 4 ? "WEAKENING" : "INTACT";
+    }
+    z.state = st; z.side0 = side0; z.breakDir = bi >= 0 ? -side0 : 0; z.breakI = bi; z.recentTouches = tc;
+    if (st === "BREAKOUT RETEST") z.flipTxt = side0 > 0 ? "support became resistance" : "resistance became support";
+    if (z.strengthAdj == null) z.strengthAdj = z.strength;
+  }
+  return zones;
+}
+
+// =================================== HIGHER-TIMEFRAME ENGINE ===================================
+// Candles per timeframe = provider-native history (one request per timeframe, refreshed at most once per candle
+// period, ≥ 8 s apart, never the forming candle) merged with buckets aggregated from the live 1-minute series
+// (only COMPLETE buckets). The bucket offset is taken from the provider's own timestamps.
+const HT = { nat: {}, at: {}, err: {}, lastAny: 0, busy: false, cache: {} };
+const natKey = T => `${pair}@${T}`;
+function htfRows(T) {
+  const now = nowS();
+  if (T === tf) { try { return getClosedSignalRows(now); } catch (e) { return []; } }
+  const nat = (HT.nat[natKey(T)] || []).filter(c => c.time + T <= now);
+  const off = nat.length ? ((nat.at(-1).time % T) + T) % T : 0;
+  const base = memBase[storeKey()] || [];
+  const agg = T === 60 ? base.filter(c => c.time + 60 <= now) : K.aggregate(base, T, 60, off).filter(c => c.complete && c.time + T <= now);
+  const m = new Map(nat.map(c => [c.time, c]));
+  agg.forEach(c => m.set(c.time, { time: c.time, open: c.open, high: c.high, low: c.low, close: c.close }));
+  return [...m.values()].sort((a, b) => a.time - b.time).slice(-600);
+}
+async function pump() {
+  if (!CFG.htfFetch || HT.busy || !navigator.onLine || !historyLoaded || document.hidden) return;
+  if (Date.now() - HT.lastAny < 8000) return;
+  const p0 = pair;
+  for (const T of FETCH_TFS) {
+    if (T === tf) continue;
+    const key = natKey(T), e = HT.err[key];
+    if (e && Date.now() - e.at < 300000) continue;
+    if (HT.nat[key] && Date.now() - (HT.at[key] || 0) < Math.max(T, 900) * 1000) continue;
+    HT.busy = true; HT.lastAny = Date.now();
+    try {
+      const r = await fetchLiveCandles(T, p0), cut = nowS();
+      if (pair === p0) { HT.nat[key] = r.rows.filter(c => c.time + T <= cut); HT.at[key] = Date.now(); delete HT.err[key]; HT.cache = {}; markDirty(); }
+    } catch (err) { HT.err[key] = { at: Date.now(), msg: String(err && err.message || err).slice(0, 140) }; }
+    finally { HT.busy = false; }
+    return;
+  }
+}
+function htfAnalyze(T) {
+  const rows = htfRows(T), n = rows.length, c = utCfg();
+  const key = `${pair}|${T}|${n}|${n ? rows[n - 1].time : 0}|${n ? rows[n - 1].close : 0}|${c.sens}|${c.atr}|${c.ha}|${CFG.swingW}|${CFG.minSwingAtr}`;
+  if (HT.cache[T] && HT.cache[T].key === key) return HT.cache[T].v;
+  let v;
+  if (n < 40) {
+    const er = HT.err[natKey(T)];
+    v = { T, ok: false, n, why: `${n} closed ${tfN(T)} candles${er ? " · " + er.msg : T !== tf && !HT.nat[natKey(T)] && CFG.htfFetch ? " · history loading" : ""}` };
+  } else {
+    const k = n - 1, atr = K.rmaATR(rows, 14), U = K.utCalc(rows, c.sens, c.atr, c.ha);
+    const st = MSE.structure(rows, k, atr, { w: CFG.swingW, minAtr: CFG.minSwingAtr });
+    const zb = MSE.build(rows, k, atr, { maxPerSide: 3 }); zoneStates(zb.zones, rows, k, atr[k]);
+    const pos = U.pos[k] || 0;
+    // per-candle direction, causal: UT + structure trend, 0 while ranging (efficiency < 0.2 and 30-candle range < 5 ATR)
+    const dirAt = new Int8Array(n);
+    for (let i = 0; i < n; i++) {
+      const p2 = U.pos[i] || 0, s2 = st.trendArr[i] || 0, er2 = K.efficiency(rows, i, 20);
+      let hi2 = -Infinity, lo2 = Infinity; for (let j = Math.max(0, i - 29); j <= i; j++) { hi2 = Math.max(hi2, rows[j].high); lo2 = Math.min(lo2, rows[j].low); }
+      const ranging = isNum(er2) && er2 < 0.2 && atr[i] > 0 && (hi2 - lo2) / atr[i] < 5;
+      dirAt[i] = ranging ? 0 : (p2 === s2 ? p2 : s2 || p2);
+    }
+    const dir = dirAt[k];
+    const hp = st.known.filter(p => p.t === "H"), lp = st.known.filter(p => p.t === "L");
+    const best = (a, f) => a.length ? a.reduce((x, y) => f(y.p, x.p) ? y : x) : null;
+    const majorHigh = best(hp.slice(-8), (a, b) => a > b), majorLow = best(lp.slice(-8), (a, b) => a < b);
+    const from = i => Math.max(0, i == null ? k - 20 : i);
+    let curHigh = -Infinity, curLow = Infinity;
+    for (let j = from(lp.at(-1) && lp.at(-1).i); j <= k; j++) curHigh = Math.max(curHigh, rows[j].high);
+    for (let j = from(hp.at(-1) && hp.at(-1).i); j <= k; j++) curLow = Math.min(curLow, rows[j].low);
+    const close = rows[k].close;
+    const sup = zb.zones.filter(z => z.role === "SUPPORT" && z.valid).sort((a, b) => a.dist - b.dist)[0] || null;
+    const res = zb.zones.filter(z => z.role === "RESISTANCE" && z.valid).sort((a, b) => a.dist - b.dist)[0] || null;
+    const rHi = majorHigh ? Math.max(majorHigh.p, curHigh) : curHigh, rLo = majorLow ? Math.min(majorLow.p, curLow) : curLow;
+    let gaps = 0; for (let j = Math.max(1, n - 60); j < n; j++) if (rows[j].time - rows[j - 1].time > T && rows[j].time - rows[j - 1].time < 172800) gaps++;
+    v = { T, ok: true, n, k, rows, atr: atr[k], pos, st, zones: zb.zones, dir, state: st.state, majorHigh, majorLow, prevHigh: hp.at(-1) || null, prevLow: lp.at(-1) || null,
+      curHigh, curLow, sup, res, close, posInRange: rHi > rLo ? clamp((close - rLo) / (rHi - rLo), 0, 1) : null, dirAt, times: rows.map(r => r.time), stop: U.stop[k], gaps,
+      src: T === tf ? "chart" : HT.nat[natKey(T)] ? "provider + live" : "live 1m aggregation" };
+  }
+  HT.cache[T] = { key, v }; return v;
+}
+// direction of the last HTF candle that CLOSED at or before time t (no look-ahead)
+function htfDirAt(v, t) {
+  if (!v || !v.ok) return 0;
+  let lo = 0, hi = v.times.length - 1, ans = -1;
+  while (lo <= hi) { const m = (lo + hi) >> 1; if (v.times[m] + v.T <= t) { ans = m; lo = m + 1; } else hi = m - 1; }
+  return ans >= 0 ? v.dirAt[ans] || 0 : 0;
+}
+const higherOf = () => HTFS.filter(T => T > tf && T >= 900).slice(0, 3);
+
+// =================================== CHART CONTEXT (active timeframe, closed candles) ===================================
+const C = { key: "", rows: null, k: -1, atr: null, U: null, TS: null, QT: null, uni: null, st: null, zones: [], range: null, htf: {}, eod: null, err: "waiting for candles", at: 0 };
+let dirty = true; const markDirty = () => { dirty = true; };
+function analyzeChart() {
+  let rows; try { rows = getClosedSignalRows(nowS()); } catch (e) { C.err = e.message; return false; }
+  HTFS.forEach(T => { C.htf[T] = htfAnalyze(T); });
+  if (rows.length < 40) { C.err = `${rows.length} closed ${tfN(tf)} candles — needs 40 for structure`; C.rows = null; return false; }
+  const k = rows.length - 1, c = utCfg();
+  const key = [pair, tf, rows.length, rows[0].time, rows[k].time, rows[k].close, CFG.swingW, CFG.minSwingAtr, c.sens, c.atr, c.ha, qtSig(), TSA.maxLength, TSA.accel, TSA.collection, TSA.lenMode,
+    HTFS.map(T => C.htf[T] && C.htf[T].ok ? C.htf[T].times.at(-1) : 0).join(",")].join("|");
+  if (key === C.key && !dirty) return true;
+  dirty = false; C.key = key; C.rows = rows; C.k = k; C.atr = K.rmaATR(rows, 14);
+  C.U = K.utCalc(rows, c.sens, c.atr, c.ha);
+  C.TS = axTsaCore(rows, TSA, TSA.lenMode === "range" ? "range" : "orig");
+  C.QT = calcQTrend(rows, QT);
+  C.uni = K.unify(rows, C.U, C.TS, C.QT, { coll: Math.max(5, +TSA.collection || 100) });
+  C.rsi = calcRSI(rows);
+  C.st = MSE.structure(rows, k, C.atr, { w: CFG.swingW, minAtr: CFG.minSwingAtr });
+  const zb = MSE.build(rows, k, C.atr, { maxPerSide: 4 }); C.zones = zb.zones; C.range = zb.range;
+  zoneStates(C.zones, rows, k, C.atr[k]); htfAlignZones(C.zones, C.atr[k]);
+  C.eod = eodAt(C, k, C.uni[k].ut || C.st.trend);
+  C.err = ""; C.at = Date.now();
+  return true;
+}
+function htfAlignZones(zones, A) {
+  for (const z of zones) {
+    z.htf = null; z.strengthAdj = z.strength;
+    for (const T of [14400, 3600, 900]) {
+      if (T <= tf) continue; const v = C.htf[T]; if (!v || !v.ok) continue;
+      if (v.zones.some(h => h.lo <= z.hi + 0.25 * A && h.hi >= z.lo - 0.25 * A)) { z.htf = tfN(T); z.strengthAdj = Math.min(100, z.strength + 15); break; }
+    }
+  }
+}
+
+// =================================== END-OF-DIRECTION TRACKER ===================================
+// Target = nearest meaningful level in the move's direction (opposing zone · higher-TF zone · previous swing extreme
+// · measured move of the average leg). Exhaustion risk is a defined rule score (0-100), NOT a probability:
+//   leg ≥ 1.2× average leg ≤ 25 · speed decelerating 20 (slowing 8) · speed against the move 15 · shrinking bodies 15
+//   within 0.5 ATR of target 20 · RSI divergence on the last two swings 15 · sweep against the move 15 · ≥ 3 ATR from UT stop 10
+// Status: ENDED (UT flipped or CHoCH against since the leg began) · EXHAUSTION RISK ≥ 60 · WEAKENING ≥ 35 · VALID.
+function eodAt(ctx, i, d) {
+  const rows = ctx.rows, atr = ctx.atr, st = ctx.st, uni = ctx.uni, A = atr[i], c = rows[i].close;
+  if (!d || !(A > 0)) return { dir: 0, status: "NO DIRECTION", risk: 0, why: [], target: null, cands: [], momentum: "—", distAtr: null };
+  const piv = st.piv.filter(p => p.conf <= i);
+  const opp = [...piv].reverse().find(p => p.t === (d > 0 ? "L" : "H"));
+  const legI = opp ? opp.i : Math.max(0, i - 20);
+  let legStart = opp ? opp.p : (d > 0 ? Infinity : -Infinity), ext = d > 0 ? -Infinity : Infinity;
+  for (let j = legI; j <= i; j++) { if (!opp) legStart = d > 0 ? Math.min(legStart, rows[j].low) : Math.max(legStart, rows[j].high); ext = d > 0 ? Math.max(ext, rows[j].high) : Math.min(ext, rows[j].low); }
+  const legAtr = (ext - legStart) * d / A;
+  const legs = []; for (let q = 1; q < piv.length; q++) { const a = piv[q - 1], b = piv[q]; if (d > 0 ? a.t === "L" && b.t === "H" : a.t === "H" && b.t === "L") legs.push(Math.abs(b.p - a.p) / (atr[b.i] || A)); }
+  const lastLegs = legs.slice(-4), avgLeg = lastLegs.length >= 2 ? lastLegs.reduce((s, x) => s + x, 0) / lastLegs.length : null;
+  const minD = 0.3 * A, cands = [];
+  const zonesOf = ctx.zones || [];
+  zonesOf.forEach(z => { const edge = d > 0 ? z.lo : z.hi; if ((edge - c) * d > minD && (d > 0 ? z.role === "RESISTANCE" : z.role === "SUPPORT")) cands.push({ p: edge, lo: z.lo, hi: z.hi, type: `${tfN(tf)} ${z.role.toLowerCase()} zone${z.htf ? " · " + z.htf + "-aligned" : ""}`, str: z.strengthAdj }); });
+  if (ctx.htfList) ctx.htfList.forEach(v => { if (!v || !v.ok || v.T <= tf) return; v.zones.forEach(z => { const edge = d > 0 ? z.lo : z.hi; if ((edge - c) * d > minD && (d > 0 ? z.role === "RESISTANCE" : z.role === "SUPPORT")) cands.push({ p: edge, lo: z.lo, hi: z.hi, type: `${tfN(v.T)} ${z.role.toLowerCase()} zone`, str: z.strength, htf: true }); }); });
+  piv.filter(p => p.t === (d > 0 ? "H" : "L")).slice(-6).forEach(p => { if ((p.p - c) * d > minD) cands.push({ p: p.p, lo: p.p - 0.1 * A, hi: p.p + 0.1 * A, type: d > 0 ? "previous swing high · liquidity" : "previous swing low · liquidity", str: 40 }); });
+  if (avgLeg) { const proj = legStart + d * avgLeg * A; if ((proj - c) * d > minD) cands.push({ p: proj, lo: proj - 0.15 * A, hi: proj + 0.15 * A, type: `measured move · avg ${avgLeg.toFixed(1)} ATR leg`, str: 25, proj: true }); }
+  cands.sort((a, b) => (a.p - c) * d - (b.p - c) * d);
+  const tgt = cands[0] || null;
+  const u0 = uni[i], u1 = uni[i - 1] || u0, u2 = uni[i - 2] || u1, s0 = u0.sp * d, s1 = u1.sp * d, s2 = u2.sp * d;
+  const momentum = s0 <= 0 ? "AGAINST THE MOVE" : s0 > s1 + 0.03 ? "ACCELERATING" : s0 < s1 - 0.03 ? (s1 < s2 - 0.03 ? "DECELERATING" : "SLOWING") : "STEADY";
+  let risk = 0; const why = [];
+  if (avgLeg && legAtr >= 1.2 * avgLeg) { const pts = Math.min(25, Math.round(12 + 13 * (legAtr / avgLeg - 1.2) / 0.6)); risk += pts; why.push(`leg ${legAtr.toFixed(1)} ATR vs ${avgLeg.toFixed(1)} ATR average (${(legAtr / avgLeg).toFixed(1)}×)`); }
+  if (momentum === "DECELERATING") { risk += 20; why.push("trend speed decelerating for 2 candles"); } else if (momentum === "SLOWING") { risk += 8; why.push("trend speed slowing"); }
+  if (momentum === "AGAINST THE MOVE") { risk += 15; why.push("trend speed has turned against the move"); }
+  const body = j => Math.abs(rows[j].close - rows[j].open);
+  if (i >= 8) { const recent = (body(i) + body(i - 1) + body(i - 2)) / 3; let prior = 0; for (let j = i - 7; j <= i - 3; j++) prior += body(j); prior /= 5; if (body(i) < body(i - 1) && body(i - 1) < body(i - 2) && recent < 0.6 * prior) { risk += 15; why.push("candle bodies shrinking"); } }
+  if (tgt && Math.abs(tgt.p - c) < 0.5 * A) { risk += 20; why.push(`within 0.5 ATR of the ${tgt.type}`); }
+  const rsi = ctx.rsi;
+  if (rsi) { const same = piv.filter(p => p.t === (d > 0 ? "H" : "L")).slice(-2); if (same.length === 2 && isNum(rsi[same[0].i]) && isNum(rsi[same[1].i])) { const pd = (same[1].p - same[0].p) * d, rd = (rsi[same[1].i] - rsi[same[0].i]) * d; if (pd > 0 && rd < -2) { risk += 15; why.push(`RSI divergence on the last two swing ${d > 0 ? "highs" : "lows"}`); } } }
+  if (st.sweeps.some(s => s.dir === -d && s.i <= i && i - s.i <= 2)) { risk += 15; why.push("liquidity sweep against the move"); }
+  const stop = ctx.U && ctx.U.stop[i]; if (isNum(stop) && (c - stop) * d >= 3 * A) { risk += 10; why.push(`${((c - stop) * d / A).toFixed(1)} ATR from the UT stop (stretched)`); }
+  risk = clamp(risk, 0, 100);
+  const flipAgainst = u0.ut === -d, choch = st.ev.find(e => e.dir === -d && e.type === "CHoCH" && e.i > legI && e.i <= i);
+  const status = flipAgainst || choch ? "ENDED" : risk >= 60 ? "EXHAUSTION RISK" : risk >= 35 ? "WEAKENING" : "VALID";
+  if (flipAgainst) why.unshift("UT direction flipped against the move"); else if (choch) why.unshift(`CHoCH against the move at ${fx(choch.level)}`);
+  return { dir: d, legStart, legAtr, avgLeg, ext, target: tgt, cands: cands.slice(0, 3), dist: tgt ? Math.abs(tgt.p - c) : null, distAtr: tgt ? Math.abs(tgt.p - c) / A : null,
+    momentum, risk, why, status, strength: Math.abs(u0.score), legI };
+}
+
+// =================================== 2 · SIGNAL SCORING MODEL ===================================
+// Defined model, 0-100:  Unified UT ≤ 30 (UT 12 · speed 8×|speed| · Q-Trend 10)  ·  Structure ≤ 20 (trend 12 · CHoCH 8 /
+// BOS 5 within 5 candles)  ·  Location ≤ 20 (breakout retest 18 · reclaimed false break 16 · holding / testing zone
+// 10 + strength/10 · nothing nearby 8 · opposing zone ≤ 4)  ·  Higher TF ≤ 15 (share of 15m/1h/4h aligned; neutral
+// counts half)  ·  Room ≤ 15 (≥ 2 ATR 15 · ≥ 1.2 10 · ≥ 0.6 5; −8 at exhaustion risk ≥ 60).
+// Action: hard blocker → SKIP · score ≥ threshold with ≤ 1 warning → BUY / SELL · ≥ 40 → WAIT · else SKIP.
+function invalidation(d, rows, i, A, st, zone, utStop) {
+  let p = null, why = "";
+  if (zone) { p = d > 0 ? zone.lo - 0.15 * A : zone.hi + 0.15 * A; why = `beyond the ${zone.role.toLowerCase()} zone`; }
+  else { const pv = [...st.piv].reverse().find(x => x.conf <= i && x.t === (d > 0 ? "L" : "H")); if (pv) { p = pv.p - d * 0.1 * A; why = `beyond the last swing ${d > 0 ? "low" : "high"}`; } }
+  const c = rows[i].close, dist = p == null ? Infinity : (c - p) * d;
+  if (!(dist >= 0.5 * A && dist <= 3 * A)) {
+    if (isNum(utStop) && (c - utStop) * d > 0.3 * A && (c - utStop) * d <= 3 * A) { p = utStop; why = "UT trailing stop"; }
+    else { p = c - d * 1.5 * A; why = "1.5 ATR (no structure level 0.5–3 ATR away)"; }
+  }
+  return { p, why };
+}
+function setupOf(kind, d, st, i, near, retestZ, fbZ) {
+  if (kind === "EARLY") return "EARLY MOMENTUM SHIFT";
+  if (kind === "CONT") return "TREND CONTINUATION";
+  if (retestZ) return "BREAKOUT RETEST";
+  if (fbZ) return "FALSE-BREAK RECLAIM";
+  if (st.ev.some(e => e.dir === d && e.type === "CHoCH" && i - e.i <= 5 && e.i <= i)) return "STRUCTURE REVERSAL";
+  if (near) return d > 0 ? "SUPPORT REVERSAL" : "RESISTANCE REVERSAL";
+  return "UT FLIP";
+}
+const band = s => s >= 80 ? "80+" : s >= 65 ? "65-79" : s >= 50 ? "50-64" : "<50";
+function decide(d, x) {
+  // x: { rows, i, atr, st, zones, uni (array), uEv, kind, eod, htfDirs [{T,dir}], utStop, fresh, live }
+  const { rows, i, atr, st, zones } = x, A = atr[i], c = rows[i].close, u = x.uEv || x.uni[i];
+  const hard = [], soft = [], reasons = [], P = {};
+  // A · unified UT
+  P.uni = Math.round((u.ut === d ? 12 : 0) + 8 * clamp(u.sp * d, 0, 1) + (u.qt === d ? 10 : 0));
+  reasons.push(`Unified UT ${d > 0 ? "BUY" : "SELL"} · strength ${u.score * d > 0 ? "+" : ""}${u.score * d} (speed ${(u.sp * d).toFixed(2)}, Q-Trend ${u.qt === d ? "agrees" : u.qt ? "against" : "neutral"})`);
+  // B · structure
+  const tr = st.trendArr[i] || 0, rec = st.ev.filter(e => e.i <= i && i - e.i <= 5);
+  let b = tr === d ? 12 : 0;
+  const ch = rec.find(e => e.dir === d && e.type === "CHoCH"), bos = rec.find(e => e.dir === d && e.type === "BOS");
+  if (ch) b += 8; else if (bos) b += 5;
+  P.st = Math.min(20, b);
+  if (tr === d) reasons.push(`${tfN(tf)} structure ${dirW(d).toLowerCase()}${ch ? " · fresh CHoCH" : bos ? " · fresh BOS" : ""}`);
+  else if (ch) reasons.push(`CHoCH ${d > 0 ? "up" : "down"} at ${fx(ch.level)}`);
+  if (tr === -d && !ch) soft.push(`against ${tfN(tf)} market structure (${dirW(-d).toLowerCase()})`);
+  // C · location
+  const roleFor = d > 0 ? "SUPPORT" : "RESISTANCE", roleAgainst = d > 0 ? "RESISTANCE" : "SUPPORT";
+  const touched = z => rows.slice(Math.max(0, i - 2), i + 1).some(r => r.low <= z.hi + 0.25 * A && r.high >= z.lo - 0.25 * A);
+  const near = zones.filter(z => z.role === roleFor && touched(z)).sort((a, b2) => b2.strengthAdj - a.strengthAdj)[0] || null;
+  const retestZ = zones.find(z => z.state === "BREAKOUT RETEST" && z.breakDir === d) || null;
+  const fbZ = zones.find(z => z.state === "FALSE BREAKOUT" && z.breakDir === -d && i - z.breakI <= 6) || null;
+  const brokeAgainst = zones.find(z => (z.state === "CONFIRMED BREAK" || z.state === "BREAKING") && z.breakDir === -d && i - z.breakI <= 3) || null;
+  const opp = zones.filter(z => z.role === roleAgainst && z.strengthAdj >= 40).find(z => { const edge = d > 0 ? z.lo : z.hi, dist = (edge - c) * d; return (dist > -0.1 * A && dist < 0.5 * A) || (c >= z.lo && c <= z.hi); }) || null;
+  let cp = 8;
+  if (retestZ) { cp = 18; reasons.push(`breakout retest · ${retestZ.flipTxt || "flipped zone"} ${fx(retestZ.lo)}–${fx(retestZ.hi)}`); }
+  else if (fbZ) { cp = 16; reasons.push(`false break reclaimed at ${fx(fbZ.lo)}–${fx(fbZ.hi)}`); }
+  else if (near && ["HOLDING", "TESTING", "INTACT"].includes(near.state)) { cp = Math.min(20, 10 + Math.round(near.strengthAdj / 10)); reasons.push(`${near.role.toLowerCase()} ${near.state.toLowerCase()} ${fx(near.lo)}–${fx(near.hi)} · strength ${near.strengthAdj}${near.htf ? " · " + near.htf + "-aligned" : ""}`); }
+  else if (near && near.state === "WEAKENING") { cp = 6; soft.push(`${near.role.toLowerCase()} is weakening (${near.recentTouches} touches in 30 candles)`); }
+  if (brokeAgainst) { cp = 0; hard.push(`${brokeAgainst.role.toLowerCase()} ${fx(brokeAgainst.lo)}–${fx(brokeAgainst.hi)} just broke against the signal`); }
+  if (opp) { cp = Math.min(cp, 4); (opp.strengthAdj >= 60 ? hard : soft).push(`${d > 0 ? "buying into resistance" : "selling into support"} ${fx(opp.lo)}–${fx(opp.hi)} (strength ${opp.strengthAdj})`); }
+  P.loc = cp;
+  // D · higher timeframes
+  const hl = (x.htfDirs || []).filter(h => h.ok);
+  let hp = 7, htfAlign = "n/a";
+  if (hl.length) {
+    const al = hl.filter(h => h.dir === d).length, op = hl.filter(h => h.dir === -d).length;
+    hp = Math.round(15 * (al + 0.5 * (hl.length - al - op)) / hl.length);
+    htfAlign = al === hl.length ? "aligned" : op === 0 ? "partly aligned" : al === 0 ? "counter" : "mixed";
+    const top = hl[hl.length - 1];
+    if (top.dir === -d) soft.push(`countertrend: ${tfN(top.T)} is ${dirW(top.dir).toLowerCase()} — higher risk`);
+    else if (al) reasons.push(`higher timeframes ${htfAlign} (${hl.map(h => tfN(h.T) + " " + (h.dir > 0 ? "▲" : h.dir < 0 ? "▼" : "—")).join(" · ")})`);
+  }
+  P.htf = hp;
+  // E · room / exhaustion
+  const eod = x.eod, room = eod && eod.distAtr;
+  let ep = room == null ? 8 : room >= 2 ? 15 : room >= 1.2 ? 10 : room >= 0.6 ? 5 : 0;
+  if (eod && eod.risk >= 60) { ep -= 8; soft.push(`exhaustion risk ${eod.risk}/100 (${eod.why.slice(0, 2).join(", ")})`); }
+  if (room != null && room < 0.6) soft.push(`only ${room.toFixed(1)} ATR of room to the ${eod.target.type}`);
+  else if (room != null) reasons.push(`${room.toFixed(1)} ATR of room to the ${eod.target.type}`);
+  P.room = Math.max(0, ep);
+  let score = clamp(P.uni + P.st + P.loc + P.htf + P.room, 0, 100);
+  const inv = invalidation(d, rows, i, A, st, retestZ || fbZ || (near && near.state !== "WEAKENING" ? near : null), x.utStop);
+  const target = eod && eod.target ? eod.target.p : null;
+  const risk = Math.abs(c - inv.p), reward = target != null ? Math.abs(target - c) : null, rr = reward != null && risk > 0 ? reward / risk : null;
+  if (rr != null && rr < 1) soft.push(`reward / risk ${rr.toFixed(2)} is below 1.0`);
+  if (x.kind === "CONT" && eod && (eod.status === "EXHAUSTION RISK" || eod.status === "ENDED")) hard.push("continuation entry into an exhausted / ended move");
+  if (x.fresh === false) hard.push("feed is not fresh — no live decision on stale data");
+  const setup = setupOf(x.kind, d, st, i, near, retestZ, fbZ);
+  // Outcome-based ranking (live records only; never changes position size)
+  let hist = null;
+  if (x.live) {
+    hist = groupStats(`${setup}|${htfAlign}`);
+    if (hist && hist.n >= 20) {
+      if (hist.lb < 0.40) hard.push(`setup history: ${setup} (${htfAlign}) reached target first in ${hist.w}/${hist.n} recorded trades — filtered`);
+      else if (hist.lb >= 0.55) { score = Math.min(100, score + 5); reasons.push(`setup history: ${hist.w}/${hist.n} reached target first (+5)`); }
+    }
+  }
+  let action;
+  if (hard.length) action = "SKIP";
+  else if (score >= CFG.thr && soft.length <= 1) action = d > 0 ? "BUY" : "SELL";
+  else if (score >= 40) action = "WAIT";
+  else action = "SKIP";
+  if (action === "WAIT") soft.unshift(`setup score ${score}/100${score < CFG.thr ? ` below the ${CFG.thr} threshold` : ""}${soft.length > 1 ? ` with ${soft.length} warnings` : ""} — wait for confirmation`);
+  const uc = utCfg(), alignedShare = hl.length ? hl.filter(h => h.dir === d).length / hl.length : 0;
+  const longHold = (action === "BUY" || action === "SELL") && score >= CFG.thr + 10 && (room == null || room >= uc.lhRoom) && u.er != null && u.er >= uc.lhEr
+    && (!uc.lhHtf || alignedShare >= 0.5) && (!eod || eod.risk < 40) && tr !== -d;
+  return { action, d, score, parts: P, hard, soft, reasons, setup, longHold, inval: inv.p, invalWhy: inv.why, target, targetType: eod && eod.target ? eod.target.type : null, rr,
+    htfAlign, regime: st.state, zoneState: retestZ ? "retest" : fbZ ? "false-break" : near ? near.state.toLowerCase() : opp ? "into-opposing" : "none", band: band(score), hist };
+}
+
+// ------------------------------------------------ grade a Unified UT event (called by the UT engine) ------------------------------------------------
+function htfDirsAt(t) { return higherOf().map(T => { const v = C.htf[T]; return { T, ok: !!(v && v.ok), dir: htfDirAt(v, t) }; }); }
+const GRADED = new Map();
+function grade(d, o) {
+  if (!analyzeChart() || !C.rows) return null;
+  let i = C.rows.findIndex(r => r.time === o.chartT);
+  if (i < 0) i = C.k;
+  const ctx = { rows: C.rows, i, atr: C.atr, st: C.st, zones: C.zones, uni: C.uni, uEv: o.uni || C.uni[i], kind: o.kind, utStop: isNum(o.utStop) ? o.utStop : C.U.stop[i],
+    fresh: o.fresh, live: true, htfDirs: htfDirsAt(C.rows[i].time + tf) };
+  ctx.eod = eodAt(Object.assign({}, C, { htfList: higherOf().map(T => C.htf[T]) }), i, d);
+  const r = decide(d, ctx);
+  const conf = confidenceFor(r.score);
+  r.pub = { action: r.action, setup: r.setup, score: r.score, band: r.band, conf, inval: r.inval, invalWhy: r.invalWhy, target: r.target, targetType: r.targetType, rr: r.rr,
+    htfAlign: r.htfAlign, regime: r.regime, zoneState: r.zoneState, reasons: r.reasons.slice(0, 6), atr: C.atr[i], longHold: r.longHold, eodRisk: ctx.eod.risk };
+  GRADED.set(`${pair}|${tf}|${o.chartT}|${d}`, r); C.last = { d, r, t: Date.now(), chartT: o.chartT, kind: o.kind };
+  return r;
+}
+
+// =================================== WALK-FORWARD TEST OF THE SCORING MODEL ===================================
+// Every Unified UT flip / continuation in the loaded candles is graded with ONLY the data available at that candle
+// (structure, zones and HTF direction are all causal), then followed forward: WIN = target touched before the
+// invalidation level; LOSS = invalidation touched first (both in the same candle counts as LOSS).
+// Setups that reach neither by the last candle are excluded. This is what "confidence" refers to.
+const REP = { key: "", at: 0, res: null, busy: false };
+function runReplay() {
+  if (!C.rows || REP.busy) return;
+  const key = C.key + "|" + CFG.thr;
+  if (key === REP.key) return;
+  if (REP.res && REP.res.pair === pair && REP.res.tf === tf && Date.now() - REP.at < 60000) return;
+  REP.busy = true;
+  setTimeout(() => {
+    try {
+      const rows = C.rows, k = C.k, atr = C.atr, out = { pair, tf, n: 0, open: 0, bands: {}, taken: { w: 0, n: 0 }, filtered: { w: 0, n: 0 }, events: 0, from: null };
+      const t0 = performance.now(), hList = higherOf().map(T => C.htf[T]);
+      for (let i = Math.max(60, k - 500); i < k; i++) {
+        let d = C.U.sig[i], kind = "FLIP"; if (!d && C.uni[i].cont) { d = C.uni[i].cont; kind = "CONT"; }
+        if (!d) continue;
+        if (performance.now() - t0 > 1500) break;
+        out.events++; if (out.from == null) out.from = rows[i].time;
+        const st = MSE.structure(rows, i, atr, { w: CFG.swingW, minAtr: CFG.minSwingAtr });
+        const zb = MSE.build(rows, i, atr, { maxPerSide: 4 }); zoneStates(zb.zones, rows, i, atr[i]);
+        const ctxC = { rows, atr, st, zones: zb.zones, uni: C.uni, U: C.U, rsi: C.rsi, htfList: hList };
+        const eod = eodAt(ctxC, i, d);
+        const r = decide(d, { rows, i, atr, st, zones: zb.zones, uni: C.uni, kind, eod, utStop: C.U.stop[i], fresh: true, live: false, htfDirs: htfDirsAt(rows[i].time + tf) });
+        if (r.target == null) continue;
+        let res = null;
+        for (let j = i + 1; j <= k; j++) {
+          const b = rows[j];
+          if (d > 0 ? b.low <= r.inval : b.high >= r.inval) { res = false; break; }
+          if (d > 0 ? b.high >= r.target : b.low <= r.target) { res = true; break; }
+        }
+        if (res == null) { out.open++; continue; }
+        out.n++;
+        const bd = out.bands[r.band] || (out.bands[r.band] = { w: 0, n: 0 }); bd.n++; if (res) bd.w++;
+        const g = r.action === "BUY" || r.action === "SELL" ? out.taken : out.filtered; g.n++; if (res) g.w++;
+      }
+      out.ms = Math.round(performance.now() - t0);
+      REP.res = out; REP.key = key; REP.at = Date.now();
+    } catch (e) { console.error("PRED replay", e); }
+    REP.busy = false; render(true);
+  }, 30);
+}
+function confidenceFor(score) {
+  const r = REP.res; if (!r || r.pair !== pair || r.tf !== tf) return { txt: "untested — walk-forward test pending", ok: false };
+  const b = r.bands[band(score)];
+  if (!b || b.n < 30) return { txt: `untested — ${b ? b.n : 0} replayed setups in the ${band(score)} band (needs 30)`, ok: false, n: b ? b.n : 0 };
+  return { txt: `${pctS(b.w / b.n)} reached target before invalidation (${b.w}/${b.n} replayed, 95% low ${pctS(K.wilson(b.w, b.n))})`, ok: true, p: b.w / b.n, n: b.n };
+}
+
+// =================================== 4 + 5 · TRADE MANAGEMENT + SETUP OUTCOME ANALYZER ===================================
+// Each graded setup is recorded with its context. Taken setups are followed on closed candles — no timer:
+// TARGET HIT · INVALIDATED (price touched the invalidation level) · TRAILED OUT (long hold: invalidation raised
+// under each new confirmed higher low / lowered over each lower high) · DIRECTION ENDED (UT flipped against).
+// MFE / MAE are recorded in ATR. Ranking uses the Wilson 95 % lower bound of "target first" per setup × HTF
+// alignment once a group has 20 resolved trades: < 40 % → filtered, ≥ 55 % → +5 score. Risk is never increased.
+function register(e) {
+  if (!e || !e.pred) return;
+  if (OUT.some(o => o.id === e.id)) return;
+  OUT.unshift({ id: e.id, pair: e.pair, tf: e.tf, dir: e.dir, t: e.t, chartT: e.chartT, entry: e.entry, target: e.pred.target, inval: e.pred.inval, trail: e.pred.inval,
+    taken: !e.skip, action: e.pred.action, setup: e.pred.setup, htf: e.pred.htfAlign, regime: e.pred.regime, zone: e.pred.zoneState, score: e.pred.score, band: e.pred.band,
+    durType: e.durType, kind: e.kind, ut: e.dir, ts: e.uni ? e.uni.ts : null, qt: e.uni ? e.uni.qt : null, atr: e.pred.atr, status: e.skip ? "NOT TAKEN" : "OPEN", res: null, mfe: 0, mae: 0, bars: 0 });
+  if (OUT.length > 1500) OUT.length = 1500;
+  saveOut(true);
+}
+function track() {
+  if (!C.rows) return;
+  const rows = C.rows, k = C.k; let ch = false;
+  for (const o of OUT) {
+    if ((o.status !== "OPEN" && o.status !== "NOT TAKEN") || o.pair !== pair || o.tf !== tf || !isNum(o.entry) || !isNum(o.inval)) continue;
+    const s = rows.findIndex(r => r.time > o.chartT); if (s < 0) continue;
+    const A = o.atr || C.atr[k]; let inv = o.inval, mfe = 0, mae = 0, res = null;
+    for (let j = s; j <= k; j++) {
+      const r = rows[j];
+      mfe = Math.max(mfe, o.dir > 0 ? r.high - o.entry : o.entry - r.low); mae = Math.max(mae, o.dir > 0 ? o.entry - r.low : r.high - o.entry);
+      if (o.dir > 0 ? r.low <= inv : r.high >= inv) { const pnl = (inv - o.entry) * o.dir; res = { st: inv !== o.inval ? "TRAILED OUT" : "INVALIDATED", win: pnl > 0, j, px: inv }; break; }
+      if (isNum(o.target) && (o.dir > 0 ? r.high >= o.target : r.low <= o.target)) { res = { st: "TARGET HIT", win: true, j, px: o.target }; break; }
+      if (C.U.sig[j] === -o.dir) { const pnl = (r.close - o.entry) * o.dir; res = { st: "DIRECTION ENDED", win: pnl > 0, j, px: r.close }; break; }
+      if (o.durType === "LONG") {                                           // structure trail: only pivots confirmed by candle j
+        for (const p of C.st.piv) if (p.conf === j && p.i >= s && p.t === (o.dir > 0 ? "L" : "H")) { const nv = p.p - o.dir * 0.1 * A; if ((nv - inv) * o.dir > 0 && (o.entry - nv) * o.dir < (o.entry - inv) * o.dir + 1e-12) inv = nv; }
+      }
+    }
+    const nm = +(mfe / A).toFixed(2), na = +(mae / A).toFixed(2);
+    if (nm !== o.mfe || na !== o.mae || inv !== o.trail) { o.mfe = nm; o.mae = na; o.trail = inv; ch = true; }
+    o.bars = (res ? res.j : k) - s + 1;
+    if (res) {
+      o.res = res.win ? "Win" : "Loss"; o.exit = res.px; o.endT = rows[res.j].time; o.endSt = res.st; ch = true;
+      if (o.status === "OPEN") { o.status = res.st; if (window.UTB) UTB.resolve(o.id, { res: o.res, exit: res.px, why: res.st, exitT: o.endT }); }
+      else o.status = "NOT TAKEN · " + res.st;
+    }
+  }
+  if (ch) saveOut(false);
+}
+function groups(keyf) {
+  const m = new Map();
+  for (const o of OUT) { if (!o.taken || !o.res) continue; const k = keyf(o); const g = m.get(k) || { k, w: 0, n: 0, mfe: 0, mae: 0 }; g.n++; if (o.res === "Win") g.w++; g.mfe += o.mfe || 0; g.mae += o.mae || 0; m.set(k, g); }
+  return [...m.values()].map(g => Object.assign(g, { lb: K.wilson(g.w, g.n), mfe: g.mfe / g.n, mae: g.mae / g.n })).sort((a, b) => b.n - a.n);
+}
+function groupStats(key) { return groups(o => `${o.setup}|${o.htf}`).find(g => g.k === key) || null; }
+function trackOf(id) { const o = OUT.find(x => x.id === id); if (!o) return ""; return o.status === "OPEN" ? `VALID · MFE ${o.mfe} / MAE ${o.mae} ATR${o.trail !== o.inval ? " · trailed to " + fx(o.trail) : ""}` : o.status; }
+
+// =================================== ADVICE TEXT ===================================
+function biasText() {
+  const act = C.htf[tf] && C.htf[tf].ok ? C.htf[tf] : null, top = [14400, 3600].map(T => C.htf[T]).find(v => v && v.ok && v.T > tf);
+  const d1 = C.uni && C.k >= 0 ? (C.st.trendArr[C.k] || C.uni[C.k].ut) : act ? act.dir : 0;
+  if (!top) return d1 ? `${dirW(d1)} ON ${tfN(tf)} · HIGHER TIMEFRAMES LOADING` : "NO CLEAR BIAS";
+  const n = tfN(top.T).toUpperCase();
+  if (!top.dir) return `${d1 ? dirW(d1) + " " + tfN(tf).toUpperCase() + " MOVE" : "NO DIRECTION"} INSIDE A ${n} RANGE`;
+  if (!d1) return `${tfN(tf).toUpperCase()} RANGING INSIDE ${dirW(top.dir)} ${n} STRUCTURE`;
+  if (d1 === top.dir) return `${dirW(d1)} · ${tfN(tf).toUpperCase()} ALIGNED WITH ${n} STRUCTURE`;
+  return `${dirW(d1)} RETRACEMENT INSIDE ${dirW(top.dir)} ${n} STRUCTURE`;
+}
+function adviceText() {
+  if (!isFresh()) return "FEED NOT LIVE — NO TRADE ON STALE DATA";
+  const L = C.last && Date.now() - C.last.t < Math.max(tf, 60) * 1000 * 3 ? C.last : null;
+  const act = window.UTB ? UTB.ledger().find(e => e.pair === pair && e.tf === tf && e.res === "Pending" && !e.skip) : null;
+  if (act && act.pred) { const o = OUT.find(q => q.id === act.id), lv = o ? o.trail : act.pred.inval; return `${act.dir > 0 ? "BUY" : "SELL"} ${act.durType} ACTIVE · VALID WHILE ${act.dir > 0 ? "ABOVE" : "BELOW"} ${fx(lv)} · TARGET ${fx(act.pred.target)}`; }
+  if (L && L.r.action === "WAIT") return `WAIT FOR CONFIRMATION · ${L.r.soft[0] || "score below threshold"}`;
+  if (L && L.r.action === "SKIP") return `SKIP · ${L.r.hard[0] || L.r.soft[0] || "setup not reliable"}`;
+  const e = C.eod; if (e && e.status === "EXHAUSTION RISK") return `NO NEW ${e.dir > 0 ? "BUYS" : "SELLS"} · MOVE NEAR EXHAUSTION (${e.risk}/100)`;
+  const z = C.zones.filter(z2 => z2.state === "BREAKING"); if (z.length) return `WAIT · ${z[0].role} ${fx(z[0].lo)}–${fx(z[0].hi)} BREAKING — NEEDS CONFIRMATION OR FAILURE`;
+  return "WAIT FOR A UNIFIED UT EVENT";
+}
+
+// =================================== RENDER ===================================
+let lastR = 0;
+function render(force) {
+  const t = performance.now(); if (!force && t - lastR < 900) return; lastR = t;
+  const f = isFresh();
+  setT("pdFeed", f ? "LIVE FEED" : "FEED NOT LIVE", "utb-pill " + (f ? "ok" : "bad"));
+  setT("pdSub", `${(A[pair] && A[pair].n) || pair} · ${tfN(tf)} · structure · S/R · 1m–4h · end-of-direction`);
+  { const en = $p("en_pred"); if (en && !en.querySelector("span")) { const c = "ck " + (C.rows ? "ok" : "run"); if (en.className !== c) en.className = c; } }
+  if (!C.rows) { setT("pdAct", "WAIT", "pd-act"); setT("pdSetup", C.err || "waiting"); setH("pdGrid", ""); return; }
+  const k = C.k, A0 = C.atr[k], close = C.rows[k].close;
+  // ---------- hero ----------
+  const act = window.UTB ? UTB.ledger().find(e => e.pair === pair && e.tf === tf && e.res === "Pending" && !e.skip && e.pred) : null;
+  const L = C.last && C.last.chartT >= C.rows[Math.max(0, k - 2)].time ? C.last : null;
+  let heroCls = "wait", actTxt = "WAIT", setup = "Monitoring — no unified UT event on the last closed candle", score = null, P = null;
+  if (act) { heroCls = act.dir > 0 ? "buy" : "sell"; actTxt = `${act.dir > 0 ? "BUY" : "SELL"} ${act.durType}`; setup = `${act.pred.setup} · ${trackOf(act.id) || "tracking"}`; score = act.pred.score; P = act.pred; }
+  else if (L) { const a = L.r.action; heroCls = a === "SKIP" ? "skip" : a === "WAIT" ? "wait" : L.d > 0 ? "buy" : "sell"; actTxt = a === "SKIP" ? "SKIP TRADE" : a === "WAIT" ? "WAIT" : `${a} ${L.r.longHold ? "LONG" : "SHORT"}`; setup = `${L.r.setup} · ${L.d > 0 ? "BUY" : "SELL"} event`; score = L.r.score; P = L.r.pub || L.r; }
+  else if (!f) { heroCls = "skip"; actTxt = "WAIT"; setup = "Feed not live — decisions paused"; }
+  const hero = $p("pdHero"); if (hero && hero.className !== "pd-hero " + heroCls) hero.className = "pd-hero " + heroCls;
+  setT("pdAct", actTxt); setT("pdSetup", setup);
+  const conf = score != null ? confidenceFor(score) : null;
+  setT("pdScore", score != null ? `SETUP SCORE ${score}/100 · ${conf.ok ? "CONFIDENCE " + pctS(conf.p) : "CONFIDENCE UNTESTED"}` : `THRESHOLD ${CFG.thr}/100`);
+  const e = C.eod, dNow = e ? e.dir : 0;
+  const kv = (k2, v, cls) => `<div class="${cls || ""}"><small>${k2}</small><b>${esc(v)}</b></div>`;
+  const hb = higherOf().map(T => C.htf[T]).filter(v => v && v.ok);
+  setH("pdGrid", [
+    kv("Signal direction", act ? (act.dir > 0 ? "BUY ▲" : "SELL ▼") : L ? (L.d > 0 ? "BUY ▲ (graded)" : "SELL ▼ (graded)") : "—"),
+    kv("Setup type", P ? P.setup : "—"),
+    kv("Entry price", act ? fx(act.entry) : "—"),
+    kv("Suggested target", P && isNum(P.target) ? `${fx(P.target)}${P.targetType ? " · " + P.targetType : ""}` : e && e.target ? `${fx(e.target.p)} (${e.target.type})` : "—"),
+    kv("Invalidating level", P && isNum(P.inval) ? `${fx(P.inval)} · ${P.invalWhy || ""}` : "—"),
+    kv("Reward / risk", P && isNum(P.rr) ? P.rr.toFixed(2) : "—"),
+    kv("Trend strength", C.uni ? `${C.uni[k].score > 0 ? "+" : ""}${C.uni[k].score} unified · ER ${C.uni[k].er ?? "—"}` : "—"),
+    kv("Confidence", conf ? conf.txt : confidenceFor(CFG.thr).txt),
+    kv("Higher-TF bias", hb.length ? hb.map(v => `${tfN(v.T)} ${v.dir > 0 ? "▲" : v.dir < 0 ? "▼" : "—"}`).join(" · ") : "loading"),
+    kv("Holding approach", act ? (act.durType === "LONG" ? "Long hold · trail under structure" : "Short trade · bank at target") : P ? (P.longHold ? "Long hold if confirmed" : "Short trade if confirmed") : "—")
+  ].join(""));
+  let why = "";
+  if (act && act.pred) why = act.pred.reasons.map(x => `<li>✓ ${esc(x)}</li>`).join("");
+  else if (L) why = L.r.hard.map(x => `<li class="neg">⛔ ${esc(x)}</li>`).join("") + L.r.soft.map(x => `<li class="neg">⚠ ${esc(x)}</li>`).join("") + L.r.reasons.map(x => `<li>✓ ${esc(x)}</li>`).join("");
+  else why = `<li class="ng-meta">Every BUY / SELL starts as a Unified UT event on a closed candle and is graded here. Nothing is traded between events.</li>`;
+  setH("pdWhy", why);
+  // ---------- end-of-direction ----------
+  setT("pdEodSt", e ? `${dirW(dNow)} · ${e.status}` : "—", "pd-st " + (e ? (e.status === "VALID" ? "ok" : e.status === "ENDED" ? "bad" : "warn") : ""));
+  setH("pdEod", e && e.dir ? [
+    kv("Current direction", `${dirW(e.dir)} · leg ${e.legAtr.toFixed(1)} ATR${e.avgLeg ? ` (avg ${e.avgLeg.toFixed(1)})` : ""}`),
+    kv("Expected target zone", e.target ? `${fx(e.target.lo)} – ${fx(e.target.hi)}` : "no level ahead"),
+    kv("Target type", e.target ? e.target.type : "—"),
+    kv("Distance to target", e.target ? `${fx(e.dist)} · ${e.distAtr.toFixed(1)} ATR` : "—"),
+    kv("Directional strength", `${e.strength}/100`),
+    kv("Momentum", e.momentum),
+    kv("Reversal / exhaustion risk", `${e.risk}/100 (rule score)`),
+    kv("Setup still valid", e.status === "ENDED" ? "NO — direction ended" : e.status === "VALID" ? "YES" : "YES, but " + e.status.toLowerCase())
+  ].join("") : `<div class="note">No direction on the last closed candle.</div>`);
+  setH("pdEodWhy", e && e.why.length ? e.why.map(x => `<li class="neg">${esc(x)}</li>`).join("") : e && e.dir ? `<li>no exhaustion signs</li>` : "");
+  // ---------- higher timeframes ----------
+  setT("pdBias", biasText());
+  setH("pdHtf", HTFS.map(T => {
+    const v = C.htf[T]; const on = T === tf ? ' class="on"' : "";
+    if (!v || !v.ok) return `<tr${on}><td>${tfN(T)}</td><td colspan="7" class="note">${esc(v ? v.why : "—")}</td></tr>`;
+    const tr = v.dir > 0 ? '<b class="up2">BULLISH</b>' : v.dir < 0 ? '<b class="dn2">BEARISH</b>' : '<b class="wt">RANGING</b>';
+    return `<tr${on}><td>${tfN(T)}</td><td>${tr}<br><small class="note">${esc(v.state.toLowerCase())}${v.gaps ? " · " + v.gaps + " gaps" : ""}</small></td><td class="r">${fx(v.prevHigh ? v.prevHigh.p : NaN)}<br><small class="note">major ${fx(v.majorHigh ? v.majorHigh.p : NaN)}</small></td>`
+      + `<td class="r">${fx(v.prevLow ? v.prevLow.p : NaN)}<br><small class="note">major ${fx(v.majorLow ? v.majorLow.p : NaN)}</small></td><td class="r">${fx(v.curHigh)}<br>${fx(v.curLow)}</td>`
+      + `<td class="r">${v.sup ? fx(v.sup.lo) + "–" + fx(v.sup.hi) : "—"}</td><td class="r">${v.res ? fx(v.res.lo) + "–" + fx(v.res.hi) : "—"}</td><td class="r">${v.posInRange == null ? "—" : Math.round(v.posInRange * 100) + "%"}</td></tr>`;
+  }).join(""));
+  setT("pdAdvice", "BOT ADVICE: " + adviceText());
+  // ---------- structure ----------
+  const st = C.st, labs = st.known.slice(-6).map(p => `${p.lab} ${fx(p.p)}`).join(" → ");
+  const ev = st.ev.slice(-3).reverse().map(x => `${x.type} ${x.dir > 0 ? "▲" : "▼"} ${fx(x.level)} (${k - x.i} candles ago)`).join(" · ");
+  const sw = st.sweeps.filter(x => k - x.i <= 20).slice(-2).map(x => `sweep of ${x.dir > 0 ? "lows" : "highs"} at ${fx(x.level)}`).join(" · ");
+  setT("pdMsSt", st.state, "pd-st " + (st.state === "BULLISH" ? "ok" : st.state === "BEARISH" ? "bad" : "warn"));
+  setH("pdMs", `<b>Swings:</b> ${esc(labs || "not enough swings yet")}<br><b>Events:</b> ${esc(ev || "none")}${sw ? `<br><b>Liquidity:</b> ${esc(sw)}` : ""}<br><b>Range (30 candles):</b> ${fx(st.rangeLo)} – ${fx(st.rangeHi)} · ${isNum(st.rangeAtr) ? st.rangeAtr.toFixed(1) : "—"} ATR · efficiency ${isNum(st.er) ? st.er.toFixed(2) : "—"}`);
+  // ---------- zones ----------
+  const zs = C.zones.slice().sort((a, b) => Math.abs(a.mid - close) - Math.abs(b.mid - close)).slice(0, 8);
+  setH("pdZones", zs.length ? zs.map(z => `<tr><td>${fx(z.lo)}–${fx(z.hi)}${z.htf ? `<br><small class="note">${esc(z.htf)}-aligned</small>` : ""}</td><td class="${z.role === "SUPPORT" ? "up2" : "dn2"}">${z.role}${z.flipTxt ? `<br><small class="note">${esc(z.flipTxt)}</small>` : ""}</td><td class="r"><span class="pd-bar"><i style="width:${z.strengthAdj}%"></i></span>${z.strengthAdj}</td><td>${esc(z.state)}<br><small class="note">${z.touches} touches · ${z.sweeps} sweeps</small></td><td class="r">${((z.mid - close) / A0).toFixed(1)} ATR</td></tr>`).join("")
+    : `<tr><td colspan="5" class="note">No qualified zones in the loaded candles.</td></tr>`);
+  // ---------- tracking + analyzer ----------
+  const open = OUT.filter(o => o.status === "OPEN").slice(0, 6);
+  setH("pdTrack", `<div class="lbl">ACTIVE SETUPS (no timer — tracked until target, invalidation or direction end)</div>` + (open.length ? `<table class="t"><thead><tr><th>Setup</th><th class="r">Entry</th><th class="r">Target</th><th class="r">Invalid.</th><th class="r">MFE / MAE</th></tr></thead><tbody>${open.map(o => `<tr><td><b class="${o.dir > 0 ? "up2" : "dn2"}">${o.dir > 0 ? "BUY" : "SELL"} ${o.durType}</b><br><small class="note">${esc(o.setup)} · ${esc((A[o.pair] && A[o.pair].n) || o.pair)} ${tfN(o.tf)}${o.pair !== pair || o.tf !== tf ? " · paused (open this chart to track)" : ""}</small></td><td class="r">${fx(o.entry)}</td><td class="r">${fx(o.target)}</td><td class="r">${fx(o.trail)}</td><td class="r">${o.mfe} / ${o.mae}</td></tr>`).join("")}</tbody></table>` : `<div class="note">No open setups.</div>`));
+  const g1 = groups(o => `${o.setup} · HTF ${o.htf}`), g2 = groups(o => `${o.regime}`), done = OUT.filter(o => o.taken && o.res).length;
+  const gt = (title, gs) => gs.length ? `<tr class="utb-gh"><td colspan="6"><b>${title}</b></td></tr>` + gs.slice(0, 10).map(g => `<tr><td>${esc(g.k)}</td><td class="r">${g.n}</td><td class="r">${g.w}-${g.n - g.w}</td><td class="r">${pctS(g.lb)}</td><td class="r">${g.mfe.toFixed(1)} / ${g.mae.toFixed(1)}</td><td>${g.n < 20 ? "learning" : g.lb < 0.4 ? '<b class="dn2">filtered</b>' : g.lb >= 0.55 ? '<b class="up2">promoted</b>' : "neutral"}</td></tr>`).join("") : "";
+  setH("pdAn", `<div class="lbl" style="margin-top:12px">SETUP OUTCOME ANALYZER · ${done} resolved taken setups · ${OUT.filter(o => !o.taken).length} skipped setups followed for comparison</div>`
+    + (done ? `<table class="t"><thead><tr><th>Group</th><th class="r">n</th><th class="r">W-L</th><th class="r">95% low</th><th class="r">MFE / MAE</th><th>Rank</th></tr></thead><tbody>${gt("Setup × higher-TF alignment (used for filtering)", g1)}${gt("Market regime at entry", g2)}</tbody></table>` : `<div class="note">No resolved setups yet. Outcomes are recorded from live closed candles only.</div>`)
+    + `<div class="note">Statistical ranking from recorded outcomes (Wilson 95% lower bound, ≥ 20 trades per group) — not an AI model. It can filter weak setups or add +5 to strong ones; it never increases trade size or risk.</div>`);
+  // ---------- replay ----------
+  const r = REP.res;
+  setH("pdRep", `<div class="note"><b>Model:</b> Unified UT ≤ 30 · structure ≤ 20 · location ≤ 20 · higher TF ≤ 15 · room ≤ 15. BUY / SELL needs score ≥ ${CFG.thr} with at most one warning and no blocker; 40–${CFG.thr - 1} = WAIT; below 40 or any blocker = SKIP.</div>`
+    + (r && r.pair === pair && r.tf === tf ? `<table class="t"><thead><tr><th>Score band</th><th class="r">Setups</th><th class="r">Target first</th><th class="r">95% low</th></tr></thead><tbody>${["80+", "65-79", "50-64", "<50"].map(b => { const x = r.bands[b]; return `<tr><td>${b}</td><td class="r">${x ? x.n : 0}</td><td class="r">${x && x.n ? pctS(x.w / x.n) : "—"}</td><td class="r">${x && x.n ? pctS(K.wilson(x.w, x.n)) : "—"}</td></tr>`; }).join("")}`
+      + `<tr><td><b>Would trade</b> (BUY / SELL)</td><td class="r">${r.taken.n}</td><td class="r">${r.taken.n ? pctS(r.taken.w / r.taken.n) : "—"}</td><td class="r">${r.taken.n ? pctS(K.wilson(r.taken.w, r.taken.n)) : "—"}</td></tr><tr><td><b>Filtered</b> (WAIT / SKIP)</td><td class="r">${r.filtered.n}</td><td class="r">${r.filtered.n ? pctS(r.filtered.w / r.filtered.n) : "—"}</td><td class="r">${r.filtered.n ? pctS(K.wilson(r.filtered.w, r.filtered.n)) : "—"}</td></tr></tbody></table>`
+      + `<div class="note">${r.events} unified events since ${tzClock(r.from)} on ${tfN(tf)} · ${r.n} resolved · ${r.open} still open (excluded) · ${r.ms} ms. Each event graded with only the data available at that candle; WIN = target touched before the invalidation level. Higher-TF direction uses only completed higher-TF candles. A small sample is noisy — read the 95% low.</div>`
+      : `<div class="note">Walk-forward test runs once enough candles are loaded.</div>`));
+  // overlay toggles + settings
+  const sv = (id, v) => { const x = $p(id); if (!x) return; if (x.type === "checkbox") x.checked = !!v; else if (document.activeElement !== x) x.value = String(v); };
+  sv("pdShZones", CFG.show.zones); sv("pdShStruct", CFG.show.struct); sv("pdShTarget", CFG.show.target); sv("pdShInval", CFG.show.inval); sv("pdHtfFetch", CFG.htfFetch); sv("pdThr", CFG.thr); sv("pdSwW", CFG.swingW); sv("pdSwA", CFG.minSwingAtr);
+}
+
+// =================================== CHART OVERLAY ===================================
+window.predDraw = function (X, Y, plotW, paneH, hw) {
+  if (!C.rows || !candles.length) return;
+  const k = C.k, A0 = C.atr[k], close = C.rows[k].close, lastX = X(candles.at(-1).time);
+  ox.save(); ox.font = "700 10px Inter,system-ui,sans-serif"; ox.textBaseline = "middle";
+  if (CFG.show.zones) {
+    const sup = C.zones.filter(z => z.role === "SUPPORT" && z.state !== "CONFIRMED BREAK").sort((a, b) => b.mid - a.mid).filter(z => z.mid <= close + A0).slice(0, 2);
+    const res = C.zones.filter(z => z.role === "RESISTANCE" && z.state !== "CONFIRMED BREAK").sort((a, b) => a.mid - b.mid).filter(z => z.mid >= close - A0).slice(0, 2);
+    for (const z of [...sup, ...res]) {
+      const y0 = Y(z.hi), y1 = Y(z.lo); if (y0 == null || y1 == null) continue;
+      let x0 = X(z.firstT); if (x0 == null || x0 < 0) x0 = 0;
+      const sup2 = z.role === "SUPPORT", a = 0.06 + 0.14 * z.strengthAdj / 100, col = sup2 ? `rgba(34,230,107,${a})` : `rgba(255,59,78,${a})`, ln2 = sup2 ? "rgba(34,230,107,.55)" : "rgba(255,59,78,.55)";
+      ox.fillStyle = col; ox.fillRect(x0, Math.min(y0, y1), plotW - x0, Math.max(2, Math.abs(y1 - y0)));
+      ox.strokeStyle = ln2; ox.lineWidth = 1; ox.setLineDash(z.state === "WEAKENING" || z.state === "BREAKING" ? [4, 3] : []); ox.strokeRect(x0, Math.min(y0, y1), plotW - x0, Math.max(2, Math.abs(y1 - y0))); ox.setLineDash([]);
+      const txt = `${sup2 ? "S" : "R"} ${z.strengthAdj}${z.htf ? " · " + z.htf : ""}${z.state !== "INTACT" ? " · " + z.state.toLowerCase() : ""}`, w = ox.measureText(txt).width + 8, yy = (y0 + y1) / 2;
+      ox.fillStyle = "rgba(6,10,24,.85)"; ox.fillRect(plotW - w - 4, yy - 7, w, 14); ox.fillStyle = sup2 ? "#7ef0a8" : "#ff9aa5"; ox.textAlign = "left"; ox.fillText(txt, plotW - w, yy);
+    }
+  }
+  if (CFG.show.struct) {
+    ox.textAlign = "center";
+    for (const p of C.st.known.slice(-10)) {
+      const x = X(p.time), y = Y(p.p); if (x == null || y == null || x < 0 || x > plotW) continue;
+      const up = p.t === "H", col = p.lab === "HH" || p.lab === "HL" ? "#7ef0a8" : p.lab === "LH" || p.lab === "LL" ? "#ff9aa5" : "#9fb0d8";
+      ox.fillStyle = col; ox.fillText(p.lab, x, up ? y - 16 : y + 16);
+    }
+    for (const ev of C.st.ev.slice(-2)) {
+      const xa = X(C.rows[ev.from].time), xb = X(ev.time), y = Y(ev.level); if (xa == null || xb == null || y == null) continue;
+      const col = ev.dir > 0 ? "rgba(126,240,168,.9)" : "rgba(255,154,165,.9)";
+      ox.strokeStyle = col; ox.lineWidth = 1; ox.setLineDash([5, 3]); ox.beginPath(); ox.moveTo(xa, y); ox.lineTo(xb, y); ox.stroke(); ox.setLineDash([]);
+      ox.fillStyle = col; ox.fillText(ev.type, (xa + xb) / 2, y + (ev.dir > 0 ? -8 : 8));
+    }
+  }
+  const e = C.eod;
+  if (CFG.show.target && e && e.target && lastX != null) {
+    const y0 = Y(e.target.hi), y1 = Y(e.target.lo);
+    if (y0 != null && y1 != null) {
+      const x0 = Math.min(plotW - 70, lastX + 14), w = Math.max(40, Math.min(110, plotW - x0 - 2));
+      ox.fillStyle = "rgba(34,211,238,.10)"; ox.strokeStyle = "rgba(34,211,238,.9)"; ox.setLineDash([4, 3]); ox.lineWidth = 1.2;
+      ox.fillRect(x0, Math.min(y0, y1) - 2, w, Math.abs(y1 - y0) + 4); ox.strokeRect(x0, Math.min(y0, y1) - 2, w, Math.abs(y1 - y0) + 4); ox.setLineDash([]);
+      try { placePill([[x0, Math.min(y0, y1) - 26, "left"], [x0, Math.max(y0, y1) + 6, "left"]], `TARGET ${e.distAtr.toFixed(1)} ATR · risk ${e.risk}`, "rgba(34,211,238,.9)", "rgba(4,20,30,.92)", "#cffafe", false); } catch (_) {}
+    }
+  }
+  if (CFG.show.inval && window.UTB && lastX != null) {
+    const act = UTB.ledger().find(x => x.pair === pair && x.tf === tf && x.res === "Pending" && !x.skip && x.pred);
+    const o = act ? OUT.find(q => q.id === act.id) : null, lv = o ? o.trail : act ? act.pred.inval : null, y = isNum(lv) ? Y(lv) : null;
+    if (y != null) { const xs = X(act.chartT) ?? 0; ox.strokeStyle = "rgba(255,186,73,.95)"; ox.setLineDash([6, 4]); ox.lineWidth = 1.4; ox.beginPath(); ox.moveTo(Math.max(0, xs), y); ox.lineTo(plotW, y); ox.stroke(); ox.setLineDash([]); ox.fillStyle = "#ffcf7a"; ox.textAlign = "left"; ox.fillText(`INVALIDATION ${fx(lv)}`, Math.max(4, xs), y - 8); }
+  }
+  ox.restore();
+};
+
+// =================================== MAIN LOOP ===================================
+let busy = false;
+function update() {
+  if (busy) return; busy = true;
+  try {
+    if (analyzeChart()) { track(); runReplay(); }
+    render(false);
+    pump();
+  } catch (e) { console.error("PRED", e); }
+  finally { busy = false; }
+}
+function onReset() { C.key = ""; C.rows = null; C.last = null; C.err = "loading candles"; HT.cache = {}; REP.key = ""; dirty = true; render(true); }
+function wire() {
+  const on = (id, ev, f) => { const x = $p(id); if (x) x.addEventListener(ev, f); };
+  const chg = () => { sanitize(); saveCfg(); dirty = true; C.key = ""; REP.key = ""; REP.at = 0; HT.cache = {}; update(); render(true); try { markOverlay(); } catch (_) {} };
+  on("pdShZones", "change", x => { CFG.show.zones = x.target.checked; chg(); });
+  on("pdShStruct", "change", x => { CFG.show.struct = x.target.checked; chg(); });
+  on("pdShTarget", "change", x => { CFG.show.target = x.target.checked; chg(); });
+  on("pdShInval", "change", x => { CFG.show.inval = x.target.checked; chg(); });
+  on("pdHtfFetch", "change", x => { CFG.htfFetch = x.target.checked; chg(); });
+  on("pdThr", "change", x => { CFG.thr = +x.target.value; chg(); });
+  on("pdSwW", "change", x => { CFG.swingW = +x.target.value; chg(); });
+  on("pdSwA", "change", x => { CFG.minSwingAtr = +x.target.value; chg(); });
+  on("pdCsv", "click", () => {
+    const head = ["signal_time_utc", "pair", "timeframe", "direction", "hold", "kind", "setup", "taken", "score", "band", "htf_alignment", "regime", "zone_state", "trend_speed", "q_trend", "entry", "target", "invalidation", "final_invalidation", "status", "result", "exit", "mfe_atr", "mae_atr", "bars"];
+    const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const lines = [head.join(",")].concat(OUT.map(o => [new Date(o.t * 1000).toISOString(), (A[o.pair] && A[o.pair].n) || o.pair, tfN(o.tf), o.dir > 0 ? "BUY" : "SELL", o.durType, o.kind, o.setup, o.taken, o.score, o.band, o.htf, o.regime, o.zone, o.ts, o.qt, o.entry, o.target, o.inval, o.trail, o.status, o.res ?? "", o.exit ?? "", o.mfe, o.mae, o.bars].map(q).join(",")));
+    const blob = new Blob([lines.join("\n")], { type: "text/csv" }), a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `apexscan-predator-outcomes-${new Date().toISOString().slice(0, 10)}.csv`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+  let arm = false;
+  on("pdClear", "click", x => { if (!arm) { arm = true; x.target.textContent = "Tap again to erase outcome history"; setTimeout(() => { arm = false; x.target.textContent = "Reset outcome history"; }, 4000); return; } arm = false; OUT = []; saveOut(true); x.target.textContent = "Reset outcome history"; render(true); });
+}
+APEX_BUS.on("reset", onReset);
+APEX_BUS.on("candles", () => update());
+setInterval(update, 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { dirty = true; update(); } });
+wire();
+window.PRED = { update, grade, register, trackOf, invalidate: () => { dirty = true; C.key = ""; REP.key = ""; REP.at = 0; }, state: C, htf: HT, replay: REP, outcomes: () => OUT, cfg: () => CFG, structure: MSE.structure, zoneStates, eodAt, decide };
+})();
 </script>
 <script id="utbot-engine">
 (function () {
@@ -11170,7 +12039,8 @@ const BE = 1 / (1 + PAYOUT);
 
 // ------------------------------------------------ settings ------------------------------------------------
 const CFG_KEY = "apex_utb_cfg_v1", LED_KEY = "apex_utb_ledger_v1";
-const DEF = { sens: 1, atr: 10, ha: true, htf: "chart", htfLine: "stepped", trigger: "close", mode: "cross", filter: "warn", shortN: 1, longN: 3, durMode: "auto", showLine: true, showMk: true, showBox: false };
+const DEF = { sens: 1, atr: 10, ha: true, htf: "chart", htfLine: "stepped", trigger: "close", mode: "cross", filter: "skip", shortN: 1, longN: 3, durMode: "auto", showLine: true, showMk: true, showBox: false,
+  thr: 55, confirm: "one", cont: true, lhEr: 0.35, lhRoom: 1.5, lhHtf: true };
 let CFG = Object.assign({}, DEF);
 try { Object.assign(CFG, JSON.parse(localStorage.getItem(CFG_KEY) || "{}")); } catch (e) {}
 function sanitize() {
@@ -11184,8 +12054,16 @@ function sanitize() {
   if (!["warn", "skip"].includes(CFG.filter)) CFG.filter = "warn";
   if (!["stepped", "smooth"].includes(CFG.htfLine)) CFG.htfLine = "stepped";
   CFG.ha = !!CFG.ha;
+  CFG.thr = Math.round(Math.min(100, Math.max(0, isFinite(+CFG.thr) ? +CFG.thr : 55)));
+  if (!["one", "both", "ut"].includes(CFG.confirm)) CFG.confirm = "one";
+  CFG.cont = CFG.cont !== false; CFG.lhHtf = CFG.lhHtf !== false;
+  CFG.lhEr = Math.round(Math.min(0.9, Math.max(0.1, +CFG.lhEr || 0.35)) * 100) / 100;
+  CFG.lhRoom = Math.round(Math.min(6, Math.max(0.5, +CFG.lhRoom || 1.5)) * 4) / 4;
 }
-CFG.mode = "cross"; CFG.durMode = "long";
+// v14 migration: earlier builds forced every signal to LONG and only warned about unreliable setups. The unified
+// indicator decides LONG vs SHORT itself and shows WAIT / SKIP for unreliable setups (both remain user-selectable).
+CFG.mode = "cross";
+if (!CFG.v14) { CFG.v14 = 1; CFG.durMode = "auto"; CFG.filter = "skip"; }
 sanitize();
 const saveCfg = () => { try { localStorage.setItem(CFG_KEY, JSON.stringify(CFG)); } catch (e) {} };
 let LED = [];
@@ -11200,8 +12078,13 @@ const savePlan = () => { try { localStorage.setItem(PLAN_KEY, JSON.stringify({pl
 try { const z=JSON.parse(localStorage.getItem(PLAN_KEY)||"null"); if(z && z.plan) { TRADE_PLAN=z.plan; OPEN_TRACK=z.open||null; } } catch(e){}
 const priceFmt = v => Number.isFinite(+v) ? (+v).toFixed(Math.max(5, Math.min(8, (typeof fxDigits!="undefined"?fxDigits:5)))) : "—";
 function makePlan(e, price, atrValue) {
-  const risk=Math.max(atrValue*1.5, Math.abs(price)*0.0001), dir=e.dir;
-  return {id:e.id,pair:e.pair,tf:e.tf,dir,entry:price,atr:atrValue,risk,sl:price-dir*risk,tp1:price+dir*risk,tp2:price+dir*2*risk,tp3:price+dir*3*risk,created:nowS(),status:"SIGNAL PLAN",hits:{tp1:false,tp2:false,tp3:false},last:null};
+  // v14: stop = Predator invalidation level (structure / zone based), target = end-of-direction target zone.
+  // Falls back to the ATR plan when the Predator has no level.
+  const dir=e.dir, P=e.pred;
+  let sl = P && Number.isFinite(P.inval) && (price-P.inval)*dir>0 ? P.inval : price-dir*Math.max(atrValue*1.5, Math.abs(price)*0.0001);
+  const risk=Math.abs(price-sl);
+  const tgt = P && Number.isFinite(P.target) && (P.target-price)*dir>0 ? P.target : price+dir*2*risk;
+  return {id:e.id,pair:e.pair,tf:e.tf,dir,entry:price,atr:atrValue,risk,sl,tp1:price+dir*risk,tp2:tgt,tp3:price+dir*3*risk,target:tgt,created:nowS(),status:"SIGNAL PLAN",hits:{tp1:false,tp2:false,tp3:false},last:null,setup:P?P.setup:null,hold:e.durType};
 }
 function planPriceCheck() {
   if(!TRADE_PLAN) return;
@@ -11219,9 +12102,9 @@ function planPriceCheck() {
 }
 function renderRealPlan() {
   const p=TRADE_PLAN, o=OPEN_TRACK, dir=$u("utbPlanDir"), state=$u("utbPlanState"), levels=$u("utbPlanLevels"), status=$u("utbPlanStatus"), mark=$u("utbMarkOpen"), close=$u("utbManualExit");
-  if(!p){setT("utbPlanDir","WAIT");setT("utbPlanState","WAITING FOR UT SETUP");setH("utbPlanLevels",["ENTRY","STOP LOSS","TP1 · 1R","TP2 · 2R","TP3 · 3R","RISK DISTANCE"].map(x=>`<div><small>${x}</small><b>—</b></div>`).join(""));setT("utbPlanStatus","No current UT setup. Scan or wait for a confirmed crossover.");if(mark)mark.disabled=true;if(close)close.disabled=true;return;}
-  setT("utbPlanDir",`${p.dir>0?"BUY / LONG":"SELL / SHORT"} · ${pairName(p.pair)} · ${tfName(p.tf)}`,"utb-rpdir "+(p.dir>0?"buy":"sell"));setT("utbPlanState",o&&o.status==="OPEN"?"POSITION TRACKING · OPEN":o?o.status:p.status);
-  setH("utbPlanLevels",[["ENTRY",p.entry],["STOP LOSS",p.sl],["TP1 · 1R",p.tp1],["TP2 · 2R",p.tp2],["TP3 · 3R",p.tp3],["RISK DISTANCE",p.risk]].map(([k,v])=>`<div><small>${k}</small><b>${esc(fx(v))}</b></div>`).join(""));
+  if(!p){setT("utbPlanDir","WAIT");setT("utbPlanState","WAITING FOR UT SETUP");setH("utbPlanLevels",["ENTRY","INVALIDATION","TP1 · 1R","TARGET ZONE","TP3 · 3R","RISK DISTANCE"].map(x=>`<div><small>${x}</small><b>—</b></div>`).join(""));setT("utbPlanStatus","No current UT setup. Scan or wait for a confirmed crossover.");if(mark)mark.disabled=true;if(close)close.disabled=true;return;}
+  setT("utbPlanDir",`${p.dir>0?"BUY":"SELL"} ${p.hold||""} · ${pairName(p.pair)} · ${tfName(p.tf)}${p.setup?" · "+p.setup:""}`,"utb-rpdir "+(p.dir>0?"buy":"sell"));setT("utbPlanState",o&&o.status==="OPEN"?"POSITION TRACKING · OPEN":o?o.status:p.status);
+  setH("utbPlanLevels",[["ENTRY",p.entry],["INVALIDATION",p.sl],["TP1 · 1R",p.tp1],["TARGET ZONE",p.tp2],["TP3 · 3R",p.tp3],["RISK DISTANCE",p.risk]].map(([k,v])=>`<div><small>${k}</small><b>${esc(fx(v))}</b></div>`).join(""));
   const px=livePrice(), pnl=Number.isFinite(px)?(px-p.entry)*p.dir:null, hitTxt=[p.hits.tp1?"TP1 HIT":"TP1 pending",p.hits.tp2?"TP2 HIT":"TP2 pending",p.hits.tp3?"TP3 HIT":"TP3 pending"].join(" · ");
   setT("utbPlanStatus",`${o&&o.status==="OPEN"?"POSITION OPEN · ":"PLAN ONLY · "}Now ${Number.isFinite(px)?fx(px):"—"}${pnl==null?"":" · " +(pnl>=0?"+":"")+fx(pnl)+" price movement"} · ${hitTxt}${o&&o.status!=="OPEN"?` · ${o.status} at ${fx(o.exit)}`:""}`,"utb-rpstatus"+(o&&o.status==="OPEN"?" open":o&&o.status!=="OPEN"?" stopped":""));
   if(mark)mark.disabled=!!(o&&o.status==="OPEN");if(close)close.disabled=!(o&&o.status==="OPEN");
@@ -11255,7 +12138,7 @@ function compute() {
   const forming = last && last.time + tf > now && last.time === rowsC.at(-1).time + tf ? last : null;
   const chartRows = forming ? rowsC.concat([forming]) : rowsC;
   const H = effH(), L = chartRows.at(-1);
-  const key = [pair, tf, H, CFG.sens, CFG.atr, CFG.ha, chartRows.length, chartRows[0].time, L.time, L.open, L.high, L.low, L.close, forming ? 1 : 0].join("|");
+  const key = [pair, tf, H, CFG.sens, CFG.atr, CFG.ha, qtSig(), TSA.maxLength, TSA.accel, TSA.collection, TSA.lenMode, chartRows.length, chartRows[0].time, L.time, L.open, L.high, L.low, L.close, forming ? 1 : 0].join("|");
   if (key === ST.key) return true;
   ST.key = key; ST.err = ""; ST.rowsC = rowsC; ST.chartRows = chartRows; ST.forming = forming; ST.H = H;
   let R, formR = -1;
@@ -11267,6 +12150,11 @@ function compute() {
   ST.R = R; ST.formR = formR; ST.kR = formR >= 0 ? R.length - 2 : R.length - 1;
   ST.U = K.utCalc(R, CFG.sens, CFG.atr, CFG.ha);
   ST.atr50 = K.rmaATR(R, 50);
+  // Unified components: Trend Speed and Q-Trend are calculated on the SAME rows as the UT Bot, with their own
+  // (preserved) settings objects TSA and QT.
+  ST.TS = axTsaCore(R, TSA, TSA.lenMode === "range" ? "range" : "orig");
+  ST.QT = calcQTrend(R, QT);
+  ST.UNI = K.unify(R, ST.U, ST.TS, ST.QT, { coll: Math.max(5, +TSA.collection || 100) });
   // four-candle structure: exactly the last four COMPLETED chart candles
   const kC = rowsC.length - 1, fk = `${pair}|${tf}|${rowsC.length}|${rowsC[0].time}|${rowsC[kC].time}|${rowsC[kC].close}`;
   if (fk !== ST.fcKey) {
@@ -11283,6 +12171,26 @@ function chartTimeOf(i) {
   const R = ST.R; if (ST.H === tf) return R[i].time;
   if (i === ST.formR) return ST.chartRows.at(-1).time;
   return R[i].time + ST.H - tf;
+}
+const uniAt = i => (ST.UNI && i >= 0 && ST.UNI[i]) || null;
+const dirW = d => d > 0 ? "BULLISH" : d < 0 ? "BEARISH" : "FLAT";
+function confirmOk(u, d) { if (CFG.confirm === "ut") return true; const n = (u.tsDir === d ? 1 : 0) + (u.qt === d ? 1 : 0); return CFG.confirm === "both" ? n === 2 : n >= 1; }
+function uniTxt(u) {
+  if (!u) return "—";
+  return `${u.score > 0 ? "+" : ""}${u.score} · UT ${dirW(u.ut)} · speed ${u.sp > 0 ? "+" : ""}${u.sp.toFixed(2)}${u.weak ? " (slowing)" : ""} · Q-Trend ${u.qt > 0 ? "BUY" : u.qt < 0 ? "SELL" : "—"}`;
+}
+function histCol(u) {
+  if (!u) return "#6b7a9e";
+  if (u.ut && u.tsDir && u.tsDir !== u.ut) return "#7d8bb3";             // speed disagrees with UT: conflict
+  const s = u.score;
+  return s >= CFG.thr ? "#22e66b" : s > 0 ? "rgba(34,230,107,.45)" : s <= -CFG.thr ? "#ff3b4e" : s < 0 ? "rgba(255,59,78,.45)" : "#6b7a9e";
+}
+function updateHist() {
+  if (!IND.utu || !ST.TS || !ST.UNI || !ST.R) { if (ST.histSig !== "off") { try { tsaHistS.setData([]); } catch (e) {} ST.histSig = "off"; } return; }
+  const R = ST.R, h = ST.TS.hma, data = []; let lastT = -Infinity;
+  for (let i = 0; i < R.length; i++) { if (!Number.isFinite(h[i])) continue; const t = chartTimeOf(i); if (t <= lastT) continue; lastT = t; data.push({ time: t, value: h[i], color: histCol(ST.UNI[i]) }); }
+  const sig = [pair, tf, ST.H, CFG.thr, R.length, R[0] && R[0].time, ST.rowsC.at(-1).time, ST.key.split("|").slice(3, 11).join(",")].join("|");
+  try { if (sig !== ST.histSig) { tsaHistS.setData(data); ST.histSig = sig; } else if (data.length) tsaHistS.update(data.at(-1)); } catch (e) { ST.histSig = ""; }
 }
 function lineData() {
   const U = ST.U, R = ST.R, rows = ST.chartRows, H = ST.H; if (!U) return [];
@@ -11312,17 +12220,38 @@ function updateLine() {
     if (sig !== ST.lineSig) { utLineS.setData(data); ST.lineSig = sig; }
     else if (data.length) utLineS.update(data.at(-1));
   } catch (e) { ST.lineSig = ""; }
+  updateHist();
 }
 
 // ------------------------------------------------ signals ------------------------------------------------
 function assessAt(i, d) {
   const R = ST.R, a = K.assess(R, ST.U, i, d, { step: ST.H, stale: !fresh(), fcDir: ST.fc ? ST.fc.dir : 0, atrN: CFG.atr, durMode: CFG.durMode, atr50: ST.atr50 });
   if (ST.H !== tf && i !== ST.formR && R[i].complete === false) { a.hard.push(`the ${tfName(ST.H)} candle is incomplete (missing ${tfName(tf)} candles)`); a.skip = true; }
+  const u = uniAt(i);
+  if (u) {
+    const s = u.score * d;
+    if (s < CFG.thr) a.soft.push(`unified strength ${s} is below the ${CFG.thr} threshold (${uniTxt(u)})`);
+    if (!confirmOk(u, d)) a.hard.push(CFG.confirm === "both" ? "Trend Speed and Q-Trend do not both confirm the UT direction" : "neither Trend Speed nor Q-Trend confirms the UT direction");
+    if (u.weak && u.tsDir === d) a.soft.push("trend speed is decelerating (momentum weakening)");
+    if (u.weak && u.tsDir === d && s < CFG.thr) a.skip = true;
+  }
   if (CFG.filter === "warn") a.skip = false;          // warn only: reasons stay visible, the signal is still BUY / SELL
   return a;
 }
-function fire(d, trigger, i) {
+function fire(d, trigger, i, kind) {
   const now = nowS(), R = ST.R, U = ST.U, a = assessAt(i, d);
+  kind = kind || (U.sig[i] ? "FLIP" : "TREND");
+  const u = uniAt(i);
+  // Predator Intelligence grades every unified event (structure · S/R · higher TF · end-of-direction). It cannot
+  // create a direction of its own — it only confirms, downgrades to WAIT, or SKIPs.
+  let g = null;
+  try { if (window.PRED && PRED.grade) g = PRED.grade(d, { chartT: chartTimeOf(i), kind, uni: u, trigger, utStop: ST.U.stop[i], fresh: fresh() }); } catch (err) { console.error("PRED", err); }
+  if (g) {
+    g.hard.forEach(x => a.hard.push(x)); g.soft.forEach(x => a.soft.push(x));
+    if (CFG.filter === "skip" && (g.action === "SKIP" || g.action === "WAIT")) a.skip = true;
+  }
+  const longHold = g ? g.longHold : !!(u && u.er != null && u.er >= CFG.lhEr && Math.abs(u.sp) >= 0.5 && u.qt === d);
+  a.durType = CFG.durMode === "long" ? "LONG" : CFG.durMode === "short" ? "SHORT" : longHold ? "LONG" : "SHORT";
   const price = livePrice();
   if (!Number.isFinite(price)) { a.hard.push("no live price for the entry"); a.skip = true; }
   const isCross = !!U.sig[i];
@@ -11333,11 +12262,14 @@ function fire(d, trigger, i) {
     trigger, state: trigger === "INTRABAR" ? "DEVELOPING" : "CONFIRMED", final: trigger !== "INTRABAR", candleT: R[i].time, chartT: chartTimeOf(i),
     t: +now.toFixed(1), entry: Number.isFinite(price) ? price : null, exp: start + hold, holdN: n, hold, durType: a.durType,
     skip: a.skip, hard: a.hard, soft: a.soft, m: a.metrics, sens: CFG.sens, atr: CFG.atr, ha: CFG.ha, durMode: CFG.durMode,
-    stop: Number.isFinite(U.stop[i]) ? U.stop[i] : null, cross: isCross, mode: CFG.mode, fc: ST.fc ? { dir: ST.fc.dir, score: ST.fc.score } : null, rsi: RCI.summary(), res: "Pending", exit: null };
+    stop: Number.isFinite(U.stop[i]) ? U.stop[i] : null, cross: isCross, mode: CFG.mode, fc: ST.fc ? { dir: ST.fc.dir, score: ST.fc.score } : null, rsi: RCI.summary(), res: "Pending", exit: null,
+    kind, uni: u ? { score: u.score, sp: u.sp, ts: u.tsDir, qt: u.qt, er: u.er, weak: u.weak } : null, pred: g ? g.pub : null };
+  if (kind === "EARLY") { e.state = "EARLY"; e.final = false; }
   // Real-market UT plan: no binary expiry. The signal remains in the log as a setup, while position tracking is user-confirmed.
   e.exp = null; e.res = "Pending"; e.realMarket = true;
-  if (Number.isFinite(price) && Number.isFinite(U.atr[i]) && U.atr[i] > 0) { TRADE_PLAN = makePlan(e, price, U.atr[i]); OPEN_TRACK = null; savePlan(); }
+  if (!e.skip && Number.isFinite(price) && Number.isFinite(U.atr[i]) && U.atr[i] > 0) { TRADE_PLAN = makePlan(e, price, U.atr[i]); OPEN_TRACK = null; savePlan(); }
   LED.unshift(e); if (LED.length > 2000) LED.length = 2000; saveLed();
+  try { if (window.PRED && PRED.register) PRED.register(e); } catch (err) { console.error("PRED", err); }
   if (e.skip) ST.lastSkip = e;
   alertSig(e);
   try { markOverlay(); } catch (_) {}
@@ -11348,25 +12280,36 @@ function evaluate() {
   let ch = false;
   // intrabar signals: confirm or flag as repainted once their candle has closed
   for (const e of LED) {
-    if (e.pair !== pair || e.tf !== tf || e.H !== ST.H || e.final || e.trigger !== "INTRABAR") continue;
+    if (e.pair !== pair || e.tf !== tf || e.H !== ST.H || e.final) continue;
     const i = R.findIndex(r => r.time === e.candleT);
+    if (e.kind === "EARLY") {                                   // early momentum: confirmed only if UT follows within 3 bars
+      if (i < 0) continue;
+      let k2 = -1; for (let j = i + 1; j <= Math.min(ST.kR, i + 3); j++) if (U.sig[j] === e.dir) { k2 = j; break; }
+      if (k2 >= 0) { e.final = true; e.state = "CONFIRMED"; ch = true; }
+      else if (ST.kR >= i + 3 || U.sig.slice(i + 1, ST.kR + 1).some(x => x === -e.dir)) { e.final = true; e.state = "FAILED"; if (e.res === "Pending") { e.res = "Failed"; e.why = "UT did not confirm the early momentum shift within 3 candles"; } ch = true; }
+      continue;
+    }
+    if (e.trigger !== "INTRABAR") continue;
     if (i < 0 || i === ST.formR || i > ST.kR) continue;
     e.final = true; e.state = U.sig[i] === e.dir ? "CONFIRMED" : "REPAINTED"; ch = true;
   }
   // confirmed candle-close crossover
-  const kR = ST.kR, d = CFG.mode === "every" ? (U.sig[kR] || U.pos[kR]) : U.sig[kR];
+  const kR = ST.kR, uk = uniAt(kR);
+  let d = CFG.mode === "every" ? (U.sig[kR] || U.pos[kR]) : U.sig[kR], kind = U.sig[kR] ? "FLIP" : "TREND";
+  if (!d && CFG.cont && uk && uk.cont) { d = uk.cont; kind = "CONT"; }
+  if (!d && CFG.trigger === "intrabar" && uk && uk.early) { d = uk.early; kind = "EARLY"; }
   if (d) {
     const key = sigKey(R[kR].time), closeT = R[kR].time + ST.H, ex = LED.find(x => x.key === key);
     const settled = now - closeT >= 1 || (memRows.at(-1) && memRows.at(-1).time >= closeT);      // last ticks of the candle are in
     if (!ex && settled) {
-      if (now - closeT <= lateCut()) fire(d, "CLOSE", kR);
+      if (now - closeT <= lateCut()) fire(d, "CLOSE", kR, kind);
       else if (!ST.missed.has(key)) { ST.missed.add(key); ST.note = `${d > 0 ? "BUY" : "SELL"} ${U.sig[kR] ? "crossover" : "signal"} at the ${tzClock(closeT)} close was ${Math.round(now - closeT)} s old when the data arrived (limit ${lateCut()} s) — signal missed. Use SCAN to create a fresh plan manually.`; }
     }
   }
   // developing intrabar crossover
   if (CFG.trigger === "intrabar" && ST.formR >= 0) {
     const d2 = U.sig[ST.formR];
-    if (d2 && !LED.some(x => x.key === sigKey(R[ST.formR].time))) fire(d2, "INTRABAR", ST.formR);
+    if (d2 && !LED.some(x => x.key === sigKey(R[ST.formR].time))) fire(d2, "INTRABAR", ST.formR, "FLIP");
   }
   if (ch) saveLed();
 }
@@ -11408,7 +12351,7 @@ function scan() {
   for (const c of cands) {
     const key = sigKey(R[c.i].time), ex = LED.find(x => x.key === key);
     if (ex) { ST.scan = { html: `<b class="${ex.skip ? "wt" : ex.dir > 0 ? "up2" : "dn2"}">${esc(label(ex))}</b> already issued for the ${tzClock(R[c.i].time)} candle (${ex.trigger === "INTRABAR" ? "intrabar" : ex.trigger === "SCAN" ? "manual scan" : "candle close"}) — duplicate blocked.` }; render(true); return; }
-    const e = fire(U.sig[c.i] || U.pos[c.i], c.trig, c.i);
+    const e = fire(U.sig[c.i] || U.pos[c.i], c.trig, c.i, U.sig[c.i] ? "FLIP" : "TREND");
     ST.scan = { html: `<b class="${e.skip ? "wt" : e.dir > 0 ? "up2" : "dn2"}">SCAN → ${esc(label(e))}</b> · ${c.trig === "INTRABAR" ? "developing crossover on the forming candle" : `crossover on the ${tzClock(R[c.i].time)} candle, entered ${Math.round(now - (R[c.i].time + ST.H))} s after its close`}${e.skip ? ` · ${esc([...e.hard, ...e.soft].join("; "))}` : ""}` };
     render(true); return;
   }
@@ -11417,7 +12360,7 @@ function scan() {
   ST.scan = { html: `<b class="wt">NO NEW CROSSOVER · WAIT</b> · ${esc(pairName(pair))} ${tfName(tf)}: UT is ${p > 0 ? "BULLISH" : p < 0 ? "BEARISH" : "neutral"}${j >= 0 ? ` since the ${U.sig[j] > 0 ? "BUY" : "SELL"} at ${tzClock(chartTimeOf(j))} (${kR - j} candle${kR - j === 1 ? "" : "s"} ago)` : ""}; trailing stop ${fx(U.stop[i0])}. Conditions now: ${a.skip ? "would SKIP — " + esc([...a.hard, ...a.soft].join("; ")) : "reliable"}.` };
   render(true);
 }
-const label = e => e.skip ? `SKIP (${e.dir > 0 ? "BUY" : "SELL"} ${e.durType})` : `${e.dir > 0 ? "BUY" : "SELL"} ${e.durType}`;
+const label = e => e.skip ? `SKIP (${e.dir > 0 ? "BUY" : "SELL"} ${e.durType})` : `${e.dir > 0 ? "BUY" : "SELL"} ${e.durType}${e.kind === "CONT" ? " · CONT" : e.kind === "EARLY" ? " · EARLY" : ""}`;
 
 // ------------------------------------------------ history test (loaded candles, current settings) ------------------------------------------------
 function backtest() {
@@ -11515,10 +12458,11 @@ function render(force) {
   let heroCls = "wait", kind, dir, dur, cdL, cdV, bar, meta, out = "";
   const skipRecent = ST.lastSkip && ST.lastSkip.pair === pair && ST.lastSkip.tf === tf && now - ST.lastSkip.t < Math.max(tf, 30) ? ST.lastSkip : null;
   if (act) {
-    heroCls = act.dir > 0 ? "buy" : "sell"; out = `${act.dir > 0 ? "BUY" : "SELL"}|LONG`;
-    kind = `UT BOT · ${act.trigger === "INTRABAR" ? (act.state === "DEVELOPING" ? "INTRABAR · DEVELOPING" : act.state === "REPAINTED" ? "INTRABAR · REPAINTED AT CLOSE" : "INTRABAR · CONFIRMED AT CLOSE") : act.trigger === "SCAN" ? "MANUAL SCAN" : act.cross === false ? "CANDLE-CLOSE · FOLLOWS UT TREND" : "CANDLE-CLOSE · NEW CROSSOVER"}`;
+    heroCls = act.dir > 0 ? "buy" : "sell"; out = `${act.dir > 0 ? "BUY" : "SELL"}|${act.durType === "LONG" ? "LONG" : "SHORT"}`;
+    kind = `${act.pred ? act.pred.setup + " · " : ""}${act.kind === "CONT" ? "CONTINUATION · " : act.kind === "EARLY" ? "EARLY MOMENTUM · " + act.state + " · " : ""}${act.trigger === "INTRABAR" ? (act.state === "DEVELOPING" ? "INTRABAR · DEVELOPING" : act.state === "REPAINTED" ? "INTRABAR · REPAINTED AT CLOSE" : "INTRABAR · CONFIRMED AT CLOSE") : act.trigger === "SCAN" ? "MANUAL SCAN" : act.cross === false ? "CANDLE-CLOSE · FOLLOWS UT TREND" : "CANDLE-CLOSE · NEW CROSSOVER"}`;
     dir = `${act.dir > 0 ? "BUY" : "SELL"} ${act.durType}`;
-    dur = "REAL-MARKET ENTRY PLAN · manage manually"; cdL = "TRADE PLAN"; cdV = "NO EXPIRY"; bar = 1;
+    const tr = window.PRED && PRED.trackOf ? PRED.trackOf(act.id) : null;
+    dur = act.durType === "LONG" ? `LONG HOLD · valid while structure holds${tr ? " · " + tr : ""}` : `SHORT TRADE · take the move to target${tr ? " · " + tr : ""}`; cdL = "SETUP STATUS"; cdV = tr ? tr.split(" ")[0] : "TRACKING"; bar = 1;
     const cur = livePrice(), win = Number.isFinite(cur) && Number.isFinite(act.entry) ? (cur - act.entry) * act.dir : null;
     meta = `Entry ${fx(act.entry)} · ${tzClock(act.t)} · no fixed expiry · now ${fx(cur)}${win == null ? "" : win > 0 ? " · in profit" : win < 0 ? " · against" : " · flat"}`;
   } else if (skipRecent) {
@@ -11526,8 +12470,9 @@ function render(force) {
     dur = [...skipRecent.hard, ...skipRecent.soft][0] || "conditions unreliable"; cdL = "NEXT CANDLE IN"; cdV = clockOf(tleft); bar = into / tf;
     meta = `${[...skipRecent.hard, ...skipRecent.soft].length} issue(s) · outcome still tracked for the SKIP statistics`;
   } else {
-    kind = ST.err ? "WAITING" : `MONITORING · UT ${pos > 0 ? "BULLISH" : pos < 0 ? "BEARISH" : "—"}`; dir = "WAIT";
-    dur = ST.err ? ST.err : U ? `Stop ${fx(U.stop[iU])} · ${pos > 0 ? "SELL on a cross below it" : "BUY on a cross above it"}` : "Watching for a UT Bot crossover";
+    const uN = uniAt(ST.kR);
+    kind = ST.err ? "WAITING" : `MONITORING · UNIFIED ${uN ? (uN.score >= CFG.thr ? "BULLISH" : uN.score <= -CFG.thr ? "BEARISH" : uN.score > 0 ? "LEANING BULLISH" : uN.score < 0 ? "LEANING BEARISH" : "NEUTRAL") : "—"}${uN && uN.weak ? " · MOMENTUM SLOWING" : ""}`; dir = "WAIT";
+    dur = ST.err ? ST.err : U ? `Strength ${uN ? (uN.score > 0 ? "+" : "") + uN.score : "—"} · stop ${fx(U.stop[iU])} · ${pos > 0 ? "SELL on a close below it" : "BUY on a close above it"}` : "Watching for a unified UT event";
     cdL = "NEXT CANDLE IN"; cdV = clockOf(tleft); bar = into / tf;
     const last = LED.find(e => e.pair === pair && e.tf === tf);
     meta = last ? `Last: ${label(last)} at ${tzClock(last.t)} · ${last.res}` : "No UT Bot signal on this pair and timeframe yet";
@@ -11535,6 +12480,7 @@ function render(force) {
   const hero = $u("utbHero"); if (hero && hero.className !== "utb-hero " + heroCls) hero.className = "utb-hero " + heroCls;
   setT("utbKind", kind); setT("utbDir", dir); setT("utbDur", dur); setT("utbCdL", cdL); setT("utbCd", cdV); setT("utbMeta", meta);
   const cb = $u("utbCbar"); if (cb) cb.style.width = (Math.max(0, Math.min(1, bar)) * 100).toFixed(1) + "%";
+  if (!out) out = "SKIP";
   [...($u("utbOuts") ? $u("utbOuts").children : [])].forEach(t => { const c = "utb-out " + t.className.split(" ")[1] + (t.dataset.o === out ? " on" : ""); if (t.className !== c) t.className = c; });
   // key/value panel
   const ref = act || skipRecent;
@@ -11544,10 +12490,14 @@ function render(force) {
   const kv = (k, v, cls) => `<div class="${cls || ""}"><small>${k}</small><b>${esc(v)}</b></div>`;
   setH("utbKv", [
     kv("UT Bot direction", U ? `${pos > 0 ? "BULLISH ▲" : pos < 0 ? "BEARISH ▼" : "—"} · stop ${fx(U.stop[iU])}` : "—"),
-    kv("Trade management", "Real-market · manual exit"),
+    kv("Unified strength", (() => { const x = uniAt(ST.kR); return x ? `${x.score > 0 ? "+" : ""}${x.score} / 100 · ${x.agree + 1} of 3 agree` : "—"; })()),
+    kv("Trend Speed", (() => { const x = uniAt(ST.kR); return x ? `${x.tsDir > 0 ? "UP" : x.tsDir < 0 ? "DOWN" : "FLAT"} · ${(x.sp * 100).toFixed(0)}% of recent max${x.weak ? " · slowing" : ""}` : "—"; })()),
+    kv("Q-Trend", (() => { const x = uniAt(ST.kR); return x ? (x.qt > 0 ? "BUY state" : x.qt < 0 ? "SELL state" : "no state") + ` · ${QT.p}/${QT.atr}×${QT.mult} ${QT.mode}` : "—"; })()),
+    kv("Predator setup", act && act.pred ? `${act.pred.setup} · score ${act.pred.score}` : ref && ref.pred ? `${ref.pred.setup} · ${ref.pred.action} (score ${ref.pred.score})` : "no setup"),
+    kv("Trade management", act ? (act.durType === "LONG" ? "Long hold · structure-tracked" : "Short trade · target-tracked") : "—"),
     kv("Timeframe", `${tfName(tf)} chart${H !== tf ? ` · UT on ${tfName(H)} (${CFG.htfLine})` : " · UT same as chart"}`),
     kv("Entry price", act ? fx(act.entry) : "—"),
-    kv("Expiration", "No fixed expiry · hold while setup remains valid"),
+    kv("Expiration", "No timer · ends on target, invalidation or direction end"),
     kv("Signal type", act ? (act.trigger === "INTRABAR" ? `Intrabar · ${act.state.toLowerCase()}` : act.trigger === "SCAN" ? "Manual scan" : "Candle close · confirmed") : CFG.trigger === "intrabar" ? "Intrabar + close" : "Candle close"),
     kv("Reliability", rel, ref && ref.skip ? "skipk" : ""),
     kv("Four-candle prediction", fct.dir, "pred"),
@@ -11558,7 +12508,8 @@ function render(force) {
   let why = "";
   if (ref) { why += ref.hard.map(x => `<li class="neg skipr">⛔ ${esc(x)}</li>`).join("") + ref.soft.map(x => `<li class="${ref.skip ? "neg skipr" : "neg"}">⚠ ${esc(x)}</li>`).join(""); if (!ref.hard.length && !ref.soft.length) why += `<li>✓ no reliability issues at the crossover (efficiency ${ref.m && ref.m.er != null ? ref.m.er : "—"}, ATR rank ${ref.m && ref.m.volRank != null ? pct(ref.m.volRank) : "—"})</li>`; if (ref.durType) why += `<li class="ng-meta">${ref.durType === "LONG" ? "LONG: clean trend (efficiency ≥ 0.40) with expanding ATR and no warnings" : CFG.durMode === "short" ? "SHORT: forced by the duration setting" : "SHORT: the trend was not clean or expanding enough for LONG"}</li>`; }
   if (ST.note) why += `<li class="ng-meta">${esc(ST.note)}</li>`;
-  if (!why) why = `<li class="ng-meta">${esc(ST.err || "UT Bot direction is the primary signal. The four-candle read and the RSI cycle timer are shown beside it and never override it.")}</li>`;
+  if (ref && ref.pred && ref.pred.reasons) why += ref.pred.reasons.slice(0, 5).map(x => `<li>✓ ${esc(x)}</li>`).join("");
+  if (!why) why = `<li class="ng-meta">${esc(ST.err || "Unified UT = UT Bot direction + Trend Speed velocity + Q-Trend stability. Predator Intelligence grades each event with structure, S/R, higher timeframes and exhaustion.")}</li>`;
   setH("utbWhy", why);
   // scan output
   const so = $u("utbScanOut"); if (so) { if (ST.scan) { so.hidden = false; if (so.dataset.k !== ST.scan.html) { so.innerHTML = ST.scan.html; so.dataset.k = ST.scan.html; } } else so.hidden = true; }
@@ -11603,10 +12554,24 @@ window.utbDraw = function (X, Y, plotW, paneH, hw) {
       const x = X(ct); if (x == null || x < -40 || x > plotW + 40) continue;
       const y = Y(d > 0 ? c.low : c.high); if (y == null) continue;
       const e = led.get(R[i].time), dev = i === ST.formR;
+      if (!e && !dev) {                                   // v14: unlogged historical crossovers → small arrow only (less clutter)
+        ox.save(); ox.globalAlpha = .55; ox.fillStyle = d > 0 ? "#16a34a" : "#dc2626"; ox.beginPath();
+        const ty = d > 0 ? y + 6 : y - 6; if (d > 0) { ox.moveTo(x, ty); ox.lineTo(x - 4, ty + 6); ox.lineTo(x + 4, ty + 6); } else { ox.moveTo(x, ty); ox.lineTo(x - 4, ty - 6); ox.lineTo(x + 4, ty - 6); }
+        ox.fill(); ox.restore(); continue;
+      }
       let txt = d > 0 ? "Buy" : "Sell";
       if (e) { txt = e.skip ? "SKIP" : `${d > 0 ? "BUY" : "SELL"} ${e.durType}`; if (e.res === "Win") txt += " ✓"; else if (e.res === "Loss") txt += " ✕"; }
       if (dev) txt += "?";
       tag(x, y, d, txt, e && e.skip ? "#c9a227" : d > 0 ? "#16a34a" : "#dc2626", dev);
+    }
+    for (const e of led.values()) {
+      if (e.kind !== "CONT" && e.kind !== "EARLY") continue;
+      const c = byT.get(e.chartT); if (!c) continue;
+      const x = X(e.chartT); if (x == null || x < -40 || x > plotW + 40) continue;
+      const y = Y(e.dir > 0 ? c.low : c.high); if (y == null) continue;
+      let txt = e.skip ? (e.kind === "EARLY" ? "EARLY?" : "SKIP") : `${e.dir > 0 ? "BUY" : "SELL"} ${e.durType}${e.kind === "EARLY" ? " · E" : " · C"}`;
+      if (e.res === "Win") txt += " ✓"; else if (e.res === "Loss") txt += " ✕"; else if (e.res === "Failed") txt += " ✕";
+      tag(x, y, e.dir, txt, e.skip ? "#c9a227" : e.dir > 0 ? "#16a34a" : "#dc2626", e.kind === "EARLY" && !e.final);
     }
   }
   const f = ST.fc;
@@ -11757,9 +12722,10 @@ function fillSelects() {
 function paintCfg() {
   const v = (id, x) => { const e = $u(id); if (!e) return; if (e.type === "checkbox") e.checked = !!x; else if (document.activeElement !== e) e.value = String(x); };
   v("utbSens", CFG.sens); v("utbAtr", CFG.atr); v("utbHa", CFG.ha); v("utbHtfLine", CFG.htfLine); v("utbTrig", CFG.trigger); v("utbDurMode", CFG.durMode); v("utbMode", CFG.mode); v("utbFilter", CFG.filter);
-  v("utbShowLine", CFG.showLine); v("utbShowMk", CFG.showMk); v("utbShowBox", CFG.showBox); fillSelects();
+  v("utbShowLine", CFG.showLine); v("utbShowMk", CFG.showMk); v("utbShowBox", CFG.showBox);
+  v("utbThr", CFG.thr); v("utbConfirm", CFG.confirm); v("utbCont", CFG.cont); v("utbLhEr", CFG.lhEr); v("utbLhRoom", CFG.lhRoom); v("utbLhHtf", CFG.lhHtf); fillSelects();
 }
-function cfgChanged() { sanitize(); saveCfg(); ST.key = ""; ST.lineSig = ""; ST.btKey = ""; paintCfg(); run(true); try { markOverlay(); } catch (_) {} }
+function cfgChanged() { sanitize(); saveCfg(); ST.key = ""; ST.lineSig = ""; ST.histSig = ""; ST.btKey = ""; paintCfg(); run(true); try { if (window.PRED) PRED.invalidate(); markOverlay(); } catch (_) {} }
 function wire() {
   const on = (id, ev, f) => { const e = $u(id); if (e) e.addEventListener(ev, f); };
   on("utbSens", "change", e => { CFG.sens = +e.target.value; cfgChanged(); });
@@ -11777,7 +12743,13 @@ function wire() {
   on("utbShowLine", "change", e => { CFG.showLine = e.target.checked; cfgChanged(); });
   on("utbShowMk", "change", e => { CFG.showMk = e.target.checked; cfgChanged(); });
   on("utbShowBox", "change", e => { CFG.showBox = e.target.checked; cfgChanged(); });
-  on("utbDefaults", "click", () => { CFG = Object.assign({}, DEF); cfgChanged(); });
+  on("utbThr", "change", e => { CFG.thr = +e.target.value; cfgChanged(); });
+  on("utbConfirm", "change", e => { CFG.confirm = e.target.value; cfgChanged(); });
+  on("utbCont", "change", e => { CFG.cont = e.target.checked; cfgChanged(); });
+  on("utbLhEr", "change", e => { CFG.lhEr = +e.target.value; cfgChanged(); });
+  on("utbLhRoom", "change", e => { CFG.lhRoom = +e.target.value; cfgChanged(); });
+  on("utbLhHtf", "change", e => { CFG.lhHtf = e.target.checked; cfgChanged(); });
+  on("utbDefaults", "click", () => { CFG = Object.assign({ v14: 1 }, DEF); cfgChanged(); });
   on("utbScan", "click", scan);
   on("utbMarkOpen", "click", () => { if(!TRADE_PLAN||OPEN_TRACK&&OPEN_TRACK.status==="OPEN")return; const px=livePrice(); if(!Number.isFinite(px)){setT("utbPlanStatus","Cannot mark open: no live price available.");return;} OPEN_TRACK={planId:TRADE_PLAN.id,status:"OPEN",pair:TRADE_PLAN.pair,tf:TRADE_PLAN.tf,dir:TRADE_PLAN.dir,entry:px,opened:nowS(),last:px,exit:null}; TRADE_PLAN.entry=px; const r=Math.max(TRADE_PLAN.atr*1.5,Math.abs(px)*0.0001);TRADE_PLAN.risk=r;TRADE_PLAN.sl=px-TRADE_PLAN.dir*r;TRADE_PLAN.tp1=px+TRADE_PLAN.dir*r;TRADE_PLAN.tp2=px+TRADE_PLAN.dir*2*r;TRADE_PLAN.tp3=px+TRADE_PLAN.dir*3*r;savePlan();renderRealPlan(); });
   on("utbManualExit", "click", () => { if(!OPEN_TRACK||OPEN_TRACK.status!=="OPEN")return; const px=livePrice(); OPEN_TRACK.status="MANUALLY CLOSED";OPEN_TRACK.closed=nowS();OPEN_TRACK.exit=Number.isFinite(px)?px:null;OPEN_TRACK.last=px;savePlan();renderRealPlan(); });
@@ -11800,7 +12772,7 @@ function run(force) {
   if (busy) return; busy = true;
   try {
     if (lastTf !== tf) { lastTf = tf; fillSelects(); }
-    if (compute()) { evaluate(); updateLine(); }
+    if (compute()) { try { if (window.PRED && PRED.update) PRED.update(ST); } catch (e) { console.error("PRED", e); } evaluate(); updateLine(); }
     settle();
     const t = performance.now(); if (force || t - lastRci > 900) { lastRci = t; RCI.update(false); RCI.render(); }
     render(!!force);
@@ -11808,7 +12780,7 @@ function run(force) {
   finally { busy = false; }
 }
 function onReset() {
-  ST.key = ""; ST.lineSig = ""; ST.fcKey = ""; ST.btKey = ""; ST.fc = null; ST.fcCal = null; ST.U = null; ST.R = null; ST.rowsC = null; ST.chartRows = null;
+  ST.key = ""; ST.lineSig = ""; ST.histSig = ""; ST.fcKey = ""; ST.btKey = ""; ST.fc = null; ST.fcCal = null; ST.U = null; ST.R = null; ST.rowsC = null; ST.chartRows = null;
   ST.forming = null; ST.formR = -1; ST.kR = -1; ST.err = "loading candles"; ST.missed.clear(); ST.note = ""; ST.scan = null; ST.lastSkip = null;
   try { utLineS.setData([]); } catch (e) {} RCI.onReset(); fillSelects(); render(true);
 }
@@ -11819,7 +12791,14 @@ APEX_BUS.on("reset", onReset);
 setInterval(() => run(false), 1000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) run(true); });
 paintCfg(); wire();
-window.UTB = { run, scan, render, state: ST, cfg: () => CFG, ledger: () => LED, rci: RCI, lineSeries: utLineS };
+function resolve(id, patch) {
+  const e = LED.find(x => x.id === id); if (!e) return false;
+  if (e.res !== "Pending" && !patch.force) return false;
+  Object.assign(e, patch); delete e.force; saveLed();
+  if (TRADE_PLAN && TRADE_PLAN.id === id) { TRADE_PLAN.status = patch.why || TRADE_PLAN.status; savePlan(); }
+  try { markOverlay(); } catch (_) {} return true;
+}
+window.UTB = { run, scan, render, state: ST, cfg: () => CFG, ledger: () => LED, rci: RCI, lineSeries: utLineS, resolve, uniAt, chartTimeOf, fresh };
 run(true);
 })();
 </script>
