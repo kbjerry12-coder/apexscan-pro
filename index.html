@@ -1005,6 +1005,48 @@ html.vpi-lock,html.vpi-lock body{overflow:hidden}
 .pd-cfg label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:700;color:#b8c6ee}.pd-cfg label.chk{flex-direction:row;align-items:center;gap:8px}
 .pd-cfg input[type=checkbox]{width:auto}.pd-cfg input,.pd-cfg select{padding:8px 10px;font-size:14px}
 </style>
+<style id="smc-style">
+/* ===== Smart Money Market Intelligence + Trade Scenario Visualizer ===== */
+.rc-tabs{flex-wrap:wrap}.rc-tabs button[data-t="smc"]{flex:1 0 100%;font-size:12px;padding:10px 6px}
+.rcol .smc{display:none}.rcol[data-tab="smc"] .smc{display:flex}.rcol[data-tab="smc"] .lci,.rcol[data-tab="smc"] .side,.rcol[data-tab="smc"] .rsx{display:none}
+@container (min-width:700px){.rcol[data-tab="smc"]{max-height:660px}}
+.smc{flex-direction:column;gap:8px;min-width:0;padding:10px;border-radius:14px;border:1px solid var(--ln);background:linear-gradient(180deg,#0a1530,#050a18)}
+.smc-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.smc-hd b{font:800 13px/1.25 Orbitron,Inter,sans-serif;color:#fff}.smc-hd b i{font-style:normal;color:var(--cy);display:block}
+.smc-pill{flex:none;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:999px;border:1px solid var(--warn);color:#fde68a;white-space:nowrap}.smc-pill.ok{border-color:rgba(34,230,107,.6);color:#bbf7d0}
+.smc-box{border:1px solid rgba(90,120,255,.26);border-radius:11px;padding:9px 10px;background:#060d20;min-width:0}
+.smc-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:11.5px;font-weight:800;color:#b8c6ee;margin-bottom:6px}.smc-h span:last-child{color:var(--mu);font-weight:600;text-align:right}
+.smc-dec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center}
+.smc-dec>b{font:900 27px/1 Orbitron,Inter,sans-serif;color:var(--warn)}.smc-dec.buy{border-color:rgba(34,230,107,.75);background:#06180f}.smc-dec.sell{border-color:rgba(255,59,78,.75);background:#1b070d}
+.smc-dec.buy>b{color:var(--up)}.smc-dec.sell>b{color:var(--dn)}.smc-dec strong{font-size:12.5px;line-height:1.3}.smc-dec p{grid-column:1/-1;margin:4px 0 0;font-size:12px;line-height:1.45;color:#d7e0fa}
+.smc-lv{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}.smc-lv small{display:block;font-size:10.5px;color:var(--mu)}.smc-lv b{font-size:12px;font-variant-numeric:tabular-nums}
+.smc-seg{display:inline-flex;gap:4px}.smc-seg button{background:#0a1328;border:1px solid var(--ln);border-radius:8px;color:#c4d0f0;font-size:11.5px;font-weight:800;padding:5px 11px;cursor:pointer}.smc-seg button.on{background:#22385f;border-color:var(--cy);color:#fff}
+.smc-cv{position:relative;width:100%;height:230px}.smc-cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.smc-kv{display:grid;grid-template-columns:minmax(86px,.62fr) minmax(0,1fr);font-size:12px;line-height:1.35}.smc-kv>*{padding:5px 0;border-top:1px solid rgba(90,120,255,.13)}.smc-kv>:nth-child(-n+2){border-top:0}
+.smc-kv span{color:#a9b8e0;padding-right:8px}.smc-kv b{font-weight:700;overflow-wrap:anywhere}.smc-kv b small{display:block;font-weight:500;color:var(--mu);font-size:11px}
+.smc-tf{display:grid;grid-template-columns:1fr 1fr;gap:6px}.smc-tf div{border:1px solid rgba(90,120,255,.22);border-radius:9px;padding:6px 8px;font-size:12px;font-weight:800}.smc-tf small{display:block;color:var(--mu);font-weight:600;font-size:11px}
+.smc-agree{margin:7px 0 0;font-size:12px;line-height:1.4;color:#d7e0fa}
+.smc-z{padding:7px 0;border-top:1px solid rgba(90,120,255,.13);font-size:12px;line-height:1.4}.smc-z:first-of-type{border-top:0}
+.smc-z div{display:flex;justify-content:space-between;gap:8px;font-weight:800}.smc-z div b{font-variant-numeric:tabular-nums;text-align:right}.smc-z p{margin:2px 0 0;color:#a9b8e0}
+.smc-ck{list-style:none;margin:0;padding:0;font-size:12px;line-height:1.35}.smc-ck li{display:grid;grid-template-columns:18px minmax(0,1fr);padding:4px 0}.smc-ck i{font-style:normal;font-weight:900;color:var(--mu)}.smc-ck .y i{color:var(--up)}.smc-ck .n i{color:var(--dn)}.smc-ck small{display:block;color:var(--mu);font-size:11px}
+.smc details{margin:0;font-size:12px}.smc details summary{font-size:12px;padding:3px 0}
+.smc-set{display:grid;gap:8px;margin-top:8px}.smc-set label{display:flex;align-items:center;gap:8px;font-size:12px;color:#d7e0fa}.smc-set input[type=checkbox]{width:18px;height:18px;flex:none}.smc-set select{font-size:12.5px;padding:7px 9px;flex:1;min-width:0}
+.smc-foot{font-size:11px;line-height:1.45;color:var(--mu);margin:0}
+#smcViz{order:1}
+.sv-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px;margin-bottom:10px}
+.sv-tabs button{background:#0a1328;border:1px solid var(--ln);border-radius:10px;padding:8px 9px;text-align:left;font-size:12px;font-weight:800;line-height:1.25;color:#d7e0fa;cursor:pointer}.sv-tabs small{display:block;font-weight:600;font-size:11px;color:var(--mu);margin-top:2px}
+.sv-tabs button.on{border-color:var(--cy);background:#14294a;color:#fff}.sv-tabs button.live small{color:#fde68a}
+.sv-bar{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;align-items:center;margin-bottom:8px}.sv-bar b{font-size:16px}.sv-bar .up2,.sv-bar .dn2,.sv-bar .wt{font-weight:800}
+.sv-cv{position:relative;height:330px;border:1px solid rgba(90,120,255,.26);border-radius:12px;overflow:hidden;background:#040815}.sv-cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media(min-width:720px){.sv-cv{height:400px}}
+.sv-steps{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}
+.sv-steps li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:7px;align-items:center;font-size:12px;line-height:1.25;border:1px solid rgba(90,120,255,.2);border-radius:9px;padding:6px 8px;color:#8da0c8}
+.sv-steps i{font-style:normal;width:22px;height:22px;border-radius:50%;border:1.5px dashed #5b6a94;display:grid;place-items:center;font-weight:800;font-size:11.5px}.sv-steps small{display:block;font-size:11px}
+.sv-steps .d{color:#eaf0ff}.sv-steps .d i{background:#eaf0ff;color:#040815;border:0}.sv-steps .x{color:#fde68a;border-color:rgba(245,185,66,.6)}.sv-steps .x i{border-color:var(--warn);color:var(--warn)}
+.sv-info{display:grid;gap:0 18px;grid-template-columns:1fr;margin-top:12px}@media(min-width:720px){.sv-info{grid-template-columns:1fr 1fr}}
+.sv-info div{padding:9px 0;border-top:1px solid rgba(90,120,255,.16);font-size:13px;line-height:1.45;color:#d7e0fa}.sv-info h4{margin:0 0 2px;font-size:11.5px;color:var(--cy)}
+.smc button:focus-visible,.sv-tabs button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+</style>
 </head>
 <body>
 <header>
@@ -1013,7 +1055,7 @@ html.vpi-lock,html.vpi-lock body{overflow:hidden}
     <div><b>APEXSCAN <i>PRO</i></b><small>EXTREME INTELLIGENCE SIGNAL BOT</small></div>
   </div>
   <div class="hr"><span class="pill" id="feedBadge"><span class="dot"></span>REAL MARKET FEED: CONNECTING</span><span class="pill" id="clk">UTC --:--:--</span></div>
-  <nav id="nav"><button class="on" data-go="top">⌂ Dashboard</button><button data-go="instCard">📶 UT Unified</button><button data-go="predCard">🎯 Predator</button><button data-go="rciCard">⏱ RSI Cycle</button><button data-go="waveCard">🌊 Wave</button><button data-go="trCard">🛰 Radar</button><button data-go="patCard">🔺 Patterns</button><button data-go="cpiCard">◈ Chart Patterns AI</button><button data-go="probCard">🎲 Probability</button><button data-go="dataCard">🧪 Data</button><button data-go="piCard">📈 Performance</button><button data-go="visionCard">📷 Vision</button><button data-go="scrCard">🖥 PO Screen</button><button data-go="fmCard">🧬 Memory</button><button data-go="guideCard">🎯 Entry</button><button data-go="instCard">⚡ Instant</button><button data-go="intelCard">🧠 Intel</button><button data-go="jrCard">Journal</button><button data-go="aiCard">AI Engine</button><button data-go="tlCard">Scan History</button><button data-go="pmCard">Pattern Memory</button><button data-go="slCard">Straight-Line</button><button data-go="radarCard">Momentum Radar</button><button data-go="dnaCard">Candle DNA</button><button data-go="plCard">Pattern Library</button><button data-go="fkCard">Fakeout Library</button><button data-go="perfCard">Paper Trade</button></nav>
+  <nav id="nav"><button class="on" data-go="top">⌂ Dashboard</button><button data-go="instCard">📶 UT Unified</button><button data-go="smcPanel">🧠 Smart Money</button><button data-go="smcViz">🎬 Scenarios</button><button data-go="predCard">🎯 Predator</button><button data-go="rciCard">⏱ RSI Cycle</button><button data-go="waveCard">🌊 Wave</button><button data-go="trCard">🛰 Radar</button><button data-go="patCard">🔺 Patterns</button><button data-go="cpiCard">◈ Chart Patterns AI</button><button data-go="probCard">🎲 Probability</button><button data-go="dataCard">🧪 Data</button><button data-go="piCard">📈 Performance</button><button data-go="visionCard">📷 Vision</button><button data-go="scrCard">🖥 PO Screen</button><button data-go="fmCard">🧬 Memory</button><button data-go="guideCard">🎯 Entry</button><button data-go="instCard">⚡ Instant</button><button data-go="intelCard">🧠 Intel</button><button data-go="jrCard">Journal</button><button data-go="aiCard">AI Engine</button><button data-go="tlCard">Scan History</button><button data-go="pmCard">Pattern Memory</button><button data-go="slCard">Straight-Line</button><button data-go="radarCard">Momentum Radar</button><button data-go="dnaCard">Candle DNA</button><button data-go="plCard">Pattern Library</button><button data-go="fkCard">Fakeout Library</button><button data-go="perfCard">Paper Trade</button></nav>
 </header>
 
 <main class="app" id="top">
@@ -1057,6 +1099,7 @@ html.vpi-lock,html.vpi-lock body{overflow:hidden}
       <div class="ck" id="en_ai">Internal Direction Engine</div>
       <div class="ck" id="en_inst">📶 Unified UT BUY/SELL · UT + Trend Speed + Q-Trend</div>
       <div class="ck" id="en_pred">🎯 Predator Intelligence · structure · S/R · HTF · exhaustion</div>
+      <div class="ck" id="en_smc">🧠 Smart Money · structure · liquidity · retests</div>
       <div class="ck" id="en_learn">AI Learning Engine</div>
     </section>
     <section class="card wr" id="cWr">
@@ -3155,11 +3198,15 @@ function renderCandles(){if(!candles.length)return;
  const barAt=i=>{const c=displayRows[i],col=colors[i],up=c.close>=c.open,real=up?"#22e66b":"#ff3b4e";if(!col)return c;const agree=(col===QT_BUY||col==="#22e66b")===up;const shade=agree?real:(up?"rgba(34,230,107,.45)":"rgba(255,59,78,.45)");return{...c,color:shade,wickColor:real,borderColor:real};};
  if(mode==="full"){
   let vr=null;try{vr=needFit?null:ts.getVisibleLogicalRange();}catch(e){}
+  // FIX: positions are read from the chart itself. The time scale also holds older UT-line points, so array indexes made the view fall one candle behind every minute.
+  const lgOf=t=>{try{const x=ts.timeToCoordinate(t);return x==null?null:ts.coordinateToLogical(x);}catch(e){return null;}},lg0=pn?lgOf(prev.times[pn-1]):null;
   cs.setData(candles.map((_,i)=>barAt(i)));ind=paint(true);
   try{if(needFit){cs.priceScale().applyOptions({autoScale:true,scaleMargins:{top:0.08,bottom:0.08}});const span=Math.min(n,$("chart").clientWidth<600?40:80);ts.setVisibleLogicalRange({from:n-span,to:n+3});needFit=false;}
    else if(vr&&pn&&prev.sig.split("|").slice(0,2).join("|")===`${pair}|${tf}`){
     const ni=candles.findIndex(c=>c.time===prev.times[pn-1]);
-    if(ni>=0){const atEdge=vr.to>=pn-1.5,shift=atEdge?(n-pn):(ni-(pn-1));ts.setVisibleLogicalRange({from:vr.from+shift,to:vr.to+shift});}
+    const lgN=lgOf(candles[n-1].time),lgP=ni>=0?lgOf(prev.times[pn-1]):null;
+    if(ni>=0&&lg0!=null&&lgN!=null&&lgP!=null){const shift=(vr.to>=lg0-.5?lgN:lgP)-lg0;ts.setVisibleLogicalRange({from:vr.from+shift,to:vr.to+shift});}
+    else if(ni>=0){const atEdge=vr.to>=pn-1.5,shift=atEdge?(n-pn):(ni-(pn-1));ts.setVisibleLogicalRange({from:vr.from+shift,to:vr.to+shift});}
    }}catch(e){}
  }else{
   for(let i=Math.max(0,n-RENDER_TAIL);i<n;i++){try{cs.update(barAt(i));}catch(e){}}
@@ -3244,6 +3291,7 @@ function applyLiveTick(payload){
   const parsedT=parseFeedTimestamp(x.time??x.t??x.ts??x.timestamp??x.date),hasT=Number.isFinite(parsedT)&&parsedT>0,ms=hasT?parsedT*1000:nowMs();
   if(hasT)noteClock(ms);
   tickBuf.push({t:Date.now(),p});
+  try{if(window.SMC30)SMC30.tick(ms,p,pair);}catch(e){} // Smart Money: 30s candles from the same tick
   {const s=Math.floor(ms/1000);tickSec.set(s,(tickSec.get(s)||0)+1);if(tickSec.size>1200){const cut=s-900;for(const key of tickSec.keys()){if(key<cut)tickSec.delete(key);else break;}}}
   const sec=ms/1000,bucket=Math.floor(sec/baseRes)*baseRes,last=base.at(-1);
   if(last&&bucket>last.time+baseRes)gapDetected=true;
@@ -4535,6 +4583,7 @@ function drawOverlay(){requestAnimationFrame(drawOverlay);if(document.hidden)ret
  try{if(typeof cpiDraw==="function")cpiDraw(X,Y,plotW,paneH);}catch(e){console.error(e);}
  try{if(typeof scbDraw==="function")scbDraw(X,Y,plotW,paneH);}catch(e){console.error(e);}
  try{if(typeof msDraw==="function")msDraw(X,Y,plotW,paneH);}catch(e){console.error(e);}
+ try{if(typeof smcDraw==="function")smcDraw(X,Y,plotW,paneH);}catch(e){console.error(e);}
  try{if(typeof predDraw==="function")predDraw(X,Y,plotW,paneH,hw);}catch(e){console.error(e);}
  try{if(typeof utbDraw==="function")utbDraw(X,Y,plotW,paneH,hw);}catch(e){console.error(e);}
  try{drawApexPredator(X,Y,plotW,paneH);}catch(e){}
@@ -11719,6 +11768,7 @@ function runReplay() {
   if (REP.res && REP.res.pair === pair && REP.res.tf === tf && Date.now() - REP.at < 60000) return;
   REP.busy = true;
   setTimeout(() => {
+    if (!C.rows) { REP.busy = false; return; }   // pair / timeframe changed before the replay started
     try {
       const rows = C.rows, k = C.k, atr = C.atr, out = { pair, tf, n: 0, open: 0, bands: {}, taken: { w: 0, n: 0 }, filtered: { w: 0, n: 0 }, events: 0, from: null };
       const t0 = performance.now(), hList = higherOf().map(T => C.htf[T]);
@@ -11931,7 +11981,7 @@ window.predDraw = function (X, Y, plotW, paneH, hw) {
   if (!C.rows || !candles.length) return;
   const k = C.k, A0 = C.atr[k], close = C.rows[k].close, lastX = X(candles.at(-1).time);
   ox.save(); ox.font = "700 10px Inter,system-ui,sans-serif"; ox.textBaseline = "middle";
-  if (CFG.show.zones) {
+  if (CFG.show.zones && !(window.SMC && SMC.owns("zones"))) {   // Smart Money draws these while its layer is on
     const sup = C.zones.filter(z => z.role === "SUPPORT" && z.state !== "CONFIRMED BREAK").sort((a, b) => b.mid - a.mid).filter(z => z.mid <= close + A0).slice(0, 2);
     const res = C.zones.filter(z => z.role === "RESISTANCE" && z.state !== "CONFIRMED BREAK").sort((a, b) => a.mid - b.mid).filter(z => z.mid >= close - A0).slice(0, 2);
     for (const z of [...sup, ...res]) {
@@ -11944,7 +11994,7 @@ window.predDraw = function (X, Y, plotW, paneH, hw) {
       ox.fillStyle = "rgba(6,10,24,.85)"; ox.fillRect(plotW - w - 4, yy - 7, w, 14); ox.fillStyle = sup2 ? "#7ef0a8" : "#ff9aa5"; ox.textAlign = "left"; ox.fillText(txt, plotW - w, yy);
     }
   }
-  if (CFG.show.struct) {
+  if (CFG.show.struct && !(window.SMC && SMC.owns("struct"))) {
     ox.textAlign = "center";
     for (const p of C.st.known.slice(-10)) {
       const x = X(p.time), y = Y(p.p); if (x == null || y == null || x < 0 || x > plotW) continue;
@@ -12250,6 +12300,10 @@ function fire(d, trigger, i, kind) {
     g.hard.forEach(x => a.hard.push(x)); g.soft.forEach(x => a.soft.push(x));
     if (CFG.filter === "skip" && (g.action === "SKIP" || g.action === "WAIT")) a.skip = true;
   }
+  // Smart Money check: warns or blocks when an active sweep / retest setup opposes this UT signal.
+  let q = null;
+  try { if (window.SMC && SMC.gate) q = SMC.gate(d); } catch (err) { console.error("SMC", err); }
+  if (q) { q.hard.forEach(x => a.hard.push(x)); q.soft.forEach(x => a.soft.push(x)); if (q.block && CFG.filter === "skip") a.skip = true; }
   const longHold = g ? g.longHold : !!(u && u.er != null && u.er >= CFG.lhEr && Math.abs(u.sp) >= 0.5 && u.qt === d);
   a.durType = CFG.durMode === "long" ? "LONG" : CFG.durMode === "short" ? "SHORT" : longHold ? "LONG" : "SHORT";
   const price = livePrice();
@@ -12263,7 +12317,7 @@ function fire(d, trigger, i, kind) {
     t: +now.toFixed(1), entry: Number.isFinite(price) ? price : null, exp: start + hold, holdN: n, hold, durType: a.durType,
     skip: a.skip, hard: a.hard, soft: a.soft, m: a.metrics, sens: CFG.sens, atr: CFG.atr, ha: CFG.ha, durMode: CFG.durMode,
     stop: Number.isFinite(U.stop[i]) ? U.stop[i] : null, cross: isCross, mode: CFG.mode, fc: ST.fc ? { dir: ST.fc.dir, score: ST.fc.score } : null, rsi: RCI.summary(), res: "Pending", exit: null,
-    kind, uni: u ? { score: u.score, sp: u.sp, ts: u.tsDir, qt: u.qt, er: u.er, weak: u.weak } : null, pred: g ? g.pub : null };
+    kind, uni: u ? { score: u.score, sp: u.sp, ts: u.tsDir, qt: u.qt, er: u.er, weak: u.weak } : null, pred: g ? g.pub : null, smc: q ? q.ok : null };
   if (kind === "EARLY") { e.state = "EARLY"; e.final = false; }
   // Real-market UT plan: no binary expiry. The signal remains in the log as a setup, while position tracking is user-confirmed.
   e.exp = null; e.res = "Pending"; e.realMarket = true;
@@ -12509,6 +12563,7 @@ function render(force) {
   if (ref) { why += ref.hard.map(x => `<li class="neg skipr">⛔ ${esc(x)}</li>`).join("") + ref.soft.map(x => `<li class="${ref.skip ? "neg skipr" : "neg"}">⚠ ${esc(x)}</li>`).join(""); if (!ref.hard.length && !ref.soft.length) why += `<li>✓ no reliability issues at the crossover (efficiency ${ref.m && ref.m.er != null ? ref.m.er : "—"}, ATR rank ${ref.m && ref.m.volRank != null ? pct(ref.m.volRank) : "—"})</li>`; if (ref.durType) why += `<li class="ng-meta">${ref.durType === "LONG" ? "LONG: clean trend (efficiency ≥ 0.40) with expanding ATR and no warnings" : CFG.durMode === "short" ? "SHORT: forced by the duration setting" : "SHORT: the trend was not clean or expanding enough for LONG"}</li>`; }
   if (ST.note) why += `<li class="ng-meta">${esc(ST.note)}</li>`;
   if (ref && ref.pred && ref.pred.reasons) why += ref.pred.reasons.slice(0, 5).map(x => `<li>✓ ${esc(x)}</li>`).join("");
+  if (ref && ref.smc) why += ref.smc.map(x => `<li>✓ ${esc(x)}</li>`).join("");
   if (!why) why = `<li class="ng-meta">${esc(ST.err || "Unified UT = UT Bot direction + Trend Speed velocity + Q-Trend stability. Predator Intelligence grades each event with structure, S/R, higher timeframes and exhaustion.")}</li>`;
   setH("utbWhy", why);
   // scan output
@@ -12799,6 +12854,797 @@ function resolve(id, patch) {
   try { markOverlay(); } catch (_) {} return true;
 }
 window.UTB = { run, scan, render, state: ST, cfg: () => CFG, ledger: () => LED, rci: RCI, lineSeries: utLineS, resolve, uniAt, chartTimeOf, fresh };
+run(true);
+})();
+</script>
+<script id="smc-core">
+(function (root) {
+"use strict";
+// =====================================================================================================
+// SMCCORE · Smart Money calculations (pure: no DOM, no globals, no network).
+// One forward pass over CLOSED candles. At candle j only candles 0..j are read, so every event keeps the
+// candle it was confirmed on and is never moved or removed later (no repainting).
+//   structure  swings · HH HL LH LL · BOS · CHoCH · consolidation
+//   zones      support / resistance built from swing reactions · fresh / tested / broken / flipped
+//   liquidity  equal highs / lows + previous swings · sweeps (wick ≠ sweep) · false breakouts
+//   setups     A bearish sweep · B bullish sweep · C bullish break+retest · D bearish break+retest
+//   decide     BUY / SELL / WAIT with a visible checklist
+// All distances are in ATR(14), so the same rules work on every pair.
+// =====================================================================================================
+const EPS = 1e-12, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), isNum = Number.isFinite;
+const DEF = {
+  w: 3,             // candles on each side of a swing
+  minLeg: 0.8,      // smallest swing leg (ATR)
+  eqTol: 0.15,      // equal highs / lows tolerance (ATR)
+  reclaimBars: 3,   // a sweep must close back within this many candles
+  minDepth: 0.1, maxDepth: 2, minReject: 0.5, minSig: 46,
+  mssBars: 15, pullBars: 20, retestBars: 25, minRR: 1.2
+};
+
+function atrOf(rows, n = 14) {                    // Wilder ATR; the first n candles use the running mean
+  const out = new Array(rows.length); let p = 0;
+  for (let i = 0; i < rows.length; i++) {
+    const c = rows[i], b = rows[i - 1], tr = b ? Math.max(c.high - c.low, Math.abs(c.high - b.close), Math.abs(c.low - b.close)) : c.high - c.low;
+    p = i < n ? (p * i + tr) / (i + 1) : (p * (n - 1) + tr) / n;
+    out[i] = Math.max(p, Math.abs(c.close) * 1e-7, EPS);
+  }
+  return out;
+}
+function effic(rows, i, n) {
+  const a = Math.max(0, i - n); let path = 0;
+  for (let j = a + 1; j <= i; j++) path += Math.abs(rows[j].close - rows[j - 1].close);
+  return path > EPS ? Math.abs(rows[i].close - rows[a].close) / path : 0;
+}
+// Confirmation candle read (engulfing · rejection wick · strong close through the previous candle)
+function candleRead(rows, j, A) {
+  const c = rows[j], p = rows[j - 1]; if (!p) return { dir: 0, name: "" };
+  const rg = Math.max(c.high - c.low, EPS), body = Math.abs(c.close - c.open), up = (c.high - Math.max(c.open, c.close)) / rg, dn = (Math.min(c.open, c.close) - c.low) / rg, big = rg >= 0.5 * A;
+  if (c.close > c.open && p.close < p.open && c.close >= p.open && c.open <= p.close && body >= 0.35 * A) return { dir: 1, name: "bullish engulfing" };
+  if (c.close < c.open && p.close > p.open && c.close <= p.open && c.open >= p.close && body >= 0.35 * A) return { dir: -1, name: "bearish engulfing" };
+  if (big && dn >= 0.5 && up <= 0.25) return { dir: 1, name: "lower-wick rejection" };
+  if (big && up >= 0.5 && dn <= 0.25) return { dir: -1, name: "upper-wick rejection" };
+  if (c.close > c.open && c.close > p.high && body >= 0.4 * A) return { dir: 1, name: "strong close above the previous high" };
+  if (c.close < c.open && c.close < p.low && body >= 0.4 * A) return { dir: -1, name: "strong close below the previous low" };
+  return { dir: 0, name: "" };
+}
+const STAGES = {
+  A: ["Price reaches the highs", "Sweeps above them", "Closes back below", "Bearish shift develops", "Breaks a structural low", "Pulls back to resistance", "SELL confirmation"],
+  B: ["Price reaches the lows", "Sweeps below them", "Closes back above", "Bullish shift develops", "Breaks a structural high", "Pulls back to support", "BUY confirmation"],
+  C: ["Consolidation develops", "Resistance identified", "Breaks above, confirmed", "Retests the zone", "Buyers defend it", "BUY continuation"],
+  D: ["Consolidation develops", "Support identified", "Breaks below, confirmed", "Retests the zone", "Sellers defend it", "SELL continuation"]
+};
+const NAMES = { A: "Bearish liquidity sweep", B: "Bullish liquidity sweep", C: "Bullish breakout and retest", D: "Bearish breakdown and retest", E: "No trade" };
+
+function analyze(rows, o) {
+  o = Object.assign({}, DEF, o || {});
+  const n = rows.length, atr = atrOf(rows), w = o.w, k = n - 1;
+  const piv = [], ev = [], zones = [], pools = [], sweeps = [], falseBreaks = [], setups = [], retests = [], mH = [], mL = [];
+  let trend = 0, swH = null, swL = null, ignoredWicks = 0, zid = 0;
+  const ext = (o.ext || []).slice().sort((a, b) => a.t - b.t); let xq = 0;
+  const isPiv = (p, side, W) => {
+    const key = side > 0 ? "high" : "low", v = rows[p][key] * side;
+    for (let q = 1; q <= W; q++) { if (p - q < 0 || p + q >= n) return false; if (rows[p - q][key] * side > v || rows[p + q][key] * side >= v) return false; }
+    return true;
+  };
+
+  // ---------- liquidity pools ----------
+  function addPool(p, j, A) {
+    const near = pools.find(x => x.side === p.side && x.state === "RESTING" && !x.pen && !x.ext && Math.abs(x.lvl - p.p) <= o.eqTol * A);
+    if (near) {
+      if (near.mem.some(m => m.i === p.i)) return;
+      near.mem.push({ i: p.i, p: p.p, time: p.time }); near.lvl = p.side > 0 ? Math.max(near.lvl, p.p) : Math.min(near.lvl, p.p);
+      near.kind = p.side > 0 ? "EQH" : "EQL"; near.sig = Math.min(95, 62 + 14 * (near.mem.length - 2)); near.conf = j;
+      const a = near.mem[0].i, b = p.i; let nk = p.side > 0 ? Infinity : -Infinity;           // neckline between the first and last touch
+      for (let q = a; q <= b; q++) nk = p.side > 0 ? Math.min(nk, rows[q].low) : Math.max(nk, rows[q].high);
+      near.neck = nk; near.neckBroken = null; return;
+    }
+    pools.push({ id: `${p.side > 0 ? "H" : "L"}${p.time}`, side: p.side, lvl: p.p, kind: p.side > 0 ? "SWING HIGH" : "SWING LOW", mem: [{ i: p.i, p: p.p, time: p.time }], conf: j, sig: Math.min(58, 14 + 14 * p.leg), state: "RESTING", pen: null });
+  }
+  // ---------- support / resistance zones ----------
+  function addZone(p, j, A) {
+    const near = zones.find(z => !z.dead && p.p >= z.lo - 0.25 * A && p.p <= z.hi + 0.25 * A);
+    if (near) {
+      if (near.mem.includes(p.i)) return;
+      near.mem.push(p.i); near.touch = p.i;
+      const lo = Math.min(near.lo, p.p), hi = Math.max(near.hi, p.p); if (hi - lo <= 0.9 * A) { near.lo = lo; near.hi = hi; }
+      return;
+    }
+    const c = rows[p.i]; let lo, hi;
+    if (p.side > 0) { hi = p.p; lo = Math.max(Math.max(c.open, c.close), hi - 0.5 * A); if (hi - lo < 0.2 * A) lo = hi - 0.2 * A; }
+    else { lo = p.p; hi = Math.min(Math.min(c.open, c.close), lo + 0.5 * A); if (hi - lo < 0.2 * A) hi = lo + 0.2 * A; }
+    zones.push({ id: ++zid, lo, hi, side: -p.side, mem: [p.i], first: p.i, firstT: p.time, conf: j, touch: p.i, tests: 0, react: 0, flips: 0, falseN: 0, brk: null, brokeI: null, held: false, inside: false, dead: false });
+  }
+  const zStrength = (z, j) => Math.round(clamp(18 + 15 * Math.min(z.mem.length - 1, 3) + 7 * Math.min(z.tests, 3) + 8 * Math.min(z.react, 2.5) + 16 * Math.exp(-(j - z.touch) / 70) + (z.held ? 10 : 0) - (z.tests > 4 ? 12 : 0) - (z.brk ? 15 : 0), 0, 100));
+
+  const zone0 = (z, j) => { const b = z.brk; z.brk = null; const v = zStrength(z, j); z.brk = b; return v; };
+
+  // ---------- swings ----------
+  function onPivot(i, side, j, A) {
+    const p = { i, side, p: side > 0 ? rows[i].high : rows[i].low, time: rows[i].time, conf: j, broken: false, leg: 1 };
+    const last = piv[piv.length - 1];
+    if (last && last.side === side) {
+      if ((p.p - last.p) * side <= 0) { addPool2(p, last, j, A); return; }
+      const prv = piv[piv.length - 2]; p.leg = prv ? Math.abs(p.p - prv.p) / A : last.leg; piv[piv.length - 1] = p;
+    } else {
+      if (last) { p.leg = Math.abs(p.p - last.p) / A; if (p.leg < o.minLeg) return; last.final = true; last.finI = j; }
+      piv.push(p);
+    }
+    let pr = null; for (let q = piv.length - 2; q >= 0; q--) if (piv[q].side === side) { pr = piv[q]; break; }
+    const df = pr ? (p.p - pr.p) / A : 0;
+    p.lab = !pr ? (side > 0 ? "H" : "L") : side > 0 ? (df > 0 ? "HH" : "LH") : (df > 0 ? "HL" : "LL");
+    p.eq = !!pr && Math.abs(df) <= o.eqTol;
+    if (side > 0) swH = p; else swL = p;
+    addPool(p, j, A); addZone(p, j, A);
+  }
+  // a second, equal high inside the same leg is still an equal high (double top without a full swing between)
+  function addPool2(p, last, j, A) { if (Math.abs(p.p - last.p) <= o.eqTol * A && p.i - last.i >= 3) { p.leg = 1; addPool(p, j, A); addZone(p, j, A); } }
+
+  // ---------- setups ----------
+  const nextTarget = (d, c, A, risk) => {
+    const L = [];
+    pools.forEach(x => { if (x.state === "RESTING" && x.side === d && x.sig >= 40 && (x.lvl - c) * d > 0.4 * A) L.push({ p: x.lvl, why: `${x.kind === "EQH" ? "equal highs" : x.kind === "EQL" ? "equal lows" : d > 0 ? "previous swing high" : "previous swing low"} (${d > 0 ? "buy" : "sell"}-side liquidity)` }); });
+    zones.forEach(z => { if (z.dead || z.side !== -d || zStrength(z, curJ) < 45) return; const e = d > 0 ? z.lo : z.hi; if ((e - c) * d > 0.4 * A) L.push({ p: e, why: `${d > 0 ? "resistance" : "support"} zone` }); });
+    L.sort((a, b) => (a.p - b.p) * d);
+    return L[0] || { p: c + d * 2 * risk, why: "no mapped level ahead: 2R projection", proj: true };
+  };
+  let curJ = 0;
+  const mark = (s, st, j, p) => { s.stage = st; s.at[st] = { i: j, time: rows[j].time, p }; };
+  function confirm(s, j, A, name) {
+    const c = rows[j].close, d = s.dir;
+    if (s.sweep) {                                                                 // tighter structural stop: beyond the pullback swing, never closer than 0.6 ATR
+      let x = d > 0 ? Infinity : -Infinity; for (let q = Math.max(s.favI, s.at[5].i); q <= j; q++) x = d > 0 ? Math.min(x, rows[q].low) : Math.max(x, rows[q].high);
+      const lv = d > 0 ? Math.min(x - 0.15 * A, c - 0.6 * A) : Math.max(x + 0.15 * A, c + 0.6 * A); if ((lv - s.inval) * d > 0) { s.inval = lv; s.invalWhy = `beyond the pullback ${d > 0 ? "low" : "high"}`; } else s.invalWhy = "beyond the sweep extreme";
+    } else s.invalWhy = `beyond the ${d > 0 ? "support" : "resistance"} side of the retested zone`;
+    s.status = "CONFIRMED"; s.confI = j; s.confT = rows[j].time; s.entry = c; s.candle = name; s.atr = A;
+    s.risk = Math.abs(c - s.inval); const t = nextTarget(s.dir, c, A, s.risk); s.target = t.p; s.targetWhy = t.why; s.proj = !!t.proj; s.rr = s.risk > 0 ? Math.abs(t.p - c) / s.risk : 0;
+    s.trendAt = trend; s.res = null;
+  }
+  const end = (s, st, j, why) => { s.status = st; s.endI = j; s.endT = rows[j].time; s.why = why; };
+  function sweepSetup(sw, j, A) {
+    const d = sw.dir, c = rows[j].close, list = d < 0 ? mL : mH; let ref = null;
+    for (const q of setups) if (q.sweep && q.dir === d && q.status === "DEVELOPING") end(q, "REPLACED", j, "a newer sweep in the same direction took over");
+    for (let q = list.length - 1; q >= 0 && q >= list.length - 8; q--) if (list[q].i <= sw.extI && (list[q].p - c) * d > 0.1 * A) { ref = list[q]; break; }
+    if (!ref) { let p = c, pi = j; for (let q = Math.max(0, sw.penI - 10); q <= j; q++) { const v = d < 0 ? rows[q].low : rows[q].high; if ((v - p) * d > 0) { p = v; pi = q; } } ref = { i: pi, p }; }
+    const s = { id: `${d < 0 ? "A" : "B"}|${sw.pool.id}|${rows[j].time}`, type: d < 0 ? "A" : "B", dir: d, status: "DEVELOPING", i0: sw.pool.mem.length ? Math.max(0, sw.pool.mem[0].i) : Math.max(0, sw.penI - 12), born: j, lvl: sw.level, ext: sw.ext, extI: sw.extI, mss: ref.p, mssRef: ref.i,
+      inval: sw.ext - d * 0.1 * A, sweep: sw, pool: sw.pool, extLevel: !!sw.pool.ext, at: {}, stage: 0, fav: d < 0 ? rows[j].low : rows[j].high, favI: j, depth: 0 };
+    mark(s, 1, Math.max(0, sw.penI - 1), sw.level); mark(s, 2, sw.extI, sw.ext); mark(s, 3, j, c);
+    sw.setup = s; setups.push(s);
+  }
+  function breakSetup(z, j, A) {
+    const d = z.side; if (z.mem.length < 2 || zone0(z, j) < 50) return;            // needs at least two separate swing reactions before its break matters
+    if (setups.some(s => s.zone && s.dir === d && (s.status === "DEVELOPING" || j - s.born < 15))) return;   // one breakout idea per direction at a time
+    let hi = -Infinity, lo = Infinity; const b0 = Math.max(0, z.brk ? z.brk.i : j), a = Math.max(0, b0 - 14); for (let q = a; q < b0; q++) { hi = Math.max(hi, rows[q].high); lo = Math.min(lo, rows[q].low); }
+    const cons = b0 - a >= 10 && (hi - lo) <= 4.4 * A && effic(rows, b0 - 1, 14) < 0.35;
+    const s = { id: `${d > 0 ? "C" : "D"}|${z.firstT}|${rows[j].time}`, type: d > 0 ? "C" : "D", dir: d, status: "DEVELOPING", i0: Math.max(0, Math.min(z.mem[z.mem.length - 1], a)), born: j, zone: z, zlo: z.lo, zhi: z.hi, lvl: d > 0 ? z.hi : z.lo,
+      inval: d > 0 ? z.lo - 0.2 * A : z.hi + 0.2 * A, cons, consHi: hi, consLo: lo, at: {}, stage: 0, fav: d > 0 ? rows[j].high : rows[j].low, favI: j, depth: 0 };
+    if (!cons && z.mem.length < 3) return;                                        // no consolidation and only a weak level: just a trend candle, not a breakout
+    mark(s, 1, a, (hi + lo) / 2); mark(s, 2, z.mem[0], s.lvl); mark(s, 3, j, rows[j].close); setups.push(s);
+  }
+  function stepSetup(s, j, A) {
+    const r = rows[j], d = s.dir, c = r.close, p = rows[j - 1];
+    if (s.status === "CONFIRMED") {                                                // outcome: whichever level is touched first (same candle = loss)
+      if (s.res) return;
+      if (d > 0 ? r.low <= s.inval : r.high >= s.inval) { s.res = "INVALIDATED"; s.resI = j; s.resT = r.time; }
+      else if (d > 0 ? r.high >= s.target : r.low <= s.target) { s.res = "TARGET"; s.resI = j; s.resT = r.time; }
+      return;
+    }
+    if (s.status !== "DEVELOPING") return;
+    if (d > 0 ? c < s.inval : c > s.inval) {
+      end(s, "INVALIDATED", j, s.sweep ? `a candle closed ${d > 0 ? "below" : "above"} the sweep extreme` : s.stage >= 4 ? "the retest failed: price closed through the zone" : "the break failed: price closed back through the zone");
+      if (s.sweep) s.sweep.status = "FAILED"; else retests.push({ i: j, time: r.time, dir: -d, ok: false, p: s.lvl }); return;
+    }
+    const prevFavI = s.favI, fav = d > 0 ? r.high : r.low; if ((fav - s.fav) * d > 0) { s.fav = fav; s.favI = j; }
+    if (s.sweep) {
+      if (s.stage < 5) {
+        if ((s.mss - c) * d < 0) {                                                 // structural level broken on a close
+          if (s.stage < 4) mark(s, 4, j, c); mark(s, 5, j, s.mss); s.sweep.status = "STRUCTURE CONFIRMED"; s.sweep.mssI = j; s.disp = Math.abs(c - r.open) >= 0.9 * A; return;
+        }
+        if (s.stage < 4 && (c - (s.ext + s.mss) / 2) * d > 0) mark(s, 4, j, c);
+        if (j - s.born > o.mssBars) end(s, "EXPIRED", j, `no structure break within ${o.mssBars} candles of the sweep`); return;
+      }
+      const leg = Math.abs(s.ext - s.fav), back = d > 0 ? s.fav - r.low : r.high - s.fav; if (j > s.favI) s.depth = Math.max(s.depth, back / Math.max(leg, EPS));
+      if (s.stage === 5) { if (j > s.at[5].i && j > s.favI && back >= 0.3 * leg) mark(s, 6, j, d > 0 ? r.low : r.high); else if (j - s.at[5].i > o.pullBars) { end(s, "EXPIRED", j, "price moved away without a pullback, so there was nothing to enter without chasing"); return; } }
+      if (s.stage === 6) { const cr = candleRead(rows, j, A); if (cr.dir === d && (c - s.inval) * d > 0.25 * A) { mark(s, 7, j, c); confirm(s, j, A, cr.name); } else if (j - s.at[6].i > o.pullBars) end(s, "EXPIRED", j, "the pullback never produced a confirmation candle"); }
+      return;
+    }
+    const nearEdge = d > 0 ? r.low <= s.zhi + 0.15 * A : r.high >= s.zlo - 0.15 * A;
+    if (s.stage === 3) { if (nearEdge) { mark(s, 4, j, d > 0 ? r.low : r.high); s.depth = Math.abs((d > 0 ? r.low : r.high) - s.fav) / Math.max(Math.abs(s.fav - s.lvl), EPS); } else if (j - s.at[3].i > o.retestBars) { end(s, "EXPIRED", j, "price ran without a retest, so there was nothing to enter without chasing"); return; } }
+    if (s.stage === 4) {
+      const rg = Math.max(r.high - r.low, EPS), wick = d > 0 ? (Math.min(r.open, c) - r.low) / rg : (r.high - Math.max(r.open, c)) / rg, away = d > 0 ? c > s.zhi : c < s.zlo;
+      if (away && ((c - r.open) * d > 0 || wick >= 0.4)) { mark(s, 5, j, c); s.defX = d > 0 ? r.high : r.low; retests.push({ i: j, time: r.time, dir: d, ok: true, p: d > 0 ? r.low : r.high }); }
+      else if (j - s.at[4].i > 10) end(s, "EXPIRED", j, "price stalled inside the zone");
+      return;
+    }
+    if (s.stage === 5) { if ((c - s.defX) * d > 0 && (c - r.open) * d > 0) { mark(s, 6, j, c); const cr = candleRead(rows, j, A); confirm(s, j, A, cr.dir === d ? cr.name : `close ${d > 0 ? "above" : "below"} the retest candle`); } else if (j - s.at[5].i > 12) end(s, "EXPIRED", j, "no continuation after the retest"); }
+  }
+
+  // ==================== the forward pass ====================
+  for (let j = 0; j < n; j++) {
+    curJ = j; const r = rows[j], A = atr[j], c = r.close, body = Math.abs(c - r.open);
+    while (xq < ext.length && ext[xq].t <= r.time) {                               // levels handed down from the higher timeframe
+      const e = ext[xq++]; if ((e.tEnd == null || e.tEnd > r.time) && (e.lvl - c) * e.side > 0) pools.push({ id: `X${e.id}`, side: e.side, lvl: e.lvl, kind: e.kind, mem: [], conf: j, sig: Math.max(50, e.sig), state: "RESTING", pen: null, ext: true });
+    }
+    for (const s of setups) if (s.born < j) stepSetup(s, j, A);
+
+    // zones: tests, breaks, flips
+    for (const z of zones) {
+      if (z.dead || j <= z.conf) continue;
+      const inZ = r.high >= z.lo && r.low <= z.hi, beyond = z.side > 0 ? c < z.lo - 0.1 * A : c > z.hi + 0.1 * A;
+      if (inZ && !z.inside) { z.tests++; z.touch = j; }
+      if (!inZ && j - z.touch <= 6) z.react = Math.max(z.react, (z.side > 0 ? c - z.hi : z.lo - c) / A);
+      z.inside = inZ;
+      if (z.brokeI != null && !z.held && inZ && (z.side > 0 ? c > z.hi : c < z.lo)) z.held = true;      // old resistance held as support (or the reverse)
+      if (beyond) {
+        if (!z.brk) z.brk = { i: j, n: 0 }; z.brk.n++;
+        const dist = (z.side > 0 ? z.lo - c : c - z.hi) / A;
+        if (z.brk.n >= 2 || (body >= 0.9 * A && dist >= 0.3)) {
+          z.side = -z.side; z.flips++; z.brokeI = j; z.held = false; breakSetup(z, j, A); z.brk = null; z.tests = 0; z.react = 0; if (z.flips >= 3) z.dead = true;
+        }
+      } else if (z.brk && (z.side > 0 ? c >= z.lo : c <= z.hi)) {
+        z.falseN++; falseBreaks.push({ i: j, time: r.time, dir: z.side, p: z.side > 0 ? z.lo : z.hi }); z.brk = null;
+      }
+      if (j - z.touch > 200) z.dead = true;
+    }
+
+    // liquidity: penetration → reclaim (sweep) or acceptance (break)
+    for (const x of pools) {
+      if (x.state !== "RESTING" || j <= x.conf && !x.ext) continue;
+      const sd = x.side, over = sd > 0 ? r.high - x.lvl : x.lvl - r.low, cb = (c - x.lvl) * sd;
+      if (x.neck != null && !x.neckBroken && (x.neck - c) * sd > 0) x.neckBroken = { i: j, time: r.time };
+      if (!x.pen) { if (over <= 0.03 * A) { if (j - x.conf > 240) x.state = "EXPIRED"; continue; } x.pen = { i: j, ext: sd > 0 ? r.high : r.low, extI: j, closes: 0 }; }
+      else { const e = sd > 0 ? r.high : r.low; if ((e - x.pen.ext) * sd > 0) { x.pen.ext = e; x.pen.extI = j; } }
+      if (cb > 0) x.pen.closes++;
+      const bars = j - x.pen.i + 1, depth = Math.abs(x.pen.ext - x.lvl) / A;
+      if (cb < -0.02 * A) {
+        const rej = Math.abs(x.pen.ext - c) / A;
+        if (depth >= o.minDepth && depth <= o.maxDepth && rej >= o.minReject && x.sig >= o.minSig) {
+          const sw = { i: j, time: r.time, dir: -sd, level: x.lvl, ext: x.pen.ext, extI: x.pen.extI, extT: rows[x.pen.extI].time, penI: x.pen.i, pool: x, poolKind: x.kind, status: "CONFIRMED", falseBreak: x.pen.closes > 0, sharp: rej >= 1, depth, rej,
+            score: Math.round(clamp(x.sig * 0.55 + 22 * Math.min(rej, 1.5) / 1.5 + (bars === 1 ? 12 : 5) + (depth >= 0.15 ? 8 : 0), 0, 100)) };
+          x.state = "SWEPT"; x.endI = j;
+          const twin = sweeps.length ? sweeps[sweeps.length - 1] : null;           // several stacked levels taken by one move = one sweep
+          if (twin && twin.dir === sw.dir && twin.i === j) { if (sw.score > twin.score) { const s = twin.setup; Object.assign(twin, sw); twin.setup = s; if (s) { s.pool = x; s.lvl = x.lvl; s.extLevel = s.extLevel || !!x.ext; if (x.mem.length) s.i0 = x.mem[0].i; } } }
+          else { sweeps.push(sw); sweepSetup(sw, j, A); }
+        } else { ignoredWicks++; x.lvl = x.pen.ext; x.pen = null; }                // an ordinary wick: not a sweep, the level just moves
+      } else if (x.pen.closes >= o.reclaimBars || cb > 0.8 * A || bars > o.reclaimBars + 1) { x.state = "BROKEN"; x.endI = j; }
+    }
+
+    // swings confirmed by this candle
+    if (j >= 4) { if (isPiv(j - 2, 1, 2) && j - 2 >= 0) mH.push({ i: j - 2, p: rows[j - 2].high }); if (isPiv(j - 2, -1, 2)) mL.push({ i: j - 2, p: rows[j - 2].low }); }
+    if (j >= 2 * w) { const q = j - w, h = isPivAt(q, 1), l = isPivAt(q, -1); if (h) onPivot(q, 1, j, A); if (l) onPivot(q, -1, j, A); }
+
+    // structure breaks: candle CLOSES beyond the last confirmed swing
+    if (swH && !swH.broken && c > swH.p + 0.02 * A) { ev.push({ i: j, time: r.time, type: trend < 0 ? "CHoCH" : "BOS", dir: 1, level: swH.p, from: swH.i, fromT: swH.time, disp: body >= 0.9 * A }); trend = 1; swH.broken = true; }
+    else if (swL && !swL.broken && c < swL.p - 0.02 * A) { ev.push({ i: j, time: r.time, type: trend > 0 ? "CHoCH" : "BOS", dir: -1, level: swL.p, from: swL.i, fromT: swL.time, disp: body >= 0.9 * A }); trend = -1; swL.broken = true; }
+  }
+  function isPivAt(q, side) { return isPiv(q, side, w); }
+
+  // ==================== read-out at the last closed candle ====================
+  if (n < 2) return { ok: false, n };
+  const A = atr[k], c = rows[k].close, le = ev[ev.length - 1] || null, er = effic(rows, k, 20);
+  let hi = -Infinity, lo = Infinity; const rn = Math.min(20, n); for (let j = n - rn; j < n; j++) { hi = Math.max(hi, rows[j].high); lo = Math.min(lo, rows[j].low); }
+  const wide = (hi - lo) / A, consolidating = n >= 20 && wide <= 4.6 && er < 0.3 && !(le && k - le.i <= 4);
+  const hs = piv.filter(p => p.side > 0).slice(-2), ls = piv.filter(p => p.side < 0).slice(-2), lh = hs[hs.length - 1], ll = ls[ls.length - 1];
+  const swingDir = lh && ll ? (lh.lab === "HH" && ll.lab === "HL" ? 1 : lh.lab === "LH" && ll.lab === "LL" ? -1 : 0) : 0;
+  let regime, bias = trend;
+  if (consolidating) { regime = "RANGE"; bias = 0; }
+  else if (!le) { regime = "UNCLEAR"; bias = 0; }
+  else if (le.type === "CHoCH" && k - le.i <= 15 && swingDir !== trend) regime = "REVERSAL";
+  else if (swingDir === -trend || (swingDir === 0 && er < 0.15 && k - le.i > 20)) { regime = "MIXED"; bias = 0; }
+  else regime = "TREND";
+  const labs = piv.slice(-4).filter(p => p.lab && p.lab.length === 2), withT = labs.filter(p => trend > 0 ? /^H/.test(p.lab) : /^L/.test(p.lab)).length;
+  const strength = bias === 0 ? Math.round(clamp(er * 60, 0, 35)) : Math.round(clamp(45 * Math.min(er / 0.6, 1) + (labs.length ? 30 * withT / labs.length : 0) + 25 * Math.exp(-(k - (le ? le.i : 0)) / 25), 0, 100));
+  const live = zones.filter(z => !z.dead).map(z => { const st = z.brk ? "BREAKING" : z.brokeI != null ? (z.held ? "FLIPPED" : "BROKEN") : z.tests === 0 && z.mem.length === 1 ? "FRESH" : "TESTED"; return Object.assign({}, z, { ref: z, state: st, str: zStrength(z, k), role: z.side > 0 ? "SUPPORT" : "RESISTANCE", dist: (z.side > 0 ? c - z.hi : z.lo - c) / A }); }).filter(z => z.str >= 25);
+  const sup = live.filter(z => z.side > 0 && c >= z.lo).sort((a, b) => b.hi - a.hi), res = live.filter(z => z.side < 0 && c <= z.hi).sort((a, b) => a.lo - b.lo);
+  // pullback inside the current trend
+  let pull = null;
+  if (bias) {
+    let a = null; for (let q = piv.length - 1; q >= 0; q--) if (piv[q].side === -bias) { a = piv[q]; break; }
+    if (a) {
+      let x = a.p, xi = a.i; for (let q = a.i; q <= k; q++) { const v = bias > 0 ? rows[q].high : rows[q].low; if ((v - x) * bias > 0) { x = v; xi = q; } }
+      const leg = Math.abs(x - a.p), depth = leg > 0 ? (x - c) * bias / leg : 0, len = k - xi, b = q => Math.abs(rows[q].close - rows[q].open);
+      const weak = len >= 3 && b(k) < b(k - 1) && b(k - 1) < b(k - 2) && (rows[k - 1].close - rows[k - 1].open) * bias <= 0, cr = candleRead(rows, k, A);
+      pull = { dir: bias, from: a.p, ext: x, extI: xi, depth, len, leg: leg / A, weak, cont: len >= 2 && depth >= 0 && cr.dir === bias && Math.max(0, depth) < 0.8 ? cr.name : "", rejection: cr.dir === bias ? cr.name : "" };
+    }
+  }
+  const done = setups.filter(s => s.status === "CONFIRMED" && s.res);
+  return { ok: n >= 30, n, k, rows, atr, A, c, time: rows[k].time, piv, ev, zones: live, sup, res, pools: pools.filter(x => x.state === "RESTING" && Math.abs(x.lvl - c) <= 14 * A), allPools: pools, sweeps, falseBreaks, retests, setups, ignoredWicks,
+    trend, bias, regime, le, er, wide, strength, swingDir, rangeHi: hi, rangeLo: lo, consolidating, pull, swH, swL, replay: { n: done.length, hit: done.filter(s => s.res === "TARGET").length, list: setups.filter(s => s.status === "CONFIRMED") } };
+}
+
+// Developing read of the candle that is still forming. Never stored, never a signal.
+function liveRead(S, price, forming) {
+  const A = S.A, out = { sweep: null, zone: null };
+  if (!isNum(price)) return out;
+  const hi = forming ? Math.max(forming.high, price) : price, lo = forming ? Math.min(forming.low, price) : price; let best = null;
+  for (const x of S.pools) {
+    if (x.sig < 46) continue; const over = x.side > 0 ? hi - x.lvl : x.lvl - lo, now = (price - x.lvl) * x.side;
+    let st = null; if (x.pen || over > 0.03 * A) st = "IN PROGRESS"; else if (-now <= 0.45 * A) st = "POTENTIAL";
+    if (st && (!best || (st === "IN PROGRESS") - (best.st === "IN PROGRESS") > 0 || (st === best.st && x.sig > best.pool.sig))) best = { st, pool: x, dir: -x.side, back: now < 0 };
+  }
+  out.sweep = best;
+  const z = S.zones.map(z => ({ z, d: price > z.hi ? price - z.hi : price < z.lo ? z.lo - price : 0 })).sort((a, b) => a.d - b.d)[0];
+  if (z && z.d <= 0.8 * A) { const inn = z.d === 0; out.zone = { z: z.z, st: z.z.brk ? "BREAKING" : inn ? "TESTING" : (z.z.side > 0 ? price < z.z.lo : price > z.z.hi) ? "TRADING BEYOND" : (hi >= z.z.lo && lo <= z.z.hi) ? "REJECTING" : "APPROACHING" }; }
+  return out;
+}
+
+// H = structure timeframe, L = timing timeframe (or null). The lower timeframe can time an entry; it can never
+// create a direction that the higher timeframe structure is against.
+function decide(H, L, x) {
+  const minRR = x.minRR || DEF.minRR, R = { action: "WAIT", dir: 0, setup: null, src: null, checks: [], why: [], agree: "NO DATA", agreeTxt: "" };
+  if (!H || !H.ok) { R.why.push(`Not enough closed candles yet (${H ? H.n : 0} of 30).`); return R; }
+  const hb = H.bias, lb = L && L.ok ? L.bias : null, W = d => d > 0 ? "bullish" : d < 0 ? "bearish" : "neutral", hn = x.hName, ln = x.lName;
+  if (lb == null) { R.agree = "NO DATA"; R.agreeTxt = x.lNote || `No ${ln} read yet.`; }
+  else if (!hb || !lb) { R.agree = "NEUTRAL"; R.agreeTxt = `${hn} is ${W(hb)}, ${ln} is ${W(lb)}. No clear agreement.`; }
+  else if (hb === lb) { R.agree = "AGREES"; R.agreeTxt = `${hn} and ${ln} are both ${W(hb)}.`; }
+  else { R.agree = "CONFLICTS"; R.agreeTxt = `${ln} is ${W(lb)} against a ${W(hb)} ${hn}. The ${hn} structure has priority.`; }
+  // pick the setup to talk about
+  const cand = []; const take = (S, src, step) => { if (S && S.ok) for (const s of S.setups) { const conf = s.status === "CONFIRMED"; if (conf ? (S.k - s.confI > 2 || s.res) : s.status !== "DEVELOPING") continue; cand.push({ s, src, S, step, conf, rank: (conf ? 100 : 0) + s.stage * 6 + (src === "H" ? 5 : 0) - (S.k - (s.at[s.stage] ? s.at[s.stage].i : s.born)) * 0.6 + (s.dir === hb ? 6 : 0) - (src === "L" && !s.extLevel && s.dir !== hb ? 40 : 0) }); } };
+  take(H, "H", x.hStep); take(L, "L", x.lStep); cand.sort((a, b) => b.rank - a.rank);
+  const best = cand[0] || null, price = isNum(x.price) ? x.price : H.c, A = H.A;
+  const s0 = H.sup[0], r0 = H.res[0], room = s0 && r0 ? r0.lo - s0.hi : null, pos = room > 0 ? (price - s0.hi) / room : null;
+  R.mid = pos != null && pos > 0.3 && pos < 0.7 && room > 1.5 * A; R.pos = pos;
+  if (!best) {
+    if (!x.fresh) R.why.push("The live feed is not fresh, so no new signal can be created.");
+    if (H.regime === "RANGE") R.why.push(`Price is consolidating: the last 20 candles only cover ${H.wide.toFixed(1)} ATR.`);
+    else if (!hb) R.why.push("Structure is unclear: the swings do not show a clean trend.");
+    if (R.mid) R.why.push("Price is in the middle between support and resistance, where risk-to-reward is poorest.");
+    R.why.push("No liquidity sweep or confirmed breakout is active."); return R;
+  }
+  const { s, src, S, conf } = best, d = s.dir, dn = W(d); R.setup = s; R.src = src; R.srcName = src === "H" ? hn : ln; R.dirLean = d;
+  const add = (t, ok, note) => R.checks.push({ t, ok, note });
+  const hSw = H.sweeps.slice(-3).some(q => q.dir === d && q.status !== "FAILED" && H.k - q.i <= 12);
+  const structOk = src === "H" ? (H.trend === d || (s.sweep && s.stage >= 5)) : (hb === d || (s.extLevel && (hb === 0 || hSw)));
+  add(`${d > 0 ? "Bullish" : "Bearish"} structure present or forming`, structOk ? true : hb === d || src === "L" ? structOk : null, src === "L" && hb === -d ? `${hn} is ${W(hb)}; ${ln} alone cannot override it` : s.sweep ? (s.stage >= 5 ? "structural level broken after the sweep" : "waiting for the structural level to break") : `${hn} is ${W(hb)}`);
+  const inArea = s.sweep ? s.stage >= 6 : s.stage >= 4; add(d > 0 ? "Price in a support / demand area" : "Price in a resistance / supply area", inArea ? true : null, inArea ? (s.sweep ? "pullback into the sweep leg" : "retest of the broken zone") : "waiting for the pullback");
+  const evOk = s.sweep ? s.sweep.status !== "FAILED" : s.stage >= 5; add(s.sweep ? `${d > 0 ? "Bullish" : "Bearish"} liquidity sweep confirmed` : `${d > 0 ? "Breakout" : "Breakdown"} retest held`, evOk ? true : s.sweep ? false : null, s.sweep ? `${s.sweep.poolKind.toLowerCase().replace("eqh", "equal highs").replace("eql", "equal lows")}, quality ${s.sweep.score}/100` : evOk ? "zone defended" : "retest not completed");
+  add("Confirmation candle closed", conf ? true : null, conf ? s.candle : "not yet");
+  const risk = conf ? s.risk : null, invOk = conf ? risk >= 0.2 * s.atr && risk <= 3.5 * s.atr : true; add("Invalidation level defined", invOk, conf && !invOk ? "too close or too far away to be practical" : "set");
+  add(`Reward at least ${minRR}× the risk`, conf ? s.rr >= minRR : null, conf ? `${s.rr.toFixed(1)}× to ${s.targetWhy}` : "measured at confirmation");
+  const opp = src === "H" ? lb === -d && L && L.le && L.le.dir === -d && L.k - L.le.i <= 6 : hb === -d && !hSw; add("Timeframes not in conflict", !opp, R.agreeTxt);
+  add("Live feed is fresh", !!x.fresh, x.fresh ? "ticks arriving" : "no new signals on stale data");
+  const fail = R.checks.filter(q => q.ok === false);
+  const run = conf ? (price - s.entry) * d / Math.max(s.risk, EPS) : 0, chase = conf && run > 0.6;
+  if (conf && !fail.length && !chase) { R.action = d > 0 ? "BUY" : "SELL"; R.dir = d; R.why.push(`${NAMES[s.type]} completed on ${R.srcName}: ${s.candle}.`); return R; }
+  if (chase) R.why.push(`The ${d > 0 ? "BUY" : "SELL"} already moved ${run.toFixed(1)}R from its entry. Entering now would be chasing.`);
+  if (conf) fail.forEach(q => R.why.push(`${q.t}: no. ${q.note}.`));
+  else { const nx = STAGES[s.type][s.stage]; R.why.push(`${NAMES[s.type]} is developing on ${R.srcName}: step ${s.stage} of ${STAGES[s.type].length} done. Next needed: ${nx.toLowerCase().replace("sell", "SELL").replace("buy", "BUY")}.`); if (!structOk) R.why.push(R.checks[0].note.charAt(0).toUpperCase() + R.checks[0].note.slice(1) + "."); if (!x.fresh) R.why.push("The live feed is not fresh, so no new signal can be created."); }
+  return R;
+}
+root.SMCCORE = { analyze, decide, liveRead, candleRead, atrOf, effic, STAGES, NAMES, DEF, clamp };
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script id="smc-ui">
+(function () {
+"use strict";
+// =====================================================================================================
+// APEXSCAN PRO · SMART MONEY MARKET INTELLIGENCE (UI + feed adapter)
+// Reads ONLY the bot's existing candles (getClosedSignalRows · memBase · live ticks already received).
+// No fetch, no EventSource, no extra subscription. Signals are created from CLOSED candles only.
+// =====================================================================================================
+const K = window.SMCCORE;
+if (!K || !window.APEX_BUS || typeof memRows === "undefined" || !document.getElementById("rcol") || !document.getElementById("cChart")) return;
+const $s = id => document.getElementById(id), num = Number.isFinite, esc = s => escapeHtml(String(s == null ? "" : s));
+const tfN = v => TF[v] || (v < 60 ? v + "s" : v / 60 + "m"), clk = t => tzClock(t, tf < 60), ago = n => n <= 0 ? "on the last closed candle" : n === 1 ? "1 candle ago" : `${n} candles ago`;
+const setT = (id, v, c) => { const e = $s(id); if (!e) return; if (e.textContent !== String(v)) e.textContent = v; if (c !== undefined && e.className !== c) e.className = c; };
+const setH = (id, h) => { const e = $s(id); if (e && e._h !== h) { e.innerHTML = h; e._h = h; } };
+const UP = "#22e66b", DN = "#ff3b4e", CY = "#22d3ee", AM = "#f5b942", W = d => d > 0 ? "Bullish" : d < 0 ? "Bearish" : "Neutral", cls = d => d > 0 ? "up2" : d < 0 ? "dn2" : "wt", rng = (a, b) => `${fx(Math.min(a, b))} – ${fx(Math.max(a, b))}`;
+const quiet = s => String(s).replace(/^[A-Z](?=[a-z])/, m => m.toLowerCase());
+
+// ------------------------------------------------ settings + signal ledger ------------------------------------------------
+const CK = "apex_smc_cfg_v1", LK = "apex_smc_ledger_v1";
+const CFG = { zones: true, struct: true, liq: true, sweeps: true, signals: true, gate: "block", sound: true, minRR: 1.2, mini: "H" };
+try { Object.assign(CFG, JSON.parse(localStorage.getItem(CK) || "{}")); } catch (e) {}
+const saveCfg = () => { try { localStorage.setItem(CK, JSON.stringify(CFG)); } catch (e) {} };
+let LED = []; try { const a = JSON.parse(localStorage.getItem(LK) || "[]"); if (Array.isArray(a)) LED = a; } catch (e) {}
+const saveLed = () => { try { localStorage.setItem(LK, JSON.stringify(LED.slice(0, 400))); } catch (e) {} };
+
+// ------------------------------------------------ 30-second candles from the ticks the bot already receives ------------------------------------------------
+// The provider's shortest candle is 1 minute, so 30s candles can only be recorded live. Gaps are never filled in.
+const SMC30 = (() => {
+  const key = p => "apex_smc30_" + p, S = { pair: null, rows: [], saved: 0 };
+  function load(p) { S.pair = p; S.rows = []; try { const a = JSON.parse(localStorage.getItem(key(p)) || "[]"), cut = nowS() - 43200; S.rows = a.filter(r => Array.isArray(r) && r.length >= 5 && r.slice(0, 5).every(num) && r[0] > cut).map(r => ({ time: r[0], open: r[1], high: r[2], low: r[3], close: r[4], part: r[5] || 0 })); } catch (e) {} }
+  function save() { if (!S.pair || !S.rows.length) return; S.saved = Date.now(); try { localStorage.setItem(key(S.pair), JSON.stringify(S.rows.slice(0, -1).slice(-900).map(r => [r.time, r.open, r.high, r.low, r.close, r.part]))); } catch (e) {} }
+  function tick(ms, p, pr) {
+    if (S.pair !== pr) { save(); load(pr); }
+    const s = ms / 1000, b = Math.floor(s / 30) * 30, l = S.rows[S.rows.length - 1];
+    if (l && b < l.time) return;
+    if (l && l.time === b) { if (p > l.high) l.high = p; if (p < l.low) l.low = p; l.close = p; return; }
+    S.rows.push({ time: b, open: p, high: p, low: p, close: p, part: (!l || b - l.time > 30) && s - b > 6 ? 1 : 0 });   // joined mid-candle → incomplete, never analysed
+    if (S.rows.length > 1200) S.rows.splice(0, 300);
+    if (Date.now() - S.saved > 30000) save();
+  }
+  function closed(now) { if (S.pair !== pair) { save(); load(pair); } return S.rows.filter(r => r.time + 30 <= now); }
+  const forming = now => { const l = S.pair === pair && S.rows[S.rows.length - 1]; return l && l.time + 30 > now ? l : null; };
+  return { tick, closed, forming, save, S };
+})();
+window.SMC30 = SMC30;
+window.addEventListener("pagehide", SMC30.save);
+
+// ------------------------------------------------ candles for both timeframes ------------------------------------------------
+const LTF = { 60: 30, 300: 60, 900: 300, 1800: 300, 3600: 900, 7200: 900, 14400: 3600, 28800: 3600 };
+function unbroken(rows, step, slack) { let i = rows.length - 1; while (i > 0 && !rows[i].part && rows[i].time - rows[i - 1].time <= step * slack) i--; if (rows[i] && rows[i].part) i++; return rows.slice(i); }
+const anchor = {};
+function windowed(rows, key) {                    // the first candle stays fixed while the history grows, so old swings do not shift
+  if (!rows.length) return rows; let a = anchor[key], i = a == null ? -1 : rows.findIndex(r => r.time === a);
+  if (i < 0 || rows.length - i > 800) i = Math.max(0, rows.length - 500);
+  anchor[key] = rows[i].time; return rows.slice(i);
+}
+function timingRows(now) {
+  const T = LTF[tf] || 60;
+  if (T === 30) return { T, rows: unbroken(SMC30.closed(now), 30, 3) };
+  const base = memBase[storeKey()] || [], agg = [], need = T / 60;
+  if (T === 60) agg.push(...base.filter(c => c.time + 60 <= now));
+  else { for (const c of base) { const b = Math.floor(c.time / T) * T, l = agg[agg.length - 1]; if (!l || l.time !== b) agg.push({ time: b, open: c.open, high: c.high, low: c.low, close: c.close, n: 1 }); else { l.high = Math.max(l.high, c.high); l.low = Math.min(l.low, c.low); l.close = c.close; l.n++; } } }
+  const m = new Map(); try { const nat = window.PRED && PRED.htf && PRED.htf.nat[`${pair}@${T}`]; if (nat) nat.forEach(c => { if (c.time + T <= now) m.set(c.time, c); }); } catch (e) {}   // history the Predator already loaded
+  agg.forEach(c => { if (c.time + T <= now && (T === 60 || c.n >= need)) m.set(c.time, c); });
+  return { T, rows: unbroken([...m.values()].sort((a, b) => a.time - b.time), T, 12) };
+}
+
+// ------------------------------------------------ state + calculation ------------------------------------------------
+const ST = { hk: "", lk: "", H: null, L: null, T: 30, D: null, live: null, err: "Waiting for candles", lNote: "", view: null };
+const fresh = () => !!(feedOk && lastTickAt && Date.now() - lastTickAt < 20000 && lastFeedAt && Date.now() - lastFeedAt < 45000);
+const livePx = () => { const t = tickBuf[tickBuf.length - 1]; if (t && Date.now() - t.t < 5000) return t.p; const r = candles[candles.length - 1]; return r ? r.close : NaN; };
+const formingH = now => { const r = memRows[memRows.length - 1]; return r && r.time + tf > now ? r : null; };
+function compute() {
+  const now = nowS();
+  if (!historyLoaded || !memRows.length) { ST.err = "Waiting for candles"; return false; }
+  for (let j = memRows.length - 1; j >= Math.max(1, memRows.length - 6); j--) if (memRows[j].time - memRows[j - 1].time < tf) { ST.err = "Timeframe switch in progress"; return false; }
+  let c; try { c = getClosedSignalRows(now); } catch (e) { ST.err = e.message; return false; }
+  let rows = unbroken(c, tf, Math.max(12, 260000 / tf)); const tight = unbroken(rows, tf, 12); if (tight.length >= 60) rows = tight;
+  if (rows.length < 30) { ST.err = `${rows.length} of 30 closed ${tfN(tf)} candles loaded`; ST.H = null; ST.hk = ""; return false; }
+  rows = windowed(rows, `${pair}|${tf}`); const l = rows[rows.length - 1], hk = [pair, tf, rows.length, rows[0].time, l.time, l.open, l.high, l.low, l.close].join("|"); let ch = false;
+  if (hk !== ST.hk) { ST.H = K.analyze(rows); ST.hk = hk; ST.lk = ""; ch = true; }
+  const t = timingRows(now), lr = t.rows.length ? windowed(t.rows, `${pair}|${tf}|L${t.T}`) : t.rows, e = lr[lr.length - 1], lk = [hk, t.T, lr.length, e ? e.time + "|" + e.close : 0].join("|"); ST.T = t.T;
+  if (lk !== ST.lk) {
+    ST.lk = lk; ch = true;
+    if (lr.length >= 30) {
+      const H = ST.H, ext = H.allPools.filter(x => x.sig >= 46).map(x => ({ id: x.id, lvl: x.lvl, side: x.side, kind: x.kind, sig: x.sig, t: H.rows[x.conf].time + tf, tEnd: x.endI != null ? H.rows[x.endI].time + tf : null }));
+      ST.L = K.analyze(lr, { ext }); ST.lNote = "";
+    } else { ST.L = null; ST.lNote = t.T === 30 ? `Recording ${tfN(30)} candles from live ticks: ${lr.length} of 30 (about ${Math.ceil((30 - lr.length) / 2)} min left). The data provider has no 30s history.` : `Only ${lr.length} of 30 ${tfN(t.T)} candles available.`; }
+  }
+  ST.err = ""; return ch || "same";
+}
+function read() {
+  const H = ST.H; if (!H) return; const px = livePx(), now = nowS();
+  ST.px = px; ST.live = K.liveRead(H, px, formingH(now));
+  ST.D = K.decide(H, ST.L, { price: px, fresh: fresh(), hName: tfN(tf), lName: tfN(ST.T), hStep: tf, lStep: ST.T, minRR: CFG.minRR, lNote: ST.lNote });
+}
+
+// ------------------------------------------------ signals: one per candle, closed candles only, never edited afterwards ------------------------------------------------
+function signal() {
+  const D = ST.D; if (!D || D.action === "WAIT" || !D.setup) return;
+  const s = D.setup, step = D.src === "H" ? tf : ST.T, S = D.src === "H" ? ST.H : ST.L, now = nowS(), closeT = s.confT + step, key = `${pair}|${tf}|${step}|${s.confT}`;
+  if (S.k !== s.confI || now - closeT > Math.max(6, Math.min(20, step * 0.35))) return;                                     // late data never creates a "fresh" signal
+  if (LED.some(e => e.key === key || (e.pair === pair && e.tf === tf && (e.sid === s.id || (e.dir === s.dir && closeT - e.closeT < 5 * tf))))) return;
+  const px = num(ST.px) ? ST.px : s.entry, e = { key, sid: s.id, pair, tf, step, type: s.type, dir: s.dir, t: Math.round(now), closeT, entry: px, inval: s.inval, target: s.target, tw: s.targetWhy, rr: +(Math.abs(s.target - px) / Math.max(Math.abs(px - s.inval), 1e-12)).toFixed(2), agree: D.agree, candle: s.candle, res: null };
+  LED.unshift(e); saveLed();
+  if (CFG.sound && INST.sound) { beep(s.dir > 0 ? 880 : 587, .14); setTimeout(() => beep(s.dir > 0 ? 1175 : 440, .18), 170); }
+  try { if (ALERT.on && document.hidden && "Notification" in window && Notification.permission === "granted") new Notification(`Smart Money ${D.action} setup · ${A[pair].n}`, { body: `${K.NAMES[s.type]} · entry ${fx(px)} · invalid ${fx(s.inval)}`, tag: key }); } catch (_) {}
+  markOverlay();
+}
+function settle() {
+  let ch = false; const px = ST.px, isF = fresh(), H = ST.H; if (!H) return;
+  for (const e of LED) {
+    if (e.res || e.pair !== pair || e.tf !== tf) continue;
+    const fin = (r, p, t) => { e.res = r; e.exit = p; e.endT = Math.round(t); ch = true; };
+    if (H.rows[0].time > e.closeT) { fin("UNVERIFIED", null, nowS()); continue; }
+    for (const r of H.rows) { if (r.time < e.closeT) continue; if (e.dir > 0 ? r.low <= e.inval : r.high >= e.inval) { fin("INVALIDATED", e.inval, r.time + tf); break; } if (e.dir > 0 ? r.high >= e.target : r.low <= e.target) { fin("TARGET", e.target, r.time + tf); break; } }
+    if (!e.res && isF && num(px)) { if ((px - e.inval) * e.dir <= 0) fin("INVALIDATED", e.inval, nowS()); else if ((px - e.target) * e.dir >= 0) fin("TARGET", e.target, nowS()); }
+  }
+  if (ch) { saveLed(); markOverlay(); }
+}
+// Called by the UT engine before it issues a signal. It can warn or block; it never creates a UT signal.
+function gate(d) {
+  if (CFG.gate === "off" || !compute()) return null; read(); const H = ST.H, D = ST.D; if (!H || !D) return null;
+  const hard = [], soft = [], ok = [], n = tfN(tf), opp = H.setups.concat(ST.L ? ST.L.setups.filter(s => s.extLevel) : []);
+  const against = opp.find(s => s.dir === -d && ((s.status === "CONFIRMED" && !s.res) || (s.status === "DEVELOPING" && s.sweep && s.stage >= 5)));
+  if (against) hard.push(`Smart Money: ${K.NAMES[against.type].toLowerCase()} at ${fx(against.lvl)} is active against this ${d > 0 ? "BUY" : "SELL"}`);
+  const sw = H.sweeps[H.sweeps.length - 1]; if (!against && sw && sw.dir === -d && sw.status !== "FAILED" && H.k - sw.i <= 4) soft.push(`Smart Money: liquidity was just swept against this direction at ${fx(sw.level)}`);
+  if (H.bias === -d) soft.push(`Smart Money: ${n} structure is ${W(-d).toLowerCase()}`); if (D.mid) soft.push("Smart Money: price is mid-range between support and resistance");
+  if (H.bias === d) ok.push(`Smart Money: ${n} structure agrees (${W(d).toLowerCase()})`); if (sw && sw.dir === d && sw.status !== "FAILED" && H.k - sw.i <= 12) ok.push(`Smart Money: ${d > 0 ? "sell" : "buy"}-side liquidity swept first at ${fx(sw.level)}`);
+  return { block: CFG.gate === "block" && hard.length > 0, hard: CFG.gate === "block" ? hard : [], soft: CFG.gate === "block" ? soft : hard.concat(soft), ok };
+}
+
+// ------------------------------------------------ plain-language read-outs ------------------------------------------------
+const poolN = x => x.kind === "EQH" ? "equal highs" : x.kind === "EQL" ? "equal lows" : x.side > 0 ? "swing high" : "swing low";
+const REG = { TREND: "trend", REVERSAL: "possible reversal", RANGE: "consolidation", MIXED: "mixed swings", UNCLEAR: "unclear" };
+function structTxt(S, name) {
+  const l = S.piv.slice(-4).map(p => p.lab).join(" · "), e = S.le;
+  return `${W(S.bias)} on ${name}, ${REG[S.regime]}. Recent swings: ${l || "none yet"}.${e ? ` Last break: ${e.type} ${e.dir > 0 ? "up" : "down"} through ${fx(e.level)} at ${clk(e.time)}.` : ""}`;
+}
+function liqStatus(side) {
+  const H = ST.H, p = H.pools.filter(x => x.side === side && (x.lvl - H.c) * side > 0 && x.sig >= 40).sort((a, b) => (a.lvl - b.lvl) * side)[0], sw = [...H.sweeps].reverse().find(s => s.dir === -side && H.k - s.i <= 30), br = [...H.allPools].reverse().find(x => x.side === side && x.state === "BROKEN" && x.sig >= 46 && H.k - x.endI <= 10);
+  const a = sw ? `Swept at ${fx(sw.level)}, ${ago(H.k - sw.i)}` : br ? `Taken: price accepted beyond ${fx(br.lvl)}` : p ? "Resting, not taken" : "None mapped nearby";
+  return { p, txt: a, sub: p ? `next: ${poolN(p)} ${fx(p.lvl)}, ${(Math.abs(p.lvl - ST.px) / H.A).toFixed(1)} ATR away` : "" };
+}
+function sweepTxt() {
+  const H = ST.H, l = ST.live && ST.live.sweep, sw = H.sweeps[H.sweeps.length - 1];
+  if (l && l.st === "IN PROGRESS") return [`Sweep in progress (developing)`, `Price traded ${l.dir < 0 ? "above" : "below"} ${poolN(l.pool)} ${fx(l.pool.lvl)}. Needs a close back ${l.dir < 0 ? "below" : "above"}.`, "wt"];
+  if (sw && H.k - sw.i <= 15) return [sw.status === "FAILED" ? "Sweep failed" : sw.status === "STRUCTURE CONFIRMED" ? `${W(sw.dir)} sweep + structure confirmed` : `${W(sw.dir)} sweep confirmed`, `${sw.falseBreak ? (sw.dir < 0 ? "False breakout" : "Failed breakdown") : "Wick sweep"} at ${fx(sw.level)}, ${ago(H.k - sw.i)}${sw.sharp ? ", sharp reversal" : ""}. Quality ${sw.score}/100.`, sw.status === "FAILED" ? "wt" : cls(sw.dir)];
+  if (l) return ["Potential sweep", `Price is ${(Math.abs(l.pool.lvl - ST.px) / H.A).toFixed(1)} ATR from ${poolN(l.pool)} ${fx(l.pool.lvl)}.`, "wt"];
+  return ["No sweep active", `${H.ignoredWicks} ordinary wick${H.ignoredWicks === 1 ? "" : "s"} ignored on loaded candles.`, ""];
+}
+function pullTxt() {
+  const p = ST.H.pull; if (!p) return ["No trend to pull back in", "", ""];
+  const d = Math.round(p.depth * 100); if (p.depth < 0.12 || p.len < 1) return ["No pullback", `Price is at the ${p.dir > 0 ? "high" : "low"} of the current leg.`, ""];
+  return [`${d < 38 ? "Shallow" : d <= 62 ? "Healthy" : d <= 100 ? "Deep" : "Leg fully retraced"} pullback, ${d}%`, `${p.len} candle${p.len === 1 ? "" : "s"} against the ${W(p.dir).toLowerCase()} leg.${p.weak ? " Counter-move is losing momentum." : ""}${p.cont ? ` Continuation candle: ${p.cont}.` : p.rejection ? ` Rejection: ${p.rejection}.` : ""}`, p.weak || p.cont ? cls(p.dir) : ""];
+}
+function breakTxt() {
+  const H = ST.H, s = [...H.setups].reverse().find(x => x.zone && H.k - (x.endI ?? x.confI ?? x.at[x.stage].i) <= 12), z = ST.live && ST.live.zone;
+  if (s) { const u = s.dir > 0, nm = u ? "Breakout" : "Breakdown"; const t = s.status === "CONFIRMED" ? `${nm} retest confirmed` : s.status === "INVALIDATED" ? `${s.at[4] ? "Failed retest" : `Failed ${nm.toLowerCase()}`}` : s.status === "EXPIRED" ? `${nm} without a usable retest` : s.stage === 3 ? `${nm} confirmed, waiting for retest` : s.stage === 4 ? "Retest in progress" : "Retest held, waiting for continuation";
+    return [t, `${u ? "Resistance" : "Support"} ${rng(s.zlo, s.zhi)}${s.status === "DEVELOPING" ? ` is now treated as ${u ? "support" : "resistance"}.` : s.why ? `: ${s.why}.` : "."}`, s.status === "CONFIRMED" ? cls(s.dir) : "wt"]; }
+  if (z) { const n = z.z.role.toLowerCase(), t = { APPROACHING: `Approaching ${n}`, TESTING: `Testing ${n}`, REJECTING: `Rejecting from ${n}`, BREAKING: `Breaking ${n}, not confirmed`, "TRADING BEYOND": `Trading beyond ${n}, no close yet` }[z.st]; return [t, `${rng(z.z.lo, z.z.hi)}, strength ${z.z.str}/100 (developing).`, "wt"]; }
+  return ["No breakout or retest", "", ""];
+}
+function volTxt() { const H = ST.H, a = H.atr.slice(-200), r = a.filter(v => v <= H.A).length / a.length; return { r, t: r > .92 ? "Very high" : r > .7 ? "High" : r < .1 ? "Very low" : r < .3 ? "Low" : "Normal", s: `ATR ${fx(H.A)}, higher than ${Math.round(r * 100)}% of recent candles` }; }
+function envTxt(v) {
+  const H = ST.H, D = ST.D; if (!fresh()) return ["Data not live", "Analysis is shown, but no new signals are created.", "wt"];
+  if (H.regime === "RANGE" || D.mid) return ["Poor: range or mid-range", "Edges only. The middle has the weakest risk-to-reward.", "dn2"];
+  if (v.r > .92) return ["Caution: volatility spike", "Stops are hit more easily in fast candles.", "wt"]; if (v.r < .1) return ["Caution: very quiet market", "Small moves, more false breaks.", "wt"];
+  if (!H.bias) return ["Caution: unclear structure", "", "wt"]; if (D.agree === "CONFLICTS") return ["Caution: timeframes conflict", "", "wt"];
+  return H.strength >= 55 ? ["Tradable: directional", "Still needs a confirmed setup.", "up2"] : ["Moderate: weak trend", "Wait for a clean event.", "wt"];
+}
+const zState = z => `${z.state === "BROKEN" ? `Broken ${z.side > 0 ? "resistance" : "support"}, retest pending` : z.state.charAt(0) + z.state.slice(1).toLowerCase()}, strength ${z.str}/100, ${z.mem.length} swing reaction${z.mem.length === 1 ? "" : "s"}${z.state === "FLIPPED" ? `, old ${z.side > 0 ? "resistance now support" : "support now resistance"}` : ""}`;
+function tradeZones() {
+  const H = ST.H, D = ST.D, out = [], act = D.setup && D.src === "H" ? D.setup : null, s0 = H.sup.find(z => z.str >= 35 && z.state !== "BREAKING"), r0 = H.res.find(z => z.str >= 35 && z.state !== "BREAKING");
+  const mk = (d, z) => {
+    const nm = d > 0 ? "Preferred buy zone" : "Preferred sell zone", c = d > 0 ? "up2" : "dn2", role = d > 0 ? "support" : "resistance";
+    if (act && act.dir === d && act.sweep && act.stage >= 5) { const a = act.ext, b = act.fav + (act.ext - act.fav) * .3; return { nm, c, r: rng(a, b), t: `Pullback area of the active ${W(d).toLowerCase()} sweep. Invalid on a close beyond ${fx(act.inval)}.` }; }
+    if (act && act.dir === d && act.zone) return { nm, c, r: rng(act.zlo, act.zhi), t: `Broken level being retested. Old ${d > 0 ? "resistance should hold as support" : "support should hold as resistance"}.` };
+    if (!z) return { nm, c: "wt", r: "None", t: `No reliable ${role} is mapped on the ${d > 0 ? "lower" : "upper"} side.` };
+    if (H.bias === -d) return { nm, c: "wt", r: rng(z.lo, z.hi), t: `Only after a ${W(d).toLowerCase()} sweep and structure break here, because ${tfN(tf)} structure is ${W(-d).toLowerCase()}. ${zState(z)}.` };
+    return { nm, c, r: rng(z.lo, z.hi), t: `Nearest ${role} that produced real reactions. ${zState(z)}. Needs a rejection candle first.` };
+  };
+  out.push(mk(1, s0), mk(-1, r0));
+  const pl = H.pools.filter(x => x.sig >= 46).sort((a, b) => Math.abs(a.lvl - H.c) - Math.abs(b.lvl - H.c) + (b.kind.startsWith("EQ") - a.kind.startsWith("EQ")) * H.A * 1.5)[0];
+  out.push(pl ? { nm: "Caution zone", c: "wt", r: rng(pl.lvl, pl.lvl + pl.side * .6 * H.A), t: `Stop-hunt area just ${pl.side > 0 ? "above" : "below"} the ${poolN(pl)}. A move here can reverse quickly, so wait for the candle to close.` } : { nm: "Caution zone", c: "wt", r: "None", t: "No significant untouched liquidity nearby." });
+  const lo = s0 && s0.hi, hi = r0 && r0.lo, w = hi - lo;
+  out.push(num(w) && w > 1.5 * H.A ? { nm: "No-trade zone", c: "dn2", r: rng(lo + .3 * w, lo + .7 * w), t: `Middle of the range between support and resistance. The stop is far and the target is close in both directions.${D.mid ? " Price is here now." : ""}` } : { nm: "No-trade zone", c: "wt", r: num(w) && w > 0 ? rng(lo, hi) : "Not defined", t: num(w) && w > 0 ? "Support and resistance are too close together to leave room for a target." : "Needs a mapped support and resistance on both sides." });
+  return out;
+}
+// Double / triple top and bottom from the trading book: equal highs or lows plus a neckline close.
+function bookPattern() {
+  const H = ST.H, x = [...H.allPools].reverse().find(p => p.kind.startsWith("EQ") && p.mem.length > 1 && H.k - p.mem[p.mem.length - 1].i <= 60 && p.neck != null); if (!x) return null;
+  const top = x.side > 0, nm = `${x.mem.length > 2 ? "Triple" : "Double"} ${top ? "top" : "bottom"}`;
+  if (x.neckBroken) return [`${nm} confirmed`, `Closed ${top ? "below" : "above"} the neckline ${fx(x.neck)} at ${clk(x.neckBroken.time)}.`, cls(-x.side)];
+  if (x.state === "BROKEN") return [`${nm} failed`, `Price accepted ${top ? "above" : "below"} ${fx(x.lvl)}.`, "wt"];
+  return [`Possible ${nm.toLowerCase()}`, `Not confirmed until a close ${top ? "below" : "above"} the neckline ${fx(x.neck)}.`, "wt"];
+}
+
+// ------------------------------------------------ canvas helpers ------------------------------------------------
+function fit(cv) { const b = cv.parentElement, w = b.clientWidth, h = b.clientHeight, r = window.devicePixelRatio || 1; if (!w || !h) return null; if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); } const g = cv.getContext("2d"); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h); return { g, w, h }; }
+const FN = (n, w) => `${w || 700} ${n}px Inter,system-ui,sans-serif`;
+function boxes() { const L = []; return { add: (x, y, w, h) => L.push([x, y, w, h]), hit: (x, y, w, h) => L.some(b => x < b[0] + b[2] && x + w > b[0] && y < b[1] + b[3] && y + h > b[1]) }; }
+// text that never overlaps earlier text: tries steps away from its anchor, or is left out
+function label(g, B, t, x, y, col, o) {
+  o = Object.assign({ size: 11, al: "center", dir: -1, tries: 5, bg: "rgba(4,8,21,.86)", x0: 2, x1: 1e4, y0: 2, y1: 1e4 }, o); g.font = FN(o.size, 700); const w = g.measureText(t).width + 8, h = o.size + 5; let X = o.al === "center" ? x - w / 2 : o.al === "right" ? x - w : x; X = Math.max(o.x0, Math.min(o.x1 - w, X));
+  for (let q = 0; q < o.tries; q++) { const Y = (o.dir < 0 ? y - h : y) + o.dir * q * (h + 1); if (Y < o.y0 || Y + h > o.y1) break; if (B.hit(X, Y, w, h)) continue; g.fillStyle = o.bg; g.fillRect(X, Y, w, h); g.fillStyle = col; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(t, X + 4, Y + h / 2 + .5); B.add(X, Y, w, h); return { x: X, y: Y, w, h }; }
+  return null;
+}
+function hline(g, x0, x1, y, col, dash, lw) { g.strokeStyle = col; g.lineWidth = lw || 1.2; g.setLineDash(dash || []); g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke(); g.setLineDash([]); }
+function candle(g, c, x, w, Y, ghost) { const u = c.close >= c.open, col = u ? UP : DN, a = Y(Math.max(c.open, c.close)), b = Y(Math.min(c.open, c.close)); g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 1.2; if (ghost) { g.globalAlpha = .75; g.setLineDash([2, 2]); } g.beginPath(); g.moveTo(x, Y(c.high)); g.lineTo(x, a); g.moveTo(x, b); g.lineTo(x, Y(c.low)); g.stroke(); if (ghost) { g.strokeRect(x - w / 2, a, w, Math.max(1.5, b - a)); g.setLineDash([]); g.globalAlpha = 1; } else g.fillRect(x - w / 2, a, w, Math.max(1.2, b - a)); }
+function arrow(g, x0, y0, x1, y1, col, bend) { const cx = (x0 + x1) / 2 + (bend || 0), cy = Math.min(y0, y1) - Math.abs(bend || 0) * .4; g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 1.8; g.beginPath(); g.moveTo(x0, y0); if (bend) g.quadraticCurveTo(cx, cy, x1, y1); else g.lineTo(x1, y1); g.stroke(); const a = bend ? Math.atan2(y1 - cy, x1 - cx) : Math.atan2(y1 - y0, x1 - x0); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1 - 8 * Math.cos(a - .45), y1 - 8 * Math.sin(a - .45)); g.lineTo(x1 - 8 * Math.cos(a + .45), y1 - 8 * Math.sin(a + .45)); g.fill(); }
+function band(g, x0, x1, y0, y1, d, a) { const c = d > 0 ? "34,230,107" : d < 0 ? "255,59,78" : "245,185,66"; g.fillStyle = `rgba(${c},${a || .14})`; g.fillRect(x0, Math.min(y0, y1), x1 - x0, Math.max(2, Math.abs(y1 - y0))); g.strokeStyle = `rgba(${c},.55)`; g.lineWidth = 1; g.strokeRect(x0, Math.min(y0, y1), x1 - x0, Math.max(2, Math.abs(y1 - y0))); }
+
+// ------------------------------------------------ live mini chart (real candles only) ------------------------------------------------
+function drawMini() {
+  const cv = $s("smcMini"); if (!cv || !cv.offsetParent) return; const f = fit(cv); if (!f) return; const { g, w, h } = f, useL = CFG.mini === "L", S = useL ? ST.L : ST.H, now = nowS(), step = useL ? ST.T : tf;
+  let rows = S ? S.rows : useL && ST.T === 30 ? unbroken(SMC30.closed(now), 30, 3) : [];
+  if (!rows.length) { g.fillStyle = "#a9b8e0"; g.font = FN(12, 600); g.textAlign = "center"; g.fillText(useL ? "Recording 30s candles from live ticks" : "Waiting for candles", w / 2, h / 2); return; }
+  const N = 34, off = Math.max(0, rows.length - N), form = useL ? (ST.T === 30 ? SMC30.forming(now) : null) : formingH(now), V = rows.slice(off); if (form && form.time > V[V.length - 1].time) V.push(form);
+  const axW = 58, pw = w - axW, ph = h - 18, top = 6; let hi = Math.max(...V.map(c => c.high)), lo = Math.min(...V.map(c => c.low)); const pad = (hi - lo) * .16 || Math.abs(hi) * 1e-4; hi += pad; lo -= pad;
+  const sx = pw / (V.length + 1), X = i => (i - off + .8) * sx, Y = p => top + (hi - p) / (hi - lo) * (ph - top), B = boxes(), inY = p => p < hi && p > lo, bd = { x0: 2, x1: pw, y0: 2, y1: ph };
+  g.save(); g.beginPath(); g.rect(0, 0, pw, ph); g.clip();
+  if (S) { [...S.sup.slice(0, 2), ...S.res.slice(0, 2)].forEach(z => { if (z.hi < lo || z.lo > hi) return; band(g, Math.max(0, X(z.first)), pw, Y(z.hi), Y(z.lo), z.side, .08 + z.str / 900); }); }
+  V.forEach((c, q) => candle(g, c, X(off + q), Math.max(2, sx * .62), Y)); V.forEach((c, q) => B.add(X(off + q) - sx * .3, Y(c.high), sx * .6, Math.max(2, Y(c.low) - Y(c.high))));
+  if (S) {
+    S.pools.filter(x => inY(x.lvl) && x.kind.startsWith("EQ")).slice(-3).forEach(x => { const y = Y(x.lvl); hline(g, Math.max(0, X(x.mem.length ? x.mem[0].i : off)), pw, y, CY, [4, 3]); x.mem.forEach(m => { if (m.i >= off) { g.strokeStyle = CY; g.lineWidth = 1.2; g.beginPath(); g.arc(X(m.i), y, 5, 0, 7); g.stroke(); } }); label(g, B, x.kind, pw - 2, y - 2 * x.side, CY, Object.assign({ al: "right", dir: -x.side }, bd)); });
+    S.sweeps.filter(s => s.extI >= off).slice(-3).forEach(s => label(g, B, "SWEEP", X(s.extI), Y(s.ext) + 3 * s.dir, AM, Object.assign({ dir: s.dir }, bd)));
+    S.replay.list.filter(s => s.confI >= off).slice(-3).forEach(s => { const c = S.rows[s.confI], y = Y(s.dir > 0 ? c.low : c.high) + 9 * s.dir, x = X(s.confI), col = s.dir > 0 ? UP : DN; g.fillStyle = col; g.beginPath(); g.moveTo(x, y - 6 * s.dir); g.lineTo(x - 5, y + 3 * s.dir); g.lineTo(x + 5, y + 3 * s.dir); g.fill(); label(g, B, s.dir > 0 ? "BUY ✓" : "SELL ✓", x, y + 5 * s.dir, col, Object.assign({ dir: s.dir }, bd)); });
+    S.retests.filter(r => r.i >= off).slice(-2).forEach(r => label(g, B, r.ok ? "RETEST" : "RETEST ✕", X(r.i), Y(r.p) + 3 * r.dir * (r.ok ? 1 : -1), "#c4b5fd", Object.assign({ dir: r.dir * (r.ok ? 1 : -1) }, bd)));
+    S.ev.filter(e => e.i >= off).slice(-2).forEach(e => { const y = Y(e.level), a = Math.max(0, X(e.from)), b = X(e.i); hline(g, a, b, y, e.dir > 0 ? UP : DN, [5, 3]); label(g, B, e.type, (a + b) / 2, y - 2 * e.dir, e.dir > 0 ? UP : DN, Object.assign({ dir: -e.dir }, bd)); });
+    if (S.pull && S.pull.depth > .12 && S.pull.extI >= off && S.pull.len > 1) label(g, B, `PULLBACK ${Math.round(S.pull.depth * 100)}%`, X((S.pull.extI + S.k) / 2), Y((S.pull.ext + S.c) / 2), "#c4b5fd", Object.assign({ dir: -S.pull.dir }, bd));
+    S.piv.filter(p => p.i >= off).forEach(p => label(g, B, p.lab, X(p.i), Y(p.p) - 3 * p.side, /^H/.test(p.lab) ? "#7ef0a8" : "#ff9aa5", Object.assign({ dir: -p.side, tries: 2, size: 10.5 }, bd)));
+  }
+  g.restore();
+  g.font = FN(10.5, 600); g.textAlign = "left"; g.textBaseline = "middle"; g.fillStyle = "#8da0c8"; for (let q = 0; q < 4; q++) { const p = hi - pad * .6 - (hi - lo - pad * 1.2) * q / 3; g.fillText(fx(p), pw + 4, Y(p)); }
+  const last = V[V.length - 1].close, ly = Y(last); hline(g, 0, pw, ly, "rgba(234,240,255,.5)", [2, 3], 1); g.fillStyle = "#eaf0ff"; g.fillRect(pw, ly - 8, axW, 16); g.fillStyle = "#040815"; g.font = FN(10.5, 800); g.fillText(fx(last), pw + 4, ly + .5);
+  g.fillStyle = "#8da0c8"; g.font = FN(10.5, 600); g.textAlign = "center"; [2, Math.floor(V.length / 2), V.length - 3].forEach(q => { if (V[q]) g.fillText(tzClock(V[q].time, false), X(off + q), h - 7); });
+  cv.setAttribute("aria-label", `Live ${tfN(step)} mini chart, ${V.length} real candles, last price ${fx(last)}`);
+}
+
+// ------------------------------------------------ trade scenario visualizer ------------------------------------------------
+function current() {                              // which scenario describes the market right now
+  const H = ST.H, D = ST.D; if (!H || !D) return { type: "E" };
+  if (D.setup) return { type: D.setup.type, s: D.setup, S: D.src === "H" ? H : ST.L, step: D.src === "H" ? tf : ST.T, live: true };
+  const l = ST.live && ST.live.sweep; if (l && l.pool.mem.length) return { type: l.dir < 0 ? "A" : "B", pre: l, S: H, step: tf, live: true };
+  return { type: "E", S: H, step: tf, live: true };
+}
+function shown() {
+  const c = current(); if (!ST.view || ST.view === c.type) return c; if (ST.view === "E") return { type: "E", S: ST.H, step: tf, live: false };
+  const pick = (S, step) => { const s = S && [...S.setups].reverse().find(x => x.type === ST.view && x.status !== "REPLACED"); return s ? { type: ST.view, s, S, step, live: false } : null; };
+  return pick(ST.H, tf) || pick(ST.L, ST.T) || { type: ST.view, demo: true };
+}
+// the remaining steps as hollow candles: what still has to happen, never a prediction
+function needed(v) {
+  const { s, S } = v, out = []; let c = ST.px;
+  if (v.pre) { const x = v.pre.pool, A = S.A, d = v.pre.dir, L = x.lvl; if (v.pre.st !== "IN PROGRESS") out.push([2, L - d * .5 * A]); out.push([3, L + d * .5 * A], [5, L + d * 2 * A], [6, L + d * .8 * A], [7, L + d * 1.6 * A]); return out; }
+  if (!s || s.status !== "DEVELOPING") return out; const d = s.dir, A = S.A;
+  if (s.sweep) { const u = Math.max(Math.abs(s.ext - s.mss), A); let fav = s.fav; if (s.stage < 5) { fav = s.mss + d * .35 * u; out.push([5, fav]); } if (s.stage < 6) out.push([6, fav - d * .45 * Math.abs(s.ext - fav)]); out.push([7, (out.length ? out[out.length - 1][1] : c) + d * .3 * u]); }
+  else { const e = s.lvl; if (s.stage < 4) out.push([4, e + d * .1 * A]); if (s.stage < 5) out.push([5, e + d * .7 * A]); out.push([6, (s.defX || e + d * .9 * A) + d * .8 * A]); }
+  return out;
+}
+const DEMO = {
+  A: { p: [[0, 30], [4, 74], [8, 46], [12, 75], [15, 52], [18, 72], [19, 88, 2], [20, 66, 3], [23, 40, 5], [26, 60, 6], [28, 44, 7]], z: [75, 90], lvl: 77, brk: 46, m: [4, 12] },
+  C: { p: [[0, 30], [3, 58, 2], [6, 38], [9, 59], [12, 40, 1], [15, 57], [18, 80, 3], [21, 62, 4], [23, 70, 5], [26, 94, 6]], z: [56, 63], lvl: 62, m: [3, 9] }
+};
+function demoRows(t) { const D = DEMO[t === "A" || t === "B" ? "A" : "C"], inv = t === "B" || t === "D", f = v => inv ? 120 - v : v, rows = [], at = {}; for (let q = 1; q < D.p.length; q++) { const [a, pa] = D.p[q - 1], [b, pb, st] = D.p[q]; for (let i = a; i < b; i++) { const o = pa + (pb - pa) * (i - a) / (b - a), c = pa + (pb - pa) * (i + 1 - a) / (b - a), wg = 3 + (i * 7 % 4); rows.push({ open: f(o), close: f(c), high: f(inv ? Math.min(o, c) - wg : Math.max(o, c) + wg), low: f(inv ? Math.max(o, c) + wg : Math.min(o, c) - wg) }); } if (st) at[st] = [rows.length - 1, f(pb)]; } return { rows, at, D, f, inv }; }
+function drawViz(v) {
+  const cv = $s("svCv"); if (!cv) return; const F = fit(cv); if (!F) return; const { g, w, h } = F, B = boxes(), H = ST.H;
+  const num0 = (n, x, y, dir, done) => { const x0 = x, C = []; [0, 21, -21].forEach(dx => [15, 34, 53, 72].forEach(q => C.push([dx, y + dir * q]))); [0, 21, -21].forEach(dx => [15, 34, 53].forEach(q => C.push([dx, y - dir * q]))); const ok = C.find(([dx, v]) => v > 34 && v < h - 28 && x + dx > 10 && !B.hit(x + dx - 9, v - 9, 18, 18)) || [0, Math.max(34, Math.min(h - 28, y + dir * 15))], yy = ok[1]; x = x0 + ok[0]; g.strokeStyle = done ? "rgba(234,240,255,.5)" : "rgba(245,185,66,.6)"; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, y); g.lineTo(x, yy); g.stroke(); g.beginPath(); g.arc(x, yy, 9, 0, 7); if (done) { g.fillStyle = "#eaf0ff"; g.fill(); } else { g.fillStyle = "#040815"; g.fill(); g.strokeStyle = AM; g.lineWidth = 1.5; g.setLineDash([2, 2]); g.stroke(); g.setLineDash([]); } g.fillStyle = done ? "#040815" : AM; g.font = FN(11, 800); g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(n, x, yy + .5); B.add(x - 10, yy - 10, 20, 20); };
+  if (v.demo) {
+    const M = demoRows(v.type), R = M.rows, up = v.type === "B" || v.type === "C", hi = Math.max(...R.map(c => c.high)) + 14, lo = Math.min(...R.map(c => c.low)) - 14, sx = (w - 20) / R.length, X = i => 10 + (i + .5) * sx, Y = p => 34 + (hi - p) / (hi - lo) * (h - 52), bd = { x0: 4, x1: w - 4, y0: 30, y1: h - 4 };
+    band(g, 0, w, Y(M.f(M.D.z[0])), Y(M.f(M.D.z[1])), up ? 1 : -1, .1); hline(g, X(M.D.m[0]), w, Y(M.f(M.D.lvl)), CY, [5, 4]); R.forEach((c, i) => { candle(g, c, X(i), sx * .6, Y, true); B.add(X(i) - sx * .3, Y(c.high), sx * .6, Y(c.low) - Y(c.high)); });
+    if (M.D.brk) { hline(g, X(8), w, Y(M.f(M.D.brk)), "#eaf0ff", [5, 4]); label(g, B, "STRUCTURE LEVEL", 6, Y(M.f(M.D.brk)), "#eaf0ff", Object.assign({ al: "left", dir: up ? -1 : 1 }, bd)); label(g, B, up ? "EQUAL LOWS" : "EQUAL HIGHS", 6, Y(M.f(M.D.lvl)), CY, Object.assign({ al: "left", dir: up ? 1 : -1 }, bd)); } else label(g, B, up ? "RESISTANCE" : "SUPPORT", 6, Y(M.f(M.D.lvl)), CY, Object.assign({ al: "left", dir: up ? -1 : 1 }, bd));
+    Object.entries(M.at).forEach(([n, [i, p]]) => num0(n, X(i), Y(up ? R[i].low : R[i].high), up ? 1 : -1, false));
+    g.fillStyle = AM; g.font = FN(12, 800); g.textAlign = "left"; g.textBaseline = "middle"; g.fillText("EXAMPLE SHAPE: not detected on this chart", 10, 16); cv.setAttribute("aria-label", `Example shape for ${K.NAMES[v.type]}, not currently detected`); return;
+  }
+  const S = v.S; if (!S) { g.fillStyle = "#a9b8e0"; g.font = FN(13, 600); g.textAlign = "center"; g.fillText(ST.err || "Waiting for candles", w / 2, h / 2); return; }
+  const s = v.s, cap = w < 520 ? 34 : 52, active = v.live && (!s || s.status !== "INVALIDATED"), last = s && !v.live ? Math.min(S.k, (s.resI ?? s.endI ?? s.confI ?? S.k) + 4) : S.k, i0 = s ? Math.min(s.i0 - 3, s.born - 12) : v.pre ? v.pre.pool.mem[0].i - 5 : S.k - cap + 1, from = Math.max(0, last - cap + 1, Math.min(i0, last - 23)), V = S.rows.slice(from, last + 1), fm = active ? (v.step === tf ? formingH(nowS()) : v.step === 30 ? SMC30.forming(nowS()) : null) : null; if (fm && fm.time > V[V.length - 1].time) V.push(fm);
+  const nx = active ? needed(v) : [], gh = []; let p0 = num(ST.px) && active ? ST.px : V[V.length - 1].close; nx.forEach(([n, p], q) => { const m = nx.length > 3 ? 2 : 3; for (let i = 0; i < m; i++) { const o = p0 + (p - p0) * i / m, c = p0 + (p - p0) * (i + 1) / m, wk = S.A * .22; gh.push({ open: o, close: c, high: Math.max(o, c) + wk, low: Math.min(o, c) - wk, st: i === m - 1 ? n : 0 }); } p0 = p; });
+  const lv = []; if (s) { lv.push(s.lvl); if (s.sweep) lv.push(s.mss); if (s.status === "CONFIRMED") lv.push(s.inval, s.target); else if (active) lv.push(s.inval); } if (v.pre) lv.push(v.pre.pool.lvl);
+  const zs = v.type === "E" ? [S.sup[0], S.res[0]].filter(Boolean) : []; zs.forEach(z => { if (Math.abs(z.dist) < 6) lv.push(z.lo, z.hi); });
+  let hi = Math.max(...V.concat(gh).map(c => c.high), ...lv), lo = Math.min(...V.concat(gh).map(c => c.low), ...lv); const pd = (hi - lo) * .13; hi += pd; lo -= pd;
+  const axW = 62, pw = w - axW, n = V.length + gh.length + 1, sx = pw / n, X = i => (i - from + .5) * sx, Y = p => 28 + (hi - p) / (hi - lo) * (h - 46), nowX = V.length * sx + 1, bw = Math.max(2, sx * .62), bd = { x0: 3, x1: pw - 2, y0: 24, y1: h - 18 }, tag = (p, t, col) => { const y = Math.max(32, Math.min(h - 24, Y(p))); let yy = y; for (let q = 0; q < 6 && B.hit(pw, yy - 8, axW, 16); q++) yy += 17; g.fillStyle = col; g.fillRect(pw, yy - 8, axW, 16); g.fillStyle = "#040815"; g.font = FN(10.5, 800); g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(fx(p), pw + 4, yy + .5); B.add(pw, yy - 8, axW, 16); };
+  if (v.type === "E") {
+    zs.forEach(z => { band(g, 0, pw, Y(z.hi), Y(z.lo), z.side, .16); });
+    if (zs.length === 2 && S.res[0].lo > S.sup[0].hi) { const a = S.sup[0].hi, b = S.res[0].lo, m = b - a; g.fillStyle = "rgba(141,160,200,.10)"; g.fillRect(0, Y(a + .7 * m), pw, Y(a + .3 * m) - Y(a + .7 * m)); }
+  } else if (s && s.zone) { band(g, 0, pw, Y(s.zhi), Y(s.zlo), s.dir, .14); if (s.cons) { const a = Math.max(from, s.at[1].i), b = Math.max(a, s.at[3].i - 1); g.strokeStyle = "#8da0c8"; g.lineWidth = 1.3; g.strokeRect(X(a) - sx / 2, Y(s.consHi), X(b) - X(a) + sx, Y(s.consLo) - Y(s.consHi)); } }
+  else if (s && s.sweep && s.stage >= 5) { const a = s.fav + (s.ext - s.fav) * .3; band(g, X(Math.max(from, s.extI)), pw, Y(s.ext), Y(a), s.dir > 0 ? 1 : -1, .1); }
+  if (gh.length) { g.fillStyle = "rgba(245,185,66,.05)"; g.fillRect(nowX, 24, pw - nowX, h - 42); hline(g, nowX, nowX, 0, "#000"); g.strokeStyle = AM; g.setLineDash([3, 4]); g.beginPath(); g.moveTo(nowX, 24); g.lineTo(nowX, h - 18); g.stroke(); g.setLineDash([]); }
+  V.forEach((c, q) => { candle(g, c, (q + .5) * sx, bw, Y); B.add(q * sx, Y(c.high), sx, Math.max(3, Y(c.low) - Y(c.high))); }); gh.forEach((c, q) => { const x = nowX + (q + .7) * sx; candle(g, c, x, bw, Y, true); B.add(x - sx / 2, Y(c.high), sx, Y(c.low) - Y(c.high)); });
+  const lvlLine = (p, i, col, t, dir) => { const x = Math.max(0, X(i)); hline(g, x, pw, Y(p), col, [6, 4], 1.4); if (t) label(g, B, t, Math.max(4, x), Y(p) + dir * 2, col, Object.assign({ al: "left", dir }, bd)); };
+  const circ = m => { if (m.i >= from) { g.strokeStyle = CY; g.lineWidth = 1.5; g.setLineDash([3, 2]); g.beginPath(); g.arc(X(m.i), Y(m.p), 8, 0, 7); g.stroke(); g.setLineDash([]); } };
+  if (s) {
+    const d = s.dir;
+    if (s.sweep) {
+      lvlLine(s.lvl, s.pool.mem.length ? s.pool.mem[0].i : from, CY, (s.pool.kind.startsWith("EQ") ? (d < 0 ? "EQUAL HIGHS" : "EQUAL LOWS") : d < 0 ? "PREVIOUS HIGH" : "PREVIOUS LOW"), -d * -1 * -1); s.pool.mem.forEach(circ);
+      if (s.extI >= from) { const ex = X(s.extI), ey = Y(s.ext), L = label(g, B, "LIQUIDITY SWEEP", ex - 56, ey + d * 12, AM, Object.assign({ dir: d, tries: 3 }, bd)); if (L) arrow(g, L.x + L.w, L.y + L.h / 2, ex - 5, ey + d * 3, AM); }
+      lvlLine(s.mss, s.mssRef, "#eaf0ff", s.stage >= 5 ? "STRUCTURE BROKEN" : "STRUCTURE LEVEL", d);
+    } else label(g, B, d > 0 ? "OLD RESISTANCE" : "OLD SUPPORT", 4, Y(d > 0 ? s.zhi : s.zlo) - d * 2, d > 0 ? UP : DN, Object.assign({ al: "left", dir: -d }, bd));
+    Object.entries(s.at).forEach(([q, a]) => { if (a.i < from || a.i > last || (s.zone && +q < 3)) return; const c = S.rows[a.i], top = s.sweep ? ([1, 2, 3, 6].includes(+q) ? -d : d) : (+q === 3 || +q === 6 ? d : -d), yy = Y(top > 0 ? c.high : c.low); num0(q, X(a.i), yy, -top, true); });
+    if (s.status === "CONFIRMED") { [[s.target, "TARGET AREA", UP], [s.entry, "CONFIRMED CLOSE", "#eaf0ff"], [s.inval, "INVALID BEYOND", DN]].forEach(([p, t, c]) => { hline(g, X(s.confI), pw, Y(p), c, [], 1.4); label(g, B, t, pw - 3, Y(p), c, Object.assign({ al: "right" }, bd)); tag(p, "", c); }); const a = X(s.confI), y = Y(s.entry); if (v.live) arrow(g, a, y, a, y - d * 34, d > 0 ? UP : DN); }
+    else if (active) { hline(g, X(Math.max(from, s.born)), pw, Y(s.inval), DN, [2, 3], 1.3); label(g, B, "INVALID ON A CLOSE BEYOND", pw - 3, Y(s.inval), DN, Object.assign({ al: "right", dir: -d }, bd)); tag(s.inval, "", DN); }
+  }
+  if (v.pre) { const x = v.pre.pool; lvlLine(x.lvl, x.mem[0].i, CY, x.kind === "EQH" ? "EQUAL HIGHS" : x.kind === "EQL" ? "EQUAL LOWS" : x.side > 0 ? "PREVIOUS HIGH" : "PREVIOUS LOW", -x.side); x.mem.forEach(circ); num0(1, X(S.k), Y(x.side > 0 ? S.rows[S.k].low : S.rows[S.k].high), x.side, true); tag(x.lvl, "", CY); }
+  if (v.type === "E") { const r = S.res[0], q = S.sup[0]; if (r && zs.includes(r)) { label(g, B, "RESISTANCE", 4, Y(r.hi), DN, Object.assign({ al: "left" }, bd)); tag(r.lo, "", DN); } if (q && zs.includes(q)) { label(g, B, "SUPPORT", 4, Y(q.lo), UP, Object.assign({ al: "left", dir: 1 }, bd)); tag(q.hi, "", UP); } if (r && q && r.lo > q.hi) label(g, B, "NO-TRADE AREA", pw - 4, Y((r.lo + q.hi) / 2) - 8, "#c4d0f0", Object.assign({ al: "right", tries: 8 }, bd)); }
+  gh.forEach((c, q) => { if (c.st) { const x = nowX + (q + .7) * sx, u = c.close >= c.open; num0(c.st, x, Y(u ? c.high : c.low), u ? -1 : 1, false); } });
+  if (active) tag(num(ST.px) ? ST.px : S.c, "", "#eaf0ff");
+  g.font = FN(11, 800); g.textBaseline = "middle"; g.textAlign = "left"; g.fillStyle = "#eaf0ff"; const t1 = `REAL ${tfN(v.step).toUpperCase()} CANDLES`; g.fillText(t1, 6, 13); if (gh.length) { g.fillStyle = AM; g.textAlign = "right"; const t2 = w > 560 ? "WHAT IT NEEDS NEXT: conditions, not a forecast" : "NEEDED NEXT, not a forecast"; g.fillText(t2, w - 6, 13); }
+  g.fillStyle = "#8da0c8"; g.font = FN(10.5, 600); g.textAlign = "center"; [1, Math.floor(V.length / 2), V.length - 2].forEach(q => { if (V[q]) g.fillText(tzClock(V[q].time, v.step < 60), Math.max(26, (q + .5) * sx), h - 8); });
+  cv.setAttribute("aria-label", `${K.NAMES[v.type]} drawn from real ${tfN(v.step)} candles${s ? `, step ${s.stage} of ${K.STAGES[v.type].length}` : ""}`);
+}
+function justDid(S, nm) {
+  const L = []; const p = (i, t) => L.push({ i, t }); const e = S.le; if (e) p(e.i, `Closed ${e.dir > 0 ? "above" : "below"} ${fx(e.level)}: ${e.type === "CHoCH" ? "change of character" : "break of structure"} ${e.dir > 0 ? "up" : "down"}${e.disp ? " with a strong candle" : ""}`);
+  const w = S.sweeps[S.sweeps.length - 1]; if (w) p(w.i + .1, `Swept the ${poolN(w.pool)} at ${fx(w.level)} and closed back ${w.dir < 0 ? "below" : "above"}`);
+  const f = S.falseBreaks[S.falseBreaks.length - 1]; if (f) p(f.i, `${f.dir > 0 ? "Failed breakdown below" : "False breakout above"} ${fx(f.p)}`); const r = S.retests[S.retests.length - 1]; if (r) p(r.i + .1, r.ok ? `Retested the broken zone and held ${fx(r.p)}` : `Failed the retest at ${fx(r.p)}`);
+  L.sort((a, b) => b.i - a.i); return L[0] ? `${L[0].t}, ${ago(S.k - Math.floor(L[0].i))} (${nm}).` : `No notable event in the loaded ${nm} candles.`;
+}
+function info(v) {
+  const H = ST.H, D = ST.D, hn = tfN(tf), out = []; const s = v.s;
+  out.push(["Current market structure", structTxt(H, hn) + (ST.L ? ` ${tfN(ST.T)}: ${W(ST.L.bias).toLowerCase()}, ${REG[ST.L.regime]}.` : "")]); out.push(["What price just did", justDid(H, hn)]);
+  let wait, next, conf, inv; const s0 = H.sup[0], r0 = H.res[0];
+  if (v.live && s && s.status === "DEVELOPING") { const d = s.dir, st = s.stage; wait = s.sweep ? (st < 5 ? `A ${tfN(v.step)} close ${d > 0 ? "above" : "below"} ${fx(s.mss)} to break structure.` : st === 5 ? `A pullback ${d > 0 ? "down" : "up"} toward ${rng(s.fav + (s.ext - s.fav) * .3, s.ext)}.` : `A ${W(d).toLowerCase()} rejection candle inside the pullback.`) : st === 3 ? `A retest of ${rng(s.zlo, s.zhi)} instead of chasing price.` : st === 4 ? `${d > 0 ? "Buyers" : "Sellers"} to defend ${rng(s.zlo, s.zhi)} with a close away from it.` : `A close ${d > 0 ? "above" : "below"} ${fx(s.defX)}.`;
+    next = `Possible ${d > 0 ? "BUY" : "SELL"}: ${quiet(K.NAMES[s.type])}, step ${st} of ${K.STAGES[s.type].length}.`; conf = d > 0 ? "A closed bullish engulfing, lower-wick rejection or strong close above the previous high." : "A closed bearish engulfing, upper-wick rejection or strong close below the previous low."; inv = `Cancelled if a ${tfN(v.step)} candle closes ${d > 0 ? "below" : "above"} ${fx(s.inval)}.`; }
+  else if (v.live && s) { wait = D.action === "WAIT" ? D.why[0] : `Nothing more: the ${tfN(v.step)} confirmation candle closed at ${clk(s.confT + v.step)} (${s.candle}).`; next = `${D.action === "WAIT" ? "Setup completed but not tradable now" : `${D.action} setup is confirmed`}: ${quiet(K.NAMES[s.type])}. This is a rule match, not a guarantee.`; conf = `Reward ${s.rr.toFixed(1)}× the risk, measured to the ${s.targetWhy} at ${fx(s.target)}.`; inv = `Invalid at ${fx(s.inval)}, ${s.invalWhy}.`; }
+  else if (v.live && v.pre) { const x = v.pre.pool, d = v.pre.dir; wait = v.pre.st === "IN PROGRESS" ? `The candle to close back ${d < 0 ? "below" : "above"} ${fx(x.lvl)}. Until then this can still be a real breakout.` : `Price to trade ${d < 0 ? "above" : "below"} ${fx(x.lvl)} and then close back ${d < 0 ? "below" : "above"} it.`; next = `Possible ${d < 0 ? "SELL" : "BUY"} if the ${poolN(x)} are swept and rejected. A clean close beyond them would point to continuation instead.`; conf = "Sweep, structure break, pullback, then a closed confirmation candle."; inv = `No sweep idea if candles keep closing ${d < 0 ? "above" : "below"} ${fx(x.lvl)}.`; }
+  else { wait = D.why.join(" "); next = r0 && s0 ? `BUY ideas start with a sweep below ${fx(s0.lo)} or a retest after a close above ${fx(r0.hi)}. SELL ideas start with a sweep above ${fx(r0.hi)} or a retest after a close below ${fx(s0.lo)}.` : "A sweep of the next liquidity level, or a break and retest."; conf = "A closed candle at the edge of a zone, not in the middle."; const x = [...H.setups].reverse().find(q => q.status === "INVALIDATED" || q.status === "EXPIRED"); inv = x ? `Last cancelled idea: ${quiet(K.NAMES[x.type])} at ${clk(x.endT)}, because ${x.why}.` : "No setup is active, so there is nothing to invalidate."; }
+  out.push(["What the bot is waiting for", wait], ["Possible next setup", next], ["Confirmation required", conf], ["Setup invalidated", inv]); return out;
+}
+function renderViz() {
+  if (!$s("smcViz")) return; const H = ST.H, cur = current(), v = shown();
+  setH("svTabs", ["A", "B", "C", "D", "E"].map(t => { const c = cur.type === t, S = K.STAGES[t], s = c ? cur.s : H && [...H.setups].reverse().find(x => x.type === t && x.status !== "REPLACED"); const st = !H ? "Waiting" : c ? (t === "E" ? "Current state" : cur.pre ? `Now: step 1 of ${S.length}` : s.status === "CONFIRMED" ? "Now: complete" : `Now: step ${s.stage} of ${S.length}`) : t === "E" ? "Not now" : s ? `Last ${clk(s.at[s.stage].time)}` : "Not seen yet"; return `<button type="button" data-v="${t}" class="${v.type === t ? "on" : ""}${c ? " live" : ""}" aria-pressed="${v.type === t}">${K.NAMES[t]}<small>${st}</small></button>`; }).join(""));
+  setT("svName", K.NAMES[v.type]); const s = v.s;
+  if (!H) { setT("svState", ST.err, "wt"); drawViz({ type: v.type, S: null }); setH("svSteps", ""); setH("svInfo", ""); return; }
+  const st = v.demo ? ["Not detected", "wt"] : v.live ? (s ? (s.status === "CONFIRMED" ? (ST.D.action === "WAIT" ? ["Complete, not tradable now", "wt"] : [`${ST.D.action} setup confirmed`, cls(s.dir)]) : ["Developing", "wt"]) : v.pre ? [v.pre.st === "IN PROGRESS" ? "Sweep in progress" : "Potential", "wt"] : ["Waiting", "wt"]) : s ? [`Past example · ${s.status === "CONFIRMED" ? (s.res === "TARGET" ? "target area reached" : s.res === "INVALIDATED" ? "completed, then invalidated" : "completed") : s.status === "DEVELOPING" ? "still developing" : s.status.toLowerCase()}`, "wt"] : ["Not the current state", "wt"];
+  setT("svState", st[0], st[1]); $s("svLive").hidden = !ST.view || v.type === cur.type; drawViz(v);
+  const S = K.STAGES[v.type]; setH("svSteps", !S ? "" : S.map((t, q) => { const n = q + 1, stg = s ? s.stage : v.pre ? 1 : 0, dn = n <= stg, nxt = !v.demo && n === stg + 1 && (!s || s.status === "DEVELOPING"), a = s && s.at[n]; const skip = n === 1 && s && s.zone && !s.cons; return `<li class="${dn ? "d" : nxt ? "x" : ""}"><i>${n}</i><div>${esc(t)}<small>${skip ? "loose, no tight range" : dn && a ? `✓ ${clk(a.time)}` : dn ? "✓ now" : nxt ? "Waiting for this" : v.demo ? "Example" : s && s.status !== "DEVELOPING" ? "Did not happen" : "Later"}</small></div></li>`; }).join(""));
+  setH("svInfo", info(cur).map(([a, b]) => `<div><h4>${a}</h4>${esc(b)}</div>`).join(""));
+}
+
+// ------------------------------------------------ side panel ------------------------------------------------
+function renderPanel() {
+  const f = fresh(), H = ST.H, D = ST.D; setT("smcFeed", f ? "Live" : "Not live", "smc-pill" + (f ? " ok" : ""));
+  if (!H || !D) { setT("smcAct", "WAIT"); setT("smcSet", ST.err); setH("smcWhy", ""); setH("smcKv", ""); setH("smcTf", ""); setH("smcZ", ""); setH("smcCk", ""); drawMini(); return; }
+  const s = D.setup, hn = tfN(tf), ln = tfN(ST.T), open = LED.find(e => e.pair === pair && e.tf === tf && !e.res);
+  $s("smcDec").className = "smc-box smc-dec " + (D.action === "BUY" ? "buy" : D.action === "SELL" ? "sell" : ""); setT("smcAct", D.action);
+  setT("smcSet", s ? `${K.NAMES[s.type]} on ${D.srcName}: ${s.status === "CONFIRMED" ? "confirmed" : `developing, step ${s.stage} of ${K.STAGES[s.type].length}`}` : "No setup active");
+  setH("smcWhy", `<p>${esc(D.why.join(" "))}</p>${D.action !== "WAIT" ? `<div class="smc-lv"><div><small>Entry close</small><b>${fx(s.entry)}</b></div><div><small>Invalid at</small><b class="dn2">${fx(s.inval)}</b></div><div><small>Target area</small><b class="up2">${fx(s.target)}</b></div><div><small>Reward/risk</small><b>${s.rr.toFixed(1)}</b></div></div>` : ""}${open ? `<p>Open signal: ${open.dir > 0 ? "BUY" : "SELL"} from ${clk(open.closeT)} at ${fx(open.entry)}, now ${(((ST.px - open.entry) * open.dir) / Math.max(Math.abs(open.entry - open.inval), 1e-12)).toFixed(1)}R.</p>` : ""}`);
+  const v = volTxt(), en = envTxt(v), sw = sweepTxt(), pl = pullTxt(), br = breakTxt(), bs = liqStatus(1), ss = liqStatus(-1), bp = bookPattern(), zr = z => z ? [rng(z.lo, z.hi), zState(z)] : ["None mapped nearby", ""];
+  const row = (k, b, sub, c) => `<span>${k}</span><b class="${c || ""}">${esc(b)}${sub ? `<small>${esc(sub)}</small>` : ""}</b>`, zs = zr(H.sup[0]), zz = zr(H.res[0]);
+  setH("smcKv", row("Market bias", W(H.bias), "", cls(H.bias)) + row("Structure", REG[H.regime].charAt(0).toUpperCase() + REG[H.regime].slice(1), `${H.piv.slice(-4).map(p => p.lab + (p.eq ? "=" : "")).join(" · ")}${H.le ? ` | ${H.le.type} ${H.le.dir > 0 ? "up" : "down"} ${clk(H.le.time)}` : ""}`) + row("Trend strength", `${H.strength}/100`, H.strength >= 65 ? "strong" : H.strength >= 40 ? "moderate" : "weak") + row("Price", fx(ST.px))
+    + row("Support", zs[0], zs[1], "up2") + row("Resistance", zz[0], zz[1], "dn2") + row("Liquidity targets", `Above ${bs.p ? fx(bs.p.lvl) : "—"}, below ${ss.p ? fx(ss.p.lvl) : "—"}`) + row("Buy-side liquidity", bs.txt, bs.sub) + row("Sell-side liquidity", ss.txt, ss.sub) + row("Sweep", sw[0], sw[1], sw[2]) + row("Pullback", pl[0], pl[1], pl[2]) + row("Breakout / retest", br[0], br[1], br[2])
+    + (bp ? row("Book pattern", bp[0], bp[1], bp[2]) : "") + row("Volatility", v.t, v.s) + row("Environment", en[0], en[1], en[2]));
+  setH("smcTf", `<div class="${cls(H.bias)}">${W(H.bias)}<small>${hn} · structure</small></div><div class="${ST.L ? cls(ST.L.bias) : "wt"}">${ST.L ? W(ST.L.bias) : "No read yet"}<small>${ln} · timing</small></div>`); setT("smcAgT", D.agree.charAt(0) + D.agree.slice(1).toLowerCase(), D.agree === "AGREES" ? "up2" : D.agree === "CONFLICTS" ? "dn2" : "wt"); setT("smcAg", D.agreeTxt);
+  setH("smcZ", tradeZones().map(z => `<div class="smc-z"><div><span class="${z.c}">${z.nm}</span><b>${z.r}</b></div><p>${esc(z.t)}</p></div>`).join(""));
+  const lean = D.checks.length; setT("smcCkT", lean ? `${D.dirLean > 0 ? "BUY" : "SELL"} idea` : "No idea active");
+  setH("smcCk", lean ? D.checks.map(c => `<li class="${c.ok ? "y" : c.ok === false ? "n" : ""}"><i>${c.ok ? "✓" : c.ok === false ? "✕" : "…"}</i><div>${esc(c.t)}<small>${esc(c.note)}</small></div></li>`).join("") : `<li><i>…</i><div>The checklist appears once a sweep or a confirmed breakout starts.</div></li>`);
+  const rp = H.replay.list.filter(x => x.res && x.rr >= CFG.minRR), hit = rp.filter(x => x.res === "TARGET"), tot = rp.reduce((a, x) => a + (x.res === "TARGET" ? x.rr : -1), 0), me = LED.filter(e => e.res === "TARGET" || e.res === "INVALIDATED"), mw = me.filter(e => e.res === "TARGET").length;
+  setH("smcRec", `<p class="smc-foot"><b>Replay on the ${H.n} loaded ${hn} candles:</b> ${rp.length ? `${rp.length} finished setups, ${hit.length} reached the target area first, total ${tot >= 0 ? "+" : ""}${tot.toFixed(1)}R before spread and slippage.${rp.length < 30 ? " Too few to judge an edge." : ""}` : "no finished setups yet."}</p><p class="smc-foot"><b>Live signals recorded:</b> ${LED.length}${me.length ? `, ${mw} of ${me.length} finished ones reached the target area first` : ", none finished yet"}.</p>${LED.length ? `<table class="t"><tbody>${LED.slice(0, 8).map(e => `<tr><td>${tzClock(e.closeT, false)}</td><td class="${cls(e.dir)}"><b>${e.dir > 0 ? "BUY" : "SELL"}</b></td><td>${esc((A[e.pair] || {}).symbol || e.pair)} ${tfN(e.tf)}</td><td class="r">${e.res === "TARGET" ? "Target" : e.res === "INVALIDATED" ? "Invalidated" : e.res ? "Unverified" : "Open"}</td></tr>`).join("")}</tbody></table>` : ""}`);
+  drawMini();
+}
+
+// ------------------------------------------------ main-chart layers (drawn on the bot's existing overlay canvas) ------------------------------------------------
+window.smcDraw = function (X, Y, plotW, paneH) {
+  const H = ST.H; if (!H || !ST.hk.startsWith(`${pair}|${tf}|`)) return; const g = ox, R = H.rows, B = boxes(), bd = { x0: 2, x1: plotW - 2, y0: 2, y1: paneH - 2 }, xi = i => X(R[i].time), vis = x => x != null && x > -20 && x < plotW + 20, small = plotW < 480; g.save();
+  B.add(0, 0, 54, 50);
+  if (CFG.zones) {
+    const L = [...H.sup.slice(0, 2), ...H.res.slice(0, 2)], bz = H.zones.filter(z => z.state === "BROKEN" && !L.some(q => q.id === z.id)).sort((a, b) => b.brokeI - a.brokeI)[0]; if (bz && H.k - bz.brokeI < 40) L.push(bz);
+    L.forEach(z => { const a = Y(z.hi), b = Y(z.lo); if (a == null || b == null || b < 0 || a > paneH) return; const x = Math.max(0, xi(z.first) ?? 0); g.globalAlpha = z.state === "BROKEN" ? .55 : 1; band(g, x, plotW, a, b, z.side, .07 + z.str / 1000); g.globalAlpha = 1; label(g, B, z.state === "BROKEN" ? `Broken ${z.side > 0 ? "resistance" : "support"} ${z.str}` : `${z.side > 0 ? "Support" : "Resistance"} ${z.str}${small ? "" : ` · ${z.state.toLowerCase()}`}`, plotW - 3, (a + b) / 2 + 8, z.side > 0 ? "#7ef0a8" : "#ff9aa5", Object.assign({ al: "right", tries: 3, dir: z.side > 0 ? 1 : -1 }, bd)); });
+  }
+  if (CFG.liq) {
+    const L = H.pools.filter(x => x.sig >= 46), pk = sd => L.filter(x => x.side === sd).sort((a, b) => b.kind.startsWith("EQ") - a.kind.startsWith("EQ") || Math.abs(a.lvl - H.c) - Math.abs(b.lvl - H.c)).slice(0, 2);
+    [...pk(1), ...pk(-1)].forEach(x => { const y = Y(x.lvl); if (y == null || y < 0 || y > paneH || !x.mem.length) return; const eq = x.kind.startsWith("EQ"), a = Math.max(0, xi(x.mem[0].i) ?? 0); hline(g, a, plotW, y, eq ? CY : "rgba(34,211,238,.45)", [5, 4], eq ? 1.4 : 1); if (eq) x.mem.forEach(m => { const q = xi(m.i); if (vis(q)) { g.strokeStyle = CY; g.beginPath(); g.arc(q, y, 6, 0, 7); g.stroke(); } }); label(g, B, `${eq ? x.kind : x.side > 0 ? "Prev high" : "Prev low"} · ${x.side > 0 ? "buy" : "sell"}-side`, Math.max(a, 4), y - 2 * x.side, CY, Object.assign({ al: "left", dir: -x.side, tries: 3 }, bd)); });
+  }
+  if (CFG.sweeps) H.sweeps.slice(-5).forEach(s => { const x = xi(s.extI), y = Y(s.ext); if (!vis(x) || y == null) return; const ok = s.status !== "FAILED"; g.strokeStyle = AM; g.lineWidth = 1.6; g.beginPath(); g.arc(x, y, 5, 0, 7); g.stroke(); label(g, B, `${ok ? "Sweep" : "Sweep failed"}${s.status === "STRUCTURE CONFIRMED" ? " ✓" : ""}`, x, y + 8 * s.dir, ok ? AM : "#a9b8e0", Object.assign({ dir: s.dir }, bd)); });
+  if (CFG.struct) {
+    H.ev.slice(-4).forEach(e => { const a = xi(e.from), b = xi(e.i), y = Y(e.level); if (!vis(b) || y == null) return; const col = e.dir > 0 ? "#7ef0a8" : "#ff9aa5"; hline(g, Math.max(0, a ?? 0), b, y, col, [5, 3], e.type === "CHoCH" ? 1.6 : 1.1); label(g, B, e.type, (Math.max(0, a ?? 0) + b) / 2, y - 2 * e.dir, col, Object.assign({ dir: -e.dir, tries: 3 }, bd)); });
+    H.piv.slice(-14).forEach(p => { const x = xi(p.i), y = Y(p.p); if (!vis(x) || y == null) return; g.globalAlpha = p.final ? 1 : .6; label(g, B, p.lab, x, y - 6 * p.side, /^H/.test(p.lab) ? "#7ef0a8" : "#ff9aa5", Object.assign({ dir: -p.side, tries: 3, size: 10.5 }, bd)); g.globalAlpha = 1; });
+    H.retests.slice(-3).forEach(r => { const x = xi(r.i), y = Y(r.p); if (vis(x) && y != null) label(g, B, r.ok ? "Retest held" : "Retest failed", x, y + 6 * r.dir * (r.ok ? 1 : -1), "#c4b5fd", Object.assign({ dir: r.dir * (r.ok ? 1 : -1) }, bd)); });
+  }
+  if (CFG.signals) {
+    LED.filter(e => e.pair === pair && e.tf === tf).slice(0, 12).forEach(e => { const t = Math.floor((e.closeT - e.step - tfOffset) / tf) * tf + tfOffset, x = X(t), c = R.find(r => r.time === t); if (!vis(x) || !c) return; const y = Y(e.dir > 0 ? c.low : c.high); if (y == null) return; label(g, B, `SMC ${e.dir > 0 ? "BUY" : "SELL"}${e.res === "TARGET" ? " ✓" : e.res === "INVALIDATED" ? " ✕" : ""}`, x, y + 14 * e.dir, "#fff", Object.assign({ dir: e.dir, bg: e.dir > 0 ? "#15803d" : "#b91c1c" }, bd)); });
+    const s = ST.D && ST.D.setup; if (s && ST.D.src === "H") { const y = Y(s.inval), x = xi(s.born); if (y != null && x != null) { hline(g, Math.max(0, x), plotW, y, DN, [2, 3], 1.3); label(g, B, `Setup invalid beyond ${fx(s.inval)}`, plotW - 3, y, "#ff9aa5", Object.assign({ al: "right", dir: -s.dir, tries: 3 }, bd)); } }
+  }
+  g.restore();
+};
+
+// ------------------------------------------------ build the interface ------------------------------------------------
+function build() {
+  const rcol = $s("rcol"), tabs = rcol.querySelector(".rc-tabs"), p = document.createElement("section"); p.className = "smc"; p.id = "smcPanel"; p.setAttribute("aria-label", "Smart Money Market Intelligence");
+  p.innerHTML = `<div class="smc-hd"><b>APEXSCAN PRO <i>SMART MONEY MARKET INTELLIGENCE</i></b><span class="smc-pill" id="smcFeed">Not live</span></div>
+  <div class="smc-box smc-dec" id="smcDec" aria-live="polite"><b id="smcAct">WAIT</b><strong id="smcSet">Waiting for candles</strong><div id="smcWhy" style="grid-column:1/-1"></div></div>
+  <div class="smc-box"><div class="smc-h"><span>Live mini chart</span><span class="smc-seg" id="smcSeg"></span></div><div class="smc-cv"><canvas id="smcMini" role="img"></canvas></div></div>
+  <div class="smc-box"><div class="smc-h"><span>Timeframe agreement</span><span id="smcAgT" class="wt">—</span></div><div class="smc-tf" id="smcTf"></div><p class="smc-agree" id="smcAg"></p></div>
+  <div class="smc-box"><div class="smc-h"><span>Market conditions</span><span>closed candles</span></div><div class="smc-kv" id="smcKv"></div></div>
+  <div class="smc-box"><div class="smc-h"><span>Trade zone intelligence</span><span>areas, not guarantees</span></div><div id="smcZ"></div></div>
+  <div class="smc-box"><div class="smc-h"><span>Signal checklist</span><span id="smcCkT"></span></div><ul class="smc-ck" id="smcCk"></ul></div>
+  <div class="smc-box"><details><summary>Track record</summary><div id="smcRec"></div></details></div>
+  <div class="smc-box"><details><summary>Chart layers and settings</summary><div class="smc-set">${[["zones", "Support and resistance zones"], ["struct", "Structure labels, BOS and CHoCH"], ["liq", "Equal highs / lows and liquidity"], ["sweeps", "Sweep markers"], ["signals", "Signals and invalidation line"], ["sound", "Sound on a Smart Money signal"]].map(([k, t]) => `<label><input type="checkbox" data-k="${k}"${CFG[k] ? " checked" : ""}>${t}</label>`).join("")}
+  <label>UT signals <select data-k="gate" aria-label="How Smart Money affects UT signals"><option value="block">Block when Smart Money opposes</option><option value="warn">Warn only</option><option value="off">Do not use</option></select></label><label>Minimum reward <select data-k="minRR" aria-label="Minimum reward to risk"><option value="1">1.0× risk</option><option value="1.2">1.2× risk</option><option value="1.5">1.5× risk</option><option value="2">2.0× risk</option></select></label></div></details></div>
+  <p class="smc-foot">Rule-based analysis of past candles. No zone is safe and no setup is certain to work.</p>`;
+  tabs.after(p);
+  const b = document.createElement("button"); b.type = "button"; b.dataset.t = "smc"; b.setAttribute("role", "tab"); b.textContent = "🧠 SMART MONEY INTELLIGENCE"; tabs.prepend(b);
+  // the bot's own tab code stores the choice; the first time this version opens, the new panel is shown
+  const sel = t => { rcol.dataset.tab = t; tabs.querySelectorAll("button").forEach(x => { const on = x.dataset.t === t; x.classList.toggle("on", on); x.setAttribute("aria-selected", on); }); };
+  const keep = v => { try { localStorage.setItem("apex_smc_tab", v ? "1" : "0"); } catch (e) {} }; let show = true; try { show = localStorage.getItem("apex_smc_tab") !== "0"; } catch (e) {} if (show) sel("smc"); else b.setAttribute("aria-selected", "false");
+  tabs.addEventListener("click", e => { const q = e.target.closest("button[data-t]"); if (!q) return; keep(q.dataset.t === "smc"); if (q.dataset.t === "smc") { sel("smc"); requestAnimationFrame(() => render()); } });
+  const nb = document.querySelector('#nav [data-go="smcPanel"]'); if (nb) nb.addEventListener("click", () => { sel("smc"); keep(true); render(); });
+  p.querySelector('[data-k="gate"]').value = CFG.gate; p.querySelector('[data-k="minRR"]').value = String(CFG.minRR);
+  p.addEventListener("change", e => { const k = e.target.dataset.k; if (!k) return; CFG[k] = e.target.type === "checkbox" ? e.target.checked : k === "minRR" ? +e.target.value : e.target.value; saveCfg(); run(true); markOverlay(); });
+  $s("smcSeg").addEventListener("click", e => { const q = e.target.closest("button"); if (!q) return; CFG.mini = q.dataset.m; saveCfg(); seg(); drawMini(); });
+  const c = document.createElement("section"); c.className = "card"; c.id = "smcViz"; c.innerHTML = `<h3>APEXSCAN PRO — TRADE SCENARIO VISUALIZER</h3><div class="sv-tabs" id="svTabs"></div><div class="sv-bar"><b id="svName">—</b><span><span id="svState" class="wt">—</span> <button class="mini" id="svLive" type="button" hidden>Back to current market</button></span></div><div class="sv-cv"><canvas id="svCv" role="img"></canvas></div><ol class="sv-steps" id="svSteps"></ol><div class="sv-info" id="svInfo"></div><p class="smc-foot" style="margin-top:8px">Solid candles are real. Hollow dashed candles show the conditions a setup still needs. They do not predict where price will go.</p>`;
+  $s("cChart").after(c); $s("svTabs").addEventListener("click", e => { const q = e.target.closest("button"); if (!q) return; ST.view = q.dataset.v === current().type ? null : q.dataset.v; renderViz(); }); $s("svLive").addEventListener("click", () => { ST.view = null; renderViz(); });
+  if (window.ResizeObserver) { const ro = new ResizeObserver(() => { drawMini(); if (ST.H) drawViz(shown()); }); ro.observe($s("smcMini").parentElement); ro.observe($s("svCv").parentElement); }
+  seg();
+}
+function seg() { setH("smcSeg", [["H", tfN(tf)], ["L", tfN(LTF[tf] || 60)]].map(([k, t]) => `<button type="button" data-m="${k}" class="${CFG.mini === k ? "on" : ""}" aria-pressed="${CFG.mini === k}">${t}</button>`).join("")); }
+
+// ------------------------------------------------ loop: driven by the bot's own candle events ------------------------------------------------
+let busy = false, uiAt = 0, liveAt = 0;
+function render() { renderPanel(); renderViz(); }
+function run(force) {
+  if (busy) return; busy = true;
+  try { const c = compute(); if (c) { read(); signal(); settle(); } else ST.D = null; if (c === true) markOverlay(); const t = performance.now(); if (force || c === true || t - uiAt > 900) { uiAt = t; if (!document.hidden) render(); const e = $s("en_smc"); if (e) e.className = "ck " + (c ? "ok" : "run"); } }
+  catch (e) { console.error("SMC", e); } finally { busy = false; }
+}
+build();
+APEX_BUS.on("candles", () => run(false));
+APEX_BUS.on("live", () => { const t = performance.now(); if (t - liveAt < 400) return; liveAt = t; if (ST.H && !document.hidden) { ST.px = livePx(); drawMini(); } });
+APEX_BUS.on("reset", () => { ST.hk = ST.lk = ""; ST.H = ST.L = ST.D = ST.live = null; ST.view = null; ST.err = "Loading candles"; seg(); render(); });
+setInterval(() => run(false), 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) run(true); else SMC30.save(); });
+window.SMC = { gate, run, state: ST, cfg: () => CFG, ledger: () => LED, owns: k => !!(ST.H && CFG[k]), m30: SMC30 };
 run(true);
 })();
 </script>
