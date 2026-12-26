@@ -95,7 +95,7 @@ export default async function handler(request) {
 
   const limit = Math.min(
     MAX_CANDLES,
-    Math.max(30, Math.floor(Number(p.get("limit") || 300)))
+    Math.max(30, Math.floor(Number(p.get("limit")) || 300))   // a non-numeric limit falls back to 300
   );
 
   const exchange = (p.get("exchange") || "").trim();
