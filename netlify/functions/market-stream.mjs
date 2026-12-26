@@ -22,9 +22,12 @@ const MAX_MS = Math.min(55000, Math.max(8000, Number(process.env.STREAM_MAX_MS) 
 const event = (name, data) =>
   `event: ${name}\ndata: ${JSON.stringify(data)}\n\n`;
 
+// v15: always HTTP 200. A browser EventSource throws away the body of a non-200 response, so messages such as
+// "API key is missing" never reached the app and it only showed "reconnecting". The real status travels in the
+// event; the app waits 60 s before retrying on 401 / 403.
 function errorResponse(data, status = 200) {
-  return new Response(event("stream_error", data), {
-    status,
+  return new Response(event("stream_error", status === 200 ? data : { status, ...data }), {
+    status: 200,
     headers: HEADERS
   });
 }
@@ -52,7 +55,7 @@ export default async function handler(request) {
       error: "TWELVE_DATA_API_KEY is missing from Netlify.",
       code: "MISSING_API_KEY",
       retryable: false
-    }, 500);
+    }, 401);
   }
 
   const u = new URL(request.url);
@@ -74,7 +77,7 @@ export default async function handler(request) {
       code: "INVALID_SYMBOL",
       symbol,
       retryable: false
-    }, 400);
+    }, 403);
   }
 
   if (typeof WebSocket === "undefined") {
@@ -83,7 +86,7 @@ export default async function handler(request) {
       code: "WS_UNAVAILABLE",
       symbol,
       retryable: false
-    }, 500);
+    }, 403);
   }
 
   let ws;
