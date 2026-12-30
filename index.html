@@ -4665,7 +4665,20 @@ function drawApexPredator(X,Y,plotW,paneH){
  ox.fillStyle=col;ox.textAlign="left";ox.textBaseline="middle";ox.fillText(label,x+9,y+h/2);
  ox.font="700 9px Inter,system-ui,sans-serif";ox.fillStyle="#9fb0d8";ox.textAlign="right";
  const live=candles[n-1].time+tf>nowS(),phase=live?"EARLY / PROVISIONAL":"CANDLE-CLOSE READ";
- ox.fillText(`${dir}  ·  ${phase}  ·  VOL ${last.volState}`,plotW-8,y+h+12);ox.restore();
+ ox.fillText(`${dir}  ·  ${phase}  ·  VOL ${last.volState}`,plotW-8,y+h+12);
+ // Prominent candle-anchored developing setup marker. Provisional while candle is open;
+ // threshold deliberately stricter than a neutral bias to avoid labeling every bar.
+ if(Math.abs(last.score)>=55){
+  const c=candles[n-1],cx=X(c.time),cy=Y(last.score>0?c.low:c.high),buy=last.score>0;
+  if(cx!=null&&cy!=null&&cx>=0&&cx<=plotW){
+   const label=buy?`BUY SETUP · ${Math.abs(last.score).toFixed(0)}`:`SELL SETUP · ${Math.abs(last.score).toFixed(0)}`;
+   const lc=buy?"#22e6b7":"#ff647c";ox.font="900 11px Inter,system-ui,sans-serif";
+   const tw=ox.measureText(label).width+16,tx=Math.max(5,Math.min(plotW-tw-5,cx-tw/2)),ty=Math.max(14,Math.min(paneH-14,cy+(buy?30:-30)));
+   ox.fillStyle="rgba(5,12,27,.94)";ox.strokeStyle=lc;ox.lineWidth=1.5;ox.beginPath();ox.roundRect(tx,ty-10,tw,20,6);ox.fill();ox.stroke();ox.fillStyle=lc;ox.textAlign="center";ox.textBaseline="middle";ox.fillText(label,tx+tw/2,ty);
+   ox.strokeStyle=lc;ox.lineWidth=1.5;ox.setLineDash([3,3]);ox.beginPath();ox.moveTo(cx,ty+(buy?-10:10));ox.lineTo(cx,cy+(buy?8:-8));ox.stroke();ox.setLineDash([]);
+  }
+ }
+ ox.restore();
 }
 // FIX (lag): the overlay used to be fully repainted on every animation frame (60x/s), even when nothing
 // moved. Now it repaints while you touch/scroll the chart, when data changes, and once a second otherwise.
@@ -15929,7 +15942,7 @@ function chartInit() {
   CH.c = L.createChart(el, { autoSize: true, layout: { background: { type: "solid", color: "#050a17" }, textColor: "#9fb0d8", fontSize: 11 }, grid: { vertLines: { color: "rgba(70,90,160,.07)" }, horzLines: { color: "rgba(70,90,160,.1)" } }, rightPriceScale: { borderColor: "#1b2a4a" }, crosshair: { mode: 0 }, timeScale: { borderColor: "#1b2a4a", timeVisible: true, secondsVisible: false, rightOffset: 10, tickMarkFormatter: (t, ty) => { const s = new Date((+t + tzMin * 60) * 1000).toISOString(); return ty <= 1 ? s.slice(0, 7) : ty === 2 ? s.slice(5, 10) : s.slice(11, 16); } }, localization: { timeFormatter: t => when(+t) }, handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false }, handleScale: { mouseWheel: true, pinch: true, axisPressedMouseMove: true, axisDoubleClickReset: true } });
   CH.s = CH.c.addSeries(L.CandlestickSeries, { upColor: "#22ab94", downColor: "#f23645", borderVisible: false, wickUpColor: "#22ab94", wickDownColor: "#f23645", autoscaleInfoProvider: f => { const r = f(), p = AT.ACC.PAPER.pos.filter(p => p.kind === "CFD" && p.pair === pair).pop(); if (!r || !r.priceRange || !p) return r; const a = r.priceRange.minValue, b = r.priceRange.maxValue, h = b - a, v = [p.sl, p.tps[0] && p.tps[0].p].filter(num); return Object.assign({}, r, { priceRange: { minValue: Math.max(a - h, Math.min(a, ...v)), maxValue: Math.min(b + h, Math.max(b, ...v)) } }); } });
   CH.c.timeScale().subscribeVisibleLogicalRangeChange(() => { CH.dirty = true; }); CH.c.subscribeCrosshairMove(p => { CH.dirty = true; const d = p && p.seriesData && p.seriesData.get(CH.s); if (d) setOhlc(d); else if (candles.length) setOhlc(candles.at(-1)); }); CH.c.subscribeClick(guard("click", p => { if (p && p.time) pickCandle(+p.time); }));
-  ["pointermove", "touchmove"].forEach(t => el.addEventListener(t, () => { CH.dirty = true; }, { passive: true })); el.addEventListener("wheel", e => { if (e.ctrlKey || e.metaKey || $("chartBox").classList.contains("fs")) { e.preventDefault(); zoom(e.deltaY > 0 ? 1.12 : 0.89); } }, { passive: false }); window.addEventListener("resize", () => { CH.dirty = true; }); if (window.ResizeObserver) new ResizeObserver(() => { CH.dirty = true; }).observe($("proChart")); requestAnimationFrame(frame);
+  ["pointermove", "touchmove"].forEach(t => el.addEventListener(t, () => { CH.dirty = true; }, { passive: true })); el.addEventListener("wheel", e => { if (e.target && e.target.closest && e.target.closest("button,input,select,textarea")) return; e.preventDefault(); zoom(e.deltaY > 0 ? 1.12 : 0.89); }, { passive: false }); window.addEventListener("resize", () => { CH.dirty = true; }); if (window.ResizeObserver) new ResizeObserver(() => { CH.dirty = true; }).observe($("proChart")); requestAnimationFrame(frame);
 }
 function zoom(f) { if (!CH.c) return; const ts = CH.c.timeScale(), r = ts.getVisibleLogicalRange(); if (!r) return; const w = clamp((r.to - r.from) * f, 12, 900); ts.setVisibleLogicalRange({ from: r.to - w, to: r.to }); CH.dirty = true; }
 function fit() { if (!CH.c || !CH.rows.length) return; const n = CH.rows.length, w = $("proChart").clientWidth < 600; CH.s.priceScale().applyOptions({ autoScale: true, scaleMargins: { top: 0.12, bottom: 0.1 } }); CH.c.timeScale().setVisibleLogicalRange({ from: n - (w ? 48 : 110), to: n + (w ? 8 : 14) }); CH.dirty = true; }
