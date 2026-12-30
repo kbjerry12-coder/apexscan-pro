@@ -3299,7 +3299,7 @@ function renderCandles(){if(!candles.length)return;
   // FIX: positions are read from the chart itself. The time scale also holds older UT-line points, so array indexes made the view fall one candle behind every minute.
   const lgOf=t=>{try{const x=ts.timeToCoordinate(t);return x==null?null:ts.coordinateToLogical(x);}catch(e){return null;}},lg0=pn?lgOf(prev.times[pn-1]):null;
   cs.setData(candles.map((_,i)=>barAt(i)));ind=paint(true);
-  try{if(needFit){cs.priceScale().applyOptions({autoScale:true,scaleMargins:{top:0.08,bottom:0.08}});const span=Math.min(n,$("chart").clientWidth<600?40:80);ts.setVisibleLogicalRange({from:n-span,to:n+3});needFit=false;}
+  try{if(needFit){cs.priceScale().applyOptions({autoScale:true,scaleMargins:{top:0.08,bottom:0.08}});const span=Math.min(n,$("chart").clientWidth<600?120:180);ts.setVisibleLogicalRange({from:n-span,to:n+3});needFit=false;}
    else if(vr&&pn&&prev.sig.split("|").slice(0,2).join("|")===`${pair}|${tf}`){
     const ni=candles.findIndex(c=>c.time===prev.times[pn-1]);
     const lgN=lgOf(candles[n-1].time),lgP=ni>=0?lgOf(prev.times[pn-1]):null;
@@ -3322,10 +3322,10 @@ async function fetchLiveCandles(tfReq, pairKey=pair, signal){
  if(!selected)throw new Error(`Unknown REAL MARKET pair: ${pairKey}`);
  const {symbol}=selected;
  if(!Object.prototype.hasOwnProperty.call(TF,tfReq))throw new Error("Unsupported REAL MARKET candle timeframe.");
- // Request the largest supported history window. Some REAL MARKET pairs return fewer bars
+ // Request an expanded historical window so the chart can show more previous candles. Some REAL MARKET pairs return fewer bars
  // than others; a short but valid response should still be drawn on the chart.
  const apiTf=tfReq===30?60:tfReq;
- const url=`${ENDPOINTS.candles}?symbol=${encodeURIComponent(symbol)}&tf=${apiTf}&limit=300${selected.exchange?`&exchange=${encodeURIComponent(selected.exchange)}`:""}`;
+ const url=`${ENDPOINTS.candles}?symbol=${encodeURIComponent(symbol)}&tf=${apiTf}&limit=1000${selected.exchange?`&exchange=${encodeURIComponent(selected.exchange)}`:""}`;
  try{AX.api.candles.push(Date.now());if(AX.api.candles.length>200)AX.api.candles.splice(0,100);}catch(e){}
  const res=await fetch(url,{cache:"no-store",signal,headers:{"Accept":"application/json"}});
  const raw=await res.text();
@@ -3352,8 +3352,8 @@ async function fetchLiveCandles(tfReq, pairKey=pair, signal){
 }
 function processFeedRows(base){
  if(!base?.length)return;
- const all=buildTfRows(base);let view=contiguousTail(all,tf,300);
- if(candles.length&&RENDERED.sig.startsWith(`${pair}|${tf}|`)){const a=candles[0].time,w=contiguousTail(all,tf,420),i=w.findIndex(c=>c.time===a);if(i>=0)view=w.slice(i);}
+ const all=buildTfRows(base);let view=contiguousTail(all,tf,1000);
+ if(candles.length&&RENDERED.sig.startsWith(`${pair}|${tf}|`)){const a=candles[0].time,w=contiguousTail(all,tf,1200),i=w.findIndex(c=>c.time===a);if(i>=0)view=w.slice(i);}
  const need=1; // no candle-count warm-up: process whatever valid live data is available
  if(view.length<need){candles=view;memRows=all;renderCandles();historyLoaded=true;updateDataAudit();setStatus(`Loading ${TF[tf]} REAL MARKET history · ${view.length}/${need} candles needed before scanning`,"busy");return;}
  const last=view.at(-1),sourceAge=Math.max(0,nowS()-base.at(-1).time-baseRes),maxAge=Math.max(120,tf*1.5);
