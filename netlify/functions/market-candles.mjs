@@ -1,49 +1,47 @@
 // APEXSCAN PRO — Twelve Data real-market candle history.
 // Configure TWELVE_DATA_API_KEY in Netlify environment variables.
 //
-// v14 data-integrity changes
-//  · Provider datetimes ("YYYY-MM-DD HH:MM:SS", requested in UTC) are parsed explicitly as UTC. Before, they went
-//    through Date.parse() without a zone, which only worked because the Netlify host happens to run in UTC.
-//  · The 30-second entry is removed: Twelve Data has no 30 s candles, and silently returning 1-minute candles
-//    labelled "30" would be fake data. The app builds its candles from 1-minute history + live ticks.
-//  · The candle that is still forming at request time is flagged (`forming: true`) instead of being presented as
-//    a completed bar; `lastClosedTime` tells the client which bar is the latest completed one.
-//  · Volume is passed through when the provider supplies it (forex usually has none).
-//  · Missing intervals inside the returned window are counted (`dataQuality.gaps`) — informational only, because
-//    weekend / session closures are real gaps, not provider errors.
-//
-// v16: optional `before` (Unix seconds) returns the candles that end before that time, so the terminal can page
-//      back through older history. Requests without it behave exactly as before.
-const MAX_CANDLES = 1500;
+// v18: mode=usage reports plan/quota attached to actual Netlify key.
+// History supports up to 5,000 candles and short CDN caching.
+// v16: optional `before` Unix seconds allows paging into older history.
+
+const MAX_CANDLES = 5000;
 
 const TF_MAP = new Map([
   [60, "1min"], [300, "5min"], [900, "15min"],
-  [1800, "30min"], [3600, "1h"], [7200, "2h"], [14400, "4h"],
-  [28800, "8h"], [86400, "1day"]
+  [1800, "30min"], [3600, "1h"], [7200, "2h"],
+  [14400, "4h"], [28800, "8h"], [86400, "1day"]
 ]);
 
 function json(data, status = 200) {
   return Response.json(data, {
     status,
     headers: {
-      "Cache-Control": "no-store, no-cache, must-revalidate",
-      Pragma: "no-cache",
-      Expires: "0"
+      "Cache-Control":
+        "public, max-age=0, s-maxage=20, stale-while-revalidate=60"
     }
   });
 }
 
-// "2024-05-01 13:45:00" / "2024-05-01" / ISO / epoch → Unix seconds, always UTC.
 function toUnixUTC(v) {
   if (v == null || v === "") return NaN;
+
   if (typeof v === "number" || /^\d+(\.\d+)?$/.test(String(v))) {
     let n = Number(v);
-    if (n >= 1e17) n /= 1e9; else if (n >= 1e14) n /= 1e6; else if (n >= 1e11) n /= 1e3;
+    if (n >= 1e17) n /= 1e9;
+    else if (n >= 1e14) n /= 1e6;
+    else if (n >= 1e11) n /= 1e3;
     return Math.floor(n);
   }
+
   let s = String(v).trim();
-  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) s += "T00:00:00Z";
-  else if (/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(:\d{2})?$/.test(s)) s = s.replace(" ", "T") + "Z";
+
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+    s += "T00:00:00Z";
+  } else if (/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(:\d{2})?$/.test(s)) {
+    s = s.replace(" ", "T") + "Z";
+  }
+
   return Math.floor(Date.parse(s) / 1000);
 }
 
@@ -59,8 +57,13 @@ function normalize(v) {
     low: Number(v.low),
     close: Number(v.close)
   };
+
   const vol = Number(v.volume);
-  if (v.volume != null && v.volume !== "" && Number.isFinite(vol) && vol >= 0) c.volume = vol;
+
+  if (v.volume != null && v.volume !== "" &&
+      Number.isFinite(vol) && vol >= 0) {
+    c.volume = vol;
+  }
 
   if (
     !Number.isFinite(time) ||
@@ -91,6 +94,63 @@ export default async function handler(request) {
   }
 
   const p = new URL(request.url).searchParams;
+  const mode = (p.get("mode") || "candles").toLowerCase();
+
+  // Diagnostic endpoint: reports the plan/quota for the key Netlify uses.
+  if (mode === "usage") {
+    try {
+      const u = new URL("https://api.twelvedata.com/api_usage");
+      u.searchParams.set("apikey", key);
+
+      const usageRes = await fetch(u, {
+        signal: AbortSignal.timeout(12000),
+        headers: { Accept: "application/json" }
+      });
+
+      const usage = await usageRes.json().catch(() => ({}));
+
+      if (!usageRes.ok || usage.code || usage.status === "error") {
+        return json({
+          success: false,
+          diagnostic: true,
+          error: usage.message ||
+            `Twelve Data usage check failed (HTTP ${usageRes.status})`,
+          upstreamStatus: usageRes.status,
+          details: usage
+        }, 502);
+      }
+
+      return json({
+        success: true,
+        diagnostic: true,
+        provider: "Twelve Data",
+        plan: usage.plan_category || "unknown",
+        currentMinuteUsage: usage.current_usage ?? null,
+        minuteLimit: usage.plan_limit ?? null,
+        dailyUsage: usage.daily_usage ?? null,
+        dailyLimit: usage.plan_daily_limit ?? null,
+        serverTime: Date.now(),
+        note:
+          usage.plan_category === "basic" ||
+          Number(usage.plan_daily_limit) === 800
+            ? "Netlify is still using a Basic/free API key. Update TWELVE_DATA_API_KEY to the key attached to Grow, then redeploy."
+            : "This key reports a paid plan. Any 429 is likely a per-minute limit or endpoint-specific quota."
+      });
+    } catch (err) {
+      return json({
+        success: false,
+        diagnostic: true,
+        error: err?.message || "Twelve Data usage check failed"
+      }, 502);
+    }
+  }
+
+  if (mode !== "candles") {
+    return json({
+      success: false,
+      error: "Unsupported mode. Use mode=candles or mode=usage."
+    }, 400);
+  }
 
   const symbol = (p.get("symbol") || "EUR/USD").trim().toUpperCase();
   const tf = Number(p.get("tf") || 60);
@@ -98,7 +158,7 @@ export default async function handler(request) {
 
   const limit = Math.min(
     MAX_CANDLES,
-    Math.max(30, Math.floor(Number(p.get("limit")) || 300))   // a non-numeric limit falls back to 300
+    Math.max(30, Math.floor(Number(p.get("limit")) || 300))
   );
 
   const exchange = (p.get("exchange") || "").trim();
@@ -132,11 +192,20 @@ export default async function handler(request) {
   url.searchParams.set("timezone", "UTC");
   url.searchParams.set("order", "ASC");
 
-  if (exchange) url.searchParams.set("exchange", exchange);
+  if (exchange) {
+    url.searchParams.set("exchange", exchange);
+  }
 
   const before = Math.floor(Number(p.get("before")) || 0);
+
   if (before > 946684800 && before < Date.now() / 1000) {
-    url.searchParams.set("end_date", new Date((before - 1) * 1000).toISOString().slice(0, 19).replace("T", " "));
+    url.searchParams.set(
+      "end_date",
+      new Date((before - 1) * 1000)
+        .toISOString()
+        .slice(0, 19)
+        .replace("T", " ")
+    );
   }
 
   try {
@@ -153,7 +222,13 @@ export default async function handler(request) {
     if (!res.ok || payload.status === "error" || payload.code) {
       return json({
         success: false,
-        error: payload.message || payload.error || `Twelve Data HTTP ${res.status}`,
+        error:
+          (res.status === 429 || payload.code === 429) &&
+          (payload.message || "").toLowerCase().includes("daily")
+            ? "Twelve Data reports the 800/day Basic quota. Netlify is likely still using the Basic API key; replace TWELVE_DATA_API_KEY with the Grow key and redeploy."
+            : payload.message ||
+              payload.error ||
+              `Twelve Data HTTP ${res.status}`,
         upstreamStatus: res.status,
         symbol,
         timeframe: tf,
@@ -167,7 +242,6 @@ export default async function handler(request) {
 
     for (const x of raw) {
       const c = normalize(x);
-
       if (c) seen.set(c.time, c);
       else invalid++;
     }
@@ -190,15 +264,20 @@ export default async function handler(request) {
       }, 502);
     }
 
-    // Flag the bar that is still forming. 1day / 8h buckets can be session-aligned, so only intraday
-    // intervals are checked against the bucket length.
     const nowSec = Math.floor(Date.now() / 1000);
     const last = candles.at(-1);
-    if (tf < 86400 && last.time + tf > nowSec) last.forming = true;
+
+    if (tf < 86400 && last.time + tf > nowSec) {
+      last.forming = true;
+    }
+
     const lastClosed = last.forming ? candles.at(-2) : last;
 
     let gaps = 0;
-    for (let i = 1; i < candles.length; i++) if (candles[i].time - candles[i - 1].time > tf) gaps++;
+
+    for (let i = 1; i < candles.length; i++) {
+      if (candles[i].time - candles[i - 1].time > tf) gaps++;
+    }
 
     return json({
       success: true,
