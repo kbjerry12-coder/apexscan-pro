@@ -15926,7 +15926,7 @@ const BR12 = (() => {
 const CH = { c: null, s: null, rows: [], key: "", dirty: true }; let mk = [], sel = null; const cv = $("proOv"), g2 = cv.getContext("2d");
 function chartInit() {
   if (CH.c) return; const L = LightweightCharts, el = $("proChart");
-  CH.c = L.createChart(el, { autoSize: true, layout: { background: { type: "solid", color: "#050a17" }, textColor: "#9fb0d8", fontSize: 11 }, grid: { vertLines: { color: "rgba(70,90,160,.07)" }, horzLines: { color: "rgba(70,90,160,.1)" } }, rightPriceScale: { borderColor: "#1b2a4a" }, crosshair: { mode: 0 }, timeScale: { borderColor: "#1b2a4a", timeVisible: true, secondsVisible: false, rightOffset: 10, tickMarkFormatter: (t, ty) => { const s = new Date((+t + tzMin * 60) * 1000).toISOString(); return ty <= 1 ? s.slice(0, 7) : ty === 2 ? s.slice(5, 10) : s.slice(11, 16); } }, localization: { timeFormatter: t => when(+t) }, handleScroll: { mouseWheel: false, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false }, handleScale: { mouseWheel: false, pinch: true, axisPressedMouseMove: true, axisDoubleClickReset: true } });
+  CH.c = L.createChart(el, { autoSize: true, layout: { background: { type: "solid", color: "#050a17" }, textColor: "#9fb0d8", fontSize: 11 }, grid: { vertLines: { color: "rgba(70,90,160,.07)" }, horzLines: { color: "rgba(70,90,160,.1)" } }, rightPriceScale: { borderColor: "#1b2a4a" }, crosshair: { mode: 0 }, timeScale: { borderColor: "#1b2a4a", timeVisible: true, secondsVisible: false, rightOffset: 10, tickMarkFormatter: (t, ty) => { const s = new Date((+t + tzMin * 60) * 1000).toISOString(); return ty <= 1 ? s.slice(0, 7) : ty === 2 ? s.slice(5, 10) : s.slice(11, 16); } }, localization: { timeFormatter: t => when(+t) }, handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false }, handleScale: { mouseWheel: true, pinch: true, axisPressedMouseMove: true, axisDoubleClickReset: true } });
   CH.s = CH.c.addSeries(L.CandlestickSeries, { upColor: "#22ab94", downColor: "#f23645", borderVisible: false, wickUpColor: "#22ab94", wickDownColor: "#f23645", autoscaleInfoProvider: f => { const r = f(), p = AT.ACC.PAPER.pos.filter(p => p.kind === "CFD" && p.pair === pair).pop(); if (!r || !r.priceRange || !p) return r; const a = r.priceRange.minValue, b = r.priceRange.maxValue, h = b - a, v = [p.sl, p.tps[0] && p.tps[0].p].filter(num); return Object.assign({}, r, { priceRange: { minValue: Math.max(a - h, Math.min(a, ...v)), maxValue: Math.min(b + h, Math.max(b, ...v)) } }); } });
   CH.c.timeScale().subscribeVisibleLogicalRangeChange(() => { CH.dirty = true; }); CH.c.subscribeCrosshairMove(p => { CH.dirty = true; const d = p && p.seriesData && p.seriesData.get(CH.s); if (d) setOhlc(d); else if (candles.length) setOhlc(candles.at(-1)); }); CH.c.subscribeClick(guard("click", p => { if (p && p.time) pickCandle(+p.time); }));
   ["pointermove", "touchmove"].forEach(t => el.addEventListener(t, () => { CH.dirty = true; }, { passive: true })); el.addEventListener("wheel", e => { if (e.ctrlKey || e.metaKey || $("chartBox").classList.contains("fs")) { e.preventDefault(); zoom(e.deltaY > 0 ? 1.12 : 0.89); } }, { passive: false }); window.addEventListener("resize", () => { CH.dirty = true; }); if (window.ResizeObserver) new ResizeObserver(() => { CH.dirty = true; }).observe($("proChart")); requestAnimationFrame(frame);
@@ -15960,6 +15960,38 @@ const overlay = guard("overlay", () => {
     const x = live.show; if (x && !x.r) { const s = x.s, y0 = Y(s.hi), y1 = Y(s.lo), a = X(rows[n - 1].time); if (ok(a, y0, y1)) { const n = s.now; if (s.v12 && n && n.conv >= 55 && !pos.length) { const e = Y(n.entry), T3 = n.tp[2] && Y(n.tp[2].p); if (ok(e)) { box(a + 6, e, pw, Y(n.sl), "rgba(242,54,69,.09)"); box(a + 6, e, pw, T3, "rgba(34,171,148,.09)"); line(a + 6, Y(n.sl), pw, "rgba(242,54,69,.8)", 1, [2, 3]); tag("Planned SL", Y(n.sl), "#ff9aa3"); n.tp.forEach((t, i) => { line(a + 6, Y(t.p), pw, "rgba(34,171,148,.8)", 1, [2, 3]); tag(`Planned TP${i + 1}`, Y(t.p), "#6fe0cb"); }); } } g.strokeStyle = s.dir > 0 ? "#22ab94" : "#f23645"; g.setLineDash([3, 3]); g.lineWidth = 1.4; g.strokeRect(a + 6, y0, Math.max(20, pw - a - 10), Math.max(3, y1 - y0)); g.setLineDash([]); } }
   }
   if (L.mk) for (const q of mk) { const i = K.lowerIdx(rows, q.t), c = rows[i]; if (!c || c.time !== q.t) continue; const x = X(q.t), y = Y(q.d > 0 ? c.low : c.high); if (!ok(x, y) || x < 0 || x > pw) continue; const y0 = y + q.d * 9, h = q.live ? 8 : 6; g.beginPath(); g.moveTo(x, y0); g.lineTo(x - h * 0.8, y0 + q.d * h); g.lineTo(x + h * 0.8, y0 + q.d * h); g.closePath(); const col = q.d > 0 ? "#2fe0b9" : "#ff5a68"; if (q.live) { g.fillStyle = col; g.fill(); g.font = "800 10px Inter,system-ui"; g.textAlign = "center"; g.textBaseline = q.d > 0 ? "top" : "bottom"; g.fillText(q.d > 0 ? "BUY" : "SELL", x, y0 + q.d * (h + 2)); } else { g.strokeStyle = col; g.globalAlpha = 0.6; g.lineWidth = 1.2; g.stroke(); g.globalAlpha = 1; } }
+  // Session High/Low Liquidity Sweep + Failed Breakout reversal marker.
+  // Sessions use UTC windows: Asia 00-08, London 07-16, New York 13-22.
+  if (L.liq) {
+    const sessions = [{n:"ASIA",a:0,b:8},{n:"LONDON",a:7,b:16},{n:"NEW YORK",a:13,b:22}];
+    const utcHour = t => new Date(t * 1000).getUTCHours();
+    const utcDay = t => new Date(t * 1000).toISOString().slice(0,10);
+    const current = rows.slice(-Math.min(rows.length, 1500));
+    for (const ss of sessions) {
+      const buckets = new Map();
+      for (const c of current) {
+        const dt = new Date(c.time * 1000), hr = dt.getUTCHours(), day = utcDay(c.time);
+        if (hr >= ss.a && hr < ss.b) {
+          const k = day + "|" + ss.n, z = buckets.get(k) || {hi:-Infinity,lo:Infinity,start:c.time,end:c.time};
+          z.hi = Math.max(z.hi,c.high); z.lo = Math.min(z.lo,c.low); z.end=c.time; buckets.set(k,z);
+        }
+      }
+      const all = [...buckets.entries()].sort((a,b)=>a[0].localeCompare(b[0]));
+      if (all.length < 2) continue;
+      const [label,z] = all[all.length-2];
+      const last = rows.at(-1), prev = rows.at(-2);
+      if (!z || !last || !prev || last.time < z.end) continue;
+      const x0 = X(Math.max(z.start, rows[0].time));
+      line(x0,Y(z.hi),pw,"rgba(255,154,163,.72)",1.3,[5,4]); tag(`${ss.n} HIGH · ${fp(z.hi)}`,Y(z.hi),"#ff9aa3");
+      line(x0,Y(z.lo),pw,"rgba(111,224,203,.72)",1.3,[5,4]); tag(`${ss.n} LOW · ${fp(z.lo)}`,Y(z.lo),"#6fe0cb");
+      // Sweep and reclaim on the latest fully closed candle only.
+      const closed = last.time + tf <= now();
+      const hiSweep = closed && last.high > z.hi && last.close < z.hi && last.close < last.open;
+      const loSweep = closed && last.low < z.lo && last.close > z.lo && last.close > last.open;
+      if (hiSweep) { const y=Y(last.high),x=X(last.time); if(ok(x,y)){g.fillStyle="#f23645";g.beginPath();g.arc(x,y-7,4,0,Math.PI*2);g.fill();g.font="800 10px Inter,system-ui";g.fillText("SESSION HIGH SWEEP · PUT / SELL",Math.max(3,x-100),Math.max(12,y-16));} }
+      if (loSweep) { const y=Y(last.low),x=X(last.time); if(ok(x,y)){g.fillStyle="#22ab94";g.beginPath();g.arc(x,y+7,4,0,Math.PI*2);g.fill();g.font="800 10px Inter,system-ui";g.fillText("SESSION LOW SWEEP · CALL / BUY",Math.max(3,x-100),Math.min(ph-5,y+25));} }
+    }
+  }
   if (L.pred && v12()) BR12.strip(g, X, pw, ph, rows, Y); flush(); if (sel) { const c = rows[K.lowerIdx(rows, sel)]; if (c && c.time === sel) { const x = X(sel), a = Y(c.high), b = Y(c.low); if (ok(x, a, b)) { g.strokeStyle = "#22d3ee"; g.lineWidth = 1.4; g.strokeRect(x - 7, a - 4, 14, b - a + 8); } } }
   g.restore(); const c = rows[n - 1], y = Y(c.close), lf = c.time + tf - now(); if (ok(y) && lf > 0) { const s = fmtLeft(Math.ceil(lf)); g.font = "700 11px Inter,system-ui"; g.textAlign = "center"; g.textBaseline = "middle"; const w0 = W - pw; g.fillStyle = c.close >= c.open ? "#17665a" : "#8f2029"; g.fillRect(pw + 1, y + 10, w0 - 1, 16); g.fillStyle = "#fff"; g.fillText(s, pw + w0 / 2, y + 18); }
 });
@@ -15973,7 +16005,7 @@ function pickCandle(t) {
 }
 
 // ------------------------------------------------ view, wiring, clock
-const LN = { sr: "Support / resistance", sd: "Supply / demand", fvg: "FVG", orb: "ORB", liq: "Liquidity", mk: "Signals", pred: "Direction strip" };
+const LN = { sr: "Support / resistance", sd: "Supply / demand", fvg: "FVG", orb: "ORB", liq: "Session High/Low Sweep", mk: "Signals", pred: "Direction strip" };
 function view() { const h = document.documentElement, on = CFG.view; h.classList.toggle("pro", on); h.classList.toggle("pro-off", !on); window.APEX_PROVIEW = on; const b = $("proView"); b.textContent = on ? "Classic view" : "Clean view"; b.setAttribute("aria-pressed", on); if (on) { chartInit(); draw(); } else { try { chart.applyOptions({ autoSize: true }); needFit = true; renderCandles(); } catch (e) {} } html("proLayers", Object.entries(LN).map(([k, t]) => `<button type="button" data-pl="${k}" class="${CFG.layers[k] ? "on" : ""}" aria-pressed="${CFG.layers[k]}">${t}</button>`).join("")); }
 function lite(on) { document.documentElement.classList.toggle("lite", on); const b = $("proMoreB"); b.textContent = on ? "Show the older analysis panels" : "Hide the older analysis panels"; b.setAttribute("aria-expanded", !on); }
 const paint = guard("paint", () => { h4Read(); paintSig(); paintH4(); paintDemo(); paintHist(); mk = markers(); CH.dirty = true; });
@@ -16003,3 +16035,7 @@ lite(true); view(); paintCfg(); paint(); paintLab(); run(true);
 </script>
 </body>
 </html>
+<style>
+#proChart { touch-action: pan-y pinch-zoom; }
+#proChart canvas { cursor: crosshair; }
+</style>
