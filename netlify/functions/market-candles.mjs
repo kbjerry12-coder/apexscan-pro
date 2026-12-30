@@ -11,6 +11,9 @@
 //  · Volume is passed through when the provider supplies it (forex usually has none).
 //  · Missing intervals inside the returned window are counted (`dataQuality.gaps`) — informational only, because
 //    weekend / session closures are real gaps, not provider errors.
+//
+// v16: optional `before` (Unix seconds) returns the candles that end before that time, so the terminal can page
+//      back through older history. Requests without it behave exactly as before.
 const MAX_CANDLES = 1500;
 
 const TF_MAP = new Map([
@@ -130,6 +133,11 @@ export default async function handler(request) {
   url.searchParams.set("order", "ASC");
 
   if (exchange) url.searchParams.set("exchange", exchange);
+
+  const before = Math.floor(Number(p.get("before")) || 0);
+  if (before > 946684800 && before < Date.now() / 1000) {
+    url.searchParams.set("end_date", new Date((before - 1) * 1000).toISOString().slice(0, 19).replace("T", " "));
+  }
 
   try {
     const res = await fetch(url, {
